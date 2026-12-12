@@ -171,6 +171,23 @@ agrees with Γ(log v) a.e. in space for almost every interior time.
 The direct proof leaves the older `WeakSolData` interface unchanged and
 does not assert global measurability for arbitrary exterior values.
 
+## Converse of Theorem D(c) for the integrated equation
+
+[FormLocalConverse](LiYau/FormLocalConverse.lean) proves
+`LinkKernel.localChar_i_iff_c_form` for finite R₀ > 0 with C > 0 and δ ≥ 1.
+The weak condition `FormLocLY` packages the continuous version, derivative,
+locally integrable log density and product-a.e. quarter-cylinder estimate.
+For the converse, `locLY_of_form` uses `Compatible`, `IsDirichlet` and
+the identification of regular kernel solutions with `D.RegularOn` on an
+open product neighborhood. It uses no kernel LY or PHI assumption.
+
+Continuity identifies the representative and its derivative in the interior.
+[FormTimeLimit](LiYau/FormTimeLimit.lean) selects good times approaching
+each target, including the terminal time, with geometric convergence of
+the cutoff lift in the form norm. `Compatible.rapid_density` and the log
+chain rule pass the bound to the target for a.e. spatial point. The
+constants are unchanged. `locLY_to_i` then recovers kernel LY.
+
 ## Resuming on another computer
 
 For a first checkout with GitHub access and Elan installed, run
@@ -191,7 +208,7 @@ computer, check for local edits before running `git pull --ff-only` on a clean t
 ## Verified status
 
 On the cloud Linux checkout, `lake build LiYau LiYau.Axioms` succeeded with Lean
-`v4.37.0-rc2`. All 494 entries in [the audit](LiYau/Axioms.lean) reported only
+`v4.37.0-rc2`. All 497 entries in [the audit](LiYau/Axioms.lean) reported only
 `propext`, `Classical.choice` and `Quot.sound`. The audit checks logical dependencies.
 Analytic hypotheses passed as arguments or structure fields remain assumptions.
 
@@ -210,7 +227,5 @@ compatibility of the interfaces. It does not instantiate the nontrivial-space re
 
 Verify the form and kernel identifications in a concrete model, starting
 with `FormData.AcceptsPoisson` and the two directions of regular-solution
-compatibility in FormCharacterization. For a direct converse to D(c),
-bridge the product-a.e. bound to the regular estimate at each time,
-including the upper time endpoint. The existing regular equivalence
-`localChar_i_iff_c` then supplies kernel LY.
+compatibility. For D(c) the reverse identification needs `RegularOn`
+on a neighborhood, which also supplies the weaker hypothesis used for D(a).

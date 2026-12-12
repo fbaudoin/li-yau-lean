@@ -121,6 +121,8 @@ import LiYau.FormKernelContinuity
 import LiYau.FormLocalApprox
 import LiYau.FormLocalEstimate
 import LiYau.FormLocalFoundations
+import LiYau.FormTimeLimit
+import LiYau.FormLocalConverse
 import LiYau.FormLogSubsequence
 import LiYau.FormLogVersions
 import LiYau.FormElliptic
@@ -633,3 +635,6 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.FormData.Weak.log_integrable_version
 #print axioms LiYau.LinkKernel.PHI_of_form_PHI
 #print axioms LiYau.LinkKernel.localChar_i_iff_a_form
+#print axioms LiYau.LinkKernel.regular_time_limit
+#print axioms LiYau.LinkKernel.locLY_of_form
+#print axioms LiYau.LinkKernel.localChar_i_iff_c_form
