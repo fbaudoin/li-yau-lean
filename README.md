@@ -16,7 +16,7 @@ hypotheses (fields of interface structures) that state
 * **(B)** standard Dirichlet-form, Γ-calculus and semigroup facts ([FOT] and Lemma `kernel-L2`).
 
 No field states a step of the paper's own arguments. `LiYau/Axioms.lean` prints the axioms of
-510 declarations (every main theorem, `Model.consistent` and `Model.consistent_ext`); all depend only on `propext`,
+546 declarations (every main theorem, `Model.consistent` and `Model.consistent_ext`); all depend only on `propext`,
 `Classical.choice`, `Quot.sound`, and there is no `sorry`.
 
 `Model.consistent` inhabits every interface structure at once on the one-point space (Dirac
@@ -140,6 +140,25 @@ null sets and additive constants (likewise `Γb`). Every other Γ-calculus field
    functions hold pointwise (`le_of_ae_ae`); regular ⇒ weak through the time mollifications
    on smaller cylinders (`PHIw_of_PHI`, `PHI_of_PHIw`); nonnegative weak solutions through
    `u + 1/(n+1)` (`PHIwn_of_PHIw`).
+
+## Neumann form on the unit interval
+
+The namespace `LiYau.Interval` uses Lebesgue measure on [0,1].
+[IntervalForm](LiYau/IntervalForm.lean) defines F as the closed graph of
+the weak derivative in L² × L². The C¹ test functions vanish at both ends.
+The endpoint values of elements of F are free. The energy is
+ℰ(u,v) = ∫ u′v′ and `coordinate_energy` proves ℰ(x,x) = 1.
+
+[IntervalAC](LiYau/IntervalAC.lean) proves that the elements of F are
+exactly the absolutely continuous functions with square-integrable
+derivative, up to a.e. equality. [IntervalDirichlet](LiYau/IntervalDirichlet.lean)
+proves `Interval.dirichlet`, including strong locality, regularity and
+Markov truncation. [IntervalNeumann](LiYau/IntervalNeumann.lean) proves
+`poisson_iff`. For b ∈ L², ℰ(u,v) = −∫ bv for all v ∈ F exactly when
+u′ has an absolutely continuous representative p with p′ = b a.e. and
+p(0) = p(1) = 0. This verifies the global generator domain. Construction
+of an interval heat kernel satisfying the project's analytic interface
+remains open.
 
 ## Weak solutions from a Dirichlet form
 

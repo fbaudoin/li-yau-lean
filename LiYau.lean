@@ -93,6 +93,12 @@ import LiYau.ModelEquation
 import LiYau.ModelLocal
 import LiYau.ModelLink
 import LiYau.ModelFoundations
+import LiYau.IntervalForm
+import LiYau.IntervalLocal
+import LiYau.IntervalCore
+import LiYau.IntervalAC
+import LiYau.IntervalDirichlet
+import LiYau.IntervalNeumann
 import LiYau.Redundancy
 import LiYau.MainForms
 import LiYau.ThmCvF

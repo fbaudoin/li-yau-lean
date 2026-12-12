@@ -72,6 +72,12 @@ import LiYau.ModelEquation
 import LiYau.ModelLocal
 import LiYau.ModelLink
 import LiYau.ModelFoundations
+import LiYau.IntervalForm
+import LiYau.IntervalLocal
+import LiYau.IntervalCore
+import LiYau.IntervalAC
+import LiYau.IntervalDirichlet
+import LiYau.IntervalNeumann
 import LiYau.Redundancy
 import LiYau.MainForms
 import LiYau.ThmCvF
@@ -656,3 +662,39 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Model.ly_one
 #print axioms LiYau.Model.local_foundations_one
 #print axioms LiYau.Model.positive_constant_one
+#print axioms LiYau.Interval.mem_graph
+#print axioms LiYau.Interval.closed_graph
+#print axioms LiYau.Interval.energy_eq
+#print axioms LiYau.Interval.energy_self
+#print axioms LiYau.Interval.graph_norm
+#print axioms LiYau.Interval.energy_integral
+#print axioms LiYau.Interval.pair_integral
+#print axioms LiYau.Interval.by_parts
+#print axioms LiYau.Interval.weak_derivative
+#print axioms LiYau.Interval.integral_interval
+#print axioms LiYau.Interval.ac_parts
+#print axioms LiYau.Interval.test_integral
+#print axioms LiYau.Interval.parts
+#print axioms LiYau.Interval.grad_local
+#print axioms LiYau.Interval.injective
+#print axioms LiYau.Interval.stronglyLocal
+#print axioms LiYau.Interval.classical_value
+#print axioms LiYau.Interval.classical_grad
+#print axioms LiYau.Interval.coordinate_energy
+#print axioms LiYau.Interval.dense
+#print axioms LiYau.Interval.uniform
+#print axioms LiYau.Interval.zero_of_tests
+#print axioms LiYau.Interval.acContinuous
+#print axioms LiYau.Interval.ac_deriv_ae
+#print axioms LiYau.Interval.primitive
+#print axioms LiYau.Interval.ac_primitive
+#print axioms LiYau.Interval.of_ac
+#print axioms LiYau.Interval.representative
+#print axioms LiYau.Interval.contraction_deriv
+#print axioms LiYau.Interval.contraction
+#print axioms LiYau.Interval.dirichlet
+#print axioms LiYau.Interval.grad_surjective
+#print axioms LiYau.Interval.mean_zero
+#print axioms LiYau.Interval.neumann_parts
+#print axioms LiYau.Interval.poisson_iff
+#print axioms LiYau.Interval.form_poisson_iff

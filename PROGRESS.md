@@ -210,6 +210,29 @@ equation v′ = vt = 0 on a neighborhood of each point.
 
 The model has zero energy and lies outside the paper's two-point setting.
 
+## Nontrivial example on the unit interval
+
+- [IntervalForm](LiYau/IntervalForm.lean) constructs the complete graph
+  domain in L² × L² for the weak derivative on [0,1]. It proves the exact
+  graph norm and integral energy identities.
+- [IntervalLocal](LiYau/IntervalLocal.lean) uses compactly supported tests
+  and the fundamental lemma of the calculus of variations to prove
+  locality of the derivative, injectivity of the value map and strong locality.
+- [IntervalCore](LiYau/IntervalCore.lean) embeds classical functions,
+  proves L² and uniform density by polynomial approximation and computes
+  energy one for the coordinate function.
+- [IntervalAC](LiYau/IntervalAC.lean) proves both directions of the
+  absolutely continuous representative theorem. Subtracting a primitive
+  of the weak derivative reduces uniqueness to testing against continuous
+  functions of mean zero. [IntervalDirichlet](LiYau/IntervalDirichlet.lean)
+  proves energy contraction for all 1-Lipschitz maps and assembles
+  `Interval.dirichlet : form.IsDirichlet`.
+- [IntervalNeumann](LiYau/IntervalNeumann.lean) proves `poisson_iff` for
+  arbitrary L² data. The gradient has an absolutely continuous representative
+  with zero endpoint values and derivative equal to the datum. The converse
+  follows by integration by parts. `form_poisson_iff` identifies this global
+  equation with the project's mass and energy tests for form-valued data.
+
 ## Resuming on another computer
 
 For a first checkout with GitHub access and Elan installed, run
@@ -230,7 +253,7 @@ computer, check for local edits before running `git pull --ff-only` on a clean t
 ## Verified status
 
 On the cloud Linux checkout, `lake build LiYau LiYau.Axioms` succeeded with Lean
-`v4.37.0-rc2`. All 510 entries in [the audit](LiYau/Axioms.lean) reported only
+`v4.37.0-rc2`. All 546 entries in [the audit](LiYau/Axioms.lean) reported only
 `propext`, `Classical.choice` and `Quot.sound`. The audit checks logical dependencies.
 Analytic hypotheses passed as arguments or structure fields remain assumptions.
 
@@ -247,7 +270,8 @@ compatibility of the interfaces. It does not instantiate the nontrivial-space re
 
 ## Possible next proof
 
-For a nontrivial example, start with the interval and the Neumann form.
-Construct the complete graph-norm domain and identify the spatial test
-equation before tackling the kernel estimates. Theorem E remains a
-separate target in the abstract framework.
+Use `Interval.poisson_iff` to verify the Neumann cosine eigenfunctions
+and their heat evolution. Then construct the interval heat kernel and
+verify the analytic kernel interface. Local Poisson identification on
+balls and compatibility of regular heat solutions remain open on the
+interval. Theorem E remains a separate abstract target.
