@@ -516,6 +516,17 @@ twice the initial energy. The resulting `global_jump` and the gradient
 restriction in `local_increments` give `killed_energy` for every relative
 open set, with the original factor $2t$ and local form hypothesis.
 
+[IntervalCutKernel](LiYau/IntervalCutKernel.lean) constructs `cutKernel`
+for Lemma `lem:rev-cut`. [IntervalAverage](LiYau/IntervalAverage.lean)
+integrates the weak Poisson equation in the form norm and identifies the
+generator of the time average as $(P_{2s}f-P_sf)/s$ for integrable data.
+[IntervalAverageGradient](LiYau/IntervalAverageGradient.lean) converts each
+gradient bound to a Lipschitz bound before averaging, allowing the null
+sets to vary with time. [IntervalGeneratorChain](LiYau/IntervalGeneratorChain.lean)
+proves both composition bounds for arbitrary representatives by testing
+against the derivative of the outer function times a form test. The cutoff
+uses a rescaled smooth transition with bounded first and second derivatives.
+
 ## Resuming on another computer
 
 For a first checkout with GitHub access and Elan installed, run
@@ -536,7 +547,7 @@ computer, check for local edits before running `git pull --ff-only` on a clean t
 ## Verified status
 
 On the cloud Linux checkout, `lake build LiYau LiYau.Axioms` succeeded with Lean
-`v4.37.0-rc2`. All 967 entries in [the audit](LiYau/Axioms.lean) reported only
+`v4.37.0-rc2`. All 983 entries in [the audit](LiYau/Axioms.lean) reported only
 `propext`, `Classical.choice` and `Quot.sound`. The audit checks logical dependencies.
 Analytic hypotheses passed as arguments or structure fields remain assumptions.
 
@@ -557,10 +568,8 @@ compatibility of the interfaces. It does not instantiate the nontrivial-space re
 
 ## Possible next proof
 
-Construct `Interval.cutKernel` from `piKernel` using
-[RevCut](LiYau/RevCut.lean). Start with `avg_dom` by integrating
-`heat_poisson` over the positive time window from $s$ to $2s$ and
-identifying the generator with the heat difference quotient.
-Then prove `grad_avg` and the two composition bounds for a smooth cutoff.
+Construct `Interval.peKernel` using [PoissonLocal](LiYau/PoissonLocal.lean).
+Prove locality and the product rule for the weak Neumann generator, then
+the heat-flow fundamental theorem and its integrated gradient bound.
 The identification of `killed` with the part semigroup and the general
 Chapman–Kolmogorov law (`IIKernel.pU_ck`) remain open.

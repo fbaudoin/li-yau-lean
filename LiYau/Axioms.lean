@@ -166,6 +166,10 @@ import LiYau.IntervalKilled
 import LiYau.IntervalDuhamel
 import LiYau.IntervalJump
 import LiYau.IntervalPIKernel
+import LiYau.IntervalAverage
+import LiYau.IntervalAverageGradient
+import LiYau.IntervalGeneratorChain
+import LiYau.IntervalCutKernel
 import LiYau.Redundancy
 import LiYau.MainForms
 import LiYau.ThmCvF
@@ -1208,3 +1212,19 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Interval.local_increments
 #print axioms LiYau.Interval.killed_energy
 #print axioms LiYau.Interval.piKernel
+#print axioms LiYau.Interval.Poisson.inner_eq
+#print axioms LiYau.Interval.poisson_continuous
+#print axioms LiYau.Interval.integrate_rows
+#print axioms LiYau.Interval.poisson_average
+#print axioms LiYau.Interval.jet_integral
+#print axioms LiYau.Interval.heat_average_poisson
+#print axioms LiYau.Interval.avg_dom
+#print axioms LiYau.Interval.lip_of_gamma
+#print axioms LiYau.Interval.heatAverage_lip
+#print axioms LiYau.Interval.grad_avg
+#print axioms LiYau.Interval.poisson_chain
+#print axioms LiYau.Interval.generatorBound.chain
+#print axioms LiYau.Interval.transition_smooth
+#print axioms LiYau.Interval.transition_compact
+#print axioms LiYau.Interval.transition_bounds
+#print axioms LiYau.Interval.cutKernel

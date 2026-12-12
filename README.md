@@ -336,6 +336,17 @@ almost everywhere and gives `killed_energy` with factor $2t$ for local
 form data on a neighbourhood of the closure. Identification with the
 Dirichlet part semigroup and composition for unequal times remain open.
 
+[IntervalCutKernel](LiYau/IntervalCutKernel.lean) constructs `cutKernel`
+for Lemma `lem:rev-cut`. [IntervalAverage](LiYau/IntervalAverage.lean)
+integrates the weak Poisson equation in the form norm and identifies the
+generator of the time average as $(P_{2s}f-P_sf)/s$ for integrable data.
+[IntervalAverageGradient](LiYau/IntervalAverageGradient.lean) converts each
+gradient bound to a Lipschitz bound before averaging, allowing the null
+sets to vary with time. [IntervalGeneratorChain](LiYau/IntervalGeneratorChain.lean)
+proves both composition bounds for arbitrary representatives by testing
+against the derivative of the outer function times a form test. The cutoff
+uses a rescaled smooth transition with bounded first and second derivatives.
+
 [IntervalScore](LiYau/IntervalScore.lean) constructs `scoreKernel`.
 Theorem `theoremB_common` proves both parts of
 `thm:main-semigroup-gradient` with one time-independent constant.
