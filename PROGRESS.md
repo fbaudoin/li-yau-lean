@@ -296,6 +296,22 @@ time, giving `P_continuous` on [0,∞) and `P_strong` at zero. The squared
 integral formulation `heat_strong` applies to every real L² representative.
 `Interval.l2_strong` matches the hypothesis in `GradientKernel`.
 
+[IntervalDensity](LiYau/IntervalDensity.lean) constructs the local derivative
+`slopeD` from continuous representatives. Its value is invariant under
+constant shifts and local a.e. changes. [IntervalEnergy](LiYau/IntervalEnergy.lean)
+proves `slopeD_lift`, `cross_energy`, `gamma_energy` and the sharp bound
+Γ(f) ≤ k² a.e. on any open set where f is k-Lipschitz.
+[IntervalGlue](LiYau/IntervalGlue.lean) proves the product rule and
+`localForm_iff`. Together these establish both underlying compatibility
+conditions for the closed form, including the converse for arbitrary
+global representatives.
+
+[IntervalGradient](LiYau/IntervalGradient.lean) proves `log_kernel_slope`
+and `chain_log` for every t > 0 and x, with an exceptional set in y
+that may depend on t and x. The Neumann identity `kernel_poisson` gives
+`ibp_form` for all form tests and `ibp` for Lipschitz tests. None of
+these interval proofs assumes an abstract gradient kernel.
+
 ## Resuming on another computer
 
 For a first checkout with GitHub access and Elan installed, run
@@ -316,7 +332,7 @@ computer, check for local edits before running `git pull --ff-only` on a clean t
 ## Verified status
 
 On the cloud Linux checkout, `lake build LiYau LiYau.Axioms` succeeded with Lean
-`v4.37.0-rc2`. All 635 entries in [the audit](LiYau/Axioms.lean) reported only
+`v4.37.0-rc2`. All 663 entries in [the audit](LiYau/Axioms.lean) reported only
 `propext`, `Classical.choice` and `Quot.sound`. The audit checks logical dependencies.
 Analytic hypotheses passed as arguments or structure fields remain assumptions.
 
@@ -333,9 +349,10 @@ compatibility of the interfaces. It does not instantiate the nontrivial-space re
 
 ## Possible next proof
 
-Define the interval energy densities from the derivative of the
-absolutely continuous representative. Verify compatibility with the
-form, the logarithmic chain rule for positive kernel rows and integration
-by parts for Lipschitz tests using `kernel_poisson`. The full analytic
-kernel interface, local Poisson identities on balls and regular-solution
-compatibility remain open. Theorem E remains a separate abstract target.
+Prove the interval case of Lemma `lem:Lipschitz-calculus` (c). Use
+`slopeD_lift` on an open patch and integrate the absolutely continuous
+representative between points of a smaller ball. Complete the local
+sum, truncation and general chain rules, then assemble `EnergyStructure`
+and `FormData.Compatible`. The full kernel interface, local Poisson
+identities on balls and regular-solution compatibility remain open.
+Theorem E remains a separate abstract target.

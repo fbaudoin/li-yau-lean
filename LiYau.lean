@@ -112,6 +112,10 @@ import LiYau.IntervalPositive
 import LiYau.IntervalContraction
 import LiYau.IntervalOperator
 import LiYau.IntervalStrong
+import LiYau.IntervalDensity
+import LiYau.IntervalEnergy
+import LiYau.IntervalGlue
+import LiYau.IntervalGradient
 import LiYau.Redundancy
 import LiYau.MainForms
 import LiYau.ThmCvF

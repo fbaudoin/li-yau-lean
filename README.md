@@ -16,7 +16,7 @@ hypotheses (fields of interface structures) that state
 * **(B)** standard Dirichlet-form, Γ-calculus and semigroup facts ([FOT] and Lemma `kernel-L2`).
 
 No field states a step of the paper's own arguments. `LiYau/Axioms.lean` prints the axioms of
-635 declarations (every main theorem, `Model.consistent` and `Model.consistent_ext`); all depend only on `propext`,
+663 declarations (every main theorem, `Model.consistent` and `Model.consistent_ext`); all depend only on `propext`,
 `Classical.choice`, `Quot.sound`, and there is no `sorry`.
 
 `Model.consistent` inhabits every interface structure at once on the one-point space (Dirac
@@ -201,6 +201,22 @@ proves that the operator norm is exactly one and that t ↦ Pₜf is continuous
 on [0,∞) for every f in L². The theorem `heat_strong` gives the squared
 integral limit for any L² representative, and `l2_strong` specializes it
 to the Lipschitz tests required by `GradientKernel`.
+
+[IntervalDensity](LiYau/IntervalDensity.lean) defines the Borel densities
+Γ(f) = (f′)² and Γ(f,g) = f′g′ using continuous representatives on open
+sets where a form lift exists. The derivative is set to zero outside
+that region. [IntervalEnergy](LiYau/IntervalEnergy.lean) identifies it
+a.e. with the weak derivative and proves the bilinear energy identity
+and Lemma `lem:Lipschitz-calculus` (a) on the interval.
+[IntervalGlue](LiYau/IntervalGlue.lean) proves the product rule and
+`localForm_iff` by patching a finite cover with Lipschitz cutoffs.
+
+[IntervalGradient](LiYau/IntervalGradient.lean) proves that each positive-time
+kernel row and its logarithm belong to the form domain. For each fixed
+t > 0 and x, `chain_log` gives Γ(pₜ) = pₜ² Γ(log pₜ) a.e. in the second
+variable. By `ibp_form`, the derivative of Pₜh(x) equals −∫ Γ(pₜ(x,·),h)
+for every form-domain representative h. The full interval
+`EnergyStructure` and `GradientKernel` remain to be assembled.
 
 ## Weak solutions from a Dirichlet form
 

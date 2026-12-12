@@ -91,6 +91,10 @@ import LiYau.IntervalPositive
 import LiYau.IntervalContraction
 import LiYau.IntervalOperator
 import LiYau.IntervalStrong
+import LiYau.IntervalDensity
+import LiYau.IntervalEnergy
+import LiYau.IntervalGlue
+import LiYau.IntervalGradient
 import LiYau.Redundancy
 import LiYau.MainForms
 import LiYau.ThmCvF
@@ -800,3 +804,31 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Interval.heat_error
 #print axioms LiYau.Interval.heat_strong
 #print axioms LiYau.Interval.l2_strong
+#print axioms LiYau.Interval.good_open
+#print axioms LiYau.Interval.OnPatch.mono
+#print axioms LiYau.Interval.OnPatch.lin
+#print axioms LiYau.Interval.OnPatch.const
+#print axioms LiYau.Interval.OnPatch.add_const
+#print axioms LiYau.Interval.OnPatch.cont
+#print axioms LiYau.Interval.precise_eq
+#print axioms LiYau.Interval.slopeD_meas
+#print axioms LiYau.Interval.slopeD_eq
+#print axioms LiYau.Interval.slopeD_add_const
+#print axioms LiYau.Interval.cross_cs
+#print axioms LiYau.Interval.interior_ae
+#print axioms LiYau.Interval.slopeD_patch
+#print axioms LiYau.Interval.slopeD_lift
+#print axioms LiYau.Interval.slopeD_form
+#print axioms LiYau.Interval.cross_energy
+#print axioms LiYau.Interval.gamma_energy
+#print axioms LiYau.Interval.lipschitz_lift
+#print axioms LiYau.Interval.local_lipschitz
+#print axioms LiYau.Interval.product_lift
+#print axioms LiYau.Interval.localForm_lift
+#print axioms LiYau.Interval.localForm_iff
+#print axioms LiYau.Interval.slopeD_classical
+#print axioms LiYau.Interval.kernel_slope
+#print axioms LiYau.Interval.log_kernel_slope
+#print axioms LiYau.Interval.chain_log
+#print axioms LiYau.Interval.ibp_form
+#print axioms LiYau.Interval.ibp
