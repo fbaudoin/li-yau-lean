@@ -124,3 +124,8 @@ import LiYau.FormLogCompact
 import LiYau.FormCaloric
 import LiYau.FormEvolution
 import LiYau.FormPositive
+import LiYau.EssentialVersion
+import LiYau.FormHarnack
+import LiYau.FormOscillation
+import LiYau.FormVersion
+import LiYau.FormRepresentation

@@ -96,6 +96,25 @@ On a finite strip, `positive_form_representation` and `positive_form_LY`
 now start from `D.PositiveWeak` and such a continuous representative,
 without `WeakSolData` or any log-density measurability hypothesis.
 
+## Continuous versions under weak PHI
+
+[FormHarnack](LiYau/FormHarnack.lean) states `WeakPHI` for the integrated
+equation and proves local boundedness. [FormOscillation](LiYau/FormOscillation.lean)
+proves geometric decay of essential oscillation. [EssentialVersion](LiYau/EssentialVersion.lean)
+takes limits along neighborhoods ignoring null sets, using second
+countability for a.e. agreement. This proves continuity directly on open
+products without separately gluing versions.
+[FormVersion](LiYau/FormVersion.lean) proves `Weak.positive_version` and
+`Cylinder.version`, including strict positivity. These regularity results
+need no kernel or abstract solution predicate. They assume weak PHI
+and prove continuity without a quantitative Hölder estimate.
+
+[FormRepresentation](LiYau/FormRepresentation.lean) combines this result
+with kernel LY, form compatibility and acceptance of regular solutions.
+`form_LY_of_weakPHI` constructs a continuous version, representation
+and Li–Yau bound together. `form_representation_forever_of_weakPHI`
+gives the representation on the infinite strip.
+
 ## Resuming on another computer
 
 For a first checkout with GitHub access and Elan installed, run
@@ -116,7 +135,7 @@ computer, check for local edits before running `git pull --ff-only` on a clean t
 ## Verified status
 
 On the cloud Linux checkout, `lake build LiYau LiYau.Axioms` succeeded with Lean
-`v4.37.0-rc2`. All 430 entries in [the audit](LiYau/Axioms.lean) reported only
+`v4.37.0-rc2`. All 440 entries in [the audit](LiYau/Axioms.lean) reported only
 `propext`, `Classical.choice` and `Quot.sound`. The audit checks logical dependencies.
 Analytic hypotheses passed as arguments or structure fields remain assumptions.
 
@@ -133,11 +152,12 @@ compatibility of the interfaces. It does not instantiate the nontrivial-space re
 
 ## Possible next proof
 
-Construct a continuous representative of `D.PositiveWeak`. First glue
-local continuous versions on a countable cover using a.e. uniqueness.
-The main analytic step is local regularity under PHI (Sturm 1996,
-Proposition 3.1). The direct proof also needs the form and regular-solution
-identifications verified in a concrete kernel model.
+Derive `D.WeakPHI` independently of continuous versions. The existing
+`PHIw_of_PHI` calls `WeakSolData.version`, so using it here would assume
+the regularity being proved. One approach is to prove spatial continuity
+of time-smoothed solutions via elliptic regularity, then pass regular
+PHI to an a.e. convergent subsequence on smaller cylinders. The concrete
+model still needs the form and regular-solution identifications.
 
 For the separate `WeakSolData.mollify` interface, localize the measurability
 requirement in [WeakRegularity](LiYau/WeakRegularity.lean). Global

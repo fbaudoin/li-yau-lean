@@ -103,6 +103,11 @@ import LiYau.FormLogCompact
 import LiYau.FormCaloric
 import LiYau.FormEvolution
 import LiYau.FormPositive
+import LiYau.EssentialVersion
+import LiYau.FormHarnack
+import LiYau.FormOscillation
+import LiYau.FormVersion
+import LiYau.FormRepresentation
 /-! Axiom audit: only the standard axioms `propext`, `Classical.choice`, `Quot.sound`
 should appear; all paper-specific inputs are hypotheses (fields of `EnergyStructure`,
 `GeodesicSpace`). -/
@@ -542,3 +547,13 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.LinkKernel.form_strict_pos
 #print axioms LiYau.LinkKernel.positive_form_representation
 #print axioms LiYau.LinkKernel.positive_form_LY
+#print axioms LiYau.continuous_of_essential_oscillation
+#print axioms LiYau.FormData.windows
+#print axioms LiYau.FormData.windows_sub
+#print axioms LiYau.FormData.Weak.local_bound
+#print axioms LiYau.FormData.Weak.contract
+#print axioms LiYau.FormData.Weak.continuous_version
+#print axioms LiYau.FormData.Weak.positive_version
+#print axioms LiYau.FormData.Cylinder.version
+#print axioms LiYau.LinkKernel.form_LY_of_weakPHI
+#print axioms LiYau.LinkKernel.form_representation_forever_of_weakPHI
