@@ -109,6 +109,9 @@ import LiYau.IntervalTimeIntegral
 import LiYau.IntervalHeatEquation
 import LiYau.IntervalGaussian
 import LiYau.IntervalPositive
+import LiYau.IntervalContraction
+import LiYau.IntervalOperator
+import LiYau.IntervalStrong
 import LiYau.Redundancy
 import LiYau.MainForms
 import LiYau.ThmCvF

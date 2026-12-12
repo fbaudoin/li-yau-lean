@@ -279,6 +279,23 @@ combines the series at x−y and x+y, counting the zero frequency once.
 for all t > 0 on the closed interval. The last bound is
 exp(−1/(4t))/(2√(πt)), uniform in x and y.
 
+## Strongly continuous Neumann semigroup on L²
+
+[IntervalContraction](LiYau/IntervalContraction.lean) proves
+`heat_sq_le` by integrating the tangent-line inequality against a
+positive kernel row of mass one. Symmetry and Fubini give `heat_integral`
+for integrable data, hence `heat_contraction` for all L² representatives.
+[IntervalOperator](LiYau/IntervalOperator.lean) constructs the continuous
+linear operator `P t`. It is defined as the identity for t ≤ 0, and the
+semigroup statements use only nonnegative times. The kernel formula holds
+a.e. at positive times. Equality on the dense cosine span gives `P_add`.
+
+[IntervalStrong](LiYau/IntervalStrong.lean) proves `P_norm` using the
+constant mode. Contraction controls the approximation error uniformly in
+time, giving `P_continuous` on [0,∞) and `P_strong` at zero. The squared
+integral formulation `heat_strong` applies to every real L² representative.
+`Interval.l2_strong` matches the hypothesis in `GradientKernel`.
+
 ## Resuming on another computer
 
 For a first checkout with GitHub access and Elan installed, run
@@ -299,7 +316,7 @@ computer, check for local edits before running `git pull --ff-only` on a clean t
 ## Verified status
 
 On the cloud Linux checkout, `lake build LiYau LiYau.Axioms` succeeded with Lean
-`v4.37.0-rc2`. All 615 entries in [the audit](LiYau/Axioms.lean) reported only
+`v4.37.0-rc2`. All 635 entries in [the audit](LiYau/Axioms.lean) reported only
 `propext`, `Classical.choice` and `Quot.sound`. The audit checks logical dependencies.
 Analytic hypotheses passed as arguments or structure fields remain assumptions.
 
@@ -316,8 +333,9 @@ compatibility of the interfaces. It does not instantiate the nontrivial-space re
 
 ## Possible next proof
 
-Use positivity, symmetry and mass one to prove L² contraction.
-Then use `mode_complete` and `kernel_finite` to extend convergence at
-time zero from finite cosine sums to general L² data. The full analytic interface, local Poisson identities
-on balls and regular-solution compatibility remain open on the interval.
-Theorem E remains a separate abstract target.
+Define the interval energy densities from the derivative of the
+absolutely continuous representative. Verify compatibility with the
+form, the logarithmic chain rule for positive kernel rows and integration
+by parts for Lipschitz tests using `kernel_poisson`. The full analytic
+kernel interface, local Poisson identities on balls and regular-solution
+compatibility remain open. Theorem E remains a separate abstract target.

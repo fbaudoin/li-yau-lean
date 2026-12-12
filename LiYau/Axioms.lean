@@ -88,6 +88,9 @@ import LiYau.IntervalTimeIntegral
 import LiYau.IntervalHeatEquation
 import LiYau.IntervalGaussian
 import LiYau.IntervalPositive
+import LiYau.IntervalContraction
+import LiYau.IntervalOperator
+import LiYau.IntervalStrong
 import LiYau.Redundancy
 import LiYau.MainForms
 import LiYau.ThmCvF
@@ -777,3 +780,23 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Interval.kernel_gaussian_lower
 #print axioms LiYau.Interval.kernel_pos
 #print axioms LiYau.Interval.kernel_uniform_lower
+#print axioms LiYau.Interval.kernel_bound
+#print axioms LiYau.Interval.row_integrable
+#print axioms LiYau.Interval.heat_continuous
+#print axioms LiYau.Interval.heat_integral
+#print axioms LiYau.Interval.heat_sq_le
+#print axioms LiYau.Interval.heat_memLp
+#print axioms LiYau.Interval.heat_contraction
+#print axioms LiYau.Interval.norm_sq
+#print axioms LiYau.Interval.P_zero
+#print axioms LiYau.Interval.P_ae
+#print axioms LiYau.Interval.P_norm_le
+#print axioms LiYau.Interval.P_dist_le
+#print axioms LiYau.Interval.P_mode
+#print axioms LiYau.Interval.P_add
+#print axioms LiYau.Interval.P_norm
+#print axioms LiYau.Interval.P_continuous
+#print axioms LiYau.Interval.P_strong
+#print axioms LiYau.Interval.heat_error
+#print axioms LiYau.Interval.heat_strong
+#print axioms LiYau.Interval.l2_strong

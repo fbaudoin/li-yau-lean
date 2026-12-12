@@ -16,7 +16,7 @@ hypotheses (fields of interface structures) that state
 * **(B)** standard Dirichlet-form, Γ-calculus and semigroup facts ([FOT] and Lemma `kernel-L2`).
 
 No field states a step of the paper's own arguments. `LiYau/Axioms.lean` prints the axioms of
-615 declarations (every main theorem, `Model.consistent` and `Model.consistent_ext`); all depend only on `propext`,
+635 declarations (every main theorem, `Model.consistent` and `Model.consistent_ext`); all depend only on `propext`,
 `Classical.choice`, `Quot.sound`, and there is no `sorry`.
 
 `Model.consistent` inhabits every interface structure at once on the one-point space (Dirac
@@ -190,7 +190,17 @@ $G_t(z)=e^{-z^2/(4t)}/(2\sqrt{\pi t})$, for every $t>0$ and $x,y\in[0,1]$,
 $$p_t(x,y)=\sum_{n\in\mathbb Z}G_t(x-y+2n)+\sum_{n\in\mathbb Z}G_t(x+y+2n).$$
 
 The direct term gives $p_t(x,y)\ge G_t(x-y)\ge G_t(1)>0$, including at
-the endpoints. Strong continuity at zero on L² remains open.
+the endpoints.
+
+[IntervalContraction](LiYau/IntervalContraction.lean) proves conservation
+of the integral for L¹ data and the L² contraction inequality.
+[IntervalOperator](LiYau/IntervalOperator.lean) defines `P t` on L² classes,
+using the kernel for t > 0 and the identity at zero. It satisfies
+`P_add` for all nonnegative times. [IntervalStrong](LiYau/IntervalStrong.lean)
+proves that the operator norm is exactly one and that t ↦ Pₜf is continuous
+on [0,∞) for every f in L². The theorem `heat_strong` gives the squared
+integral limit for any L² representative, and `l2_strong` specializes it
+to the Lipschitz tests required by `GradientKernel`.
 
 ## Weak solutions from a Dirichlet form
 
