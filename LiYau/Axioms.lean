@@ -67,6 +67,11 @@ import LiYau.ThmCvi
 import LiYau.ThmCiv
 import LiYau.BGLY
 import LiYau.Model
+import LiYau.ModelForm
+import LiYau.ModelEquation
+import LiYau.ModelLocal
+import LiYau.ModelLink
+import LiYau.ModelFoundations
 import LiYau.Redundancy
 import LiYau.MainForms
 import LiYau.ThmCvF
@@ -638,3 +643,16 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.LinkKernel.regular_time_limit
 #print axioms LiYau.LinkKernel.locLY_of_form
 #print axioms LiYau.LinkKernel.localChar_i_iff_c_form
+#print axioms LiYau.Model.dirichlet_one
+#print axioms LiYau.Model.compatible_one
+#print axioms LiYau.Model.test_one
+#print axioms LiYau.Model.poisson_one
+#print axioms LiYau.Model.derivative_zero_one
+#print axioms LiYau.Model.local_of_global
+#print axioms LiYau.Model.accepts_regular_one
+#print axioms LiYau.Model.LocalSol.interval
+#print axioms LiYau.Model.regular_one
+#print axioms LiYau.Model.phi_one
+#print axioms LiYau.Model.ly_one
+#print axioms LiYau.Model.local_foundations_one
+#print axioms LiYau.Model.positive_constant_one

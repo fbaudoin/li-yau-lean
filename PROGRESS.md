@@ -188,6 +188,28 @@ the cutoff lift in the form norm. `Compatible.rapid_density` and the log
 chain rule pass the bound to the target for a.e. spatial point. The
 constants are unchanged. `locLY_to_i` then recovers kernel LY.
 
+## Concrete form and kernel compatibility
+
+[ModelForm](LiYau/ModelForm.lean) verifies `IsDirichlet`, `Compatible` and
+`AcceptsPoisson` for the Dirac probability measure on Unit, with domain ℝ,
+constant inclusion and zero energy. The original `S1.Sol` requires global
+constancy even when the equation is only imposed locally. The separate
+`Model.localKernel` preserves the spatial data and uses the classical local
+equation v′ = vt = 0 on a neighborhood of each point.
+
+- [ModelEquation](LiYau/ModelEquation.lean) tests against 1 and integrates
+  by parts in time. The fundamental lemma of the calculus of variations
+  gives a zero derivative, first a.e. and then everywhere by continuity.
+- [ModelLocal](LiYau/ModelLocal.lean) proves `accepts_regular_one`.
+  [ModelLink](LiYau/ModelLink.lean) proves `regular_one` on an open product
+  neighborhood of each closed cylinder and verifies PHI with constant 1.
+- [ModelFoundations](LiYau/ModelFoundations.lean) applies both direct
+  characterizations at every finite positive scale and derives
+  `positive_constant_one` from the infinite-strip representation. These
+  applications have no remaining abstract compatibility hypotheses.
+
+The model has zero energy and lies outside the paper's two-point setting.
+
 ## Resuming on another computer
 
 For a first checkout with GitHub access and Elan installed, run
@@ -208,7 +230,7 @@ computer, check for local edits before running `git pull --ff-only` on a clean t
 ## Verified status
 
 On the cloud Linux checkout, `lake build LiYau LiYau.Axioms` succeeded with Lean
-`v4.37.0-rc2`. All 497 entries in [the audit](LiYau/Axioms.lean) reported only
+`v4.37.0-rc2`. All 510 entries in [the audit](LiYau/Axioms.lean) reported only
 `propext`, `Classical.choice` and `Quot.sound`. The audit checks logical dependencies.
 Analytic hypotheses passed as arguments or structure fields remain assumptions.
 
@@ -225,7 +247,7 @@ compatibility of the interfaces. It does not instantiate the nontrivial-space re
 
 ## Possible next proof
 
-Verify the form and kernel identifications in a concrete model, starting
-with `FormData.AcceptsPoisson` and the two directions of regular-solution
-compatibility. For D(c) the reverse identification needs `RegularOn`
-on a neighborhood, which also supplies the weaker hypothesis used for D(a).
+For a nontrivial example, start with the interval and the Neumann form.
+Construct the complete graph-norm domain and identify the spatial test
+equation before tackling the kernel estimates. Theorem E remains a
+separate target in the abstract framework.

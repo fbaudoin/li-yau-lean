@@ -88,6 +88,11 @@ import LiYau.ThmCvi
 import LiYau.ThmCiv
 import LiYau.BGLY
 import LiYau.Model
+import LiYau.ModelForm
+import LiYau.ModelEquation
+import LiYau.ModelLocal
+import LiYau.ModelLink
+import LiYau.ModelFoundations
 import LiYau.Redundancy
 import LiYau.MainForms
 import LiYau.ThmCvF

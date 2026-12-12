@@ -16,13 +16,24 @@ hypotheses (fields of interface structures) that state
 * **(B)** standard Dirichlet-form, Γ-calculus and semigroup facts ([FOT] and Lemma `kernel-L2`).
 
 No field states a step of the paper's own arguments. `LiYau/Axioms.lean` prints the axioms of
-497 declarations (every main theorem, `Model.consistent` and `Model.consistent_ext`); all depend only on `propext`,
+510 declarations (every main theorem, `Model.consistent` and `Model.consistent_ext`); all depend only on `propext`,
 `Classical.choice`, `Quot.sound`, and there is no `sorry`.
 
 `Model.consistent` inhabits every interface structure at once on the one-point space (Dirac
 measure, `p ≡ 1`, `Γ ≡ 0`), so the fields are not contradictory. The model is degenerate and
 lies outside the paper's two-point setting; in addition every field was checked by hand against
 a strongly local regular Dirichlet space satisfying Assumption 1.1 (see "Field audit").
+
+The direct weak-solution proofs are also instantiated on this space.
+[ModelForm](LiYau/ModelForm.lean) uses the complete domain ℝ and zero energy.
+The original `Model.S1` requires global constancy even for solutions on a
+small cylinder. [ModelLocal](LiYau/ModelLocal.lean) therefore defines
+`localClass` by the classical equation v′ = vt = 0 near each point of the
+specified set. [ModelLink](LiYau/ModelLink.lean) keeps the same heat kernel,
+measure and energy. [ModelFoundations](LiYau/ModelFoundations.lean)
+derives D(a) and the weak conclusion of D(c) at every finite positive
+scale. The representation theorem gives a single positive constant a.e.
+for every positive integrated solution on the infinite strip.
 
 Theorem E, the examples of Sections 7–8, Appendix A and the proofs of the analytic
 interface fields remain open.
