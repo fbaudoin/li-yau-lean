@@ -26,14 +26,13 @@ variable {c : ℝ} (hc : 1 ≤ c)
     (hC : 0 ≤ C) (W : h.HasWBE d p R C) (hR : 0 < R)
 include hc Dbl hC W hR
 
-theorem wbe_row_estimate :
-    ∃ A : ℝ, ∀ t > 0, t ≤ R^2 → ∀ s > 0, ∀ x y, p (t+s) x y ≤
-      A * (1 + (μ (ball x (√t))).toReal⁻¹) := by
+theorem wbe_row_uniform :
+    ∀ t > 0, t ≤ R^2 → ∀ s > 0, ∀ x y, p (t+s) x y ≤
+      ShortTimeKernel.rowCost hc hC * (μ (ball x (√t))).toReal⁻¹ := by
   let : GeodesicSpace X := h.intrinsic_geodesic d m
   let : ProperSpace X := h.intrinsic_proper d m
   let G := K.intrinsicShort h d m
-  obtain ⟨A,b⟩ := G.row_smoothing hc Dbl hC (K.intrinsicShort_lip h d m W hC) hR
-  refine ⟨A,?_⟩
+  have b := G.row_smoothing_uniform hc Dbl hC (K.intrinsicShort_lip h d m W hC) hR
   intro t ht j s hs x y
   apply le_of_tendsto' (K.capped_limit hs y ht x)
   intro n
@@ -61,6 +60,11 @@ theorem wbe_row_estimate :
   change (∫ w, (K.intrinsicHeat h d m).p v z w * u v w ∂μ) = _
   rw [K.intrinsicHeat_pos_eq h d m hv]
   exact K.capped_ck hs y n v hv z
+
+theorem wbe_row_estimate :
+    ∃ A : ℝ, ∀ t > 0, t ≤ R^2 → ∀ s > 0, ∀ x y, p (t+s) x y ≤
+      A * ((μ (ball x (√t))).toReal⁻¹) := by
+  exact ⟨_,K.wbe_row_uniform h d m hc Dbl hC W hR⟩
 
 theorem rowBound_wbe : RowBound p := by
   obtain ⟨A,q⟩ := K.wbe_row_estimate h d m hc Dbl hC W hR

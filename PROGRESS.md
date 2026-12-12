@@ -1400,3 +1400,21 @@ potentials. FormPotentialRegular and FormTraceRegular give regularity of
 all derivatives and one representative on the entire strip, with the
 original LY constants. Full lake build LiYau LiYau.Axioms passed with
 1,857 checks, standard axioms only. Next connect the form to Theorem C.
+
+### Theorem C from the form and Gaussian bounds under (iii)
+
+VarianceData now extends PoincareKernel. The original VKernel combines
+it with TKernel. This removes any need to assume bounded heat rows for
+(v) ⇒ (vi) ⇒ weak Bakry–Émery. Radial integration of local slope bounds
+gives bounded rows from (iv) alone. FormIntrinsicC and FormGGBRows give
+the direct implications (i) ⇒ (iii)–(vi) and (iv)–(vi) ⇒ (iii).
+
+RowIterate sends the additive constant in the weight to zero and
+exhibits a smoothing constant depending only on c, C. RowDecay through
+RowCenter give the Gaussian upper bound at one endpoint by splitting
+the kernel integral at half time. RowLower, RowDiagonal, RowChain and
+RowGlobal give the lower estimate via overlap and geodesic chaining.
+FormWBEGaussian specializes these results directly to condition (iii).
+Full lake build LiYau LiYau.Axioms passed with 1,882 checks, only
+standard axioms. Next derive time and spatial gradient bounds under
+(iii) for a direct approach to the remaining reverse implication.

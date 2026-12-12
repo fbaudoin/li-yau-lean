@@ -19,10 +19,10 @@ namespace LiYau
 set_option linter.unreachableTactic false
 set_option linter.unusedSectionVars false
 
-namespace TKernel
+namespace GradientKernel
 
 variable {X : Type*} [MetricSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
-  [SecondCountableTopology X] [ProperSpace X] [GeodesicSpace X] (G : TKernel X)
+  [SecondCountableTopology X] [ProperSpace X] [GeodesicSpace X] (G : GradientKernel X)
 
 lemma p_joint {t : ℝ} (ht : 0 < t) : Continuous fun q : X × X => G.p t q.1 q.2 :=
   G.cont.comp_continuous (by fun_prop : Continuous fun q : X × X => ((t, q.1, q.2) : ℝ × X × X))
@@ -105,6 +105,33 @@ theorem P_semigroup {s r : ℝ} (hs : 0 < s) (hr : 0 < r) {f : X → ℝ} (hfm :
         rw [G.semigroup s hs r hr x z, ← integral_mul_const]
         refine integral_congr_ae (Eventually.of_forall fun y => ?_)
         simp only; ring
+
+end GradientKernel
+
+namespace TKernel
+
+variable {X : Type*} [MetricSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
+  [SecondCountableTopology X] [ProperSpace X] [GeodesicSpace X] (G : TKernel X)
+
+lemma p_joint {t : ℝ} (ht : 0 < t) : Continuous fun q : X × X => G.p t q.1 q.2 :=
+  G.toGradientKernel.p_joint ht
+
+theorem P_meas {t : ℝ} (ht : 0 < t) {f : X → ℝ} (hfm : Measurable f) :
+    Measurable fun x => ∫ y, G.p t x y * f y ∂G.μ :=
+  G.toGradientKernel.P_meas ht hfm
+
+theorem P_bound {t : ℝ} (ht : 0 < t) {f : X → ℝ} {Mf : ℝ} (hMf : ∀ z, |f z| ≤ Mf) (x : X) :
+    |∫ y, G.p t x y * f y ∂G.μ| ≤ Mf :=
+  G.toGradientKernel.P_bound ht hMf x
+
+lemma integrable_pp {s r : ℝ} (hs : 0 < s) (hr : 0 < r) (x z : X) :
+    Integrable (fun y => G.p s x y * G.p r y z) G.μ :=
+  G.toGradientKernel.integrable_pp hs hr x z
+
+theorem P_semigroup {s r : ℝ} (hs : 0 < s) (hr : 0 < r) {f : X → ℝ} (hfm : Measurable f)
+    {Mf : ℝ} (hMf : ∀ z, |f z| ≤ Mf) (x : X) :
+    ∫ y, G.p s x y * (∫ z, G.p r y z * f z ∂G.μ) ∂G.μ = ∫ z, G.p (s + r) x z * f z ∂G.μ :=
+  G.toGradientKernel.P_semigroup hs hr hfm hMf x
 
 /-- Semigroup property for nonnegative functions, in `ℝ≥0∞`. -/
 theorem lintegral_semigroup {s r : ℝ} (hs : 0 < s) (hr : 0 < r) {h : X → ℝ≥0∞}

@@ -13,10 +13,10 @@ def rowVolume (R c : ℝ) : Prop :=
   ∀ (x : X) (r : ℝ), 0 < r → r ≤ R →
     G.μ (ball x (2*r)) ≤ ENNReal.ofReal c * G.μ (ball x r)
 
-def rowWeight (t : ℝ) (x : X) := 1 + (G.V x (√t))⁻¹
+def rowWeight (δ t : ℝ) (x : X) := δ + (G.V x (√t))⁻¹
 
 omit [OpensMeasurableSpace X] in
-theorem rowWeight_one (t : ℝ) (x : X) : 1 ≤ G.rowWeight t x :=
+theorem rowWeight_lower (δ t : ℝ) (x : X) : δ ≤ G.rowWeight δ t x :=
   le_add_of_nonneg_right (inv_nonneg.mpr ENNReal.toReal_nonneg)
 
 omit [OpensMeasurableSpace X] in
@@ -49,9 +49,9 @@ theorem volume_move [GeodesicSpace X] (hc : 1 ≤ c) (D : G.rowVolume R c)
     exact (a.trans (G.volume_double hc D hs j z)).trans
       (mul_le_mul_of_nonneg_left (ih b) (by linarith))
 
-theorem rowWeight_move [GeodesicSpace X] (hc : 1 ≤ c) (D : G.rowVolume R c)
+theorem rowWeight_move [GeodesicSpace X] {δ : ℝ} (hδ : 0 ≤ δ) (hc : 1 ≤ c) (D : G.rowVolume R c)
     (ht : 0 < t) (j : √t ≤ R) (i : dist y x ≤ ((n:ℝ)+1)*√t) :
-    G.rowWeight t y ≤ c^(n+2) * G.rowWeight (2*t) x := by
+    G.rowWeight δ t y ≤ c^(n+2) * G.rowWeight δ (2*t) x := by
   have p := sqrt_pos.mpr ht
   have q : G.V x (√(2*t)) ≤ G.V x (2*√t) := by
     apply ENNReal.toReal_mono (G.measure_ball_lt_top x _).ne
@@ -65,15 +65,15 @@ theorem rowWeight_move [GeodesicSpace X] (hc : 1 ≤ c) (D : G.rowVolume R c)
     exact (q.trans (G.volume_double hc D p j x)).trans
       (mul_le_mul_of_nonneg_left k (by linarith))
   unfold rowWeight
-  rw [mul_add,mul_one]
-  refine add_le_add (one_le_pow₀ hc) ?_
+  rw [mul_add]
+  refine add_le_add (le_mul_of_one_le_left hδ (one_le_pow₀ hc)) ?_
   rw [← one_div,← div_eq_mul_inv,div_le_div_iff₀ (G.V_pos _ p)
     (G.V_pos _ (sqrt_pos.mpr (by positivity))),one_mul]
   exact a
 
-theorem rowWeight_dyadic [SecondCountableTopology X] (hc : 1 ≤ c) (D : G.rowVolume R c)
+theorem rowWeight_dyadic [SecondCountableTopology X] {δ : ℝ} (hδ : 0 ≤ δ) (hc : 1 ≤ c) (D : G.rowVolume R c)
     (ht : 0 < t) (j : √t ≤ R) (k : ℕ) (x : X) :
-    (G.V x (√t/2^k))⁻¹ ≤ c^(k+1) * G.rowWeight (2*t) x := by
+    (G.V x (√t/2^k))⁻¹ ≤ c^(k+1) * G.rowWeight δ (2*t) x := by
   have p := sqrt_pos.mpr ht
   have a : G.V x (√t) ≤ c^k * G.V x (√t/2^k) := by
     have q := ENNReal.toReal_mono (ENNReal.mul_ne_top (ENNReal.pow_ne_top ENNReal.ofReal_ne_top)
@@ -86,7 +86,7 @@ theorem rowWeight_dyadic [SecondCountableTopology X] (hc : 1 ≤ c) (D : G.rowVo
     apply ball_subset_ball
     nlinarith [sq_sqrt ht.le,sq_sqrt (show 0 ≤ 2*t by positivity),sqrt_nonneg (2*t)]
   have cp : 0 ≤ c := by linarith
-  apply le_trans _ (mul_le_mul_of_nonneg_left (le_add_of_nonneg_left zero_le_one)
+  apply le_trans _ (mul_le_mul_of_nonneg_left (le_add_of_nonneg_left hδ)
     (pow_nonneg cp (k+1)))
   rw [← one_div,← div_eq_mul_inv,div_le_div_iff₀ (G.V_pos _ (by positivity))
     (G.V_pos _ (sqrt_pos.mpr (by positivity))),one_mul,pow_succ',mul_assoc]

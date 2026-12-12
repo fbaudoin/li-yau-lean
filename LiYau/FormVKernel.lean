@@ -19,9 +19,9 @@ variable (m : h.Intrinsic d) [CompleteSpace X] [μ.IsOpenPosMeasure]
 
 namespace Kernel
 
-def intrinsicV (K : h.Kernel p) (d : h.EnergyDominant) (m : h.Intrinsic d)
-    (B : RowBound p) : VKernel X where
-  toTKernel := K.intrinsicT h d m B
+def intrinsicVariance (K : h.Kernel p) (d : h.EnergyDominant) (m : h.Intrinsic d)
+    : VarianceData X where
+  toPoincareKernel := K.intrinsicPoincare h d m
   Fd_Floc _ a := by
     obtain ⟨_,e⟩ := a
     exact LocalDomain.of_global e
@@ -48,6 +48,10 @@ def intrinsicV (K : h.Kernel p) (d : h.EnergyDominant) (m : h.Intrinsic d)
   P_memLp _ ht _ _ _ i := (Lp.memLp _).ae_eq ((K.intrinsicHeat_kernel h d m).pair_version i ht)
   l2_cont0 _ _ _ i := (K.intrinsicHeat_kernel h d m).pair_L2_zero i
   l2_cont _ _ _ i _ ht := (K.intrinsicHeat_kernel h d m).pair_L2_cont i ht
+
+def intrinsicV (K : h.Kernel p) (d : h.EnergyDominant) (m : h.Intrinsic d)
+    (B : RowBound p) : VKernel X :=
+  { K.intrinsicT h d m B, K.intrinsicVariance h d m with }
 
 def intrinsicRev (K : h.Kernel p) (d : h.EnergyDominant) (m : h.Intrinsic d)
     (B : RowBound p) : RevKernel X where

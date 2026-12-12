@@ -1,3 +1,14 @@
+import LiYau.RowDecay
+import LiYau.FormWBEGaussian
+import LiYau.RowGlobal
+import LiYau.RowChain
+import LiYau.RowDiagonal
+import LiYau.RowLower
+import LiYau.RowCenter
+import LiYau.RowUpper
+import LiYau.RowGaussianTail
+import LiYau.FormGGBRows
+import LiYau.FormIntrinsicC
 import LiYau.FormTraceRegular
 import LiYau.FormPotentialRegular
 import LiYau.FormPositiveIff
@@ -655,9 +666,9 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.gauss_vol
 #print axioms LiYau.TKernel.iv_to_wBE
 #print axioms LiYau.lintegral_sq_le_of_mass
-#print axioms LiYau.VKernel.var_nonneg
-#print axioms LiYau.VKernel.variance_sub
-#print axioms LiYau.VKernel.v_to_wBE
+#print axioms LiYau.VarianceData.var_nonneg
+#print axioms LiYau.VarianceData.variance_sub
+#print axioms LiYau.VarianceData.v_to_wBE
 #print axioms LiYau.tailb_summable
 #print axioms LiYau.ShortTimeKernel.dg_point
 #print axioms LiYau.ShortTimeKernel.annulus_bound
@@ -829,10 +840,10 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.LinkKernel.dg_short
 #print axioms LiYau.GradientKernel.mass_antitone_of
 #print axioms LiYau.thetaA_spec
-#print axioms LiYau.VKernel.qBE2_of_qBE
-#print axioms LiYau.VKernel.variance_sub_sqrt
-#print axioms LiYau.VKernel.vq_to_wBE
-#print axioms LiYau.VKernel.vi_to_wBE
+#print axioms LiYau.VarianceData.qBE2_of_qBE
+#print axioms LiYau.VarianceData.variance_sub_sqrt
+#print axioms LiYau.VarianceData.vq_to_wBE
+#print axioms LiYau.VarianceData.vi_to_wBE
 #print axioms LiYau.LinkKernel.QBE2_of_QBE
 #print axioms LiYau.LinkKernel.i_to_vi_unif
 #print axioms LiYau.LinkKernel.vi_to_i_unif
@@ -855,14 +866,14 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.PEKernel.resolvent
 #print axioms LiYau.IICKernel.poisson_sg
 #print axioms LiYau.CutKernel.lap_avg
-#print axioms LiYau.VKernel.var_fubini
-#print axioms LiYau.VKernel.var_deriv
+#print axioms LiYau.VarianceData.var_fubini
+#print axioms LiYau.VarianceData.var_deriv
 #print axioms LiYau.EntropyKernel.bridge_cross
 #print axioms LiYau.EntropyKernel.entropy_deriv
 #print axioms LiYau.BridgeKernel.deriv_semigroup
 #print axioms LiYau.BridgeKernel.bridge_deriv
-#print axioms LiYau.VKernel.var_lim0
-#print axioms LiYau.VKernel.var_limt
+#print axioms LiYau.VarianceData.var_lim0
+#print axioms LiYau.VarianceData.var_limt
 #print axioms LiYau.tendsto_integral_mul_L2
 #print axioms LiYau.pt_testW
 #print axioms LiYau.WKernel.test_W
@@ -883,7 +894,7 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.SolClass.hub_weak_gen
 #print axioms LiYau.GaussianKernel.gaussian_upper_explicit
 #print axioms LiYau.ScoreKernel.gradient_gaussian_explicit
-#print axioms LiYau.VKernel.P_Floc
+#print axioms LiYau.VarianceData.P_Floc
 #print axioms LiYau.SolClass.PE_const_mono
 #print axioms LiYau.GradientKernel.volume_entropy
 #print axioms LiYau.GradientKernel.gaussian_lower_paper
@@ -2675,3 +2686,39 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.FormData.IsDirichlet.Kernel.PositiveTrace.agrees
 #print axioms LiYau.FormData.IsDirichlet.Kernel.regular_positive
 #print axioms LiYau.FormData.IsDirichlet.Kernel.positive_weak_forever_LY
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.LY_to_doubling_wbe
+#print axioms LiYau.FormData.IsDirichlet.Kernel.LY_to_qbe
+#print axioms LiYau.FormData.IsDirichlet.Kernel.qbe_to_quadratic
+#print axioms LiYau.FormData.IsDirichlet.Kernel.quadratic_to_wbe
+#print axioms LiYau.FormData.IsDirichlet.Kernel.LY_to_ggb
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.ggb_short_bound
+#print axioms LiYau.FormData.IsDirichlet.Kernel.rowBound_ggb
+#print axioms LiYau.FormData.IsDirichlet.Kernel.ggb_to_wbe
+#print axioms LiYau.radial_lipschitz
+#print axioms LiYau.FormData.IsDirichlet.Kernel.intrinsicVariance
+
+#print axioms LiYau.ShortTimeKernel.gaussian_tail
+
+#print axioms LiYau.ShortTimeKernel.split_tail
+#print axioms LiYau.ShortTimeKernel.upper_symmetric
+
+#print axioms LiYau.ShortTimeKernel.center_volume
+#print axioms LiYau.ShortTimeKernel.upper_centered
+
+#print axioms LiYau.ShortTimeKernel.overlap_lower
+
+#print axioms LiYau.ShortTimeKernel.near_lower
+
+#print axioms LiYau.ShortTimeKernel.chain_lower
+
+#print axioms LiYau.ShortTimeKernel.lower_global
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.wbe_row_uniform
+#print axioms LiYau.FormData.IsDirichlet.Kernel.wbe_mass_tv
+#print axioms LiYau.FormData.IsDirichlet.Kernel.wbe_gaussian_lower
+#print axioms LiYau.FormData.IsDirichlet.Kernel.wbe_gaussian_upper
+
+#print axioms LiYau.tail_rate
+#print axioms LiYau.ShortTimeKernel.row_smoothing_uniform

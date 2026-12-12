@@ -20,15 +20,18 @@ namespace LiYau
 
 set_option linter.unusedSectionVars false
 
-/-- One direction of `lipschitz_of_local`. -/
-lemma lipschitz_of_local_aux {X : Type*} [MetricSpace X] [GeodesicSpace X] {f : X → ℝ} {K : ℝ}
-    (hK : 0 ≤ K) (hloc : ∀ x : X, ∀ k : NNReal, K < k → ∃ V ∈ 𝓝 x, LipschitzOnWith k f V)
-    (x y : X) : f x - f y ≤ K * dist x y := by
+/-- Integrate a distance-dependent local Lipschitz bound along a geodesic. -/
+theorem radial_lipschitz {X : Type*} [MetricSpace X] [GeodesicSpace X] {f : X → ℝ}
+    (y : X) {L B : ℝ → ℝ} (hL : ∀ r, 0 ≤ L r)
+    (hB : ∀ r, HasDerivAt B (L r) r)
+    (hloc : ∀ x : X, ∀ k : NNReal, L (dist y x) < k → ∃ V ∈ 𝓝 x, LipschitzOnWith k f V)
+    (x : X) : f x - f y ≤ B (dist y x) - B 0 := by
   obtain ⟨γ, hγ0, hγ1, hγ⟩ := GeodesicSpace.exists_curve y x
   set D := dist y x with hD
   have hD0 : 0 ≤ D := dist_nonneg
   have hfc : Continuous f := continuous_iff_continuousAt.2 fun z => by
-    obtain ⟨V, hV, hL⟩ := hloc z (K + 1).toNNReal
+    have := hL (dist y z)
+    obtain ⟨V, hV, hL⟩ := hloc z (L (dist y z) + 1).toNNReal
       (by rw [Real.coe_toNNReal _ (by linarith)]; linarith)
     exact hL.continuousOn.continuousAt hV
   have hγc : Continuous γ := by
@@ -36,13 +39,27 @@ lemma lipschitz_of_local_aux {X : Type*} [MetricSpace X] [GeodesicSpace X] {f : 
     rw [Real.coe_toNNReal _ hD0, Real.dist_eq]; exact hγ a b
   set φ : ℝ → ℝ := fun r => f (γ r) with hφ
   have hφc : ContinuousOn φ (Icc 0 1) := (hfc.comp hγc).continuousOn
-  set B : ℝ → ℝ := fun r => φ 0 + K * D * r with hB
-  have hBc : ContinuousOn B (Icc 0 1) := by rw [hB]; fun_prop
-  have hBd : ∀ r ∈ Ico (0 : ℝ) 1, HasDerivWithinAt B (K * D) (Ici r) r := fun r _ =>
-    (((hasDerivAt_id' r).const_mul (K * D)).const_add (φ 0)).hasDerivWithinAt.congr_deriv
-      (mul_one _)
-  have hbound : ∀ r ∈ Ico (0 : ℝ) 1, ∀ ρ, K * D < ρ → ∃ᶠ z in 𝓝[>] r, slope φ r z < ρ := by
-    intro r _ ρ hρ
+  let H := fun r => φ 0 + B (D*r) - B 0
+  have hd (r : ℝ) : HasDerivAt H (L (D*r)*D) r := by
+    have j := (hB (D*r)).comp r ((hasDerivAt_id' r).const_mul D)
+    simp only [mul_one] at j
+    exact (j.const_add (φ 0)).sub_const (B 0)
+  have hc : ContinuousOn H (Icc 0 1) :=
+    (continuous_iff_continuousAt.mpr fun r => (hd r).continuousAt).continuousOn
+  have hw : ∀ r ∈ Ico (0 : ℝ) 1, HasDerivWithinAt H (L (D*r)*D) (Ici r) r :=
+    fun r _ => (hd r).hasDerivWithinAt
+  have hbound : ∀ r ∈ Ico (0 : ℝ) 1, ∀ ρ, L (D*r) * D < ρ → ∃ᶠ z in 𝓝[>] r, slope φ r z < ρ := by
+    intro r hr ρ hρ
+    have e : dist y (γ r) = D*r := by
+      have i := hγ 0 r
+      have j := hγ 1 r
+      rw [hγ0,zero_sub,abs_neg,abs_of_nonneg hr.1] at i
+      rw [hγ1,abs_of_pos (sub_pos.mpr hr.2),dist_comm] at j
+      have a : D ≤ dist y (γ r) + dist (γ r) x := dist_triangle _ _ _
+      nlinarith
+    let K := L (D*r)
+    have hK : 0 ≤ K := hL _
+    change K * D < ρ at hρ
     set ε := (ρ - K * D) / (D + 1) with hε
     have hε0 : 0 < ε := div_pos (by linarith) (by linarith)
     have hkD : (K + ε) * D < ρ := by
@@ -50,7 +67,7 @@ lemma lipschitz_of_local_aux {X : Type*} [MetricSpace X] [GeodesicSpace X] {f : 
         rw [hε, div_mul_eq_mul_div, div_lt_iff₀ (by linarith)]; nlinarith
       nlinarith
     obtain ⟨V, hV, hL⟩ := hloc (γ r) (K + ε).toNNReal
-      (by rw [Real.coe_toNNReal _ (by linarith)]; linarith)
+      (by rw [e,Real.coe_toNNReal _ (by linarith)]; change K < K + ε; linarith)
     obtain ⟨e, he, heV⟩ := Metric.mem_nhds_iff.1 hV
     refine Eventually.frequently ?_
     filter_upwards [Ioo_mem_nhdsGT (show r < r + e / (D + 1) by
@@ -72,11 +89,19 @@ lemma lipschitz_of_local_aux {X : Type*} [MetricSpace X] [GeodesicSpace X] {f : 
     have h5 : φ z - φ r ≤ (K + ε) * (D * (z - r)) :=
       (le_abs_self _).trans (h4.trans (mul_le_mul_of_nonneg_left hdz (by linarith)))
     nlinarith
-  have hcomp := image_le_of_liminf_slope_right_le_deriv_boundary hφc
-    (by simp only [hB, mul_zero, add_zero, le_refl]) hBc hBd
-    hbound (right_mem_Icc.2 zero_le_one)
-  simp only [hφ, hB, hγ0, hγ1, mul_one] at hcomp
-  rw [dist_comm]; linarith
+  have cmp := image_le_of_liminf_slope_right_le_deriv_boundary hφc
+    (by simp [H] : φ 0 ≤ H 0) hc hw hbound (right_mem_Icc.2 zero_le_one)
+  simp only [H,hφ,hγ0,hγ1,mul_one] at cmp
+  change f x - f y ≤ B D - B 0
+  linarith
+
+/-- One direction of `lipschitz_of_local`. -/
+lemma lipschitz_of_local_aux {X : Type*} [MetricSpace X] [GeodesicSpace X] {f : X → ℝ} {K : ℝ}
+    (hK : 0 ≤ K) (hloc : ∀ x : X, ∀ k : NNReal, K < k → ∃ V ∈ 𝓝 x, LipschitzOnWith k f V)
+    (x y : X) : f x - f y ≤ K * dist x y := by
+  have z := radial_lipschitz (f := f) y (L := fun _ => K) (B := fun r => K*r)
+    (fun _ => hK) (fun r => by simpa using (hasDerivAt_id' r).const_mul K) hloc x
+  rwa [mul_zero,sub_zero,dist_comm] at z
 
 /-- On a geodesic space, a function which is `k`-Lipschitz near every point for every `k > K`
 is `K`-Lipschitz. -/

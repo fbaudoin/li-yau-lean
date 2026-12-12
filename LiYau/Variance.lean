@@ -49,8 +49,8 @@ lemma lintegral_sq_le_of_mass {α : Type*} [MeasurableSpace α] {μ : Measure α
     _ ≤ (∫⁻ y, g y ^ 2 ∂μ.withDensity a) * 1 := by gcongr
     _ = _ := mul_one _
 
-/-- `TKernel` together with the quadratic interpolation identity (derivative form). -/
-structure VKernel (X : Type*) [MetricSpace X] [MeasurableSpace X] extends TKernel X where
+/-- `PoincareKernel` together with the quadratic interpolation identity (derivative form). -/
+structure VarianceData (X : Type*) [MetricSpace X] [MeasurableSpace X] extends PoincareKernel X where
   /-- `𝓕 ⊆ 𝓕_loc(X)` (definition of `𝓕_loc`). -/
   Fd_Floc : ∀ h, Fd h → Floc univ h
   /-- `P_r f ∈ 𝓕` for bounded Borel `f` with compact support (`f ∈ L²`, and
@@ -89,6 +89,10 @@ structure VKernel (X : Type*) [MetricSpace X] [MeasurableSpace X] extends TKerne
   l2_cont : ∀ g : X → ℝ, Measurable g → (∃ M, ∀ y, |g y| ≤ M) → MemLp g 2 μ → ∀ r0 > 0,
     Tendsto (fun r => eLpNorm (fun x => ∫ y, p r x y * g y ∂μ - ∫ y, p r0 x y * g y ∂μ) 2 μ)
       (𝓝 r0) (𝓝 0)
+
+/-- The variance identities together with the kernel gradient machinery. -/
+structure VKernel (X : Type*) [MetricSpace X] [MeasurableSpace X]
+    extends TKernel X, VarianceData X
 
 /-- Continuity of the `L²` pairing: if `a_i → a₀` and `b_i → b₀` in `L²`, then
 `∫ a_i b_i → ∫ a₀ b₀`. -/
@@ -131,16 +135,16 @@ lemma tendsto_integral_mul_L2 {α ι : Type*} [MeasurableSpace α] {μ : Measure
   filter_upwards [hea, heb] with i h1 h2
   rw [h1, h2]
 
-namespace VKernel
+namespace VarianceData
 
 /-- `P_r f ∈ 𝓕 ⊆ 𝓕_loc(X)` for bounded Borel `f` with compact support. -/
-theorem P_Floc {X : Type*} [MetricSpace X] [MeasurableSpace X] (G : VKernel X) (r : ℝ)
+theorem P_Floc {X : Type*} [MetricSpace X] [MeasurableSpace X] (G : VarianceData X) (r : ℝ)
     (hr : 0 < r) (f : X → ℝ) (hfm : Measurable f) (hfb : ∃ M, ∀ y, |f y| ≤ M)
     (hfc : HasCompactSupport f) : G.Floc univ (fun x => ∫ y, G.p r x y * f y ∂G.μ) :=
   G.Fd_Floc _ (G.P_Fd r hr f hfm hfb hfc)
 
 variable {X : Type*} [MetricSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
-  [SecondCountableTopology X] [ProperSpace X] [GeodesicSpace X] (G : VKernel X)
+  [SecondCountableTopology X] [ProperSpace X] [GeodesicSpace X] (G : VarianceData X)
 
 /-- `φ_E(s) = ⟨1_E, P_s (P_{t-s} f)²⟩`. -/
 noncomputable def varφ (f : X → ℝ) (E : Set X) (t s : ℝ) : ℝ :=
@@ -216,7 +220,7 @@ theorem var_fubini {s : ℝ} (hs : 0 < s) {w : X → ℝ} (hwm : Measurable w) {
     ⟨fun z => ⟨ball z 1, ball_mem_nhds z one_pos, G.measure_ball_lt_top z 1⟩⟩
   have : IsFiniteMeasure (G.μ.restrict E) := isFiniteMeasure_restrict.2 hEf.ne
   have hjm : Measurable fun q : X × X => G.p s q.1 q.2 * w q.2 :=
-    (G.toTKernel.p_joint hs).measurable.mul (hwm.comp measurable_snd)
+    (G.toGradientKernel.p_joint hs).measurable.mul (hwm.comp measurable_snd)
   have hint : Integrable (fun q : X × X => G.p s q.1 q.2 * w q.2) ((G.μ.restrict E).prod G.μ) := by
     refine (integrable_prod_iff hjm.aestronglyMeasurable).2 ⟨Eventually.of_forall fun x =>
       (G.int_pf hs hwm hM x), ?_⟩
@@ -262,8 +266,8 @@ theorem var_deriv (f : X → ℝ) (hfm : Measurable f) (hb : ∃ M, ∀ y, |f y|
   have hts : 0 < t - s := sub_pos.2 hs.2
   set v : X → ℝ := fun y => ∫ z, G.p (t - s) y z * f z ∂G.μ with hv
   set a : X → ℝ := fun y => ∫ x in E, G.p s x y ∂G.μ with ha
-  have hvm : Measurable v := G.toTKernel.P_meas hts hfm
-  have hvb : ∀ y, |v y| ≤ M := fun y => G.toTKernel.P_bound hts hM y
+  have hvm : Measurable v := G.toGradientKernel.P_meas hts hfm
+  have hvb : ∀ y, |v y| ≤ M := fun y => G.toGradientKernel.P_bound hts hM y
   -- `a = P_s 1_E`
   have hpsy : ∀ x y, G.p s x y = G.p s y x := fun x y => G.symm s x y
   have hae : a = fun y => ∫ x, G.p s y x * E.indicator (fun _ => (1 : ℝ)) x ∂G.μ := by
@@ -277,13 +281,13 @@ theorem var_deriv (f : X → ℝ) (hfm : Measurable f) (hb : ∃ M, ∀ y, |f y|
   have ha1 : ∀ y, a y ≤ 1 := by
     intro y
     rw [hae]
-    have := G.toTKernel.P_bound hs0 (f := E.indicator fun _ => (1 : ℝ)) (Mf := 1)
+    have := G.toGradientKernel.P_bound hs0 (f := E.indicator fun _ => (1 : ℝ)) (Mf := 1)
       (fun z => by by_cases hz : z ∈ E <;> simp [hz]) y
     exact (le_abs_self _).trans this
   have hab : ∀ y, |a y| ≤ 1 := fun y => by rw [abs_of_nonneg (ha0 y)]; exact ha1 y
   have ham : Measurable a := by
     rw [hae]
-    exact G.toTKernel.P_meas hs0 (measurable_const.indicator hE)
+    exact G.toGradientKernel.P_meas hs0 (measurable_const.indicator hE)
   have haF : G.Floc univ a := by
     rw [hae]
     refine G.P_Floc_L2 s hs0 _ (measurable_const.indicator hE) ⟨1, fun z => by
@@ -302,8 +306,8 @@ theorem var_deriv (f : X → ℝ) (hfm : Measurable f) (hb : ∃ M, ∀ y, |f y|
       fun s => ∫ y, (∫ x in E, G.p s x y ∂G.μ) * (∫ z, G.p (t - s) y z * f z ∂G.μ) ^ 2 ∂G.μ := by
     filter_upwards [isOpen_Ioo.mem_nhds hs] with s' hs'
     have hts' : 0 < t - s' := sub_pos.2 hs'.2
-    exact G.var_fubini hs'.1 ((G.toTKernel.P_meas hts' hfm).pow_const 2)
-      (fun y => abs_sq_le (fun y => G.toTKernel.P_bound hts' hM y) y) (sq_nonneg M) hE hEf
+    exact G.var_fubini hs'.1 ((G.toGradientKernel.P_meas hts' hfm).pow_const 2)
+      (fun y => abs_sq_le (fun y => G.toGradientKernel.P_bound hts' hM y) y) (sq_nonneg M) hE hEf
   have hD : (∫ y, (2 * G.Γb (fun y => a y * v y) v y - G.Γb a (fun y => v y ^ 2) y) ∂G.μ) =
       2 * ∫ y, a y * G.Γ v y ∂G.μ := by
     rw [← integral_const_mul]
@@ -323,7 +327,7 @@ theorem var_deriv (f : X → ℝ) (hfm : Measurable f) (hb : ∃ M, ∀ y, |f y|
       · refine ((G.integrable s hs0 y).congr (Eventually.of_forall fun x => ?_)).integrableOn
         exact (hpsy x y).symm
       · exact Eventually.of_forall fun x => (G.pos s hs0 x y).le
-    · exact ((ENNReal.measurable_ofReal.comp (G.toTKernel.p_joint hs0).measurable).mul
+    · exact ((ENNReal.measurable_ofReal.comp (G.toGradientKernel.p_joint hs0).measurable).mul
         (ENNReal.measurable_ofReal.comp (hΓm.comp measurable_snd))).aemeasurable
   have hfin : (∫⁻ y, ENNReal.ofReal (a y * G.Γ v y) ∂G.μ) < ⊤ := by
     refine lt_of_le_of_lt (lintegral_mono fun y => ENNReal.ofReal_le_ofReal ?_)
@@ -415,8 +419,8 @@ theorem var_lim0 (f : X → ℝ) (hfm : Measurable f) (hb : ∃ M, ∀ y, |f y| 
       ∫ x in E, ∫ y, G.p s x y * (∫ z, G.p (t - s) y z * f z ∂G.μ) ^ 2 ∂G.μ ∂G.μ := by
     filter_upwards [hsmall] with s hs
     have hts : 0 < t - s := sub_pos.2 hs.2
-    rw [G.var_fubini hs.1 ((G.toTKernel.P_meas hts hfm).pow_const 2)
-      (fun y => abs_sq_le (fun y => G.toTKernel.P_bound hts hM y) y) (sq_nonneg M) hE hEf]
+    rw [G.var_fubini hs.1 ((G.toGradientKernel.P_meas hts hfm).pow_const 2)
+      (fun y => abs_sq_le (fun y => G.toGradientKernel.P_bound hts hM y) y) (sq_nonneg M) hE hEf]
   have hlim : Tendsto (fun s => ∫ y, (fun y => ∫ x in E, G.p s x y ∂G.μ) y *
       (fun y => v (t - s) y ^ 2) y ∂G.μ) (𝓝[>] 0) (𝓝 (∫ y, I y * (v t y ^ 2) ∂G.μ)) := by
     have hvt : Tendsto (fun s : ℝ => t - s) (𝓝[>] 0) (𝓝 t) := by
@@ -425,14 +429,14 @@ theorem var_lim0 (f : X → ℝ) (hfm : Measurable f) (hb : ∃ M, ∀ y, |f y| 
       rw [sub_zero] at this
       exact this.mono_left nhdsWithin_le_nhds
     refine tendsto_integral_mul_L2 ?_ ?_ hIL
-      (G.memLp_sq_of_bound (G.P_memLp t ht f hfm ⟨M, hM⟩ hfL) (G.toTKernel.P_meas ht hfm)
-        (G.toTKernel.P_bound ht hM)) ?_ ?_
+      (G.memLp_sq_of_bound (G.P_memLp t ht f hfm ⟨M, hM⟩ hfL) (G.toGradientKernel.P_meas ht hfm)
+        (G.toGradientKernel.P_bound ht hM)) ?_ ?_
     · filter_upwards [hsmall] with s hs
       exact haL s hs.1
     · filter_upwards [hsmall] with s hs
       have hts : 0 < t - s := sub_pos.2 hs.2
-      exact G.memLp_sq_of_bound (G.P_memLp _ hts f hfm ⟨M, hM⟩ hfL) (G.toTKernel.P_meas hts hfm)
-        (G.toTKernel.P_bound hts hM)
+      exact G.memLp_sq_of_bound (G.P_memLp _ hts f hfm ⟨M, hM⟩ hfL) (G.toGradientKernel.P_meas hts hfm)
+        (G.toGradientKernel.P_bound hts hM)
     · refine (G.l2_cont0 I hIm hIb hIL).congr fun s => ?_
       congr 1
       funext x
@@ -450,8 +454,8 @@ theorem var_lim0 (f : X → ℝ) (hfm : Measurable f) (hb : ∃ M, ∀ y, |f y| 
         (Eventually.of_forall fun _ => bot_le) ?_
       filter_upwards [hsmall] with s hs
       have hts : 0 < t - s := sub_pos.2 hs.2
-      exact G.eLpNorm_sq_sub_le (G.toTKernel.P_meas hts hfm) (G.toTKernel.P_meas ht hfm)
-        (G.toTKernel.P_bound hts hM) (G.toTKernel.P_bound ht hM)
+      exact G.eLpNorm_sq_sub_le (G.toGradientKernel.P_meas hts hfm) (G.toGradientKernel.P_meas ht hfm)
+        (G.toGradientKernel.P_bound hts hM) (G.toGradientKernel.P_bound ht hM)
   have htarget : ∫ y, I y * (v t y ^ 2) ∂G.μ = ∫ x in E, (∫ z, G.p t x z * f z ∂G.μ) ^ 2 ∂G.μ := by
     rw [← integral_indicator hE]
     refine integral_congr_ae (Eventually.of_forall fun y => ?_)
@@ -483,8 +487,8 @@ theorem var_limt (f : X → ℝ) (hfm : Measurable f) (hb : ∃ M, ∀ y, |f y| 
       ∫ x in E, ∫ y, G.p s x y * (∫ z, G.p (t - s) y z * f z ∂G.μ) ^ 2 ∂G.μ ∂G.μ := by
     filter_upwards [hsmall] with s hs
     have hts : 0 < t - s := sub_pos.2 hs.2
-    rw [G.var_fubini hs.1 ((G.toTKernel.P_meas hts hfm).pow_const 2)
-      (fun y => abs_sq_le (fun y => G.toTKernel.P_bound hts hM y) y) (sq_nonneg M) hE hEf]
+    rw [G.var_fubini hs.1 ((G.toGradientKernel.P_meas hts hfm).pow_const 2)
+      (fun y => abs_sq_le (fun y => G.toGradientKernel.P_bound hts hM y) y) (sq_nonneg M) hE hEf]
   have hts0 : Tendsto (fun s : ℝ => t - s) (𝓝[<] t) (𝓝[>] 0) := by
     refine tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_within _ ?_ ?_
     · have : Tendsto (fun s : ℝ => t - s) (𝓝 t) (𝓝 (t - t)) :=
@@ -501,8 +505,8 @@ theorem var_limt (f : X → ℝ) (hfm : Measurable f) (hb : ∃ M, ∀ y, |f y| 
       exact haL s hs.1
     · filter_upwards [hsmall] with s hs
       have hts : 0 < t - s := sub_pos.2 hs.2
-      exact G.memLp_sq_of_bound (G.P_memLp _ hts f hfm ⟨M, hM⟩ hfL) (G.toTKernel.P_meas hts hfm)
-        (G.toTKernel.P_bound hts hM)
+      exact G.memLp_sq_of_bound (G.P_memLp _ hts f hfm ⟨M, hM⟩ hfL) (G.toGradientKernel.P_meas hts hfm)
+        (G.toGradientKernel.P_bound hts hM)
     · refine ((G.l2_cont I hIm hIb hIL t ht).mono_left nhdsWithin_le_nhds).congr fun s => ?_
       congr 1
       funext x
@@ -519,8 +523,8 @@ theorem var_limt (f : X → ℝ) (hfm : Measurable f) (hb : ∃ M, ∀ y, |f y| 
         (Eventually.of_forall fun _ => bot_le) ?_
       filter_upwards [hsmall] with s hs
       have hts : 0 < t - s := sub_pos.2 hs.2
-      exact G.eLpNorm_sq_sub_le (G.toTKernel.P_meas hts hfm) hfm
-        (G.toTKernel.P_bound hts hM) hM
+      exact G.eLpNorm_sq_sub_le (G.toGradientKernel.P_meas hts hfm) hfm
+        (G.toGradientKernel.P_bound hts hM) hM
   have htarget : ∫ y, (fun y => ∫ x in E, G.p t x y ∂G.μ) y * f y ^ 2 ∂G.μ =
       ∫ x in E, ∫ z, G.p t x z * f z ^ 2 ∂G.μ ∂G.μ :=
     (G.var_fubini ht (hfm.pow_const 2) (fun y => abs_sq_le hM y) (sq_nonneg M) hE hEf).symm
@@ -556,14 +560,14 @@ theorem variance_sub {t : ℝ} (ht : 0 < t) {κ : ℝ → ℝ} (hκ : ∀ s ∈ 
     intro s hs
     have hts : 0 < t - s := sub_pos.2 hs.2
     have hvm : Measurable (fun y => ∫ z, G.p (t - s) y z * f z ∂G.μ) :=
-      G.toTKernel.P_meas hts hfm
+      G.toGradientKernel.P_meas hts hfm
     have hvb : ∀ y, |∫ z, G.p (t - s) y z * f z ∂G.μ| ≤ M := fun y =>
-      G.toTKernel.P_bound hts hM y
+      G.toGradientKernel.P_bound hts hM y
     have hvF := G.P_Fd (t - s) hts f hfm hbdd hfc
     have hPv : (fun z => ∫ y, G.p s z y * (∫ w, G.p (t - s) y w * f w ∂G.μ) ∂G.μ) =
         fun z => ∫ y, G.p t z y * f y ∂G.μ := by
       funext z
-      rw [G.toTKernel.P_semigroup hs.1 hts hfm hM z]
+      rw [G.toGradientKernel.P_semigroup hs.1 hts hfm hM z]
       have e : s + (t - s) = t := by ring
       rw [e]
     filter_upwards [hq s hs _ hvm ⟨M, hvb⟩ hvF] with x hx
@@ -631,17 +635,17 @@ theorem variance_sub {t : ℝ} (ht : 0 < t) {κ : ℝ → ℝ} (hκ : ∀ s ∈ 
       intervalIntegral.integral_mono_on_of_le_Ioo ht.le (hκi.const_mul _) hDii hDlow
     rw [intervalIntegral.integral_const_mul, hftc, ← hK] at hcmp
     -- `b - a = ∫_E (P_t(f²) - (P_t f)²)`
-    have hPm := G.toTKernel.P_meas ht hfm
-    have hP2m := G.toTKernel.P_meas ht (hfm.pow_const 2)
+    have hPm := G.toGradientKernel.P_meas ht hfm
+    have hP2m := G.toGradientKernel.P_meas ht (hfm.pow_const 2)
     have hi1 : IntegrableOn (fun x => ∫ z, G.p t x z * f z ^ 2 ∂G.μ) E G.μ :=
       IntegrableOn.of_bound hEf hP2m.aestronglyMeasurable (M ^ 2)
         (Eventually.of_forall fun x => by
-          rw [Real.norm_eq_abs]; exact G.toTKernel.P_bound ht (abs_sq_le hM) x)
+          rw [Real.norm_eq_abs]; exact G.toGradientKernel.P_bound ht (abs_sq_le hM) x)
     have hi2 : IntegrableOn (fun x => (∫ z, G.p t x z * f z ∂G.μ) ^ 2) E G.μ :=
       IntegrableOn.of_bound hEf (hPm.pow_const 2).aestronglyMeasurable (M ^ 2)
         (Eventually.of_forall fun x => by
           rw [Real.norm_eq_abs, abs_pow]
-          exact pow_le_pow_left₀ (abs_nonneg _) (G.toTKernel.P_bound ht hM x) 2)
+          exact pow_le_pow_left₀ (abs_nonneg _) (G.toGradientKernel.P_bound ht hM x) 2)
     have hsub : (∫ x in E, ∫ z, G.p t x z * f z ^ 2 ∂G.μ ∂G.μ) -
         ∫ x in E, (∫ z, G.p t x z * f z ∂G.μ) ^ 2 ∂G.μ =
         ∫ x in E, ((∫ y, G.p t x y * f y ^ 2 ∂G.μ) - (∫ y, G.p t x y * f y ∂G.μ) ^ 2) ∂G.μ :=
@@ -698,7 +702,7 @@ theorem vq_to_wBE {R0 C : ℝ} (hC : 0 < C)
   rw [intervalIntegral.integral_const, smul_eq_mul, sub_zero] at hv
   filter_upwards [hv] with z hz
   have h1 : ∫ y, G.p t z y * g y ^ 2 ∂G.μ ≤ M ^ 2 :=
-    (abs_le.1 (G.toTKernel.P_bound ht (abs_sq_le hM) z)).2
+    (abs_le.1 (G.toGradientKernel.P_bound ht (abs_sq_le hM) z)).2
   have hsq := sq_nonneg (∫ y, G.p t z y * g y ∂G.μ)
   have hM0 : 0 ≤ M := (abs_nonneg _).trans (hM z)
   set Γz := G.Γ (fun z => ∫ y, G.p t z y * g y ∂G.μ) z with hΓz
@@ -749,6 +753,6 @@ theorem vi_to_wBE {R0 C : ℝ} (hC : 0 < C)
   G.vq_to_wBE (Real.sqrt_pos.2 hC) (fun s hs hsR g hgm hgb hgF => by
     rw [Real.sq_sqrt hC.le]; exact hq s hs hsR g hgm hgb hgF) ht htR hgm hM hgc
 
-end VKernel
+end VarianceData
 
 end LiYau

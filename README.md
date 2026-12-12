@@ -25,6 +25,10 @@ for this representation.
 solutions on compact spaces and to globally finite-energy solutions on locally compact
 spaces. It uses the actual form heat kernel and preserves the kernel constants.
 
+[FormIntrinsicC](LiYau/FormIntrinsicC.lean) and [FormGGBRows](LiYau/FormGGBRows.lean) prove Theorem C (i) ⇒ (iii), (iv), (v), (vi), and (iv), (v), (vi) ⇒ (iii) on the complete intrinsic form. The gradient and quadratic inequalities apply to all form elements. [VarianceData](LiYau/Variance.lean) now isolates the quadratic interpolation proof from the bounded heat row hypothesis.
+
+[FormWBEGaussian](LiYau/FormWBEGaussian.lean) gives conservation, total variation smoothing and two-sided Gaussian bounds under (iii), with constants independent of the scale. The upper bound applies for 0 < t ≤ R². The lower bound extends to all t > 0 with a time penalty proportional to t/R² in the exponent. The direct implication (iii) ⇒ (i) still needs further work.
+
 [FormPatchOrder](LiYau/FormPatchOrder.lean) proves heat-semigroup domination for positive weak solutions under kernel LY without any global energy condition. [FormSliceMoment](LiYau/FormSliceMoment.lean) gives finite later heat moments everywhere and reduces equality to the reverse inequality for one later moment.
 
 [FormGoodTimes](LiYau/FormGoodTimes.lean) proves exact heat evolution between every pair of times in a common full-measure set under kernel LY alone on a complete intrinsic space with the standing form and kernel hypotheses. It uses no global L² condition on the solution.
@@ -100,7 +104,7 @@ hypotheses (fields of interface structures) that state
 
 [FormWBEReps](LiYau/FormWBEReps.lean) proves the same-ball (2,2)-Poincaré inequality directly from the intrinsic form, kernel, doubling and weak Bakry–Émery at a positive scale. [FormRowBound](LiYau/FormRowBound.lean) supplies the required row bounds without LY or PHI.
 
-[The axiom audit](LiYau/Axioms.lean) checks 1,857 declarations.
+[The axiom audit](LiYau/Axioms.lean) checks 1,882 declarations.
 One uses no axioms. The others depend only on `propext`, `Classical.choice`
 and `Quot.sound`. The hypotheses supplied through structures remain explicit.
 
@@ -929,8 +933,8 @@ formalized.
 | Lemma `lem:on-diagonal` | `HeatKernelSpace.half_mass_in_ball`, `on_diagonal` |
 | Lemma `lem:ana-local-PI` | (ana-pointwise-PI) `PoincareKernel.median_pointwise` (with `kernel_lower_ball`, `median_side`); (ana-weak-PI) `PoincareKernel.local_PI` (via `pointwise_oscillation`) |
 | Lemma `lem:remove-dilation` | `LiYau.remove_dilation`, `exists_chain`, `term_bound`, `weighted_holder_tsum`, `lintegral_F_le`, `PIKernel.semigroup_PI`, `unifLocDoubling_of_doubling`, `lebesgue_chain'` |
-| Lemma `lem:phi-interpolation` | `Φ(v) = v²`: derivative step `VKernel.var_deriv` (theorem, from `pair_deriv`, `Γb_sq`, `Γb_mul`), endpoint limits `VKernel.{var_lim0, var_limt}` (theorems, from `l2_cont0`, `l2_cont`, `P_memLp`) and `EntropyKernel.entropy_deriv` (`Φ = F_ε`, now a theorem); integrated in `VKernel.variance_sub`, `EntropyKernel.time_deriv_entropy` |
-| Lemma `lem:variance-subcommutation` | `VKernel.variance_sub`, `var_nonneg`, `lintegral_sq_le_of_mass`, `variance_sub_sqrt`, `VKernel.vi_to_wBE`, `vq_to_wBE` |
+| Lemma `lem:phi-interpolation` | `Φ(v) = v²`: derivative step `VarianceData.var_deriv` (theorem, from `pair_deriv`, `Γb_sq`, `Γb_mul`), endpoint limits `VKernel.{var_lim0, var_limt}` (theorems, from `l2_cont0`, `l2_cont`, `P_memLp`) and `EntropyKernel.entropy_deriv` (`Φ = F_ε`, now a theorem); integrated in `VarianceData.variance_sub`, `EntropyKernel.time_deriv_entropy` |
+| Lemma `lem:variance-subcommutation` | `VarianceData.variance_sub`, `var_nonneg`, `lintegral_sq_le_of_mass`, `variance_sub_sqrt`, `VarianceData.vi_to_wBE`, `vq_to_wBE` |
 | Lemma `lem:bridge` | `BridgeKernel.bridge_tendsto_zero`, `bridge_tendsto_t`, `tendsto_approx` |
 | Lemma `lem:bridge-estimates` | (a) `BridgeKernel.bridge_fisher`, `bridge_deriv_bound`; (b) `EntropyKernel.sup_kernel`, `EntropyKernel.time_deriv_entropy` |
 | Lemma `lem:log-time-kernel` | `BridgeKernel.log_time_lower`, `bridge_lipschitz`, `dist_le_bridge`, `EntropyKernel.log_time_upper`, `EntropyKernel.time_gauss`, `deriv_dom`, `dom`, `positive_regular` |
