@@ -1,3 +1,8 @@
+import LiYau.FormPositiveLY
+import LiYau.FormPotentialJet
+import LiYau.FormJetWindow
+import LiYau.FormJetDom
+import LiYau.FormDerivativeDom
 import LiYau.FormPositiveTrace
 import LiYau.FormGoodContinuous
 import LiYau.FormGoodVersion
@@ -2619,3 +2624,19 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.FormData.IsDirichlet.Kernel.GoodTimes.continuous
 
 #print axioms LiYau.FormData.IsDirichlet.Kernel.positive_trace
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.derivative_dom
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.derivative_product
+#print axioms LiYau.FormData.IsDirichlet.Kernel.jet_dom
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.jet_window
+#print axioms LiYau.FormData.IsDirichlet.Kernel.jet_continuous
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.potential_jet_regular
+#print axioms LiYau.FormData.IsDirichlet.Kernel.potential_derivatives
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.positive_strip
+#print axioms LiYau.FormData.IsDirichlet.Kernel.positive_forever
+#print axioms LiYau.FormData.IsDirichlet.Kernel.trace_LY
+#print axioms LiYau.FormData.IsDirichlet.Kernel.positive_weak_LY

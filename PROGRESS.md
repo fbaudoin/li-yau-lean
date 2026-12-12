@@ -1373,3 +1373,17 @@ intrinsic form hypotheses, with no global energy, PHI, or L² potential
 hypothesis. Full lake build LiYau LiYau.Axioms passed with 1,829 checks,
 standard axioms only. Next prove all-order time regularity and Li–Yau
 transfer, then the unrestricted converse for finite heat potentials.
+
+## All time derivatives and sharp transfer
+
+FormDerivativeDom bounds the first derivative at a fixed time by any
+later row, uniformly in both points. FormJetDom uses operator symmetry
+and convolution to extend this to all orders, uniformly for t ≥ a > 0
+with any positive time lag. FormJetWindow and FormPotentialJet justify
+differentiation of arbitrary finite potentials under the integral.
+Kernel.positive_strip and positive_forever in FormPositiveLY specialize
+the unique initial measure theorem. Kernel.positive_weak_LY supplies
+the full SolutionLY conclusion with the same constants and joint
+continuity at every derivative order. Full lake build LiYau LiYau.Axioms
+passed with 1,840 checks, standard axioms only. Next localize the
+measure integral in the form norm for the converse.

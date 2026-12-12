@@ -1,3 +1,8 @@
+import LiYau.FormPositiveLY
+import LiYau.FormPotentialJet
+import LiYau.FormJetWindow
+import LiYau.FormJetDom
+import LiYau.FormDerivativeDom
 import LiYau.FormPositiveTrace
 import LiYau.FormGoodContinuous
 import LiYau.FormGoodVersion
