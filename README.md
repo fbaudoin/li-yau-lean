@@ -16,7 +16,7 @@ hypotheses (fields of interface structures) that state
 * **(B)** standard Dirichlet-form, Γ-calculus and semigroup facts ([FOT] and Lemma `kernel-L2`).
 
 No field states a step of the paper's own arguments. `LiYau/Axioms.lean` prints the axioms of
-546 declarations (every main theorem, `Model.consistent` and `Model.consistent_ext`); all depend only on `propext`,
+581 declarations (every main theorem, `Model.consistent` and `Model.consistent_ext`); all depend only on `propext`,
 `Classical.choice`, `Quot.sound`, and there is no `sorry`.
 
 `Model.consistent` inhabits every interface structure at once on the one-point space (Dirac
@@ -156,9 +156,22 @@ proves `Interval.dirichlet`, including strong locality, regularity and
 Markov truncation. [IntervalNeumann](LiYau/IntervalNeumann.lean) proves
 `poisson_iff`. For b ∈ L², ℰ(u,v) = −∫ bv for all v ∈ F exactly when
 u′ has an absolutely continuous representative p with p′ = b a.e. and
-p(0) = p(1) = 0. This verifies the global generator domain. Construction
-of an interval heat kernel satisfying the project's analytic interface
-remains open.
+p(0) = p(1) = 0. This verifies the global generator domain.
+
+[IntervalCosine](LiYau/IntervalCosine.lean) and
+[IntervalBasis](LiYau/IntervalBasis.lean) prove that cos(nπx), n ≥ 0,
+form a complete orthogonal system in L², with eigenvalues (nπ)² for −L.
+[IntervalEvolution](LiYau/IntervalEvolution.lean) verifies the integrated
+weak equation for finite sums with coefficients aₙ exp(−(nπ)²t).
+[IntervalKernel](LiYau/IntervalKernel.lean) defines the Neumann series
+
+$$p_t(x,y)=1+2\sum_{n=1}^{\infty} e^{-n^2\pi^2t}\cos(n\pi x)\cos(n\pi y).$$
+
+For t > 0 the series converges absolutely and defines a jointly continuous,
+symmetric function. [IntervalSemigroup](LiYau/IntervalSemigroup.lean)
+proves that it has mass one, evolves every finite cosine sum and satisfies
+the semigroup law. Strict positivity, time differentiation of the full
+series and the remaining analytic kernel assumptions are open.
 
 ## Weak solutions from a Dirichlet form
 

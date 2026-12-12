@@ -78,6 +78,11 @@ import LiYau.IntervalCore
 import LiYau.IntervalAC
 import LiYau.IntervalDirichlet
 import LiYau.IntervalNeumann
+import LiYau.IntervalCosine
+import LiYau.IntervalEvolution
+import LiYau.IntervalBasis
+import LiYau.IntervalKernel
+import LiYau.IntervalSemigroup
 import LiYau.Redundancy
 import LiYau.MainForms
 import LiYau.ThmCvF
@@ -698,3 +703,38 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Interval.neumann_parts
 #print axioms LiYau.Interval.poisson_iff
 #print axioms LiYau.Interval.form_poisson_iff
+#print axioms LiYau.Interval.cosine_deriv
+#print axioms LiYau.Interval.flux_deriv
+#print axioms LiYau.Interval.flux_cont
+#print axioms LiYau.Interval.mode_value
+#print axioms LiYau.Interval.mode_grad
+#print axioms LiYau.Interval.mode_poisson
+#print axioms LiYau.Interval.mode_eigen
+#print axioms LiYau.Interval.rate_strict
+#print axioms LiYau.Interval.mode_orthogonal
+#print axioms LiYau.Interval.mode_mass
+#print axioms LiYau.Interval.mode_norm
+#print axioms LiYau.Interval.mode_ne_zero
+#print axioms LiYau.Interval.decay_add
+#print axioms LiYau.Interval.wave_initial
+#print axioms LiYau.Interval.decay_deriv
+#print axioms LiYau.Interval.wave_deriv
+#print axioms LiYau.Interval.wave_weak
+#print axioms LiYau.Interval.finite_heat_weak
+#print axioms LiYau.Interval.cos_mem
+#print axioms LiYau.Interval.product_mem
+#print axioms LiYau.Interval.poly_mul
+#print axioms LiYau.Interval.cos_dense
+#print axioms LiYau.Interval.mode_complete
+#print axioms LiYau.Interval.decay_bound
+#print axioms LiYau.Interval.term_bound
+#print axioms LiYau.Interval.majorant
+#print axioms LiYau.Interval.kernel_summable
+#print axioms LiYau.Interval.kernel_symm
+#print axioms LiYau.Interval.kernel_continuous
+#print axioms LiYau.Interval.kernel_slice
+#print axioms LiYau.Interval.kernel_integral
+#print axioms LiYau.Interval.kernel_mode
+#print axioms LiYau.Interval.kernel_mass
+#print axioms LiYau.Interval.kernel_semigroup
+#print axioms LiYau.Interval.kernel_finite

@@ -233,6 +233,24 @@ The model has zero energy and lies outside the paper's two-point setting.
   follows by integration by parts. `form_poisson_iff` identifies this global
   equation with the project's mass and energy tests for form-valued data.
 
+## Neumann spectrum and heat evolution
+
+- [IntervalCosine](LiYau/IntervalCosine.lean) proves `mode_poisson` using
+  the endpoint characterization. The form eigenvalue is (nπ)² for −L.
+  The squared norms are 1 for n = 0 and 1/2 for n > 0.
+- [IntervalBasis](LiYau/IntervalBasis.lean) proves uniform density by
+  Stone–Weierstrass. The product identity closes the cosine span under
+  multiplication and cos(πx) separates points. `mode_complete` transfers
+  density to L².
+- [IntervalEvolution](LiYau/IntervalEvolution.lean) proves `wave_weak`
+  and `finite_heat_weak` from the form equation on measurable products,
+  using smooth form-valued paths on compact time windows.
+- [IntervalKernel](LiYau/IntervalKernel.lean) constructs the cosine series
+  with weights 1 and 2. A summable majorant on t ≥ a > 0 gives joint
+  continuity and permits integration against continuous tests.
+  [IntervalSemigroup](LiYau/IntervalSemigroup.lean) proves `kernel_mode`,
+  `kernel_mass`, `kernel_semigroup` and `kernel_finite`.
+
 ## Resuming on another computer
 
 For a first checkout with GitHub access and Elan installed, run
@@ -253,7 +271,7 @@ computer, check for local edits before running `git pull --ff-only` on a clean t
 ## Verified status
 
 On the cloud Linux checkout, `lake build LiYau LiYau.Axioms` succeeded with Lean
-`v4.37.0-rc2`. All 546 entries in [the audit](LiYau/Axioms.lean) reported only
+`v4.37.0-rc2`. All 581 entries in [the audit](LiYau/Axioms.lean) reported only
 `propext`, `Classical.choice` and `Quot.sound`. The audit checks logical dependencies.
 Analytic hypotheses passed as arguments or structure fields remain assumptions.
 
@@ -270,8 +288,10 @@ compatibility of the interfaces. It does not instantiate the nontrivial-space re
 
 ## Possible next proof
 
-Use `Interval.poisson_iff` to verify the Neumann cosine eigenfunctions
-and their heat evolution. Then construct the interval heat kernel and
-verify the analytic kernel interface. Local Poisson identification on
-balls and compatibility of regular heat solutions remain open on the
-interval. Theorem E remains a separate abstract target.
+Differentiate the interval kernel series on t ≥ a > 0 by summably
+bounding the terms with the extra eigenvalue factor. Establish strict
+positivity, for example by identifying the series with the reflected
+Gaussian sum. Extend convergence at time zero from finite cosine sums
+to general L² data. The full analytic interface, local Poisson identities
+on balls and regular-solution compatibility remain open on the interval.
+Theorem E remains a separate abstract target.

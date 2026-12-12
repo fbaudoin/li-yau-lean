@@ -99,6 +99,11 @@ import LiYau.IntervalCore
 import LiYau.IntervalAC
 import LiYau.IntervalDirichlet
 import LiYau.IntervalNeumann
+import LiYau.IntervalCosine
+import LiYau.IntervalEvolution
+import LiYau.IntervalBasis
+import LiYau.IntervalKernel
+import LiYau.IntervalSemigroup
 import LiYau.Redundancy
 import LiYau.MainForms
 import LiYau.ThmCvF
