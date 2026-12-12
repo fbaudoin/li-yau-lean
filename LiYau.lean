@@ -173,6 +173,8 @@ import LiYau.IntervalCutPath
 import LiYau.IntervalWeakRegular
 import LiYau.IntervalRepresentative
 import LiYau.IntervalPointwise
+import LiYau.IntervalVariance
+import LiYau.IntervalPairTime
 import LiYau.Redundancy
 import LiYau.MainForms
 import LiYau.ThmCvF

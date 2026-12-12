@@ -16,7 +16,7 @@ hypotheses (fields of interface structures) that state
 * **(B)** standard Dirichlet-form, Γ-calculus and semigroup facts ([FOT] and Lemma `kernel-L2`).
 
 No field states a step of the paper's own arguments. `LiYau/Axioms.lean` prints the axioms of
-901 declarations (every main theorem, `Model.consistent` and `Model.consistent_ext`); all depend only on `propext`,
+914 declarations (every main theorem, `Model.consistent` and `Model.consistent_ext`); all depend only on `propext`,
 `Classical.choice`, `Quot.sound`, and there is no `sorry`.
 
 `Model.consistent` inhabits every interface structure at once on the one-point space (Dirac
@@ -315,6 +315,14 @@ Bakry–Émery estimate of `thm:main-semigroup-gradient` (b) for every
 form-domain function and every positive time, spatially almost everywhere.
 It uses the bounded continuous representative of each interval form
 element, with the time-independent constant `TKernel.CB (1/2) 1 (thetaA (1/2))`.
+
+[IntervalVariance](LiYau/IntervalVariance.lean) proves finite heat energy,
+the square and product rules for the energy density, and L² continuity at
+zero and at positive times. [IntervalPairTime](LiYau/IntervalPairTime.lean)
+differentiates the variance pairing for integrable data on both heat flows.
+The Neumann integration-by-parts identity `poisson_pair` applies to pairs
+in the generator domain. Identifying the differentiated heat flows with
+these generator pairs remains open.
 
 ### Local equations on the reflecting interval
 
