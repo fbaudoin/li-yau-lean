@@ -25,7 +25,7 @@ hypotheses (fields of interface structures) that state
 * **(A)** the results the paper quotes from the literature, and
 * **(B)** standard Dirichlet-form, Γ-calculus and semigroup facts ([FOT] and Lemma `kernel-L2`).
 
-[The axiom audit](LiYau/Axioms.lean) checks 1,314 declarations.
+[The axiom audit](LiYau/Axioms.lean) checks 1,344 declarations.
 One uses no axioms. The others depend only on `propext`, `Classical.choice`
 and `Quot.sound`. The hypotheses supplied through structures remain explicit.
 
@@ -838,7 +838,7 @@ formalized.
 | Theorem `thm:local-characterizations` | `LinkKernel.localChar_a_scale_invariant`, `LinkKernel.localChar_b_scale_invariant`, `LinkKernel.localChar_i_iff_a`, `localChar_i_iff_a_weak`, `localChar_a_scale_invariant_weak`, `LinkKernel.localChar_i_iff_b`, `LinkKernel.localChar_i_iff_c`, `LinkKernel.localChar_i_iff_c_form`, `LinkKernel.locLY_of_form`, `SolClass.HG_locLY`, `locLY_kernel`, `LinkKernel.locLY_to_i` |
 | Theorem `thm:intro-Li` | not formalized |
 | Lemma `lem:Lipschitz-calculus` | (b) `FormData.Compatible.multiplier`; (a), (c) fields `EnergyStructure.lipschitz`, `slope` (group A); (gradient-test) field `PoincareKernel.test_fn` (B) |
-| Lemma `lem:kernel-L2` | fields of `HeatKernelSpace` (group A); (a) in the energy form: `TKernel.kernel_ucont` (group A) |
+| Lemma `lem:kernel-L2` | Proved for the constructed flow from Assumption (c) in `FormKernelRows`, `FormKernelJet`, `FormKernelTime`. Abstract interfaces still expose fields. |
 | Lemma `lem:Davies-Gaffney` | field `LinkKernel.dg_L2` (group A); `dg_avg`, `dg_short` |
 | Lemma `lem:kernel-from-VD-PI` | fields of `IIKernel` for the time-changed form (group A) |
 | Lemma `lem:kernel-gradient` | (a) fields `TKernel.{Gk, Gk_meas, Gk_version}` (B); (b) `TKernel.grad_rep_cpt` (from field `kernel_ucont`, Lemma `kernel-L2`(a)), `TKernel.floc_P`, `floc_P_all`; (c) `TKernel.grad_rep` |

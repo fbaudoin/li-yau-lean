@@ -1,3 +1,7 @@
+import LiYau.FormKernelTime
+import LiYau.FormKernelJet
+import LiYau.FormKernelRows
+import LiYau.FormJet
 import LiYau.FormLoss
 import LiYau.FormMarkov
 import LiYau.FormHeatWeak
@@ -1659,3 +1663,37 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.FormData.IsDirichlet.loss_off_domain
 #print axioms LiYau.FormData.IsDirichlet.loss_bounded_iff
 #print axioms LiYau.FormData.IsDirichlet.heat_form_limit
+
+#print axioms LiYau.FormData.IsDirichlet.jet_shift
+#print axioms LiYau.FormData.IsDirichlet.jet_one_dist
+#print axioms LiYau.FormData.IsDirichlet.jet_joint
+#print axioms LiYau.FormData.IsDirichlet.jet_operator
+#print axioms LiYau.FormData.IsDirichlet.jet_deriv
+#print axioms LiYau.FormData.IsDirichlet.heat_jet
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.square
+#print axioms LiYau.FormData.IsDirichlet.Kernel.mem
+#print axioms LiYau.FormData.IsDirichlet.Kernel.row_inner
+#print axioms LiYau.FormData.IsDirichlet.Kernel.row_dist
+#print axioms LiYau.FormData.IsDirichlet.Kernel.row_continuous
+#print axioms LiYau.FormData.IsDirichlet.Kernel.heat_version
+#print axioms LiYau.FormData.IsDirichlet.Kernel.continuous_version
+#print axioms LiYau.FormData.IsDirichlet.Kernel.heat_row
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.rowD_operator
+#print axioms LiYau.FormData.IsDirichlet.Kernel.rowD_deriv
+#print axioms LiYau.FormData.IsDirichlet.Kernel.rowD_heat
+#print axioms LiYau.FormData.IsDirichlet.Kernel.rowD_joint
+#print axioms LiYau.FormData.IsDirichlet.Kernel.j_formRow
+#print axioms LiYau.FormData.IsDirichlet.Kernel.formRow_joint
+#print axioms LiYau.FormData.IsDirichlet.Kernel.formRow_deriv
+#print axioms LiYau.FormData.IsDirichlet.Kernel.formRow_smooth
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.point_formula
+#print axioms LiYau.FormData.IsDirichlet.Kernel.point_deriv
+#print axioms LiYau.FormData.IsDirichlet.Kernel.point_symm
+#print axioms LiYau.FormData.IsDirichlet.Kernel.point_joint
+#print axioms LiYau.FormData.IsDirichlet.Kernel.point_version
+#print axioms LiYau.FormData.IsDirichlet.Kernel.formRow_equation
+#print axioms LiYau.FormData.IsDirichlet.Kernel.formRow_iteratedDeriv
+#print axioms LiYau.FormData.IsDirichlet.Kernel.formRow_continuous

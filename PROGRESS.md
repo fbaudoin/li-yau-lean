@@ -844,3 +844,20 @@ For the semigroup constructed from D, `FormLoss.lean` proves that
 `heat_form_limit` proves the bilinear version by polarization. All 1,314
 audit entries passed. Next use the kernel representation assumed in
 the manuscript to derive Lemma `lem:kernel-L2`.
+
+## Lemma `lem:kernel-L2`
+
+`IsDirichlet.Kernel` specifies positivity, symmetry, fixed-time spatial
+continuity, Chapman–Kolmogorov, and representation of the form heat
+semigroup. All four conclusions now follow for this kernel.
+
+* (a) `formRow_continuous` proves continuity into F, also for higher derivatives.
+* (b) `formRow_smooth`, `formRow_iteratedDeriv` and `rowD_operator` identify
+  every derivative recursively with the negative form operator.
+* (c) `point_joint`, `point_deriv`, `point_symm`, `point_version` give the
+  pointwise derivatives, joint continuity, symmetry and version identity.
+* (d) `continuous_version` yields a continuous version for every L² datum.
+
+Only the spatial measurability of open sets is needed in addition to
+the form and kernel assumptions. The main build and audit passed
+(1,344 declarations). Next derive mass bounds and construct HeatKernelSpace.
