@@ -1,3 +1,4 @@
+import LiYau.CutTransition
 import LiYau.IntervalAverageGradient
 import LiYau.IntervalGeneratorChain
 import LiYau.RevCut
@@ -7,39 +8,6 @@ import LiYau.RevCut
 open MeasureTheory Set Filter Topology
 namespace LiYau.Interval
 noncomputable section
-
-def transition (t : ℝ) := Real.smoothTransition (2*t - 1/2)
-
-lemma transition_zero {t : ℝ} (h : t ≤ 1/4) : transition t = 0 :=
-  Real.smoothTransition.zero_of_nonpos (by linarith)
-
-lemma transition_one {t : ℝ} (h : 3/4 ≤ t) : transition t = 1 :=
-  Real.smoothTransition.one_of_one_le (by linarith)
-
-lemma transition_smooth : ContDiff ℝ 2 transition :=
-  Real.smoothTransition.contDiff.comp (f := fun t : ℝ => 2*t-1/2) (by fun_prop)
-
-lemma transition_compact : HasCompactSupport (deriv transition) := by
-  apply HasCompactSupport.of_support_subset_isCompact (isCompact_Icc (a := (1:ℝ)/4) (b := 3/4))
-  intro t ht
-  constructor
-  · by_contra! h
-    have e : transition =ᶠ[𝓝 t] fun _ => 0 :=
-      (gt_mem_nhds h).mono fun _ i => transition_zero (le_of_lt i)
-    exact ht (e.deriv_eq.trans (deriv_const _ _))
-  by_contra! h
-  have e : transition =ᶠ[𝓝 t] fun _ => 1 :=
-    (lt_mem_nhds h).mono fun _ i => transition_one (le_of_lt i)
-  exact ht (e.deriv_eq.trans (deriv_const _ _))
-
-lemma transition_bounds : ∃ a b : ℝ, (∀ t, |deriv transition t| ≤ a) ∧
-    ∀ t, |deriv (deriv transition) t| ≤ b := by
-  obtain ⟨a,ha⟩ := transition_compact.exists_bound_of_continuous
-    (transition_smooth.continuous_deriv (by norm_num))
-  have d : ContDiff ℝ 1 (deriv transition) := transition_smooth.deriv'
-  obtain ⟨b,hb⟩ := transition_compact.deriv.exists_bound_of_continuous
-    (d.continuous_deriv le_rfl)
-  exact ⟨a,b,ha,hb⟩
 
 def cutKernel : CutKernel X := by
   let a := transition_bounds.choose

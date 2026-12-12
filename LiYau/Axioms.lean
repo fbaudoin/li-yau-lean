@@ -1,3 +1,11 @@
+import LiYau.CutTransition
+import LiYau.FormCutKernel
+import LiYau.FormGeneratorChain
+import LiYau.FormOperatorChain
+import LiYau.FormOperatorTests
+import LiYau.FormValueBilinear
+import LiYau.FormValueChain
+import LiYau.FormMeasurableLevel
 import LiYau.FormSlopeResolvent
 import LiYau.FormAverageSlope
 import LiYau.FormSlopeCone
@@ -2415,3 +2423,28 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.FormData.IsDirichlet.slope_window
 #print axioms LiYau.FormData.IsDirichlet.slope_resolvent
 #print axioms LiYau.FormData.IsDirichlet.Kernel.semigroup_int
+
+#print axioms LiYau.FormData.IsDirichlet.bounded_zero_product
+#print axioms LiYau.FormData.IsDirichlet.form_level_zero
+#print axioms LiYau.FormData.IsDirichlet.local_level_zero
+#print axioms LiYau.FormData.IsDirichlet.localBilin_values
+#print axioms LiYau.FormData.IsDirichlet.localGamma_values
+
+#print axioms LiYau.FormData.IsDirichlet.gamma_values_Icc
+#print axioms LiYau.FormData.IsDirichlet.gamma_values_chain
+
+#print axioms LiYau.FormData.IsDirichlet.bilin_values_chain
+#print axioms LiYau.FormData.IsDirichlet.lift_bounded_deriv
+
+#print axioms LiYau.FormData.IsDirichlet.residual_integral
+#print axioms LiYau.FormData.IsDirichlet.residual_vanish
+#print axioms LiYau.FormData.IsDirichlet.operator_of_residual
+
+#print axioms LiYau.FormData.IsDirichlet.operator_chain
+#print axioms LiYau.FormData.IsDirichlet.gamma_mem_L2
+
+#print axioms LiYau.FormData.IsDirichlet.generator_chain
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.intrinsicCut
+
+#print axioms LiYau.Interval.transition_deriv_zero

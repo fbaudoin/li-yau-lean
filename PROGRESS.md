@@ -1273,3 +1273,17 @@ form convergence at zero. No gradient estimate is assumed in these
 calculations beyond the specific bound on the integrand in the statement.
 Full lake build LiYau LiYau.Axioms passed with 1,728 checks, standard
 axioms only. Next prove the generator chain rule for the cutoff.
+
+## Intrinsic cutoffs
+
+FormMeasurableLevel proves zero energy on level sets without continuity.
+FormValueChain and FormValueBilinear use localization in the range to
+derive the C¹ chain rule on arbitrary representatives. FormOperatorTests
+to FormGeneratorChain prove the generator identity Aφ(f) = φ′(f)Af −
+φ″(f)Γ(f) for the smooth cutoff class and the quantitative bound.
+CutTransition extracts the shared scalar construction while retaining
+its original names. FormCutKernel supplies Kernel.intrinsicCut on
+nonempty spaces under the same form hypotheses as intrinsicPI.
+Full lake build LiYau LiYau.Axioms passed with 1,745 checks, standard
+axioms only. Next construct the generator product and locality rules
+and identify a generator domain closed under the required products.
