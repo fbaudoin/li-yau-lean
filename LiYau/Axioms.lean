@@ -1,3 +1,8 @@
+import LiYau.FormGammaGlobal
+import LiYau.FormGammaExtension
+import LiYau.FormGammaTriangle
+import LiYau.FormGammaQuadratic
+import LiYau.FormGammaCore
 import LiYau.FormEnergyUnique
 import LiYau.FormEnergyMass
 import LiYau.FormEnergyMeasure
@@ -1799,3 +1804,21 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.FormData.IsDirichlet.coreMeasure_mass
 
 #print axioms LiYau.FormData.IsDirichlet.core_ext
+
+#print axioms LiYau.FormData.IsDirichlet.core_detect
+#print axioms LiYau.FormData.IsDirichlet.gammaCore_mass
+#print axioms LiYau.FormData.IsDirichlet.gammaCore_test
+
+#print axioms LiYau.FormData.IsDirichlet.gammaCore_quad
+
+#print axioms LiYau.FormData.IsDirichlet.gammaCore_bounds
+#print axioms LiYau.FormData.IsDirichlet.gammaCore_diff
+
+#print axioms LiYau.FormData.IsDirichlet.formSlope_lipschitz
+#print axioms LiYau.FormData.IsDirichlet.formSlope_norm
+
+#print axioms LiYau.FormData.IsDirichlet.formGamma_core
+#print axioms LiYau.FormData.IsDirichlet.formGamma_mass
+#print axioms LiYau.FormData.IsDirichlet.formGamma_quad
+#print axioms LiYau.FormData.IsDirichlet.formGamma_smul
+#print axioms LiYau.FormData.IsDirichlet.formGamma_add

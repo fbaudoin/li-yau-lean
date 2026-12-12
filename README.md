@@ -30,6 +30,10 @@ for bounded form elements. [FormEnergyMass](LiYau/FormEnergyMass.lean) proves th
 total mass identity on the continuous core. [FormEnergyUnique](LiYau/FormEnergyUnique.lean)
 proves uniqueness using compact cutoffs.
 
+[FormGammaGlobal](LiYau/FormGammaGlobal.lean) extends the Radon–Nikodym density
+from the continuous core to the complete form domain under energy dominance on
+the core. Its integral is the energy, and its square root is subadditive.
+
 ## Summary
 
 The abstract part of the paper (Sections 2–6) is formalized: Theorems A, B, C, D, Corollary

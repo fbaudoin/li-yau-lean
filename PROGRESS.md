@@ -950,3 +950,16 @@ measures. The hypotheses are those of the local algebra above. No kernel
 or absolute continuity is needed here. Next use assumption (a) on the core
 and extend densities to the complete domain.
 Verification passed with `lake build LiYau LiYau.Axioms` (1,413 checks).
+
+## Global carré du champ
+
+`FormGammaCore` takes absolute continuity only for the core measures
+(`IsDirichlet.EnergyDominant`, the core part of ass:analytic(a)) and
+sigma-finiteness. `FormGammaQuadratic` and `FormGammaTriangle` prove the
+pointwise quadratic law and square-root bounds. `FormGammaExtension`
+extends the square root to a 1-Lipschitz map from F into L².
+`FormGammaGlobal.formGamma_mass` gives the energy identity on the whole
+domain, with homogeneity, the quadratic law and the square-root triangle
+inequality. Identifying this extension with the bounded-element test
+identity, proving locality, then constructing local densities remain.
+Full build and audit passed (1,426 checks, standard axioms only).
