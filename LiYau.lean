@@ -1,3 +1,5 @@
+import LiYau.FormPartDuhamel
+import LiYau.FormHeatCeiling
 import LiYau.HilbertRowOrder
 import LiYau.HilbertEvaluation
 import LiYau.HilbertRows

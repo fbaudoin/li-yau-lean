@@ -1,3 +1,5 @@
+import LiYau.FormPartDuhamel
+import LiYau.FormHeatCeiling
 import LiYau.HilbertRowOrder
 import LiYau.HilbertEvaluation
 import LiYau.HilbertRows
@@ -2336,3 +2338,11 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.evaluation_rows
 #print axioms LiYau.rows_le_ae
 #print axioms LiYau.rows_eq_ae
+
+#print axioms LiYau.FormData.IsDirichlet.heat_ceiling
+#print axioms LiYau.FormData.IsDirichlet.heat_integral_ceiling
+#print axioms LiYau.FormData.IsDirichlet.heat_duhamel_lower
+
+#print axioms LiYau.FormData.part_operator
+#print axioms LiYau.FormData.IsDirichlet.killed_duhamel
+#print axioms LiYau.FormData.IsDirichlet.Kernel.KilledRows.duhamel

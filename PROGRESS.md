@@ -1235,3 +1235,12 @@ Chapman–Kolmogorov law. Kernel.killedRows_exists uses the ambient
 form kernel and σ-finiteness, without LY. Full lake build LiYau
 LiYau.Axioms passed with 1,689 checks, standard axioms only.
 Next derive the Duhamel and local energy estimates of PIKernel.
+
+## Duhamel estimate for the part semigroup
+
+FormHeatCeiling controls time integrals of L² heat flow by a closed
+convex constraint. FormPartDuhamel restricts the ambient generator to
+the part form on compactly supported continuous representatives and
+proves KilledRows.duhamel for the actual GeneratorBound predicate.
+Full lake build LiYau LiYau.Axioms passed with 1,695 checks, standard
+axioms only. Next prove the same-set jump bound in PIKernel.energy.
