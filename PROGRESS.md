@@ -988,3 +988,15 @@ triangle rules. Together with `FormGlue` this supplies both compatibility
 proofs for the canonical domain and density. A constructor of the full
 EnergyStructure still needs the nonlinear rules and metric results.
 Full build and audit passed (1,446 checks).
+
+## Normal contraction and absolute values
+
+`FormHeatContraction` proves pointwise contraction of heat increments
+using the sub-Markov estimate on a dense set of scalar parameters.
+`FormTestContraction` takes the short-time limit, and `FormCoreOrder`
+detects order on the core. `FormGammaContraction` proves the density
+inequality for bounded form representatives. Exact clipping and graph
+convergence in `FormGammaAbsolute` give the absolute-value rule at
+every level for local functions, with no boundedness hypothesis.
+Full build and audit passed (1,454 checks). Next handle C¹ composition
+and bounded products.

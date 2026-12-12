@@ -1,3 +1,8 @@
+import LiYau.FormGammaAbsolute
+import LiYau.FormGammaContraction
+import LiYau.FormTestContraction
+import LiYau.FormCoreOrder
+import LiYau.FormHeatContraction
 import LiYau.FormLocalLinear
 import LiYau.FormLocalIdentity
 import LiYau.FormLocalGamma
@@ -1860,3 +1865,16 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.FormData.IsDirichlet.localGamma_add
 #print axioms LiYau.FormData.IsDirichlet.localGamma_smul
 #print axioms LiYau.FormData.IsDirichlet.localGamma_constant
+
+#print axioms LiYau.FormData.IsDirichlet.heat_comparison
+#print axioms LiYau.FormData.IsDirichlet.heat_increment_le
+
+#print axioms LiYau.FormData.IsDirichlet.core_order
+
+#print axioms LiYau.FormData.IsDirichlet.energy_test_le
+
+#print axioms LiYau.FormData.IsDirichlet.formGamma_contraction
+
+#print axioms LiYau.FormData.IsDirichlet.exact_clip_seq
+#print axioms LiYau.FormData.IsDirichlet.formGamma_abs
+#print axioms LiYau.FormData.IsDirichlet.localGamma_abs

@@ -42,6 +42,9 @@ locality for all form elements.
 construct a local Borel version, recover the global energy and prove invariance under
 adding constants. The local domain uses open neighborhood representatives.
 
+[FormGammaAbsolute](LiYau/FormGammaAbsolute.lean) proves the local absolute-value
+rule using a pointwise heat increment comparison and graph convergence.
+
 ## Summary
 
 The abstract part of the paper (Sections 2–6) is formalized: Theorems A, B, C, D, Corollary

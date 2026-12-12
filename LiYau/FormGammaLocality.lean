@@ -12,13 +12,14 @@ variable {X F : Type*} [MetricSpace X] [MeasurableSpace X] {μ : Measure X}
 variable [SigmaFinite μ] (d : h.EnergyDominant)
 
 
-omit [SigmaFinite μ] in
+omit [SigmaFinite μ] [LocallyCompactSpace X] [SecondCountableTopology X] [BorelSpace X] [μ.Regular] in
 include h in
-theorem clip_seq (u : F) (c : ℝ) :
-    ∃ a : ℕ → F, Tendsto a atTop (𝓝 u) ∧ ∀ n, ∀ᵐ x ∂μ,
-      |D.j (a n) x| ≤ (n:ℝ)+|c| ∧ (|D.j u x| ≤ (n:ℝ)+|c| → D.j (a n) x = D.j u x) := by
-  choose a e b using fun n : ℕ => h.bounded_clip u (show 0 ≤ (n:ℝ)+|c| by positivity)
-  refine ⟨a,h.graph_limit ?_ (tendsto_const_nhds (x := u)) b,e⟩
+theorem clip_tendsto (u : F) (c : ℝ) (a : ℕ → F)
+    (b : ∀ n, D.energy (a n) (a n) ≤ D.energy u u)
+    (e : ∀ n, ∀ᵐ x ∂μ, |D.j (a n) x| ≤ (n:ℝ)+|c| ∧
+      (|D.j u x| ≤ (n:ℝ)+|c| → D.j (a n) x = D.j u x)) :
+    Tendsto a atTop (𝓝 u) := by
+  refine h.graph_limit ?_ (tendsto_const_nhds (x := u)) b
   let f := fun (n : ℕ) (x : X) => (D.j (a n) x - D.j u x)^2
   have t (n : ℕ) := sq_L2 (D.j (a n) - D.j u) (Lp.coeFn_sub _ _)
   have l : Tendsto (fun n => ∫ x, f n x ∂μ) atTop (𝓝 (∫ _ : X, (0:ℝ) ∂μ)) := by
@@ -48,6 +49,14 @@ theorem clip_seq (u : F) (c : ℝ) :
   apply p.congr'
   filter_upwards with n
   exact (congrArg Real.sqrt (t n).2).trans (Real.sqrt_sq (norm_nonneg _))
+
+omit [SigmaFinite μ] in
+include h in
+theorem clip_seq (u : F) (c : ℝ) :
+    ∃ a : ℕ → F, Tendsto a atTop (𝓝 u) ∧ ∀ n, ∀ᵐ x ∂μ,
+      |D.j (a n) x| ≤ (n:ℝ)+|c| ∧ (|D.j u x| ≤ (n:ℝ)+|c| → D.j (a n) x = D.j u x) := by
+  choose a e b using fun n : ℕ => h.bounded_clip u (show 0 ≤ (n:ℝ)+|c| by positivity)
+  exact ⟨a,h.clip_tendsto u c a b e,e⟩
 
 variable {O : Set X} {u v : F} {c : ℝ}
 
