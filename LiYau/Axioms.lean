@@ -1,3 +1,6 @@
+import LiYau.FormGlue
+import LiYau.FormLocalDomain
+import LiYau.FormAlgebra
 import LiYau.FormOrbitLY
 import LiYau.FormOrbitRegular
 import LiYau.FormMeasureHeat
@@ -1757,3 +1760,21 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.HeatKernelSpace.orbit_LY
 #print axioms LiYau.HeatKernelSpace.global_form_LY
 #print axioms LiYau.HeatKernelSpace.compact_form_LY
+
+#print axioms LiYau.FormData.IsDirichlet.bounded_clip
+#print axioms LiYau.FormData.IsDirichlet.bounded_square
+#print axioms LiYau.FormData.IsDirichlet.bounded_product
+#print axioms LiYau.FormData.IsDirichlet.cutoff
+
+#print axioms LiYau.FormData.LocalDomain.mono
+#print axioms LiYau.FormData.LocalDomain.sUnion
+#print axioms LiYau.FormData.LocalDomain.of_global
+#print axioms LiYau.FormData.LocalDomain.congr
+#print axioms LiYau.FormData.LocalDomain.linear
+#print axioms LiYau.FormData.IsDirichlet.local_const
+#print axioms LiYau.FormData.IsDirichlet.local_clip
+#print axioms LiYau.FormData.IsDirichlet.local_product
+
+#print axioms LiYau.FormData.IsDirichlet.lift_compact
+#print axioms LiYau.FormData.IsDirichlet.compact_support_lift
+#print axioms LiYau.FormData.compatible_of_local

@@ -1,3 +1,6 @@
+import LiYau.FormGlue
+import LiYau.FormLocalDomain
+import LiYau.FormAlgebra
 import LiYau.FormOrbitLY
 import LiYau.FormOrbitRegular
 import LiYau.FormMeasureHeat

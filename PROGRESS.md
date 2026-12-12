@@ -922,3 +922,16 @@ The [EID library](https://github.com/HubHubHubHubHub/energy-image-density-lean/t
 targets Lean 4.32.1. Its carré-du-champ structures take the density,
 nonnegativity and product identity as inputs. They do not construct the
 density from energy dominance, which is what is needed here.
+
+## Local form algebra
+
+The bounded algebra and compact cutoff constructions in `FormAlgebra`
+use normal contractions, the common continuous core and completeness.
+`FormLocalDomain` defines membership by open-neighborhood representatives.
+`FormGlue` builds one form representative for any bounded local function
+on a compact subset and proves global membership for continuous compactly
+supported local functions. This discharges the compact lifting clause of
+`Compatible` once the local domain is identified. The energy-density
+identity still needs proof. These results assume local compactness,
+second countability, Borel measurability and regularity of the measure.
+Full build and audit passed (1,402 entries).
