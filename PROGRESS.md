@@ -815,3 +815,15 @@ derivative -A P(t)f and t ‖A P(t)f‖ ≤ ‖f‖ for **all** real L² data an
 The estimate follows by differentiating a weighted sum of the squared norm
 and the energy on the operator domain, then using closedness and density.
 Full build and audit passed for 1,295 declarations.
+
+## Weak solution from the form
+
+`heat_smooth` and `heatLift_smooth` establish smoothness in real L² and
+in F on positive times. `continuous_L2_version` constructs a jointly
+measurable version of any continuous real L² path by geometric approximation
+using a countable dense set of times. The a.e. equality holds for each
+time, with a possibly time-dependent exceptional set. `heat_weak` combines
+these to give a weak solution with the prescribed strong L² initial trace.
+No kernel, doubling, regularity of the measure, or external weak solution
+interface is needed. This is existence for L² data. It does not characterize
+arbitrary local weak solutions. The full audit passed (1,303 entries).

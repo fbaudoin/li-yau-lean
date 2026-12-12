@@ -1,3 +1,6 @@
+import LiYau.FormHeatWeak
+import LiYau.FormHeatSmooth
+import LiYau.L2Version
 import LiYau.FormSmoothing
 import LiYau.FormHeatEquation
 import LiYau.FormFlow

@@ -1,3 +1,6 @@
+import LiYau.FormHeatWeak
+import LiYau.FormHeatSmooth
+import LiYau.L2Version
 import LiYau.FormSmoothing
 import LiYau.FormHeatEquation
 import LiYau.FormFlow
@@ -1631,3 +1634,13 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.FormData.IsDirichlet.heat_operator_bound
 #print axioms LiYau.FormData.IsDirichlet.heat_operator_estimate
 #print axioms LiYau.FormData.IsDirichlet.heat_equation
+#print axioms LiYau.continuous_L2_version
+
+#print axioms LiYau.FormData.IsDirichlet.heat_smooth
+#print axioms LiYau.FormData.IsDirichlet.unitLift
+#print axioms LiYau.FormData.IsDirichlet.heatLift_smooth
+#print axioms LiYau.FormData.IsDirichlet.j_heatLift
+#print axioms LiYau.FormData.IsDirichlet.heatLift_slice
+
+#print axioms LiYau.FormData.IsDirichlet.heat_weak_of_version
+#print axioms LiYau.FormData.IsDirichlet.heat_weak

@@ -9,6 +9,12 @@ The [DirichletForms adapter](LiYau/FormResolvent.lean) uses Yukaeru’s pinned l
 [FormRecovery](LiYau/FormRecovery.lean) proves resolvent convergence in the graph norm
 and recovers the form domain and bilinear energy in the original LiYau spaces.
 
+[FormHeatWeak](LiYau/FormHeatWeak.lean) constructs a local weak solution for every real L²
+initial datum from the complete Dirichlet form alone. This includes a jointly measurable
+version and the strong initial trace. See [FormSmoothing](LiYau/FormSmoothing.lean) for
+the positive-time derivative estimate and [FormHeatSmooth](LiYau/FormHeatSmooth.lean)
+for infinite time differentiability in the form norm.
+
 ## Summary
 
 The abstract part of the paper (Sections 2–6) is formalized: Theorems A, B, C, D, Corollary
@@ -19,7 +25,7 @@ hypotheses (fields of interface structures) that state
 * **(A)** the results the paper quotes from the literature, and
 * **(B)** standard Dirichlet-form, Γ-calculus and semigroup facts ([FOT] and Lemma `kernel-L2`).
 
-[The axiom audit](LiYau/Axioms.lean) checks 1,295 declarations.
+[The axiom audit](LiYau/Axioms.lean) checks 1,303 declarations.
 One uses no axioms. The others depend only on `propext`, `Classical.choice`
 and `Quot.sound`. The hypotheses supplied through structures remain explicit.
 
