@@ -1000,3 +1000,21 @@ convergence in `FormGammaAbsolute` give the absolute-value rule at
 every level for local functions, with no boundedness hypothesis.
 Full build and audit passed (1,454 checks). Next handle C¹ composition
 and bounded products.
+
+## Nonlinear calculus and energy interface
+
+`FormGammaChain.localGamma_chain` proves the C¹ chain rule on continuous
+local functions by local Lipschitz extensions. `FormContinuousProduct`
+obtains the sharp product bound via centered squares. `FormProductLimit`,
+`FormProductZero` and `FormProductCauchy` prove graph convergence for
+uniformly bounded core approximations with a.e. convergence. This gives
+the sharp bound for arbitrary bounded form elements in `FormGammaProduct`
+and for bounded local functions in `FormEnergyStructure`.
+
+`IsDirichlet.toEnergyStructure` and `toEnergyStructure_compatible`
+now derive all the analytic fields, with the two geometric conclusions
+of lem:Lipschitz-calculus (a) and (c) explicit inputs, plus full support,
+local compactness, second countability, sigma-finiteness, regularity,
+completeness of the form domain and energy dominance on the core.
+Next derive those geometric inputs from eq:intrinsic-distance.
+Verification passed with `lake build LiYau LiYau.Axioms` (1,471 checks).

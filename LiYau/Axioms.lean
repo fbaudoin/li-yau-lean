@@ -1,3 +1,12 @@
+import LiYau.FormEnergyStructure
+import LiYau.FormGammaProduct
+import LiYau.FormProductCauchy
+import LiYau.FormProductZero
+import LiYau.FormProductLimit
+import LiYau.FormContinuousProduct
+import LiYau.FormSlopeRules
+import LiYau.FormGammaChain
+import LiYau.FormLocalLipschitz
 import LiYau.FormGammaAbsolute
 import LiYau.FormGammaContraction
 import LiYau.FormTestContraction
@@ -1878,3 +1887,29 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.FormData.IsDirichlet.exact_clip_seq
 #print axioms LiYau.FormData.IsDirichlet.formGamma_abs
 #print axioms LiYau.FormData.IsDirichlet.localGamma_abs
+
+#print axioms LiYau.FormData.IsDirichlet.formGamma_lipschitz
+#print axioms LiYau.FormData.IsDirichlet.localGamma_lipschitz
+
+#print axioms LiYau.FormData.IsDirichlet.localGamma_chain
+
+#print axioms LiYau.FormData.IsDirichlet.localSlope_centerSq
+#print axioms LiYau.FormData.IsDirichlet.localSlope_prod_shift
+
+#print axioms LiYau.FormData.IsDirichlet.localSlope_continuous_product
+#print axioms LiYau.FormData.IsDirichlet.core_product_slope
+
+#print axioms LiYau.FormData.IsDirichlet.weighted_zero
+#print axioms LiYau.FormData.IsDirichlet.product_slope_bound
+
+#print axioms LiYau.FormData.IsDirichlet.product_zero
+
+#print axioms LiYau.FormData.IsDirichlet.product_cauchy
+
+#print axioms LiYau.FormData.IsDirichlet.bounded_core_ae_seq
+#print axioms LiYau.FormData.IsDirichlet.product_approx
+#print axioms LiYau.FormData.IsDirichlet.formGamma_product
+
+#print axioms LiYau.FormData.IsDirichlet.localGamma_product
+#print axioms LiYau.FormData.IsDirichlet.toEnergyStructure
+#print axioms LiYau.FormData.IsDirichlet.toEnergyStructure_compatible
