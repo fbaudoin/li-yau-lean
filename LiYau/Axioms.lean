@@ -183,6 +183,15 @@ import LiYau.IntervalGrid
 import LiYau.IntervalRefinement
 import LiYau.IntervalKilledSemigroup
 import LiYau.IntervalGreen
+import LiYau.IntervalAction
+import LiYau.IntervalGeneratorCore
+import LiYau.IntervalKilledDerivative
+import LiYau.IntervalGreenTime
+import LiYau.IntervalGreenTest
+import LiYau.IntervalGreenWeak
+import LiYau.IntervalGreenModes
+import LiYau.IntervalGreenPatch
+import LiYau.IntervalGreenOperator
 import LiYau.Redundancy
 import LiYau.MainForms
 import LiYau.ThmCvF
@@ -1300,3 +1309,46 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Interval.green_integrable
 #print axioms LiYau.Interval.green_mass
 #print axioms LiYau.IIKernel.green_mass_of_ck
+#print axioms LiYau.Interval.KernelBound.act_comp
+#print axioms LiYau.Interval.KernelBound.contraction
+#print axioms LiYau.Interval.act_survive_limit
+#print axioms LiYau.Interval.generator.slope_cont
+#print axioms LiYau.Interval.generator.add
+#print axioms LiYau.Interval.generator.scale
+#print axioms LiYau.Interval.generator.const
+#print axioms LiYau.Interval.NeumannCore.product
+#print axioms LiYau.Interval.NeumannCore.bound
+#print axioms LiYau.Interval.cosine_core
+#print axioms LiYau.Interval.polynomial_core
+#print axioms LiYau.Interval.core_dense
+#print axioms LiYau.Interval.NeumannCore.transition_comp
+#print axioms LiYau.Interval.core_cutoff
+#print axioms LiYau.Interval.core_dense_on
+#print axioms LiYau.Interval.generator.support
+#print axioms LiYau.Interval.gen_heat_error
+#print axioms LiYau.Interval.survive_error
+#print axioms LiYau.Interval.heat_taylor
+#print axioms LiYau.Interval.survive_taylor
+#print axioms LiYau.Interval.killed_action_error
+#print axioms LiYau.Interval.killed_generator
+#print axioms LiYau.Interval.potential_meas
+#print axioms LiYau.Interval.killed_action_add
+#print axioms LiYau.Interval.potential_time
+#print axioms LiYau.Interval.potential_shift
+#print axioms LiYau.Interval.ball_preconnected
+#print axioms LiYau.Interval.killed_average_limit
+#print axioms LiYau.Interval.potential_generator
+#print axioms LiYau.Interval.green_row_bound
+#print axioms LiYau.Interval.potential_bound
+#print axioms LiYau.Interval.potential_memLp
+#print axioms LiYau.Interval.green_prod_integrable
+#print axioms LiYau.Interval.potential_symm
+#print axioms LiYau.Interval.potential_tested
+#print axioms LiYau.Interval.ModeEquation.zero_mean
+#print axioms LiYau.Interval.grad_prescribed
+#print axioms LiYau.Interval.ModeEquation.recover
+#print axioms LiYau.Interval.cutoff_mode
+#print axioms LiYau.Interval.Tested.modes
+#print axioms LiYau.Interval.Tested.patch
+#print axioms LiYau.Interval.green_spatial
+#print axioms LiYau.Interval.green_op

@@ -388,6 +388,18 @@ give integrability and the Tonelli identity. The geometric bound
 $T/(1-\theta)$ uses `IIKernel.green_mass_of_ck`, which isolates the
 part of the existing proof that needs only a `PIKernel` and composition.
 
+[IntervalGeneratorCore](LiYau/IntervalGeneratorCore.lean) builds compactly
+supported Neumann tests by uniform cosine approximation and smooth
+composition. [IntervalKilledDerivative](LiYau/IntervalKilledDerivative.lean)
+proves that the killed action has the original generator on these tests.
+[IntervalGreenTest](LiYau/IntervalGreenTest.lean) proves $G^U Lf=-f$ on
+a ball with uniform decay for Neumann tests supported there with continuous
+generator. Symmetry gives `potential_tested`. Localized cosine tests in
+[IntervalGreenPatch](LiYau/IntervalGreenPatch.lean) recover the form
+representative and Neumann flux. [IntervalGreenOperator](LiYau/IntervalGreenOperator.lean)
+proves `green_op`, the full Borel Poisson assertion in Step 1 of
+Proposition `local-poisson`.
+
 [IntervalScore](LiYau/IntervalScore.lean) constructs `scoreKernel`.
 Theorem `theoremB_common` proves both parts of
 `thm:main-semigroup-gradient` with one time-independent constant.

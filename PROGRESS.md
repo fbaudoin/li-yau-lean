@@ -568,6 +568,18 @@ give integrability and the Tonelli identity. The geometric bound
 $T/(1-\theta)$ uses `IIKernel.green_mass_of_ck`, which isolates the
 part of the existing proof that needs only a `PIKernel` and composition.
 
+[IntervalGeneratorCore](LiYau/IntervalGeneratorCore.lean) builds compactly
+supported Neumann tests by uniform cosine approximation and smooth
+composition. [IntervalKilledDerivative](LiYau/IntervalKilledDerivative.lean)
+proves that the killed action has the original generator on these tests.
+[IntervalGreenTest](LiYau/IntervalGreenTest.lean) proves $G^U Lf=-f$ on
+a ball with uniform decay for Neumann tests supported there with continuous
+generator. Symmetry gives `potential_tested`. Localized cosine tests in
+[IntervalGreenPatch](LiYau/IntervalGreenPatch.lean) recover the form
+representative and Neumann flux. [IntervalGreenOperator](LiYau/IntervalGreenOperator.lean)
+proves `green_op`, the full Borel Poisson assertion in Step 1 of
+Proposition `local-poisson`.
+
 ## Resuming on another computer
 
 For a first checkout with GitHub access and Elan installed, run
@@ -588,7 +600,7 @@ computer, check for local edits before running `git pull --ff-only` on a clean t
 ## Verified status
 
 On the cloud Linux checkout, `lake build LiYau LiYau.Axioms` succeeded with Lean
-`v4.37.0-rc2`. All 1042 entries in [the audit](LiYau/Axioms.lean) reported only
+`v4.37.0-rc2`. All 1085 entries in [the audit](LiYau/Axioms.lean) reported only
 `propext`, `Classical.choice` and `Quot.sound`. The audit checks logical dependencies.
 Analytic hypotheses passed as arguments or structure fields remain assumptions.
 
@@ -610,5 +622,7 @@ compatibility of the interfaces. It does not instantiate the nontrivial-space re
 
 ## Possible next proof
 
-Prove the local inverse identity for `greenKernel` using compactly
-supported tests. Identification with the part semigroup remains open.
+Give the Poisson extension law a Borel-compatible variant and require
+local form membership on open sets. Verify the remaining interval inputs
+to the reverse direction of Theorem C. Identification of the killed
+kernel with the part semigroup remains open.
