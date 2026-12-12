@@ -1,3 +1,9 @@
+import LiYau.FormGammaLocality
+import LiYau.FormGammaConstant
+import LiYau.FormGammaTest
+import LiYau.FormWeakProduct
+import LiYau.FormBoundedCore
+import LiYau.FormGraphLimit
 import LiYau.FormGammaGlobal
 import LiYau.FormGammaExtension
 import LiYau.FormGammaTriangle
@@ -1822,3 +1828,19 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.FormData.IsDirichlet.formGamma_quad
 #print axioms LiYau.FormData.IsDirichlet.formGamma_smul
 #print axioms LiYau.FormData.IsDirichlet.formGamma_add
+
+#print axioms LiYau.FormData.IsDirichlet.weak_energy_limit
+#print axioms LiYau.FormData.IsDirichlet.graph_limit
+
+#print axioms LiYau.FormData.IsDirichlet.bounded_core_seq
+#print axioms LiYau.FormData.IsDirichlet.weak_square_limit
+
+#print axioms LiYau.FormData.IsDirichlet.weak_product_limit
+
+#print axioms LiYau.FormData.IsDirichlet.formGamma_test
+
+#print axioms LiYau.FormData.IsDirichlet.formGamma_const_bounded
+
+#print axioms LiYau.FormData.IsDirichlet.clip_seq
+#print axioms LiYau.FormData.IsDirichlet.formGamma_const
+#print axioms LiYau.FormData.IsDirichlet.formGamma_local

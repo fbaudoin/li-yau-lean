@@ -963,3 +963,16 @@ domain, with homogeneity, the quadratic law and the square-root triangle
 inequality. Identifying this extension with the bounded-element test
 identity, proving locality, then constructing local densities remain.
 Full build and audit passed (1,426 checks, standard axioms only).
+
+## Identification and locality
+
+`FormGraphLimit` proves weak energy convergence from bounded energy and
+L² convergence, and graph convergence with matching upper energy bounds.
+`FormBoundedCore` and `FormWeakProduct` handle uniformly bounded
+approximation, squares and mixed products. `FormGammaTest.formGamma_test`
+identifies the extended density against the core for every bounded
+element. `FormGammaConstant` uses compact cutoffs and strong locality,
+and `FormGammaLocality.formGamma_local` removes boundedness by clipping.
+Global elements agreeing up to a constant a.e. on an open set have the
+same density there a.e. Full build and audit passed (1,436 checks).
+Next glue a local version and derive the compatibility identity.

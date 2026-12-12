@@ -34,6 +34,10 @@ proves uniqueness using compact cutoffs.
 from the continuous core to the complete form domain under energy dominance on
 the core. Its integral is the energy, and its square root is subadditive.
 
+[FormGammaTest](LiYau/FormGammaTest.lean) proves the defining test identity for
+bounded elements. [FormGammaLocality](LiYau/FormGammaLocality.lean) proves strong
+locality for all form elements.
+
 ## Summary
 
 The abstract part of the paper (Sections 2–6) is formalized: Theorems A, B, C, D, Corollary
