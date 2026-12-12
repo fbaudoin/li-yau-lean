@@ -1,3 +1,5 @@
+import LiYau.FormFlow
+import LiYau.BoundedFlow
 import LiYau.FormOperator
 import LiYau.FormRecovery
 import LiYau.FormResolvent
@@ -1596,3 +1598,19 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.FormData.IsDirichlet.operator_closed
 #print axioms LiYau.FormData.IsDirichlet.operator_symm
 #print axioms LiYau.FormData.IsDirichlet.operator_selfadjoint
+#print axioms LiYau.flow_add
+#print axioms LiYau.flow_deriv
+#print axioms LiYau.flow_contract
+#print axioms LiYau.flow_compare
+
+#print axioms LiYau.FormData.IsDirichlet.approxGen_nonpos
+#print axioms LiYau.FormData.IsDirichlet.approxGen_commute
+#print axioms LiYau.FormData.IsDirichlet.approxGen_tendsto
+#print axioms LiYau.FormData.IsDirichlet.flow_cauchy
+#print axioms LiYau.FormData.IsDirichlet.flow_tendsto
+#print axioms LiYau.FormData.IsDirichlet.flow_tendsto_apply
+#print axioms LiYau.FormData.IsDirichlet.heat_zero
+#print axioms LiYau.FormData.IsDirichlet.heat_add
+#print axioms LiYau.FormData.IsDirichlet.heat_dist
+#print axioms LiYau.FormData.IsDirichlet.heatMap
+#print axioms LiYau.FormData.IsDirichlet.heat_contract

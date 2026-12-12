@@ -790,3 +790,13 @@ for all v. In `FormOperator` this graph is densely defined, single-valued,
 closed and self-adjoint. Membership is equivalent both to the unit resolvent
 identity and to strong convergence of the Yosida approximants to g. The
 operator sign is nonnegative. The generator for the heat equation is its negative.
+
+## Heat flow construction
+
+`BoundedFlow.flow_compare` (Lean name `LiYau.flow_compare`) uses the
+derivative of exp(sA) exp((t-s)B) on a vector for commuting dissipative
+bounded operators. In `FormFlow`, apply this estimate on the dense
+operator domain and use contraction to pass to all L² data. The resulting
+`IsDirichlet.heatMap` is a linear contraction semigroup for nonnegative
+times. Negative times are assigned the identity for convenience.
+The build `lake build LiYau LiYau.Axioms` passed (1,282 audit entries).
