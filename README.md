@@ -1,7 +1,7 @@
 # Lean formalization of "Li–Yau inequalities for heat kernels on Dirichlet spaces"
 
-F. Baudoin and G. Yang, arXiv:2612.09973. The formalization follows `tex version/Li-Yau.tex`
-(December 2026 version, 3127 lines); earlier versions are `Li-Yau-v1.tex`, `Li-Yau-v2.tex`.
+F. Baudoin and G. Yang, arXiv:2612.09973. The formalization follows `tex version/Li_Yau_formalized.tex`
+(December 2026 version).
 
 Lean 4 (`leanprover/lean4:v4.37.0-rc2`) and Mathlib (master, pinned in `lake-manifest.json`).
 
@@ -16,7 +16,7 @@ hypotheses (fields of interface structures) that state
 * **(B)** standard Dirichlet-form, Γ-calculus and semigroup facts ([FOT] and Lemma `kernel-L2`).
 
 No field states a step of the paper's own arguments. `LiYau/Axioms.lean` prints the axioms of
-319 declarations (every main theorem, `Model.consistent` and `Model.consistent_ext`); all depend only on `propext`,
+326 declarations (every main theorem, `Model.consistent` and `Model.consistent_ext`); all depend only on `propext`,
 `Classical.choice`, `Quot.sound`, and there is no `sorry`.
 
 `Model.consistent` inhabits every interface structure at once on the one-point space (Dirac
@@ -25,8 +25,8 @@ lies outside the paper's two-point setting; in addition every field was checked 
 a strongly local regular Dirichlet space satisfying Assumption 1.1 (see "Field audit").
 
 Not formalized: Theorem E, the examples of Sections 7–8 and Appendix A, Step 1 of Proposition
-`positive` (representation [ESC14], the hypothesis `PosSolRep`), Step 1 of Proposition
-`compact-abstract` (spectral gap) and the optimality of `λ₁`, and the proofs of the fields
+`positive` (representation [ESC14], the hypothesis `PosSolRep`), the identification of the sharp
+spectral gap with the first positive eigenvalue and optimality in `compact-abstract` (b), and the proofs of the fields
 themselves.
 
 ## Main theorems: Lean against the paper
@@ -48,7 +48,8 @@ themselves.
 | Theorem D(b) | `localChar_i_iff_b`, `localChar_b_scale_invariant` | same, with `b, C_H ≥ 1`, `C_Γ > 0`, `0 < η < 1` |
 | Theorem D(c) | `localChar_i_iff_c`; weak solutions `SolClass.hub_weak_gen`, `weak_of_LY` | same, every `R ≤ R₀`; weak solutions through `WeakSolData` |
 | Corollary `bounded-time-change` | `TimeChange.LY_transfer`, `LY_iff_scale_inv_gen` | same, `[Nontrivial X]` |
-| Proposition `compact-abstract` | `compact_abstract_a_spectral`, `CDKernel.compact_abstract_b_F` | same, spectral gap as hypothesis |
+| Proposition `compact-abstract` (a) | `TKernel.compact_abstract_a_of_short_time` | From the short-time inequality on a compact space, for `A, Λ, δ ≥ 0` and `t₀ > 0`. |
+| Proposition `compact-abstract` (b) | `CDKernel.compact_abstract_b_positive_rate`, `CDKernel.compact_abstract_b_spectral` | For `δ > 0`, some positive rate works for every `t > 0` and `f ∈ 𝓕`, a.e. for each pair. Any supplied positive L² gap also works. A positive-energy eigenfunction bounds the rate from above. Existence of a first eigenfunction remains open. |
 
 ## Hypotheses
 
@@ -71,8 +72,8 @@ themselves.
 | `SolClass.WeakSolData.version` | continuous positive versions of positive weak solutions under (PHI) | [Sturm96, Prop. 3.1] |
 | `PosSolRep.rep` | under `LY(A,Λ,δ)`, every positive weak solution on `(0,T) × X` is `∫p_t(·,z)dμ₀(z)` a.e., `μ₀ ≠ 0` | [ESC14, Cor. 4.2, Thm 6.2]; Proposition `positive`, Step 1 |
 
-**Hypotheses of individual theorems.** `GradientKernel.SpectralGap` (Proposition
-`compact-abstract`, Step 1); `PosSolRep` (Proposition `positive`, "moreover" of Theorem C);
+**Hypotheses of individual theorems.** `GradientKernel.SpectralGap` for a prescribed rate
+in the spectral variants of `compact-abstract` (existence proved by `exists_spectralGap`), `PosSolRep` (Proposition `positive`, "moreover" of Theorem C);
 `SolClass.WeakSolData` (weak solutions in Theorem D(a), (c)); `LinkDKernel` (`LinkKernel` with
 the `DKernel` facts, Theorem C(v), (vi) for every `f ∈ 𝓕`);
 `TimeChange` (Corollary `bounded-time-change`: `dμ_h = h²dμ`, `Γ_h = h⁻²Γ`, `a d ≤ d_h ≤ b d`,
@@ -133,7 +134,7 @@ null sets and additive constants (likewise `Γb`). Every other Γ-calculus field
 
 ## Paper labels and Lean names
 
-Labels of `tex version/Li-Yau.tex`, in order. Results of Sections 7–8 and Appendix A are not
+Labels of `tex version/Li_Yau_formalized.tex`, in order. Results of Sections 7–8 and Appendix A are not
 formalized.
 
 | Label | Lean |
@@ -171,7 +172,7 @@ formalized.
 | Lemma `lem:bounded-data` | `TKernel.Gk_dom`, `Gk_nonneg`, `rep_const`, `TKernel.bounded_data_c`, `bounded_data_c_all`, `floc_P_all`, `tendsto_P` |
 | Lemma `lem:weighted-heat-Poincare` | `BKernel.weighted_local`, `BKernel.weighted_poincare_of_step1`, `WKernel.step1_cut`, `WKernel.step1`, `WKernel.weighted_poincare` |
 | Proposition `prop:positive` | `EntropyKernel.positive_LY_weak`, `HeatKernelSpace.positive_LY`, `EntropyKernel.time_gauss`, `deriv_dom`, `dom`, `positive_regular`, `EntropyKernel.positive_LY_of_rep` |
-| Proposition `prop:compact-abstract` | `TKernel.compact_abstract_a_spectral`, `GradientKernel.p_lower`, `GradientKernel.compact_abstract_a`, `TKernel.compact_abstract_b_large`, `rep_const`, `Gk_version`, `DKernel.compact_abstract_b`, `compact_abstract_b_all` |
+| Proposition `prop:compact-abstract` | `GradientKernel.compact_mass`, `GradientKernel.exists_spectralGap`, `TKernel.compact_abstract_a_of_short_time`, `CDKernel.compact_abstract_b_positive_rate`, `CDKernel.compact_abstract_b_spectral`, `CDKernel.gradient_rate_le_eigenvalue`, `TKernel.compact_abstract_a_spectral`, `GradientKernel.p_lower`, `GradientKernel.compact_abstract_a`, `TKernel.compact_abstract_b_large`, `rep_const`, `Gk_version`, `DKernel.compact_abstract_b`, `compact_abstract_b_all` |
 | Definition `def:regular-solution` | `SolClass.Sol` and its fields |
 | Lemma `lem:temporal` | `LiYau.temporal`, `temporal_center`, `SolClass.temporal_sol_at` |
 | Proposition `prop:local-mechanism` | `LiYau.local_mechanism` |
@@ -224,6 +225,15 @@ formalized.
   compared with the integral using that the bound `σ^{−1/2}w(s)` is nonincreasing
   (`riemann_le`).
 * Lemma `rev-SD`(b): the bound is kept as an explicit series.
+* Proposition `compact-abstract`, Step 1. Integration by parts with the constant one
+  and strong L² continuity give conservation of mass. On nonempty compact spaces let
+  `m = min p₁ > 0`. For `1 ≤ t ≤ 2` we have `p₂ₜ ≥ m`. Integrating the inequality
+  `m (g(x) − g(y))² ≤ p₂ₜ(x,y) (g(x) − g(y))²` for mean-zero `g` gives
+  `‖Pₜg‖₂² ≤ (1 − m μ(X)) ‖g‖₂²`. This yields the rate `λ = m μ(X)/4` on that
+  interval. The semigroup property doubles the time, and self-adjointness with
+  Young's inequality halves it. The resulting bound holds for every positive time
+  with prefactor one. It proves the upper bound needed in Step 2. Equality in
+  `eq:spectral-gap` at the sharp exponent remains open.
 * Proposition `compact-abstract`, Step 2: the time derivative by differentiating the semigroup
   identity under the integral.
 * Corollary `bounded-time-change`: the two forms live on types `X`, `Y` linked by a measurable
@@ -233,7 +243,7 @@ formalized.
 
 * `LiYau/` — the library (`LiYau.lean` imports it); `LiYau/Axioms.lean` — the audit;
   `LiYau/Model.lean` — the consistency model; `LiYau/MathlibAll.lean` — the single Mathlib import.
-* `tex version/` — the paper (`Li-Yau.tex` current, `Li-Yau-v1.tex`, `Li-Yau-v2.tex` earlier).
+* `tex version/` — the paper (`Li_Yau_formalized.tex` and its PDF).
 * `tools/build-server.sh` — runs builds on request (watches `build.request`, writes `build.log`,
   `build.status`); `tools/bb.sh <id> <Module>` submits a build and waits.
 * `_archive/` — not built: development backups, the formalization of Section 5 of the first
@@ -244,7 +254,7 @@ formalized.
 `lake exe cache get && lake build`. All `import Mathlib` go through `LiYau/MathlibAll.lean`
 (`module` + `public import Mathlib`): importing Mathlib directly from non-`module` files made lake
 repeat a module-system warning for every job and abort with a stack overflow (9 Dec 2026).
-A full build is 18 558 jobs and emits no warnings. The linters `unusedSectionVars` and
+Run `lake build LiYau LiYau.Axioms` to include the axiom audit. The linters `unusedSectionVars` and
 `unreachableTactic` are switched off in the files that need it.
 
 ## Version control

@@ -70,6 +70,8 @@ import LiYau.CompactAbstractB
 import LiYau.DeltaNeg
 import LiYau.CompactDensity
 import LiYau.CompactDecay
+import LiYau.CompactGap
+import LiYau.CompactPositiveRate
 import LiYau.TimeChange
 import LiYau.ThmCUniform
 import LiYau.TimeChangeSI

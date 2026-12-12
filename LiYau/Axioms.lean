@@ -52,6 +52,8 @@ import LiYau.CompactAbstractB
 import LiYau.DeltaNeg
 import LiYau.CompactDensity
 import LiYau.CompactDecay
+import LiYau.CompactGap
+import LiYau.CompactPositiveRate
 import LiYau.TimeChange
 import LiYau.TimeChangeSI
 import LiYau.TimeChangeGen
@@ -259,6 +261,13 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.GradientKernel.P_shift
 #print axioms LiYau.TKernel.kernel_decay
 #print axioms LiYau.TKernel.compact_abstract_a_spectral
+#print axioms LiYau.GradientKernel.compact_mass
+#print axioms LiYau.GradientKernel.exists_spectralGap
+#print axioms LiYau.TKernel.logp_floc_of_kernel
+#print axioms LiYau.TKernel.compact_abstract_a_of_short_time
+#print axioms LiYau.CDKernel.compact_abstract_b_spectral
+#print axioms LiYau.CDKernel.compact_abstract_b_positive_rate
+#print axioms LiYau.CDKernel.gradient_rate_le_eigenvalue
 #print axioms LiYau.TimeChange.doubling
 #print axioms LiYau.TimeChange.cheng_yau
 #print axioms LiYau.TimeChange.poincare
