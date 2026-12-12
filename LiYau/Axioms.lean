@@ -1,3 +1,4 @@
+import LiYau.FormMeasureHeat
 import LiYau.FormCompactTrace
 import LiYau.FormPointOrbit
 import LiYau.FormGlobal
@@ -1737,3 +1738,11 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.FormData.IsDirichlet.Kernel.compact_representation
 #print axioms LiYau.FormData.IsDirichlet.Kernel.compact_positive_strip
 #print axioms LiYau.FormData.IsDirichlet.Kernel.compact_positive_forever
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.measure_pair
+#print axioms LiYau.FormData.IsDirichlet.Kernel.measure_continuous
+#print axioms LiYau.FormData.IsDirichlet.Kernel.measure_positive
+#print axioms LiYau.FormData.IsDirichlet.Kernel.measure_weak
+#print axioms LiYau.FormData.IsDirichlet.Kernel.measure_solution
+#print axioms LiYau.FormData.IsDirichlet.Kernel.compact_positive_iff
+#print axioms LiYau.FormData.IsDirichlet.Kernel.compact_positive_forever_iff

@@ -15,6 +15,12 @@ version and the strong initial trace. See [FormSmoothing](LiYau/FormSmoothing.le
 the positive-time derivative estimate and [FormHeatSmooth](LiYau/FormHeatSmooth.lean)
 for infinite time differentiability in the form norm.
 
+For compact spaces, [FormMeasureHeat](LiYau/FormMeasureHeat.lean) proves both
+directions of the positive weak solution representation from a complete Dirichlet form
+and its kernel. The assumptions include full support and a nonempty compact Borel
+metric space with an s-finite reference measure. No kernel Li–Yau estimate is needed
+for this representation.
+
 ## Summary
 
 The abstract part of the paper (Sections 2–6) is formalized: Theorems A, B, C, D, Corollary
@@ -25,7 +31,7 @@ hypotheses (fields of interface structures) that state
 * **(A)** the results the paper quotes from the literature, and
 * **(B)** standard Dirichlet-form, Γ-calculus and semigroup facts ([FOT] and Lemma `kernel-L2`).
 
-[The axiom audit](LiYau/Axioms.lean) checks 1,373 declarations.
+[The axiom audit](LiYau/Axioms.lean) checks 1,380 declarations.
 One uses no axioms. The others depend only on `propext`, `Classical.choice`
 and `Quot.sound`. The hypotheses supplied through structures remain explicit.
 

@@ -895,3 +895,13 @@ one finite, regular, nonzero measure representing the weak solution for
 a.e. time and a.e. spatial point, with an everywhere positive continuous
 version at positive times. No Li–Yau estimate or Harnack assumption enters.
 The full build and audit passed (1,373 entries).
+
+## Converse for compact measures
+
+`FormMeasureHeat` pairs the Bochner integral of earlier L² rows against
+a later row. Every finite positive measure has a continuous heat potential
+solving the local weak equation. `compact_positive_iff` and
+`compact_positive_forever_iff` characterize positive weak solutions by
+measurability and a.e. agreement with a finite regular nonzero measure's
+potential. These are existence statements for the measure. They do not
+assert uniqueness of the representing measure. Audit passed (1,380 entries).
