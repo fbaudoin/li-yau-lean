@@ -1,3 +1,10 @@
+import LiYau.FormSturm
+import LiYau.FormMassWindow
+import LiYau.FormFluxWindow
+import LiYau.FormFluxDecay
+import LiYau.FormFlux
+import LiYau.FormExteriorHeat
+import LiYau.FormExterior
 import LiYau.FormVKernel
 import LiYau.FormVarianceKernel
 import LiYau.FormKernelL2
@@ -2192,3 +2199,19 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 
 #print axioms LiYau.FormData.IsDirichlet.Kernel.intrinsicV
 #print axioms LiYau.FormData.IsDirichlet.Kernel.intrinsicRev
+
+#print axioms LiYau.FormData.IsDirichlet.exterior_cut
+
+#print axioms LiYau.FormData.IsDirichlet.exterior_heat
+
+#print axioms LiYau.FormData.IsDirichlet.flux_cutoff
+
+#print axioms LiYau.FormData.IsDirichlet.flux_decay
+
+#print axioms LiYau.FormData.IsDirichlet.flux_window
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.mass_pair_lower
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.sturm_ball
+#print axioms LiYau.FormData.IsDirichlet.Kernel.sturm
+#print axioms LiYau.FormData.IsDirichlet.Kernel.intrinsicC

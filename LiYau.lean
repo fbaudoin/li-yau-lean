@@ -1,3 +1,10 @@
+import LiYau.FormSturm
+import LiYau.FormMassWindow
+import LiYau.FormFluxWindow
+import LiYau.FormFluxDecay
+import LiYau.FormFlux
+import LiYau.FormExteriorHeat
+import LiYau.FormExterior
 import LiYau.FormVKernel
 import LiYau.FormVarianceKernel
 import LiYau.FormKernelL2

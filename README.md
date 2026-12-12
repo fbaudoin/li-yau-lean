@@ -82,7 +82,7 @@ hypotheses (fields of interface structures) that state
 * **(A)** the results the paper quotes from the literature, and
 * **(B)** standard Dirichlet-form, Γ-calculus and semigroup facts ([FOT] and Lemma `kernel-L2`).
 
-[The axiom audit](LiYau/Axioms.lean) checks 1,618 declarations.
+[The axiom audit](LiYau/Axioms.lean) checks 1,627 declarations.
 One uses no axioms. The others depend only on `propext`, `Classical.choice`
 and `Quot.sound`. The hypotheses supplied through structures remain explicit.
 
@@ -145,7 +145,7 @@ the general derivation of the analytic interfaces remain open.
 | `TKernel.kernel_ucont` | `y ↦ p_t(·,y)` continuous into `𝓕` | Lemma `kernel-L2`(a) |
 | `EnergyStructure.{lipschitz, slope}` | intrinsic Rademacher, slope bound | Derived in `intrinsic_rademacher` and `intrinsic_slope` |
 | `LinkKernel.dg_L2` (averaged forms `GaussianKernel.davies_gaffney`, `ShortTimeKernel.davies_gaffney_avg`; derived on `LinkKernel` as `dg_avg`, `dg_short`) | Davies–Gaffney | Derived by `intrinsic_dg`, `Kernel.intrinsicGaussian` and `Kernel.intrinsicShort` |
-| `CKernel.sturm` | exponential volume growth ⇒ `P_t1 = 1` | [Sturm94, Thm 4] |
+| `CKernel.sturm` | exponential volume growth ⇒ `P_t1 = 1` | Derived in `Kernel.sturm` and used in `Kernel.intrinsicC` |
 | `LinkKernel.local_PHI` | (VD)+(P) up to `R₀` ⇒ (PHI) up to `c'R₀`, constants from `c`, `C_P` | [HSC01, Thm 2.7], [Sturm96, Thm 3.5]; Lemma `local-PHI`(a) |
 | `IIKernel.local_ndl` | near-diagonal lower bound, uniform in `R₀` | [HSC01, Thm 2.7]; Lemma `local-PHI`(b) |
 | `IIKernel.harm_cont` | continuous versions of weakly harmonic functions | [HSC01], [Sturm96]; Lemma `local-PHI`(a) |

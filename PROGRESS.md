@@ -1168,3 +1168,15 @@ strong continuity. FormVKernel builds VKernel and RevKernel from the
 form kernel with bounded positive-time rows. Full lake build LiYau
 LiYau.Axioms passed with 1,618 checks, standard axioms only. Next
 prove the exponential volume growth criterion for conservativity.
+
+## Conservativity on the complete intrinsic space
+
+FormExterior and FormExteriorHeat estimate the energy outside a large
+ball by testing the heat equation with a squared exterior cutoff and
+applying Davies–Gaffney. FormFlux through FormMassWindow bound and
+integrate the flux through a second cutoff. FormSturm proves the
+exponential volume growth criterion for each positive time a.e.,
+without LY or bounded rows. Kernel.intrinsicC adds this proof to
+the reverse interface under its row bound. Full lake build LiYau
+LiYau.Axioms passed with 1,627 checks, standard axioms only.
+Next express Theorem A directly for the intrinsic form.
