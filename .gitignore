@@ -1,0 +1,14 @@
+.lake/
+build.out
+build.request
+build.log
+build.status
+server.log
+.DS_Store
+_archive/
+tools/__pycache__/
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
