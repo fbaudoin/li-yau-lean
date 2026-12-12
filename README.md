@@ -68,6 +68,8 @@ Davies–Gaffney bounds. [FormEntropyKernel](LiYau/FormEntropyKernel.lean)
 proves the entropy derivative for bounded positive-time rows, a condition
 proved on compact spaces and under the kernel Li–Yau estimate with δ > 0.
 
+[FormOrbitConverse](LiYau/FormOrbitConverse.lean) characterizes finite-energy weak solutions by L² evolution. [FormInitialData](LiYau/FormInitialData.lean) characterizes L² initial values by an essential norm bound near zero. [FormGlobalIff](LiYau/FormGlobalIff.lean) proves both directions of the measure representation on finite and infinite strips under LY with A, δ > 0 and Λ ≥ 0, with global energy on compact time windows on the solution side and L² potentials on the measure side. [FormUniqueTrace](LiYau/FormUniqueTrace.lean) proves uniqueness under LY, allowing infinite total mass.
+
 ## Summary
 
 The abstract part of the paper (Sections 2–6) is formalized: Theorems A, B, C, D, Corollary
@@ -78,7 +80,7 @@ hypotheses (fields of interface structures) that state
 * **(A)** the results the paper quotes from the literature, and
 * **(B)** standard Dirichlet-form, Γ-calculus and semigroup facts ([FOT] and Lemma `kernel-L2`).
 
-[The axiom audit](LiYau/Axioms.lean) checks 1,555 declarations.
+[The axiom audit](LiYau/Axioms.lean) checks 1,578 declarations.
 One uses no axioms. The others depend only on `propext`, `Classical.choice`
 and `Quot.sound`. The hypotheses supplied through structures remain explicit.
 

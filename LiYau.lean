@@ -1,3 +1,14 @@
+import LiYau.VagueTrace
+import LiYau.VagueBound
+import LiYau.VagueHeat
+import LiYau.FormUniqueTrace
+import LiYau.FormGlobalIff
+import LiYau.FormPotentialWeak
+import LiYau.FormPotential
+import LiYau.FormGlobalTrace
+import LiYau.FormOrbitConverse
+import LiYau.FormInitialData
+import LiYau.FormInitial
 import LiYau.FormEntropyKernel
 import LiYau.FormEntropyPair
 import LiYau.FormEntropyEstimate

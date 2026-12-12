@@ -1107,3 +1107,25 @@ automatic on compact spaces or from LY with δ > 0. The sup-kernel
 proof in LogTimeUpper now applies already to GradientKernel.
 Full lake build LiYau LiYau.Axioms passed with 1,555 checks,
 standard axioms only. Next use these results for noncompact traces.
+
+## Noncompact initial measures, uniqueness and L² initial values
+
+FormInitial, FormInitialData and FormOrbitConverse prove the equivalence
+of the integrated equation with global energy and continuous L²
+evolution for measurable versions. Essential boundedness of the L²
+norm near zero is equivalent to evolution from unique L² data.
+FormGlobalTrace and FormGlobalIff prove existence and equivalence on
+finite strips and forever for positive solutions under kernel LY
+(A, δ > 0, Λ ≥ 0), on a nonempty complete intrinsic space with
+assumptions (a)–(c). No total mass bound is imposed. FormPotential
+and FormPotentialWeak prove the reverse direction without LY, assuming
+finite heat integrals and L² potentials at positive times.
+VagueHeat, VagueBound and VagueTrace prove convergence against every
+continuous compactly supported test, with domination by a single
+integrable heat row. FormUniqueTrace proves uniqueness even from
+almost-everywhere agreement, with the same LY assumptions.
+The unrestricted noncompact forward direction still needs removal
+of GlobalEnergy, which imposes a global form-norm bound in L² on
+each compact time window. Next derive Poincaré and the weighted
+gradient interfaces. Full lake build LiYau LiYau.Axioms passed with
+1,578 checks (1,577 standard, one axiom-free).

@@ -1,3 +1,14 @@
+import LiYau.VagueTrace
+import LiYau.VagueBound
+import LiYau.VagueHeat
+import LiYau.FormUniqueTrace
+import LiYau.FormGlobalIff
+import LiYau.FormPotentialWeak
+import LiYau.FormPotential
+import LiYau.FormGlobalTrace
+import LiYau.FormOrbitConverse
+import LiYau.FormInitialData
+import LiYau.FormInitial
 import LiYau.FormEntropyKernel
 import LiYau.FormEntropyPair
 import LiYau.FormEntropyEstimate
@@ -2065,3 +2076,37 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.FormData.IsDirichlet.Kernel.rowBound_LY
 #print axioms LiYau.FormData.IsDirichlet.Kernel.entropyOfLY
 #print axioms LiYau.GradientKernel.row_sup
+
+#print axioms LiYau.FormData.IsDirichlet.Orbit.dist_sq
+#print axioms LiYau.FormData.IsDirichlet.Orbit.bounded_limit
+#print axioms LiYau.FormData.IsDirichlet.Orbit.from_initial
+
+#print axioms LiYau.FormData.IsDirichlet.Orbit.initial_iff
+#print axioms LiYau.FormData.IsDirichlet.global_initial_iff
+
+#print axioms LiYau.FormData.IsDirichlet.Orbit.weak
+#print axioms LiYau.FormData.IsDirichlet.Orbit.globalEnergy
+#print axioms LiYau.FormData.IsDirichlet.global_weak_iff
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.global_representation
+#print axioms LiYau.FormData.IsDirichlet.Kernel.global_positive_strip
+#print axioms LiYau.FormData.IsDirichlet.Kernel.global_positive_forever
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.potential_evolution
+#print axioms LiYau.FormData.IsDirichlet.Kernel.potential_orbit
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.potential_weak
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.global_iff
+#print axioms LiYau.FormData.IsDirichlet.Kernel.global_strip_iff
+#print axioms LiYau.FormData.IsDirichlet.Kernel.global_forever_iff
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.measure_unique
+#print axioms LiYau.FormData.IsDirichlet.Kernel.unique_representation
+
+#print axioms LiYau.GradientKernel.test_tendsto
+
+#print axioms LiYau.GradientKernel.test_bound
+
+#print axioms LiYau.GradientKernel.vague_trace
+#print axioms LiYau.GradientKernel.initial_unique

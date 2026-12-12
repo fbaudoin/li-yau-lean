@@ -22,7 +22,7 @@ set_option linter.unusedSectionVars false
 noncomputable def test (μ : Measure X) (u : ι → X → ℝ) (f : X → ℝ) (i : ι) :=
   ∫ z, f z * u i z ∂μ
 
-private lemma dominated {p : X → ℝ} (hc : Continuous p) (hp : ∀ z, 0 < p z)
+lemma dominated {p : X → ℝ} (hc : Continuous p) (hp : ∀ z, 0 < p z)
     (f : C_c(X,ℝ)) : ∃ C : ℝ, 0 ≤ C ∧ ∀ z, |f z| ≤ C * p z := by
   obtain ⟨B,hB⟩ := (show IsCompact (tsupport f) from f.hasCompactSupport).exists_bound_of_continuousOn
     (f.continuous.div hc (fun z => (hp z).ne')).continuousOn
