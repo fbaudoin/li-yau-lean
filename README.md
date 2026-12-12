@@ -53,6 +53,11 @@ slope properties. The C¹ chain rule and the sharp product rule are proved.
 from the intrinsic-distance formula for this density. The resulting
 `intrinsicEnergy` is compatible with the original form.
 
+[FormIntrinsicHeat](LiYau/FormIntrinsicHeat.lean) derives properness, geodesics
+and the heat-kernel interface. [FormIntrinsicLY](LiYau/FormIntrinsicLY.lean)
+transfers the differential inequality directly from the form kernel on compact
+spaces and for globally finite-energy solutions on complete intrinsic spaces.
+
 ## Summary
 
 The abstract part of the paper (Sections 2–6) is formalized: Theorems A, B, C, D, Corollary
@@ -119,12 +124,12 @@ the general derivation of the analytic interfaces remain open.
 
 | Field | Statement | Source |
 |---|---|---|
-| `GeodesicSpace.exists_curve` | the intrinsic distance is geodesic | Assumption 1.1(b), Stollmann (2010), Hopf–Rinow–Cohn-Vossen |
-| `EnergyStructure.isOpenPosMeasure`, `HeatKernelSpace.measure_ball_lt_top` | `μ` has full support, balls have finite measure | Section 1.2, Assumption 1.1 |
+| `GeodesicSpace.exists_curve` | the intrinsic distance is geodesic | Derived by `intrinsic_geodesic` from the complete intrinsic metric and form hypotheses |
+| `EnergyStructure.isOpenPosMeasure`, `HeatKernelSpace.measure_ball_lt_top` | `μ` has full support, balls have finite measure | Full support assumed, finite balls proved in `intrinsic_ball_finite` |
 | `HeatKernelSpace.{pos, symm, cont, semigroup}` | positivity, symmetry, continuity, Chapman–Kolmogorov | Assumption 1.1(c) |
 | `HeatKernelSpace.{cont, cont', hasDerivAt, integrable, sq_integrable}` | joint continuity in `(t,x,y)`, continuous `∂ₜp`, `p_t(x,·) ∈ L¹ ∩ L²` | Derived by `Kernel.toHeatKernelSpace` from the form kernel, full support, σ-finiteness and finite balls |
 | `TKernel.kernel_ucont` | `y ↦ p_t(·,y)` continuous into `𝓕` | Lemma `kernel-L2`(a) |
-| `EnergyStructure.{lipschitz, slope}` | intrinsic Rademacher, slope bound | Lemma `Lipschitz-calculus`(a), (c), [DSS21] |
+| `EnergyStructure.{lipschitz, slope}` | intrinsic Rademacher, slope bound | Derived in `intrinsic_rademacher` and `intrinsic_slope` |
 | `LinkKernel.dg_L2` (averaged forms `GaussianKernel.davies_gaffney`, `ShortTimeKernel.davies_gaffney_avg`; derived on `LinkKernel` as `dg_avg`, `dg_short`) | Davies–Gaffney | [Sturm95, Thm 1.8] |
 | `CKernel.sturm` | exponential volume growth ⇒ `P_t1 = 1` | [Sturm94, Thm 4] |
 | `LinkKernel.local_PHI` | (VD)+(P) up to `R₀` ⇒ (PHI) up to `c'R₀`, constants from `c`, `C_P` | [HSC01, Thm 2.7], [Sturm96, Thm 3.5]; Lemma `local-PHI`(a) |

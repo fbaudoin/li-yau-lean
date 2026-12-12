@@ -1,3 +1,9 @@
+import LiYau.FormIntrinsicLY
+import LiYau.FormIntrinsicHeat
+import LiYau.FormIntrinsicBalls
+import LiYau.BallGeodesic
+import LiYau.BallInterpolation
+import LiYau.BallProper
 import LiYau.FormIntrinsicEnergy
 import LiYau.FormIntrinsicSlope
 import LiYau.FormRademacher

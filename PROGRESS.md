@@ -1040,3 +1040,22 @@ gluing. Equivalence with compact-patch membership for arbitrary unbounded
 functions has not been used. Full build and audit passed (1,492 checks).
 Next use completeness and local compactness to obtain properness and
 geodesics, and assemble the kernel space directly.
+
+## Proper geodesic metric and direct Li–Yau transfer
+
+`FormIntrinsicBalls` proves that open balls meet when the distance
+between centers is less than the sum of their positive radii.
+`BallProper` uses completeness and local compactness to prove properness.
+`BallInterpolation` and `BallGeodesic` construct exact geodesics by compact
+finite interpolation. Thus both geometric typeclasses follow in Lean.
+
+`Kernel.intrinsicHeat` now builds the entire HeatKernelSpace from
+the complete form, energy dominance, complete intrinsic metric and
+kernel assumptions. Finite ball mass and log-kernel local membership
+are derived. `intrinsic_global_LY` and `intrinsic_compact_LY` transfer
+the differential estimate (with δ > 0) directly between the kernel
+and a positive version of a weak solution with unchanged constants.
+The noncompact result requires global finite energy on interior time
+intervals. No auxiliary energy or kernel interface needs to be supplied.
+Full build and audit passed (1,510 checks). Next construct the bilinear
+density and the GradientKernel interface.

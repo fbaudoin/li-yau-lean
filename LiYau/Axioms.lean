@@ -1,3 +1,9 @@
+import LiYau.FormIntrinsicLY
+import LiYau.FormIntrinsicHeat
+import LiYau.FormIntrinsicBalls
+import LiYau.BallGeodesic
+import LiYau.BallInterpolation
+import LiYau.BallProper
 import LiYau.FormIntrinsicEnergy
 import LiYau.FormIntrinsicSlope
 import LiYau.FormRademacher
@@ -1954,3 +1960,27 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.FormData.IsDirichlet.intrinsic_slope
 #print axioms LiYau.FormData.IsDirichlet.intrinsicEnergy
 #print axioms LiYau.FormData.IsDirichlet.intrinsic_compatible
+
+#print axioms LiYau.BallIntersection.expand
+#print axioms LiYau.BallIntersection.proper
+
+#print axioms LiYau.BallIntersection.interpolate
+#print axioms LiYau.BallIntersection.finite_grid
+
+#print axioms LiYau.BallIntersection.curve
+#print axioms LiYau.BallIntersection.geodesic
+
+#print axioms LiYau.FormData.IsDirichlet.local_lip_global
+#print axioms LiYau.FormData.IsDirichlet.intrinsic_balls
+
+#print axioms LiYau.FormData.IsDirichlet.intrinsic_proper
+#print axioms LiYau.FormData.IsDirichlet.intrinsic_geodesic
+#print axioms LiYau.FormData.IsDirichlet.intrinsic_ball_finite
+#print axioms LiYau.FormData.IsDirichlet.Kernel.intrinsicHeat
+#print axioms LiYau.FormData.IsDirichlet.Kernel.intrinsicHeat_compatible
+#print axioms LiYau.FormData.IsDirichlet.Kernel.intrinsicHeat_kernel
+#print axioms LiYau.FormData.IsDirichlet.Kernel.log_local
+#print axioms LiYau.FormData.IsDirichlet.Kernel.intrinsicHeat_LY_iff
+
+#print axioms LiYau.FormData.IsDirichlet.intrinsic_global_LY
+#print axioms LiYau.FormData.IsDirichlet.intrinsic_compact_LY
