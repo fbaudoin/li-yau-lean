@@ -10,6 +10,20 @@ lemma Poisson.inner_eq {u : F} {b : H} (h : Poisson u b) (v : F) :
   rw [L2.inner_def]
   exact eq_neg_of_add_eq_zero_right (h v)
 
+lemma poisson_tendsto {ι : Type} {l : Filter ι} {a : ι → F} {b : ι → H} {u : F} {v : H}
+    (p : Poisson u v) (q : ∀ n, Poisson (a n) (b n))
+    (ha : Tendsto (fun n => form.j (a n)) l (𝓝 (form.j u)))
+    (hb : Tendsto b l (𝓝 v)) : Tendsto a l (𝓝 u) := by
+  have e (n) : ‖a n - u‖^2 = ‖form.j (a n) - form.j u‖^2 -
+      inner ℝ (form.j (a n) - form.j u) (b n - v) := by
+    rw [graph_norm,map_sub,map_sub form.energy]
+    change _ + (form.energy (a n) (a n-u) - form.energy u (a n-u)) = _
+    rw [(q n).inner_eq,p.inner_eq,map_sub,inner_sub_right]
+    ring
+  rw [tendsto_iff_norm_sub_tendsto_zero]
+  have h := ha.sub_const (form.j u)
+  simpa [← e] using (((h.norm.pow 2).sub (h.inner (hb.sub_const v))).sqrt)
+
 variable {T : Type} [TopologicalSpace T] {a : T → F} {b : T → H}
 
 /-- Control the form norm by the graph norm of the generator. -/
@@ -17,19 +31,7 @@ theorem poisson_continuous (hp : ∀ t, Poisson (a t) (b t))
     (ha : Continuous fun t => form.j (a t)) (hb : Continuous b) : Continuous a := by
   apply continuous_iff_continuousAt.mpr
   intro t
-  rw [ContinuousAt,tendsto_iff_norm_sub_tendsto_zero]
-  have h : Continuous (fun r => ‖form.j (a r) - form.j (a t)‖^2 -
-      inner ℝ (form.j (a r) - form.j (a t)) (b r - b t)) :=
-    ((ha.sub continuous_const).norm.pow 2).sub
-      ((ha.sub continuous_const).inner (hb.sub continuous_const))
-  have e (r) : ‖a r - a t‖^2 = ‖form.j (a r) - form.j (a t)‖^2 -
-      inner ℝ (form.j (a r) - form.j (a t)) (b r - b t) := by
-    rw [graph_norm,map_sub,map_sub form.energy]
-    change _ + (form.energy (a r) (a r-a t) - form.energy (a t) (a r-a t)) = _
-    rw [(hp r).inner_eq,(hp t).inner_eq,map_sub,inner_sub_right]
-    ring
-  simpa [← e] using
-    (h.sqrt.tendsto t)
+  exact poisson_tendsto (hp t) hp (ha.tendsto t) (hb.tendsto t)
 
 variable [MeasureSpace T] [IsFiniteMeasure (volume : Measure T)] [OpensMeasurableSpace T]
   [CompactSpace T]

@@ -357,6 +357,20 @@ The integral is finite almost everywhere by positivity, mass conservation
 and Fubini. Under an integrable gradient envelope, `integrated_lip`
 gives the spatial Lipschitz bound and `semigroup_int` follows.
 
+[IntervalApprox](LiYau/IntervalApprox.lean) proves subsequential
+almost-everywhere convergence of the heat energy density for generator
+data. [IntervalJetGenerator](LiYau/IntervalJetGenerator.lean) gives the
+Neumann equation for all time derivatives of kernel and heat sections.
+[IntervalSection](LiYau/IntervalSection.lean) constructs their smooth
+form lifts and proves regularity on arbitrary positive-time sets.
+[IntervalLink](LiYau/IntervalLink.lean) constructs `linkKernel` for
+`borelClass` and `cyKernel` using stationary harmonic solutions.
+[IntervalGeometry](LiYau/IntervalGeometry.lean) proves doubling with
+constant 2, `poincare_all` and `cheng_yau_all` with scale-independent
+constants. It also proves `no_iiKernel`. On the empty open set,
+`IIKernel.Poisson_const` and `Poisson_ae` would accept an arbitrary
+non-Borel function, contradicting `LinkKernel.Poisson_meas`.
+
 [IntervalScore](LiYau/IntervalScore.lean) constructs `scoreKernel`.
 Theorem `theoremB_common` proves both parts of
 `thm:main-semigroup-gradient` with one time-independent constant.
@@ -469,7 +483,7 @@ force every such slice to be Borel on the full interval.
 [IntervalBorel](LiYau/IntervalBorel.lean) instead proves `accepts_extension`
 for canonical zero extensions. This class satisfies PHI, PE, local Li–Yau,
 Poisson measurability, restriction and local energy finiteness.
-A full `LinkKernel` for this Borel class remains open.
+The interval `linkKernel` uses this Borel class.
 
 ### Time regularity on open sets
 

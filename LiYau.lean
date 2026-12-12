@@ -194,6 +194,11 @@ import LiYau.IntervalCutKernel
 import LiYau.IntervalGenerator
 import LiYau.IntervalGeneratorHeat
 import LiYau.IntervalPEKernel
+import LiYau.IntervalApprox
+import LiYau.IntervalJetGenerator
+import LiYau.IntervalSection
+import LiYau.IntervalLink
+import LiYau.IntervalGeometry
 import LiYau.Redundancy
 import LiYau.MainForms
 import LiYau.ThmCvF

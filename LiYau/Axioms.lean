@@ -173,6 +173,11 @@ import LiYau.IntervalCutKernel
 import LiYau.IntervalGenerator
 import LiYau.IntervalGeneratorHeat
 import LiYau.IntervalPEKernel
+import LiYau.IntervalApprox
+import LiYau.IntervalJetGenerator
+import LiYau.IntervalSection
+import LiYau.IntervalLink
+import LiYau.IntervalGeometry
 import LiYau.Redundancy
 import LiYau.MainForms
 import LiYau.ThmCvF
@@ -1244,3 +1249,25 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Interval.integrated_lip
 #print axioms LiYau.Interval.semigroup_int
 #print axioms LiYau.Interval.peKernel
+#print axioms LiYau.Interval.poisson_tendsto
+#print axioms LiYau.Interval.generator.approx
+#print axioms LiYau.Interval.timeSeries_joint_meas
+#print axioms LiYau.Interval.heatJet_meas
+#print axioms LiYau.Interval.timeSeries_symm
+#print axioms LiYau.Interval.heat_timeSeries
+#print axioms LiYau.Interval.timeSeries_generator
+#print axioms LiYau.Interval.heatJet_generator
+#print axioms LiYau.Interval.continuous_lift
+#print axioms LiYau.Interval.regular_of_tower
+#print axioms LiYau.Interval.row_regular
+#print axioms LiYau.Interval.kernel_solution
+#print axioms LiYau.Interval.heat_solution
+#print axioms LiYau.Interval.linkKernel
+#print axioms LiYau.Interval.harmonic_solution
+#print axioms LiYau.Interval.cyKernel
+#print axioms LiYau.Interval.volume_ball
+#print axioms LiYau.Interval.volume_doubling
+#print axioms LiYau.Interval.weakGradientConstant_pos
+#print axioms LiYau.Interval.poincare_all
+#print axioms LiYau.Interval.cheng_yau_all
+#print axioms LiYau.Interval.no_iiKernel

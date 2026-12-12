@@ -537,6 +537,20 @@ The integral is finite almost everywhere by positivity, mass conservation
 and Fubini. Under an integrable gradient envelope, `integrated_lip`
 gives the spatial Lipschitz bound and `semigroup_int` follows.
 
+[IntervalApprox](LiYau/IntervalApprox.lean) proves subsequential
+almost-everywhere convergence of the heat energy density for generator
+data. [IntervalJetGenerator](LiYau/IntervalJetGenerator.lean) gives the
+Neumann equation for all time derivatives of kernel and heat sections.
+[IntervalSection](LiYau/IntervalSection.lean) constructs their smooth
+form lifts and proves regularity on arbitrary positive-time sets.
+[IntervalLink](LiYau/IntervalLink.lean) constructs `linkKernel` for
+`borelClass` and `cyKernel` using stationary harmonic solutions.
+[IntervalGeometry](LiYau/IntervalGeometry.lean) proves doubling with
+constant 2, `poincare_all` and `cheng_yau_all` with scale-independent
+constants. It also proves `no_iiKernel`. On the empty open set,
+`IIKernel.Poisson_const` and `Poisson_ae` would accept an arbitrary
+non-Borel function, contradicting `LinkKernel.Poisson_meas`.
+
 ## Resuming on another computer
 
 For a first checkout with GitHub access and Elan installed, run
@@ -557,7 +571,7 @@ computer, check for local edits before running `git pull --ff-only` on a clean t
 ## Verified status
 
 On the cloud Linux checkout, `lake build LiYau LiYau.Axioms` succeeded with Lean
-`v4.37.0-rc2`. All 996 entries in [the audit](LiYau/Axioms.lean) reported only
+`v4.37.0-rc2`. All 1018 entries in [the audit](LiYau/Axioms.lean) reported only
 `propext`, `Classical.choice` and `Quot.sound`. The audit checks logical dependencies.
 Analytic hypotheses passed as arguments or structure fields remain assumptions.
 
@@ -572,13 +586,14 @@ compatibility of the interfaces. It does not instantiate the nontrivial-space re
 - Theorem E, the examples in Sections 7–8, Appendix A and the derivation of the
   analytic interfaces from Dirichlet form theory remain outside the verified scope.
 
-- A concrete `LinkKernel` for the Borel class remains open. Its use with
-  the original `AcceptsRegular` would require a change of interface.
-  The direct interval theorems above do not require this combination.
+- The original `IIKernel` cannot be instantiated on the interval. Its
+  `Poisson_ae` field conflicts with global Borel measurability on the empty
+  open set. Any revised formulation needs to handle Borel representatives.
+  The existing `LinkKernel` uses Borel extensions without `AcceptsRegular`.
 
 ## Possible next proof
 
-Construct `Interval.linkKernel` for `borelClass`. Prove almost-everywhere
-gradient approximation and show the heat and kernel sections have smooth
-form lifts on all positive times. General Chapman–Kolmogorov composition
-and identification of the killed kernel with the part semigroup remain open.
+Prove the general Chapman–Kolmogorov law directly for the interval
+`killed` kernel. Identification with the part semigroup remains open.
+A Borel-compatible replacement for the `IIKernel` extension field
+will also need to restrict the local form assertion to open sets.
