@@ -49,6 +49,10 @@ rule using a pointwise heat increment comparison and graph convergence.
 energy interface. Its geometric inputs are the intrinsic Rademacher and local
 slope properties. The C¹ chain rule and the sharp product rule are proved.
 
+[FormIntrinsicEnergy](LiYau/FormIntrinsicEnergy.lean) derives both geometric inputs
+from the intrinsic-distance formula for this density. The resulting
+`intrinsicEnergy` is compatible with the original form.
+
 ## Summary
 
 The abstract part of the paper (Sections 2–6) is formalized: Theorems A, B, C, D, Corollary

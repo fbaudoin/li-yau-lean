@@ -1018,3 +1018,25 @@ local compactness, second countability, sigma-finiteness, regularity,
 completeness of the form domain and energy dominance on the core.
 Next derive those geometric inputs from eq:intrinsic-distance.
 Verification passed with `lake build LiYau LiYau.Axioms` (1,471 checks).
+
+## Intrinsic metric and canonical EnergyStructure
+
+`FormConvexLimit` proves stability of closed convex constraints under
+bounded-energy L² convergence by Hilbert projection and the resolvent.
+`FormUnitLimit`, `FormUnitCutoff` and `FormUnitApprox` yield compact
+uniform closure of admissible functions. `FormLevelZero` and `FormLattice`
+prove stability under finite extrema. `FormIntrinsicMetric.Intrinsic`
+states eq:intrinsic-distance as an IsLUB for the canonical density.
+`FormRademacher.intrinsic_rademacher` derives lem:Lipschitz-calculus (a)
+by lattice approximation. `FormIntrinsicSlope` uses distance cones to
+localize the unit estimate and `FormIntrinsicEnergy.intrinsic_slope`
+derives (c). The existing multiplier theorem then applies via
+`intrinsic_compatible`. The two geometric conclusions are no longer
+inputs to `intrinsicEnergy`. No geodesic assumption is used here.
+
+This uses the neighborhood convention for the local domain, which
+suffices for the intrinsic formula on continuous functions by compact
+gluing. Equivalence with compact-patch membership for arbitrary unbounded
+functions has not been used. Full build and audit passed (1,492 checks).
+Next use completeness and local compactness to obtain properness and
+geodesics, and assemble the kernel space directly.

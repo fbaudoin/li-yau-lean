@@ -1,3 +1,13 @@
+import LiYau.FormIntrinsicEnergy
+import LiYau.FormIntrinsicSlope
+import LiYau.FormRademacher
+import LiYau.FormIntrinsicMetric
+import LiYau.FormLattice
+import LiYau.FormLevelZero
+import LiYau.FormUnitApprox
+import LiYau.FormUnitCutoff
+import LiYau.FormUnitLimit
+import LiYau.FormConvexLimit
 import LiYau.FormEnergyStructure
 import LiYau.FormGammaProduct
 import LiYau.FormProductCauchy
@@ -1913,3 +1923,34 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.FormData.IsDirichlet.localGamma_product
 #print axioms LiYau.FormData.IsDirichlet.toEnergyStructure
 #print axioms LiYau.FormData.IsDirichlet.toEnergyStructure_compatible
+
+#print axioms LiYau.FormData.IsDirichlet.closed_convex_limit
+#print axioms LiYau.FormData.IsDirichlet.bounded_energy_closed
+
+#print axioms LiYau.FormData.IsDirichlet.unitOn_closed
+#print axioms LiYau.FormData.IsDirichlet.unitOn_convex
+#print axioms LiYau.FormData.IsDirichlet.unitOn_limit
+
+#print axioms LiYau.FormData.IsDirichlet.unit_cutoff
+
+#print axioms LiYau.FormData.IsDirichlet.admissible_of_approx
+
+#print axioms LiYau.FormData.IsDirichlet.shrink_seq
+#print axioms LiYau.FormData.IsDirichlet.localGamma_level_zero
+
+#print axioms LiYau.FormData.IsDirichlet.admissible_min
+#print axioms LiYau.FormData.IsDirichlet.admissible_max
+
+#print axioms LiYau.FormData.IsDirichlet.compact_minimum
+#print axioms LiYau.FormData.IsDirichlet.intrinsic_minorant
+
+#print axioms LiYau.FormData.IsDirichlet.intrinsic_approx
+#print axioms LiYau.FormData.IsDirichlet.intrinsic_unit
+#print axioms LiYau.FormData.IsDirichlet.intrinsic_rademacher
+
+#print axioms LiYau.FormData.IsDirichlet.admissible_lip
+#print axioms LiYau.FormData.IsDirichlet.intrinsic_local_unit
+
+#print axioms LiYau.FormData.IsDirichlet.intrinsic_slope
+#print axioms LiYau.FormData.IsDirichlet.intrinsicEnergy
+#print axioms LiYau.FormData.IsDirichlet.intrinsic_compatible
