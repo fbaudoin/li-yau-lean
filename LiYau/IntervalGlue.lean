@@ -9,7 +9,7 @@ namespace LiYau.Interval
 
 variable {f g : X → ℝ} {U : Set X}
 
-private lemma bounded_factor (hf : Continuous f) (w : H) :
+lemma bounded_factor (hf : Continuous f) (w : H) :
     MemLp (fun x => f x * w x) 2 volume := by
   obtain ⟨C,hC⟩ := isCompact_univ.exists_bound_of_continuousOn hf.continuousOn
   apply ((Lp.memLp w).const_mul C).mono (hf.aestronglyMeasurable.mul (Lp.memLp w).aestronglyMeasurable)

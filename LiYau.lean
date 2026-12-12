@@ -116,6 +116,9 @@ import LiYau.IntervalDensity
 import LiYau.IntervalEnergy
 import LiYau.IntervalGlue
 import LiYau.IntervalGradient
+import LiYau.IntervalSlope
+import LiYau.IntervalCalculus
+import LiYau.IntervalStructure
 import LiYau.Redundancy
 import LiYau.MainForms
 import LiYau.ThmCvF

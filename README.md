@@ -16,7 +16,7 @@ hypotheses (fields of interface structures) that state
 * **(B)** standard Dirichlet-form, Γ-calculus and semigroup facts ([FOT] and Lemma `kernel-L2`).
 
 No field states a step of the paper's own arguments. `LiYau/Axioms.lean` prints the axioms of
-663 declarations (every main theorem, `Model.consistent` and `Model.consistent_ext`); all depend only on `propext`,
+675 declarations (every main theorem, `Model.consistent` and `Model.consistent_ext`); all depend only on `propext`,
 `Classical.choice`, `Quot.sound`, and there is no `sorry`.
 
 `Model.consistent` inhabits every interface structure at once on the one-point space (Dirac
@@ -35,8 +35,9 @@ derives D(a) and the weak conclusion of D(c) at every finite positive
 scale. The representation theorem gives a single positive constant a.e.
 for every positive integrated solution on the infinite strip.
 
-Theorem E, the examples of Sections 7–8, Appendix A and the proofs of the analytic
-interface fields remain open.
+The Neumann interval now realizes every field of `GradientKernel` on a
+nontrivial space. Theorem E, the examples of Sections 7–8, Appendix A and
+the general derivation of the analytic interfaces remain open.
 
 ## Main theorems: Lean against the paper
 
@@ -215,8 +216,19 @@ and Lemma `lem:Lipschitz-calculus` (a) on the interval.
 kernel row and its logarithm belong to the form domain. For each fixed
 t > 0 and x, `chain_log` gives Γ(pₜ) = pₜ² Γ(log pₜ) a.e. in the second
 variable. By `ibp_form`, the derivative of Pₜh(x) equals −∫ Γ(pₜ(x,·),h)
-for every form-domain representative h. The full interval
-`EnergyStructure` and `GradientKernel` remain to be assembled.
+for every form-domain representative h.
+
+[IntervalSlope](LiYau/IntervalSlope.lean) proves the neighborhood estimate
+in Lemma `lem:Lipschitz-calculus` (c), including at 0 and 1.
+[IntervalCalculus](LiYau/IntervalCalculus.lean) proves local additivity of
+the derivative, the contraction inequality and the C¹ chain rule.
+[IntervalStructure](LiYau/IntervalStructure.lean) assembles
+`Interval.energyStructure`, `Interval.heatKernelSpace` and
+`Interval.gradientKernel` with Lebesgue measure and the Neumann cosine
+kernel. The proof of `Interval.compatible` identifies this energy structure
+with the closed form. Applying the abstract multiplier theorem gives
+`Interval.multiplier`, the energy estimate in part (b) for every form
+element. A Li–Yau inequality for this kernel is a separate assertion.
 
 ## Weak solutions from a Dirichlet form
 

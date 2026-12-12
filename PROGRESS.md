@@ -312,6 +312,22 @@ that may depend on t and x. The Neumann identity `kernel_poisson` gives
 `ibp_form` for all form tests and `ibp` for Lipschitz tests. None of
 these interval proofs assumes an abstract gradient kernel.
 
+## Interval gradient kernel
+
+[IntervalSlope](LiYau/IntervalSlope.lean) proves `local_slope` from the
+fundamental theorem of calculus on subintervals of a form patch. If
+Γ(f) ≤ q a.e. on an open set and f and q are continuous there, each
+k > √q(x) is a Lipschitz bound on a neighborhood of x. This includes
+relative neighborhoods of the endpoints.
+
+[IntervalCalculus](LiYau/IntervalCalculus.lean) proves local additivity
+using a countable subcover, contraction under 1-Lipschitz maps and the
+C¹ chain rule on the compact range of a continuous form representative.
+[IntervalStructure](LiYau/IntervalStructure.lean) constructs the interval
+`EnergyStructure`, `HeatKernelSpace` and `GradientKernel` and proves
+`FormData.Compatible`. The resulting `multiplier` supplies the estimate
+in Lemma `lem:Lipschitz-calculus` (b) on the complete domain.
+
 ## Resuming on another computer
 
 For a first checkout with GitHub access and Elan installed, run
@@ -332,7 +348,7 @@ computer, check for local edits before running `git pull --ff-only` on a clean t
 ## Verified status
 
 On the cloud Linux checkout, `lake build LiYau LiYau.Axioms` succeeded with Lean
-`v4.37.0-rc2`. All 663 entries in [the audit](LiYau/Axioms.lean) reported only
+`v4.37.0-rc2`. All 675 entries in [the audit](LiYau/Axioms.lean) reported only
 `propext`, `Classical.choice` and `Quot.sound`. The audit checks logical dependencies.
 Analytic hypotheses passed as arguments or structure fields remain assumptions.
 
@@ -349,10 +365,10 @@ compatibility of the interfaces. It does not instantiate the nontrivial-space re
 
 ## Possible next proof
 
-Prove the interval case of Lemma `lem:Lipschitz-calculus` (c). Use
-`slopeD_lift` on an open patch and integrate the absolutely continuous
-representative between points of a smaller ball. Complete the local
-sum, truncation and general chain rules, then assemble `EnergyStructure`
-and `FormData.Compatible`. The full kernel interface, local Poisson
-identities on balls and regular-solution compatibility remain open.
-Theorem E remains a separate abstract target.
+Construct the interval `BridgeKernel` in [Bridge](LiYau/Bridge.lean).
+For `bridge_pair_deriv`, differentiate the product of the two kernel
+rows under the integral on a compact time window inside (0,t). Apply
+`ibp_form` separately to the two terms using `product_lift` for the
+tests. The interval Li–Yau inequality, local Poisson identities on balls
+and regular-solution compatibility remain open. Theorem E remains a
+separate abstract target.
