@@ -1259,3 +1259,17 @@ the hypotheses of intrinsicC (including RowBound). The jump estimate
 itself only needs compact closure and the ambient kernel.
 Full lake build LiYau LiYau.Axioms passed with 1,712 checks, standard
 axioms only. Next construct the cutoff calculus of CutKernel.
+
+## Time integration and slope estimates
+
+L2TimeIntegral and FormTimeIntegral identify the Bochner integral of
+a continuous L² path with pointwise integration of jointly measurable
+versions. Kernel.time_ftc uses the actual generator with L = −A.
+FormTimeOperator and FormAverageSlope prove avg_dom (nonempty space)
+and grad_avg. FormSlopeCone integrates a variable slope bound by
+closed convexity in F × ℝ. FormSlopeResolvent proves semigroup_int
+for every generator-domain function via positive windows and strong
+form convergence at zero. No gradient estimate is assumed in these
+calculations beyond the specific bound on the integrand in the statement.
+Full lake build LiYau LiYau.Axioms passed with 1,728 checks, standard
+axioms only. Next prove the generator chain rule for the cutoff.

@@ -1,3 +1,9 @@
+import LiYau.FormSlopeResolvent
+import LiYau.FormAverageSlope
+import LiYau.FormSlopeCone
+import LiYau.FormTimeOperator
+import LiYau.FormTimeIntegral
+import LiYau.L2TimeIntegral
 import LiYau.FormPIKernel
 import LiYau.FormHeatApprox
 import LiYau.FormJumpSlope
@@ -2387,3 +2393,25 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 
 #print axioms LiYau.FormData.IsDirichlet.Kernel.partKernel_open
 #print axioms LiYau.FormData.IsDirichlet.Kernel.intrinsicPI
+
+#print axioms LiYau.FormData.finite_L2_prod
+#print axioms LiYau.FormData.time_L2_ae
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.row_pair_measurable
+#print axioms LiYau.FormData.IsDirichlet.Kernel.time_ae
+#print axioms LiYau.FormData.IsDirichlet.Kernel.time_ftc
+
+#print axioms LiYau.FormData.IsDirichlet.lift_integral_operator
+#print axioms LiYau.FormData.IsDirichlet.Kernel.avg_version
+#print axioms LiYau.FormData.IsDirichlet.Kernel.avg_dom
+
+#print axioms LiYau.FormData.IsDirichlet.slopeCone_closed
+#print axioms LiYau.FormData.IsDirichlet.slopeCone_convex
+#print axioms LiYau.FormData.IsDirichlet.slope_integral
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.lift_version
+#print axioms LiYau.FormData.IsDirichlet.Kernel.grad_avg
+
+#print axioms LiYau.FormData.IsDirichlet.slope_window
+#print axioms LiYau.FormData.IsDirichlet.slope_resolvent
+#print axioms LiYau.FormData.IsDirichlet.Kernel.semigroup_int

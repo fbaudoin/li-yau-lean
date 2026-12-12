@@ -1,3 +1,9 @@
+import LiYau.FormSlopeResolvent
+import LiYau.FormAverageSlope
+import LiYau.FormSlopeCone
+import LiYau.FormTimeOperator
+import LiYau.FormTimeIntegral
+import LiYau.L2TimeIntegral
 import LiYau.FormPIKernel
 import LiYau.FormHeatApprox
 import LiYau.FormJumpSlope
