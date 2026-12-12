@@ -119,6 +119,7 @@ import LiYau.IntervalGradient
 import LiYau.IntervalSlope
 import LiYau.IntervalCalculus
 import LiYau.IntervalStructure
+import LiYau.IntervalBridge
 import LiYau.Redundancy
 import LiYau.MainForms
 import LiYau.ThmCvF

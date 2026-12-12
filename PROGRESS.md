@@ -328,6 +328,16 @@ C¹ chain rule on the compact range of a continuous form representative.
 `FormData.Compatible`. The resulting `multiplier` supplies the estimate
 in Lemma `lem:Lipschitz-calculus` (b) on the complete domain.
 
+[IntervalBridge](LiYau/IntervalBridge.lean) constructs `Interval.bridgeKernel`
+from the Neumann form and cosine series. The proof of `bridge_time_deriv`
+bounds the derivative on a compact window inside (0,t) for continuous
+tests. For continuous form tests, `bridge_pair_deriv` applies the
+Neumann identity to both terms, using `product_lift` for the tests.
+The cross-energy formula `bridge_cross` and the Lipschitz-test identity
+`bridge_deriv` verify equations `eq:bridge-cross` and
+`eq:bridge-derivative` of Lemma `lem:bridge` for all 0 < s < t.
+The construction does not use a Li–Yau bound.
+
 ## Resuming on another computer
 
 For a first checkout with GitHub access and Elan installed, run
@@ -348,7 +358,7 @@ computer, check for local edits before running `git pull --ff-only` on a clean t
 ## Verified status
 
 On the cloud Linux checkout, `lake build LiYau LiYau.Axioms` succeeded with Lean
-`v4.37.0-rc2`. All 675 entries in [the audit](LiYau/Axioms.lean) reported only
+`v4.37.0-rc2`. All 683 entries in [the audit](LiYau/Axioms.lean) reported only
 `propext`, `Classical.choice` and `Quot.sound`. The audit checks logical dependencies.
 Analytic hypotheses passed as arguments or structure fields remain assumptions.
 
@@ -365,10 +375,11 @@ compatibility of the interfaces. It does not instantiate the nontrivial-space re
 
 ## Possible next proof
 
-Construct the interval `BridgeKernel` in [Bridge](LiYau/Bridge.lean).
-For `bridge_pair_deriv`, differentiate the product of the two kernel
-rows under the integral on a compact time window inside (0,t). Apply
-`ibp_form` separately to the two terms using `product_lift` for the
-tests. The interval Li–Yau inequality, local Poisson identities on balls
-and regular-solution compatibility remain open. Theorem E remains a
-separate abstract target.
+Construct the interval `EntropyKernel` in [LogTimeUpper](LiYau/LogTimeUpper.lean).
+First retain the signed derivative identity in the proof of `gamma_chain`
+to derive the bilinear chain rules. Use `ibp_form` with `kernel_lift`
+for the two-row identity and adapt the compact time window argument
+to the entropy integral. The interval Li–Yau inequality, unconditional
+bridge endpoint limits, local Poisson identities on balls and
+regular-solution compatibility remain open. Theorem E remains a separate
+abstract target.

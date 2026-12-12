@@ -16,7 +16,7 @@ hypotheses (fields of interface structures) that state
 * **(B)** standard Dirichlet-form, Γ-calculus and semigroup facts ([FOT] and Lemma `kernel-L2`).
 
 No field states a step of the paper's own arguments. `LiYau/Axioms.lean` prints the axioms of
-675 declarations (every main theorem, `Model.consistent` and `Model.consistent_ext`); all depend only on `propext`,
+683 declarations (every main theorem, `Model.consistent` and `Model.consistent_ext`); all depend only on `propext`,
 `Classical.choice`, `Quot.sound`, and there is no `sorry`.
 
 `Model.consistent` inhabits every interface structure at once on the one-point space (Dirac
@@ -35,7 +35,7 @@ derives D(a) and the weak conclusion of D(c) at every finite positive
 scale. The representation theorem gives a single positive constant a.e.
 for every positive integrated solution on the infinite strip.
 
-The Neumann interval now realizes every field of `GradientKernel` on a
+The Neumann interval now realizes every field of `BridgeKernel` on a
 nontrivial space. Theorem E, the examples of Sections 7–8, Appendix A and
 the general derivation of the analytic interfaces remain open.
 
@@ -229,6 +229,14 @@ kernel. The proof of `Interval.compatible` identifies this energy structure
 with the closed form. Applying the abstract multiplier theorem gives
 `Interval.multiplier`, the energy estimate in part (b) for every form
 element. A Li–Yau inequality for this kernel is a separate assertion.
+
+[IntervalBridge](LiYau/IntervalBridge.lean) constructs `Interval.bridgeKernel`.
+For each 0 < s < t and all x,y, `bridge_cross` identifies ∂ₜpₜ(x,y) with
+−∫ Γ(pₛ(x,·),pₜ₋ₛ(y,·)). The theorem `bridge_pair_deriv` differentiates
+the weighted product integral for continuous form tests. For Lipschitz
+tests, `bridge_deriv` gives the cancellation formula of Lemma `lem:bridge`
+(b). These identities hold without a Li–Yau hypothesis. The abstract
+bridge endpoint limits still require that hypothesis.
 
 ## Weak solutions from a Dirichlet form
 

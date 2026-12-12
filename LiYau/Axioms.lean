@@ -98,6 +98,7 @@ import LiYau.IntervalGradient
 import LiYau.IntervalSlope
 import LiYau.IntervalCalculus
 import LiYau.IntervalStructure
+import LiYau.IntervalBridge
 import LiYau.Redundancy
 import LiYau.MainForms
 import LiYau.ThmCvF
@@ -847,3 +848,11 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Interval.multiplier
 #print axioms LiYau.Interval.heatKernelSpace
 #print axioms LiYau.Interval.gradientKernel
+#print axioms LiYau.Interval.kernel_lift
+#print axioms LiYau.Interval.weak_deriv
+#print axioms LiYau.Interval.bridge_time_deriv
+#print axioms LiYau.Interval.kernel_pairing
+#print axioms LiYau.Interval.bridge_cross
+#print axioms LiYau.Interval.bridge_pair_deriv
+#print axioms LiYau.Interval.bridgeKernel
+#print axioms LiYau.Interval.bridge_deriv
