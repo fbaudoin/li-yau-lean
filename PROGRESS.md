@@ -251,6 +251,22 @@ The model has zero energy and lies outside the paper's two-point setting.
   [IntervalSemigroup](LiYau/IntervalSemigroup.lean) proves `kernel_mode`,
   `kernel_mass`, `kernel_semigroup` and `kernel_finite`.
 
+## Time derivatives and the Neumann heat equation
+
+[IntervalTime](LiYau/IntervalTime.lean) proves `kernel_iteratedDeriv` and
+`timeSeries_continuous` for all orders k. On t ≥ a > 0 the majorant is
+2(nπ)²ᵏ exp(−an), summable for every fixed k. This bound is uniform in
+both spatial variables. [IntervalTimeIntegral](LiYau/IntervalTimeIntegral.lean)
+passes the derivatives through integration against L¹ data. Positive-order
+derivatives have zero mass and obey the differentiated semigroup law.
+
+[IntervalHeatEquation](LiYau/IntervalHeatEquation.lean) extends the second
+spatial argument by the cosine series on ℝ. `row_neumann` proves that its
+ordinary derivatives at 0 and 1 vanish. `kernel_heat_equation` proves
+the pointwise equation at every positive time, including the endpoints.
+`kernel_poisson` uses the interval generator characterization to obtain
+a form-domain row whose weak Laplacian represents the time derivative.
+
 ## Resuming on another computer
 
 For a first checkout with GitHub access and Elan installed, run
@@ -271,7 +287,7 @@ computer, check for local edits before running `git pull --ff-only` on a clean t
 ## Verified status
 
 On the cloud Linux checkout, `lake build LiYau LiYau.Axioms` succeeded with Lean
-`v4.37.0-rc2`. All 581 entries in [the audit](LiYau/Axioms.lean) reported only
+`v4.37.0-rc2`. All 606 entries in [the audit](LiYau/Axioms.lean) reported only
 `propext`, `Classical.choice` and `Quot.sound`. The audit checks logical dependencies.
 Analytic hypotheses passed as arguments or structure fields remain assumptions.
 
@@ -288,8 +304,7 @@ compatibility of the interfaces. It does not instantiate the nontrivial-space re
 
 ## Possible next proof
 
-Differentiate the interval kernel series on t ≥ a > 0 by summably
-bounding the terms with the extra eigenvalue factor. Establish strict
+Establish strict
 positivity, for example by identifying the series with the reflected
 Gaussian sum. Extend convergence at time zero from finite cosine sums
 to general L² data. The full analytic interface, local Poisson identities

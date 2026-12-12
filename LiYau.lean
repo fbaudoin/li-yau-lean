@@ -104,6 +104,9 @@ import LiYau.IntervalEvolution
 import LiYau.IntervalBasis
 import LiYau.IntervalKernel
 import LiYau.IntervalSemigroup
+import LiYau.IntervalTime
+import LiYau.IntervalTimeIntegral
+import LiYau.IntervalHeatEquation
 import LiYau.Redundancy
 import LiYau.MainForms
 import LiYau.ThmCvF

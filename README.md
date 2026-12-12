@@ -16,7 +16,7 @@ hypotheses (fields of interface structures) that state
 * **(B)** standard Dirichlet-form, Γ-calculus and semigroup facts ([FOT] and Lemma `kernel-L2`).
 
 No field states a step of the paper's own arguments. `LiYau/Axioms.lean` prints the axioms of
-581 declarations (every main theorem, `Model.consistent` and `Model.consistent_ext`); all depend only on `propext`,
+606 declarations (every main theorem, `Model.consistent` and `Model.consistent_ext`); all depend only on `propext`,
 `Classical.choice`, `Quot.sound`, and there is no `sorry`.
 
 `Model.consistent` inhabits every interface structure at once on the one-point space (Dirac
@@ -170,8 +170,18 @@ $$p_t(x,y)=1+2\sum_{n=1}^{\infty} e^{-n^2\pi^2t}\cos(n\pi x)\cos(n\pi y).$$
 For t > 0 the series converges absolutely and defines a jointly continuous,
 symmetric function. [IntervalSemigroup](LiYau/IntervalSemigroup.lean)
 proves that it has mass one, evolves every finite cosine sum and satisfies
-the semigroup law. Strict positivity, time differentiation of the full
-series and the remaining analytic kernel assumptions are open.
+the semigroup law.
+
+[IntervalTime](LiYau/IntervalTime.lean) proves that each time derivative
+of order k is jointly continuous for t > 0. Its series multiplies mode n
+by (−n²π²)ᵏ, with a summable bound uniform on t ≥ a > 0.
+[IntervalTimeIntegral](LiYau/IntervalTimeIntegral.lean) justifies
+differentiation against L¹ data and proves the differentiated mass and
+semigroup identities. [IntervalHeatEquation](LiYau/IntervalHeatEquation.lean)
+proves ∂ₜp = ∂²ᵧp and zero endpoint flux using the cosine extension in y.
+The theorem `kernel_poisson` identifies the same derivative with the weak
+Laplacian in the Neumann generator domain. Strict positivity and strong
+continuity at zero on L² remain open.
 
 ## Weak solutions from a Dirichlet form
 

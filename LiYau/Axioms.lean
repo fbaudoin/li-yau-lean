@@ -83,6 +83,9 @@ import LiYau.IntervalEvolution
 import LiYau.IntervalBasis
 import LiYau.IntervalKernel
 import LiYau.IntervalSemigroup
+import LiYau.IntervalTime
+import LiYau.IntervalTimeIntegral
+import LiYau.IntervalHeatEquation
 import LiYau.Redundancy
 import LiYau.MainForms
 import LiYau.ThmCvF
@@ -738,3 +741,28 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Interval.kernel_mass
 #print axioms LiYau.Interval.kernel_semigroup
 #print axioms LiYau.Interval.kernel_finite
+#print axioms LiYau.Interval.timeTerm_deriv
+#print axioms LiYau.Interval.timeBound_summable
+#print axioms LiYau.Interval.timeTerm_bound
+#print axioms LiYau.Interval.timeSeries_summable
+#print axioms LiYau.Interval.timeSeries_bound
+#print axioms LiYau.Interval.timeSeries_deriv
+#print axioms LiYau.Interval.kernel_hasDerivAt
+#print axioms LiYau.Interval.kernel_iteratedDeriv
+#print axioms LiYau.Interval.timeSeries_continuous
+#print axioms LiYau.Interval.timeSeries_slice
+#print axioms LiYau.Interval.timeSeries_integrable
+#print axioms LiYau.Interval.timeSeries_integral_deriv
+#print axioms LiYau.Interval.kernel_integral_iteratedDeriv
+#print axioms LiYau.Interval.timeSeries_mass
+#print axioms LiYau.Interval.timeSeries_semigroup
+#print axioms LiYau.Interval.row_eq
+#print axioms LiYau.Interval.rowTime_eq
+#print axioms LiYau.Interval.coefficient_bound
+#print axioms LiYau.Interval.fluxTerm_bound
+#print axioms LiYau.Interval.rowTime_bound
+#print axioms LiYau.Interval.row_deriv
+#print axioms LiYau.Interval.rowFlux_deriv
+#print axioms LiYau.Interval.row_neumann
+#print axioms LiYau.Interval.kernel_heat_equation
+#print axioms LiYau.Interval.kernel_poisson
