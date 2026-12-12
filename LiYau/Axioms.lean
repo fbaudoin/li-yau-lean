@@ -81,6 +81,16 @@ import LiYau.WeakTail
 import LiYau.WeakEvolution
 import LiYau.WeakVersion
 import LiYau.WeakRepresentation
+import LiYau.FormWeak
+import LiYau.FormLinear
+import LiYau.FormMollify
+import LiYau.FormApprox
+import LiYau.FormRealize
+import LiYau.FormRegularize
+import LiYau.FormInterior
+import LiYau.FormDirichlet
+import LiYau.FormIdentity
+import LiYau.FormStrip
 /-! Axiom audit: only the standard axioms `propext`, `Classical.choice`, `Quot.sound`
 should appear; all paper-specific inputs are hypotheses (fields of `EnergyStructure`,
 `GeodesicSpace`). -/
@@ -439,3 +449,48 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.LinkKernel.positive_LY_strip
 #print axioms LiYau.LinkKernel.weak_representation_forever
 #print axioms LiYau.LinkKernel.positive_LY_forever
+
+-- Weak heat equation on a form domain
+#print axioms LiYau.FormData.mass_eq
+#print axioms LiYau.FormData.mass_congr
+#print axioms LiYau.FormData.energy_congr
+#print axioms LiYau.FormData.Equation.changeLift
+#print axioms LiYau.FormData.Weak.restrict
+#print axioms LiYau.FormData.Weak.translate
+#print axioms LiYau.FormData.Positive.translate
+#print axioms LiYau.FormData.Weak.congr
+#print axioms LiYau.FormData.Equation.add
+#print axioms LiYau.FormData.Weak.add
+#print axioms LiYau.FormData.Weak.smul
+#print axioms LiYau.FormData.smoothTime_eq
+#print axioms LiYau.FormData.smoothTime_smooth
+#print axioms LiYau.FormData.smoothTime_deriv
+#print axioms LiYau.FormData.smoothTime_pair
+#print axioms LiYau.FormData.Equation.slice
+#print axioms LiYau.FormData.equation_of_slice
+#print axioms LiYau.FormData.Equation.regularize
+#print axioms LiYau.FormData.radius_limit
+#print axioms LiYau.FormData.smoothTime_uniform
+#print axioms LiYau.FormData.Equation.approx
+#print axioms LiYau.FormData.Lift.smooth_ae
+#print axioms LiYau.FormData.Equation.indicator_window
+#print axioms LiYau.FormData.Equation.toWeak
+#print axioms LiYau.FormData.moll_measurable
+#print axioms LiYau.FormData.kernel_derivatives
+#print axioms LiYau.FormData.Weak.regularize
+#print axioms LiYau.FormData.moll_cont
+#print axioms LiYau.FormData.moll_deriv
+#print axioms LiYau.FormData.Weak.approximants
+#print axioms LiYau.FormData.IsDirichlet.locality
+#print axioms LiYau.FormData.IsDirichlet.oneOn
+#print axioms LiYau.FormData.IsDirichlet.constant
+#print axioms LiYau.FormData.IsDirichlet.affine
+#print axioms LiYau.FormData.Lift.test_iff
+#print axioms LiYau.FormData.weak_iff_tests
+#print axioms LiYau.FormData.lift_iff_local
+#print axioms LiYau.FormData.PositiveWeak.cylinder
+#print axioms LiYau.FormData.PositiveWeak.onStrip
+#print axioms LiYau.LinkKernel.form_representation
+#print axioms LiYau.LinkKernel.form_positive_LY
+#print axioms LiYau.LinkKernel.form_representation_forever
+#print axioms LiYau.FormData.SmoothLift.cutoff

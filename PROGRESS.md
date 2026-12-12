@@ -56,6 +56,30 @@ geodesic spaces with the Borel σ-algebra. They require A, δ > 0 and Λ ≥ 0.
 - InitialTrace and PositiveTrace construct the initial measure and recover the
   noncompact heat-kernel tests without a total mass bound.
 
+## Weak solutions from the integrated equation
+
+The new `LiYau.FormData` development starts from the inclusion into L² and
+the bilinear form. It proves the following results independently of the
+abstract solution predicates.
+
+- [FormWeak](LiYau/FormWeak.lean) and [FormIdentity](LiYau/FormIdentity.lean)
+  give the local L²(J;F) formulation and the integrated equation for every
+  lift. Strong locality justifies changing the lift.
+- [FormLinear](LiYau/FormLinear.lean) and [FormDirichlet](LiYau/FormDirichlet.lean)
+  prove a.e. invariance for measurable versions, linearity and the constant
+  solution property using core approximation and Markov truncation.
+- [FormMollify](LiYau/FormMollify.lean) proves the slice equation and its
+  converse for smooth lifts. FormApprox, FormRealize and FormRegularize
+  connect the form-valued and scalar convolutions by Fubini.
+- [FormInterior](LiYau/FormInterior.lean) proves `Weak.approximants` for
+  solutions admitting a continuous version. One sequence works on all
+  interior boxes. Each time derivative has a smooth local form-domain lift.
+
+[FormStrip](LiYau/FormStrip.lean) proves the translated cylinder property
+directly. The bridge to the previous representation and Li–Yau results
+still takes `W : SolClass.WeakSolData G.S` and `W.Weak = D.Cylinder`.
+No instance of that interface is constructed from a bare Dirichlet form.
+
 ## Resuming on another computer
 
 For a first checkout with GitHub access and Elan installed, run
@@ -76,7 +100,7 @@ computer, check for local edits before running `git pull --ff-only` on a clean t
 ## Verified status
 
 On the cloud Linux checkout, `lake build LiYau LiYau.Axioms` succeeded with Lean
-`v4.37.0-rc2`. All 353 entries in [the audit](LiYau/Axioms.lean) reported only
+`v4.37.0-rc2`. All 396 entries in [the audit](LiYau/Axioms.lean) reported only
 `propext`, `Classical.choice` and `Quot.sound`. The audit checks logical dependencies.
 Analytic hypotheses passed as arguments or structure fields remain assumptions.
 
@@ -93,6 +117,10 @@ compatibility of the interfaces. It does not instantiate the nontrivial-space re
 
 ## Possible next proof
 
-Connect the integrated test identity of `def:weak-solution` to `OnStrip`.
-First prove invariance of the identity under time translation and restriction
-to interior cylinders. The current abstract `Weak` predicate has no such law.
+Prove bounded multiplication by compactly supported Lipschitz cutoffs
+in the graph norm from the energy product estimate. Apply
+`FormData.SmoothLift.cutoff` to `Weak.approximants` to obtain the cutoff
+clause of `def:regular-solution` for those functions. To build the full
+`WeakSolData` instance, also establish continuous positive versions under
+PHI, identify the regular solution predicate and prove the joint
+measurability and local L¹ convergence required for Γ(log u).

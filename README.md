@@ -16,7 +16,7 @@ hypotheses (fields of interface structures) that state
 * **(B)** standard Dirichlet-form, Γ-calculus and semigroup facts ([FOT] and Lemma `kernel-L2`).
 
 No field states a step of the paper's own arguments. `LiYau/Axioms.lean` prints the axioms of
-353 declarations (every main theorem, `Model.consistent` and `Model.consistent_ext`); all depend only on `propext`,
+396 declarations (every main theorem, `Model.consistent` and `Model.consistent_ext`); all depend only on `propext`,
 `Classical.choice`, `Quot.sound`, and there is no `sorry`.
 
 `Model.consistent` inhabits every interface structure at once on the one-point space (Dirac
@@ -130,12 +130,41 @@ null sets and additive constants (likewise `Γb`). Every other Γ-calculus field
    on smaller cylinders (`PHIw_of_PHI`, `PHI_of_PHIw`); nonnegative weak solutions through
    `u + 1/(n+1)` (`PHIwn_of_PHIw`).
 
+## Weak solutions from a Dirichlet form
+
+`FormData μ F` uses a continuous map from the form domain F to L²(μ) and a
+continuous bilinear energy pairing. For a strongly local symmetric regular
+Dirichlet form, take F complete with the graph norm and assume
+`FormData.IsDirichlet`. Its conditions include the Markov truncation,
+the two core density properties and strong locality. Several proofs need
+only a subset of these hypotheses.
+
+On open time intervals and spatial open sets, `FormData.Weak` uses compact
+time windows and relatively compact spatial patches. The theorem
+`weak_iff_tests` recovers the integrated test identity for the original
+solution and any local F-valued representative. Spatial tests vanish a.e.
+outside a compact subset of the patch. The time tests are smooth with
+support inside the window. `lift_iff_local` justifies extending representatives
+by zero in time.
+
+`Weak.approximants` constructs time mollifications from the equation and
+a continuous version. They converge locally uniformly. On each smaller
+box all time derivatives are eventually jointly continuous weak solutions
+with smooth F-valued lifts. `SmoothLift.cutoff` applies to cutoffs for which
+bounded multiplication on F is available. These proofs use no
+`WeakSolData` fields.
+
 ## Initial measure for positive weak solutions
 
 `W.OnStrip T u` tests `W.Weak` on every interior cylinder in each translated time
 coordinate. This makes the time translations explicit because the abstract predicate
-does not include a translation law. The local version and mollification fields of
-`WeakSolData` are still analytic inputs.
+does not include a translation law. For `FormData.PositiveWeak`, `PositiveWeak.cylinder` derives all
+translated local equations. `LinkKernel.form_representation`,
+`form_representation_forever` and `form_positive_LY` use the existing
+`WeakSolData` with the explicit identification `W.Weak = D.Cylinder`.
+Constructing such data still requires the continuous version theorem,
+compatibility with the abstract regular solutions and the Γ(log u)
+measurability and convergence estimates.
 
 The proof derives evolution between positive times by Harnack comparison and a
 cutoff estimate. It obtains a regular measure from the limit of compactly supported
@@ -163,7 +192,7 @@ formalized.
 | Lemma `lem:Davies-Gaffney` | field `LinkKernel.dg_L2` (group A); `dg_avg`, `dg_short` |
 | Lemma `lem:kernel-from-VD-PI` | fields of `IIKernel` for the time-changed form (group A) |
 | Lemma `lem:kernel-gradient` | (a) fields `TKernel.{Gk, Gk_meas, Gk_version}` (B); (b) `TKernel.grad_rep_cpt` (from field `kernel_ucont`, Lemma `kernel-L2`(a)), `TKernel.floc_P`, `floc_P_all`; (c) `TKernel.grad_rep` |
-| Definition `def:weak-solution` | `SolClass.Poisson`; `SolClass.WeakSolData.Weak` |
+| Definition `def:weak-solution` | `FormData.Weak`, `FormData.weak_iff_tests`, `FormData.lift_iff_local` |
 | Lemma `lem:Harnack-form` | `LiYau.harnack_of_LY`, `LiYau.LY_of_harnack`, `LiYau.LY_iff_harnack`, `HeatKernelSpace.positive_LY` |
 | Corollary `cor:kernel-Harnack` | `HeatKernelSpace.LY_iff_kernel_harnack`, `kernel_harnack_of_LY`, `EntropyKernel.time_gauss`, `deriv_dom`, `dom`, `positive_regular` |
 | Remark `rem:small-times` | `HeatKernelSpace.LY_of_small_times`, `harnack_shift`, `LY_shift` |
@@ -186,7 +215,7 @@ formalized.
 | Equation `eq:representation` | `LinkKernel.weak_representation`, `LinkKernel.weak_representation_forever` |
 | Proposition `prop:positive` | `LinkKernel.positive_LY_strip`, `LinkKernel.positive_LY_forever`, `EntropyKernel.positive_LY_weak`, `HeatKernelSpace.positive_LY`, `EntropyKernel.time_gauss`, `deriv_dom`, `dom`, `positive_regular`, `EntropyKernel.positive_LY_of_rep` |
 | Proposition `prop:compact-abstract` | `CDKernel.compact_abstract`, `TKernel.compact_abstract_a_of_short_time`, `GradientKernel.compact_spectral_theorem`, `CDKernel.compact_abstract_b_spectral`, `CDKernel.gradient_rate_le_eigenvalue` |
-| Definition `def:regular-solution` | `SolClass.Sol` and its fields |
+| Definition `def:regular-solution` | `SolClass.Sol` and its fields, `FormData.Weak.approximants`, `FormData.SmoothLift.cutoff` |
 | Lemma `lem:temporal` | `LiYau.temporal`, `temporal_center`, `SolClass.temporal_sol_at` |
 | Proposition `prop:local-mechanism` | `LiYau.local_mechanism` |
 | Lemma `lem:backward-harmonic` | `SolClass.bh_H`, `bh_H'`, `bh_G`, `temporal_sol` |

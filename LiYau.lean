@@ -102,3 +102,13 @@ import LiYau.WeakTail
 import LiYau.WeakEvolution
 import LiYau.WeakVersion
 import LiYau.WeakRepresentation
+import LiYau.FormWeak
+import LiYau.FormLinear
+import LiYau.FormMollify
+import LiYau.FormApprox
+import LiYau.FormRealize
+import LiYau.FormRegularize
+import LiYau.FormInterior
+import LiYau.FormDirichlet
+import LiYau.FormIdentity
+import LiYau.FormStrip
