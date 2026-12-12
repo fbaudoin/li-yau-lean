@@ -1323,3 +1323,21 @@ only on the two constants of (iii).
 Full lake build LiYau LiYau.Axioms passed with 1,782 checks, standard
 axioms only. Next pursue unrestricted noncompact positive solutions
 via comparison with compactly supported truncations of backward heat.
+
+## Local weak solutions and comparison without global energy
+
+FormExcess and FormDini compare a smooth local solution to truncated
+heat tests by one-sided differentiation. Lift.nonneg_smoothTime in
+FormPositiveMoll now gives positivity before any spatial continuity
+theorem. FormPatchSmooth and FormPatchWindows give a common full set
+of times in the interior of a compact time window, independent of the
+spatial test. FormPatchCompare passes to the limit by Fatou.
+FormTight and FormPatchOrder use kernel LY (A, δ positive, Λ nonnegative)
+to prove semigroup domination a.e. in space for every ordered pair of
+these times. FormPropagate gives the extended nonnegative semigroup law.
+FormSliceMoment proves finiteness at every point up to any later good
+time and Kernel.propagate_eq_of_moment. No global energy, PHI or prior
+pointwise solution is required. Equality is still open. Next prove the
+reverse moment bound by large spatial cutoffs and the generator product
+formula. Full lake build LiYau LiYau.Axioms passed with 1,801 checks,
+standard axioms only.

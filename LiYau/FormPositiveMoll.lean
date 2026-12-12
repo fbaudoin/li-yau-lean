@@ -12,11 +12,11 @@ variable {X F : Type*} [MetricSpace X] [MeasurableSpace X] [BorelSpace X]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
   {D : FormData μ F} {a b R : ℝ} {z : X} {u v vt : ℝ → X → ℝ} {f : ℝ → F}
 
-theorem Lift.nonneg_moll (hf : D.Lift u (Icc a b) (ball z R) f)
+omit [μ.IsOpenPosMeasure] in
+theorem Lift.nonneg_smoothTime (hf : D.Lift u (Icc a b) (ball z R) f)
     (hp : ∀ᵐ q ∂(volume : Measure ℝ).prod μ, q ∈ Icc a b ×ˢ ball z R → 0 ≤ u q.1 q.2)
-    {n : ℕ} (hv : D.RegularOn (trimmed a b n) (ball z R) v vt)
-    (he : ∀ t ∈ trimmed a b n, ⇑(D.j (smoothTime f (kernel n) t)) =ᵐ[μ.restrict (ball z R)] v t)
-    {t : ℝ} (ht : t ∈ trimmed a b n) {x : X} (hx : x ∈ ball z R) : 0 ≤ v t x := by
+    {n : ℕ} {t : ℝ} (ht : t ∈ trimmed a b n) :
+    ∀ᵐ x ∂μ, x ∈ ball z R → 0 ≤ D.j (smoothTime f (kernel n) t) x := by
   let w := D.j (smoothTime f (kernel n) t)
   have hfin := (isCompact_closedBall z R).measure_lt_top (μ := μ)
   have hb : μ (ball z R) < ⊤ := (measure_mono ball_subset_closedBall).trans_lt hfin
@@ -43,6 +43,14 @@ theorem Lift.nonneg_moll (hf : D.Lift u (Icc a b) (ball z R) f)
       with y hy hy' hyA
     rw [hy hyA.2]
     exact hy' ⟨hs,hyA.2⟩
+  exact (ae_restrict_iff' measurableSet_ball).mp hn
+
+theorem Lift.nonneg_moll (hf : D.Lift u (Icc a b) (ball z R) f)
+    (hp : ∀ᵐ q ∂(volume : Measure ℝ).prod μ, q ∈ Icc a b ×ˢ ball z R → 0 ≤ u q.1 q.2)
+    {n : ℕ} (hv : D.RegularOn (trimmed a b n) (ball z R) v vt)
+    (he : ∀ t ∈ trimmed a b n, ⇑(D.j (smoothTime f (kernel n) t)) =ᵐ[μ.restrict (ball z R)] v t)
+    {t : ℝ} (ht : t ∈ trimmed a b n) {x : X} (hx : x ∈ ball z R) : 0 ≤ v t x := by
+  have hn := (ae_restrict_iff' measurableSet_ball).mpr (hf.nonneg_smoothTime hp ht)
   obtain ⟨w',hw,_,hc⟩ := hv.2.1
   have hcv := (hc 0).1
   rw [hw] at hcv

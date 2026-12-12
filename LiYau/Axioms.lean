@@ -1,3 +1,12 @@
+import LiYau.FormSliceMoment
+import LiYau.FormPropagate
+import LiYau.FormPatchOrder
+import LiYau.FormTight
+import LiYau.FormPatchCompare
+import LiYau.FormPatchWindows
+import LiYau.FormPatchSmooth
+import LiYau.FormDini
+import LiYau.FormExcess
 import LiYau.FormWBEReps
 import LiYau.FormWBEPI
 import LiYau.FormRowLip
@@ -2520,3 +2529,31 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.FormData.IsDirichlet.Kernel.wbe_PI
 
 #print axioms LiYau.FormData.IsDirichlet.Kernel.wbe_poincare
+#print axioms LiYau.FormData.Lift.nonneg_smoothTime
+
+#print axioms LiYau.FormData.IsDirichlet.excess_heat
+#print axioms LiYau.FormData.IsDirichlet.heat_excess_test
+
+#print axioms LiYau.FormData.IsDirichlet.compare_excess
+
+#print axioms LiYau.FormData.SmoothPatch.compare
+#print axioms LiYau.FormData.Lift.smooth_patch
+
+#print axioms LiYau.FormData.Weak.patch_window
+
+#print axioms LiYau.FormData.PatchWindow.compare
+#print axioms LiYau.FormData.PatchWindow.heat_compare
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.first_moment
+#print axioms LiYau.FormData.IsDirichlet.Kernel.tight_indicator
+#print axioms LiYau.FormData.IsDirichlet.Kernel.set_compare
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.propagate_set
+#print axioms LiYau.FormData.IsDirichlet.Kernel.propagate_le
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.propagate_add
+#print axioms LiYau.FormData.IsDirichlet.Kernel.propagate_rigid
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.harnack_row
+#print axioms LiYau.FormData.IsDirichlet.Kernel.slice_moment
+#print axioms LiYau.FormData.IsDirichlet.Kernel.propagate_eq_of_moment
