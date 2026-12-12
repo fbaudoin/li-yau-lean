@@ -1357,3 +1357,19 @@ gives the exact evolution on a common full set in any open interval
 under the same intrinsic form and LY hypotheses. Full build
 lake build LiYau LiYau.Axioms passed with 1,822 checks, standard axioms
 only. Next construct the every-time version and its initial measure.
+
+## Unique representation without global energy
+
+GoodTimes.version in FormGoodVersion is defined by integration from
+any earlier good slice. It agrees with the solution a.e., is positive
+everywhere and obeys the exact heat equation in semigroup form between
+all ordered times. FormGoodContinuous gives joint continuity.
+Kernel.positive_trace in FormPositiveTrace recovers the unique nonzero
+regular measure on the entire space for every positive weak solution
+on an open interval of positive times accumulating at zero. The potential
+is finite at every point throughout the strip. This forward theorem
+assumes kernel LY with A, δ > 0 and Λ ≥ 0 in addition to the complete
+intrinsic form hypotheses, with no global energy, PHI, or L² potential
+hypothesis. Full lake build LiYau LiYau.Axioms passed with 1,829 checks,
+standard axioms only. Next prove all-order time regularity and Li–Yau
+transfer, then the unrestricted converse for finite heat potentials.

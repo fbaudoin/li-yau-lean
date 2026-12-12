@@ -1,3 +1,6 @@
+import LiYau.FormPositiveTrace
+import LiYau.FormGoodContinuous
+import LiYau.FormGoodVersion
 import LiYau.FormGoodTimes
 import LiYau.FormPatchEvolution
 import LiYau.FormReverseMoment
@@ -2606,3 +2609,13 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.FormData.IsDirichlet.Kernel.patch_evolution
 
 #print axioms LiYau.FormData.IsDirichlet.Kernel.good_times
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.GoodTimes.version_propagate
+#print axioms LiYau.FormData.IsDirichlet.Kernel.GoodTimes.version_pos
+#print axioms LiYau.FormData.IsDirichlet.Kernel.GoodTimes.version_agrees
+#print axioms LiYau.FormData.IsDirichlet.Kernel.GoodTimes.version_measurable
+#print axioms LiYau.FormData.IsDirichlet.Kernel.GoodTimes.version_evolves
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.GoodTimes.continuous
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.positive_trace
