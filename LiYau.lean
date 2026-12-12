@@ -258,6 +258,10 @@ import LiYau.IntervalPartMollify
 import LiYau.IntervalPartVersion
 import LiYau.IntervalPartWeak
 import LiYau.IntervalPartFormula
+import LiYau.IntervalPartLift
+import LiYau.IntervalPartIntegrated
+import LiYau.IntervalPartCauchy
+import LiYau.IntervalPartInitial
 import LiYau.Redundancy
 import LiYau.MainForms
 import LiYau.ThmCvF

@@ -643,6 +643,8 @@ bounds the energy after time $t>0$ by $\|u\|_2^2/(2t)$.
 
 `part_core_iff` identifies the form-norm closure of compactly supported tests with `ZeroTrace`. `part_weak_representation` starts with **`form.Weak I U u` and `PartTrace I U u`** on an open interval of times and an arbitrary relative open set. The latter requires square-integrable form lifts on compact time windows with zero trace almost everywhere in time. No sign, continuity, initial datum or increment bound is assumed. Backward testing and time mollification, a common subsequence converging in the form norm and gluing across windows produce a continuous L² path. Its jointly continuous version is zero everywhere off U and satisfies the kernel identity at every point between every pair of interior times. Agreement with the input holds almost everywhere in time and space. General local solutions without this spatial boundary condition need not follow the part semigroup.
 
+`Interval.part_weak_iff` proves the converse as well. For measurable input on an open time interval, the weak equation with `PartTrace` is equivalent to a continuous L² version of the zero extension satisfying the semigroup law. `part_cauchy_exists` and `part_cauchy_iff` solve the initial-value problem on positive times for every supported L² datum, with uniqueness up to almost-everywhere agreement on the domain. `PartInitial` is an essential strong trace, so changing null time slices does not affect it. `PartVersion.stability` gives L² contraction between solutions. `part_initial_iff_bounded` shows that an essential L² bound near zero is necessary and sufficient for an L² initial trace, using symmetry to control the squared distance between two times by the loss of squared norm.
+
 ## Resuming on another computer
 
 For a first checkout with GitHub access and Elan installed, run
@@ -663,7 +665,7 @@ computer, check for local edits before running `git pull --ff-only` on a clean t
 ## Verified status
 
 On the cloud Linux checkout, `lake build LiYau LiYau.Axioms` succeeded with Lean
-`v4.37.0-rc2`. All 1206 entries in [the audit](LiYau/Axioms.lean) reported only
+`v4.37.0-rc2`. All 1221 entries in [the audit](LiYau/Axioms.lean) reported only
 `propext`, `Classical.choice` and `Quot.sound`. The audit checks logical dependencies.
 Analytic hypotheses passed as arguments or structure fields remain assumptions.
 
@@ -685,4 +687,4 @@ compatibility of the interfaces. It does not instantiate the nontrivial-space re
 
 ## Possible next proof
 
-Prove the converse weak equation for part orbits, then identify the initial-value problem.
+Extend the variational Green inverse from bounded measurable data to supported L² data using decay of the part flow.

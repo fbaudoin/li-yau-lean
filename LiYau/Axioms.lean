@@ -237,6 +237,10 @@ import LiYau.IntervalPartMollify
 import LiYau.IntervalPartVersion
 import LiYau.IntervalPartWeak
 import LiYau.IntervalPartFormula
+import LiYau.IntervalPartLift
+import LiYau.IntervalPartIntegrated
+import LiYau.IntervalPartCauchy
+import LiYau.IntervalPartInitial
 import LiYau.Redundancy
 import LiYau.MainForms
 import LiYau.ThmCvF
@@ -1518,3 +1522,18 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Interval.part_weak_version
 #print axioms LiYau.Interval.PartVersion.continuous_rep
 #print axioms LiYau.Interval.part_weak_representation
+#print axioms LiYau.Interval.PartVersion.lift
+#print axioms LiYau.Interval.PartVersion.right
+#print axioms LiYau.Interval.PartVersion.equation
+#print axioms LiYau.Interval.PartVersion.weak
+#print axioms LiYau.Interval.part_weak_iff
+#print axioms LiYau.Interval.partHeat_version
+#print axioms LiYau.Interval.partHeat_weak
+#print axioms LiYau.Interval.PartVersion.stability
+#print axioms LiYau.Interval.PartVersion.initial
+#print axioms LiYau.Interval.PartVersion.initial_iff
+#print axioms LiYau.Interval.part_cauchy_exists
+#print axioms LiYau.Interval.part_cauchy_iff
+#print axioms LiYau.Interval.PartVersion.dist_sq
+#print axioms LiYau.Interval.PartVersion.bounded_limit
+#print axioms LiYau.Interval.part_initial_iff_bounded
