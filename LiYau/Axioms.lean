@@ -224,6 +224,13 @@ import LiYau.IntervalPartFlow
 import LiYau.IntervalPartUnique
 import LiYau.IntervalPartPointwise
 import LiYau.IntervalPartContinuous
+import LiYau.IntervalPartPI
+import LiYau.IntervalPartGreen
+import LiYau.IntervalPartShift
+import LiYau.IntervalPartInverse
+import LiYau.IntervalPartCoercive
+import LiYau.IntervalPartPoisson
+import LiYau.IntervalPartII
 import LiYau.Redundancy
 import LiYau.MainForms
 import LiYau.ThmCvF
@@ -1470,3 +1477,25 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Interval.part_continuousOn
 #print axioms LiYau.Interval.part_half_mass
 #print axioms LiYau.IIKernel.green_mass_of_ck_open
+#print axioms LiYau.Interval.part_duhamel
+#print axioms LiYau.Interval.part_energy
+#print axioms LiYau.Interval.partPiKernel
+#print axioms LiYau.Interval.part_lifetime
+#print axioms LiYau.Interval.partGreen_integrable
+#print axioms LiYau.Interval.partGreen_mass
+#print axioms LiYau.Interval.partGreen_bound
+#print axioms LiYau.Interval.partPotential_time
+#print axioms LiYau.Interval.partPotential_shift
+#print axioms LiYau.Interval.partPotential_generator
+#print axioms LiYau.Interval.part_inverse_of_generator
+#print axioms LiYau.Interval.partPotential_inverse
+#print axioms LiYau.Interval.test_zeroTrace
+#print axioms LiYau.Interval.ZeroTrace.coercive
+#print axioms LiYau.Interval.part_inverse_unique
+#print axioms LiYau.Interval.part_full
+#print axioms LiYau.Interval.partGreen_local
+#print axioms LiYau.Interval.partGreen_op
+#print axioms LiYau.Interval.partCYKernel
+#print axioms LiYau.Interval.partIIKernel
+#print axioms LiYau.Interval.partIICKernel
+#print axioms LiYau.Interval.part_ly_of_geometry

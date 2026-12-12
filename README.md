@@ -459,6 +459,8 @@ bounds the energy after time $t>0$ by $\|u\|_2^2/(2t)$.
 
 `Interval.part_flow` solves the right weak evolution on all relative open sets for supported L² initial data. `PartFlow.dissipation`, `PartFlow.contract` and `part_representation` give uniqueness and the kernel formula for L²-continuous paths with the right test equation and squared L² increments o(h) at positive times. The increment assumption is part of `PartFlow`, separate from `FormData.Weak`. `part_continuousOn` gives joint continuity of the kernel for positive times, including at the boundary. `part_half_mass` gives survival at most 1/2 by time 2 on every proper relative open set. `IIKernel.green_mass_of_ck_open` now applies the geometric estimate on arbitrary open sets.
 
+`Interval.partIICKernel : IICKernel X .borel` and `part_ly_of_geometry` now realize Theorem C with the zero-trace semigroup. `part_duhamel` enlarges the cutoff support inside the domain before taking exhaustion. On **every proper relative open set** `partGreen_mass` identifies the Green mass and `partGreen_bound` bounds it by 4. For bounded measurable supported data, `partPotential_generator` proves strong L² convergence of the difference quotient to the datum. `partPotential_inverse` tests against the entire zero-trace form domain and `part_inverse_unique` gives uniqueness. `partGreen_local` recovers the local Poisson identity and `partGreen_op` supplies the Borel spatial statement when the datum has the required local lifts. The earlier fixed-grid package remains available for comparison.
+
 [IntervalScore](LiYau/IntervalScore.lean) constructs `scoreKernel`.
 Theorem `theoremB_common` proves both parts of
 `thm:main-semigroup-gradient` with one time-independent constant.

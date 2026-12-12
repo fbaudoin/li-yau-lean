@@ -245,6 +245,13 @@ import LiYau.IntervalPartFlow
 import LiYau.IntervalPartUnique
 import LiYau.IntervalPartPointwise
 import LiYau.IntervalPartContinuous
+import LiYau.IntervalPartPI
+import LiYau.IntervalPartGreen
+import LiYau.IntervalPartShift
+import LiYau.IntervalPartInverse
+import LiYau.IntervalPartCoercive
+import LiYau.IntervalPartPoisson
+import LiYau.IntervalPartII
 import LiYau.Redundancy
 import LiYau.MainForms
 import LiYau.ThmCvF
