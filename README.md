@@ -15,14 +15,15 @@ hypotheses (fields of interface structures) that state
 * **(A)** the results the paper quotes from the literature, and
 * **(B)** standard Dirichlet-form, Γ-calculus and semigroup facts ([FOT] and Lemma `kernel-L2`).
 
-No field states a step of the paper's own arguments. `LiYau/Axioms.lean` prints the axioms of
-942 declarations (every main theorem, `Model.consistent` and `Model.consistent_ext`); all depend only on `propext`,
-`Classical.choice`, `Quot.sound`, and there is no `sorry`.
+[The axiom audit](LiYau/Axioms.lean) checks 1,245 declarations.
+One uses no axioms. The others depend only on `propext`, `Classical.choice`
+and `Quot.sound`. The hypotheses supplied through structures remain explicit.
 
-`Model.consistent` inhabits every interface structure at once on the one-point space (Dirac
-measure, `p ≡ 1`, `Γ ≡ 0`), so the fields are not contradictory. The model is degenerate and
-lies outside the paper's two-point setting; in addition every field was checked by hand against
-a strongly local regular Dirichlet space satisfying Assumption 1.1 (see "Field audit").
+`Model.consistent` realizes the original interfaces together on the one-point
+space with Dirac measure, constant kernel 1 and zero energy. The model
+lies outside the paper's two-point setting. The interval exposes an obstruction
+to the original unrestricted Poisson extension law. The optional Borel
+scope addresses that obstruction while retaining the original default.
 
 The direct weak-solution proofs are also instantiated on this space.
 [ModelForm](LiYau/ModelForm.lean) uses the complete domain ℝ and zero energy.
@@ -35,7 +36,10 @@ derives D(a) and the weak conclusion of D(c) at every finite positive
 scale. The representation theorem gives a single positive constant a.e.
 for every positive integrated solution on the infinite strip.
 
-The Neumann interval realizes the `CKernel` and `ScoreKernel` interfaces, including `RevKernel` and `VKernel`. Its kernel
+The Neumann interval realizes `CKernel`, `ScoreKernel` and the Borel
+`IICKernel` with the zero-trace semigroup. On relative open sets the
+[weak equation with zero trace](LiYau/IntervalPartIntegrated.lean)
+is equivalent to semigroup evolution. The full interval heat kernel
 satisfies `LY(A, Λ, δ)` exactly when A ≥ δ/2 for Λ ≥ 0 and δ ≥ 1. Theorem E, the examples of Sections 7–8, Appendix A and
 the general derivation of the analytic interfaces remain open.
 
@@ -457,13 +461,74 @@ Dirichlet energy. `part_bilinear` recovers the polarized form.
 continuity at zero on L²(U) by zero extension. [IntervalPartRegularization](LiYau/IntervalPartRegularization.lean)
 bounds the energy after time $t>0$ by $\|u\|_2^2/(2t)$.
 
-`Interval.part_flow` solves the right weak evolution on all relative open sets for supported L² initial data. `PartFlow.dissipation`, `PartFlow.contract` and `part_representation` give uniqueness and the kernel formula for L²-continuous paths with the right test equation and squared L² increments o(h) at positive times. The increment assumption is part of `PartFlow`, separate from `FormData.Weak`. `part_continuousOn` gives joint continuity of the kernel for positive times, including at the boundary. `part_half_mass` gives survival at most 1/2 by time 2 on every proper relative open set. `IIKernel.green_mass_of_ck_open` now applies the geometric estimate on arbitrary open sets.
+### Zero-trace evolution and Theorem C
 
-`Interval.partIICKernel : IICKernel X .borel` and `part_ly_of_geometry` now realize Theorem C with the zero-trace semigroup. `part_duhamel` enlarges the cutoff support inside the domain before taking exhaustion. On **every proper relative open set** `partGreen_mass` identifies the Green mass and `partGreen_bound` bounds it by 4. For bounded measurable supported data, `partPotential_generator` proves strong L² convergence of the difference quotient to the datum. `partPotential_inverse` tests against the entire zero-trace form domain and `part_inverse_unique` gives uniqueness. `partGreen_local` recovers the local Poisson identity and `partGreen_op` supplies the Borel spatial statement when the datum has the required local lifts. The earlier fixed-grid package remains available for comparison.
+`Interval.part_flow` solves the right weak evolution on all relative open sets for
+supported L² initial data. `PartFlow.dissipation`, `PartFlow.contract` and
+`part_representation` give uniqueness and the kernel formula for L²-continuous paths
+with the right test equation and squared L² increments o(h) at positive times. The
+increment assumption is part of `PartFlow`, separate from `FormData.Weak`.
+`part_continuousOn` gives joint continuity of the kernel for positive times, including
+at the boundary. `part_half_mass` gives survival at most 1/2 by time 2 on every proper
+relative open set. `IIKernel.green_mass_of_ck_open` now applies the geometric estimate
+on arbitrary open sets.
 
-`part_core_iff` identifies the form-norm closure of compactly supported tests with `ZeroTrace`. `part_weak_representation` starts with **`form.Weak I U u` and `PartTrace I U u`** on an open interval of times and an arbitrary relative open set. The latter requires square-integrable form lifts on compact time windows with zero trace almost everywhere in time. No sign, continuity, initial datum or increment bound is assumed. Backward testing and time mollification, a common subsequence converging in the form norm and gluing across windows produce a continuous L² path. Its jointly continuous version is zero everywhere off U and satisfies the kernel identity at every point between every pair of interior times. Agreement with the input holds almost everywhere in time and space. General local solutions without this spatial boundary condition need not follow the part semigroup.
+`Interval.partIICKernel : IICKernel X .borel` and `part_ly_of_geometry` now realize
+Theorem C with the zero-trace semigroup. `part_duhamel` enlarges the cutoff support
+inside the domain before taking exhaustion. On **every proper relative open set**
+`partGreen_mass` identifies the Green mass and `partGreen_bound` bounds it by 4. For
+bounded measurable supported data, `partPotential_generator` proves strong L²
+convergence of the difference quotient to the datum. `partPotential_inverse` tests
+against the entire zero-trace form domain and `part_inverse_unique` gives uniqueness.
+`partGreen_local` recovers the local Poisson identity and `partGreen_op` supplies the
+Borel spatial statement when the datum has the required local lifts. The earlier
+fixed-grid package remains available for comparison.
 
-`Interval.part_weak_iff` proves the converse as well. For measurable input on an open time interval, the weak equation with `PartTrace` is equivalent to a continuous L² version of the zero extension satisfying the semigroup law. `part_cauchy_exists` and `part_cauchy_iff` solve the initial-value problem on positive times for every supported L² datum, with uniqueness up to almost-everywhere agreement on the domain. `PartInitial` is an essential strong trace, so changing null time slices does not affect it. `PartVersion.stability` gives L² contraction between solutions. `part_initial_iff_bounded` shows that an essential L² bound near zero is necessary and sufficient for an L² initial trace, using symmetry to control the squared distance between two times by the loss of squared norm.
+### Integrated weak equation and initial data
+
+`part_core_iff` identifies the form-norm closure of compactly supported tests with
+`ZeroTrace`. `part_weak_representation` starts with **`form.Weak I U u` and `PartTrace
+I U u`** on an open interval of times and an arbitrary relative open set. The latter
+requires square-integrable form lifts on compact time windows with zero trace almost
+everywhere in time. No sign, continuity, initial datum or increment bound is assumed.
+Backward testing and time mollification, a common subsequence converging in the form
+norm and gluing across windows produce a continuous L² path. Its jointly continuous
+version is zero everywhere off U and satisfies the kernel identity at every point
+between every pair of interior times. Agreement with the input holds almost everywhere
+in time and space. General local solutions without this spatial boundary condition
+need not follow the part semigroup.
+
+`Interval.part_weak_iff` proves the converse as well. For measurable input on an open
+time interval, the weak equation with `PartTrace` is equivalent to a continuous L²
+version of the zero extension satisfying the semigroup law. `part_cauchy_exists` and
+`part_cauchy_iff` solve the initial-value problem on positive times for every
+supported L² datum, with uniqueness up to almost-everywhere agreement on the domain.
+`PartInitial` is an essential strong trace, so changing null time slices does not
+affect it. `PartVersion.stability` gives L² contraction between solutions.
+`part_initial_iff_bounded` shows that an essential L² bound near zero is necessary and
+sufficient for an L² initial trace, using symmetry to control the squared distance
+between two times by the loss of squared norm.
+
+### Green inverse and decay on proper open sets
+
+[IntervalPartDecay](LiYau/IntervalPartDecay.lean) gives L² decay with
+factor `exp (-t)` on **every proper relative open set**. This uniform
+estimate uses one exterior point and does not claim optimality.
+[IntervalPartResolvent](LiYau/IntervalPartResolvent.lean) integrates
+the orbit in L² and proves the strong generator identity, symmetry and
+the variational inverse on all supported L² data. For evaluation at a
+fixed point, `part_row_estimate` bounds the action by
+`t^(-1/2) exp(-t/2) ‖a‖₂`. The bound is integrable on positive times.
+
+[IntervalPartGreenValue](LiYau/IntervalPartGreenValue.lean) proves that
+the kernel integral itself gives the continuous zero-trace version of
+this inverse, bounded everywhere by the L² norm of the datum.
+[IntervalGreenContinuous](LiYau/IntervalGreenContinuous.lean) proves
+pointwise time integrability even on the diagonal, `0 ≤ partGreen ≤ 1`,
+joint continuity and a square-root modulus in each spatial variable.
+For integrable data `partGreen_L1` gives a continuous potential with
+zero exterior values, supremum bound and Hölder constant at most the
+L¹ norm. The variational identity above is proved for L² data.
 
 [IntervalScore](LiYau/IntervalScore.lean) constructs `scoreKernel`.
 Theorem `theoremB_common` proves both parts of

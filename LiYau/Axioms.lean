@@ -241,6 +241,12 @@ import LiYau.IntervalPartLift
 import LiYau.IntervalPartIntegrated
 import LiYau.IntervalPartCauchy
 import LiYau.IntervalPartInitial
+import LiYau.IntervalPartDecay
+import LiYau.IntervalPartResolvent
+import LiYau.IntervalPartGreenL2
+import LiYau.IntervalPartGreenValue
+import LiYau.IntervalGreenTail
+import LiYau.IntervalGreenContinuous
 import LiYau.Redundancy
 import LiYau.MainForms
 import LiYau.ThmCvF
@@ -1537,3 +1543,27 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Interval.PartVersion.dist_sq
 #print axioms LiYau.Interval.PartVersion.bounded_limit
 #print axioms LiYau.Interval.part_initial_iff_bounded
+#print axioms LiYau.Interval.PartFlow.decay
+#print axioms LiYau.Interval.part_exp_decay
+#print axioms LiYau.Interval.part_integrable
+#print axioms LiYau.Interval.partResolvent_norm
+#print axioms LiYau.Interval.partResolvent_shift
+#print axioms LiYau.Interval.partResolvent_generator
+#print axioms LiYau.Interval.partResolvent_inverse
+#print axioms LiYau.Interval.partResolvent_iff
+#print axioms LiYau.Interval.partResolvent_symm
+#print axioms LiYau.Interval.part_row_estimate
+#print axioms LiYau.Interval.part_row_integrable
+#print axioms LiYau.Interval.part_product_integrable
+#print axioms LiYau.Interval.partPotential_L2_time
+#print axioms LiYau.Interval.partResolvent_tail
+#print axioms LiYau.Interval.partPotential_value
+#print axioms LiYau.Interval.partGreen_L2
+#print axioms LiYau.Interval.greenTail_eq
+#print axioms LiYau.Interval.greenTail_estimate
+#print axioms LiYau.Interval.partGreen_time_int
+#print axioms LiYau.Interval.greenTail_limit
+#print axioms LiYau.Interval.partGreen_le_one
+#print axioms LiYau.Interval.partGreen_holder
+#print axioms LiYau.Interval.partGreen_continuous
+#print axioms LiYau.Interval.partGreen_L1

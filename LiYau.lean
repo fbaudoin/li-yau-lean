@@ -262,6 +262,12 @@ import LiYau.IntervalPartLift
 import LiYau.IntervalPartIntegrated
 import LiYau.IntervalPartCauchy
 import LiYau.IntervalPartInitial
+import LiYau.IntervalPartDecay
+import LiYau.IntervalPartResolvent
+import LiYau.IntervalPartGreenL2
+import LiYau.IntervalPartGreenValue
+import LiYau.IntervalGreenTail
+import LiYau.IntervalGreenContinuous
 import LiYau.Redundancy
 import LiYau.MainForms
 import LiYau.ThmCvF

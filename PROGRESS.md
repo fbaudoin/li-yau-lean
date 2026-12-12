@@ -637,13 +637,74 @@ Dirichlet energy. `part_bilinear` recovers the polarized form.
 continuity at zero on L²(U) by zero extension. [IntervalPartRegularization](LiYau/IntervalPartRegularization.lean)
 bounds the energy after time $t>0$ by $\|u\|_2^2/(2t)$.
 
-`Interval.part_flow` solves the right weak evolution on all relative open sets for supported L² initial data. `PartFlow.dissipation`, `PartFlow.contract` and `part_representation` give uniqueness and the kernel formula for L²-continuous paths with the right test equation and squared L² increments o(h) at positive times. The increment assumption is part of `PartFlow`, separate from `FormData.Weak`. `part_continuousOn` gives joint continuity of the kernel for positive times, including at the boundary. `part_half_mass` gives survival at most 1/2 by time 2 on every proper relative open set. `IIKernel.green_mass_of_ck_open` now applies the geometric estimate on arbitrary open sets.
+### Zero-trace evolution and Theorem C
 
-`Interval.partIICKernel : IICKernel X .borel` and `part_ly_of_geometry` now realize Theorem C with the zero-trace semigroup. `part_duhamel` enlarges the cutoff support inside the domain before taking exhaustion. On **every proper relative open set** `partGreen_mass` identifies the Green mass and `partGreen_bound` bounds it by 4. For bounded measurable supported data, `partPotential_generator` proves strong L² convergence of the difference quotient to the datum. `partPotential_inverse` tests against the entire zero-trace form domain and `part_inverse_unique` gives uniqueness. `partGreen_local` recovers the local Poisson identity and `partGreen_op` supplies the Borel spatial statement when the datum has the required local lifts. The earlier fixed-grid package remains available for comparison.
+`Interval.part_flow` solves the right weak evolution on all relative open sets for
+supported L² initial data. `PartFlow.dissipation`, `PartFlow.contract` and
+`part_representation` give uniqueness and the kernel formula for L²-continuous paths
+with the right test equation and squared L² increments o(h) at positive times. The
+increment assumption is part of `PartFlow`, separate from `FormData.Weak`.
+`part_continuousOn` gives joint continuity of the kernel for positive times, including
+at the boundary. `part_half_mass` gives survival at most 1/2 by time 2 on every proper
+relative open set. `IIKernel.green_mass_of_ck_open` now applies the geometric estimate
+on arbitrary open sets.
 
-`part_core_iff` identifies the form-norm closure of compactly supported tests with `ZeroTrace`. `part_weak_representation` starts with **`form.Weak I U u` and `PartTrace I U u`** on an open interval of times and an arbitrary relative open set. The latter requires square-integrable form lifts on compact time windows with zero trace almost everywhere in time. No sign, continuity, initial datum or increment bound is assumed. Backward testing and time mollification, a common subsequence converging in the form norm and gluing across windows produce a continuous L² path. Its jointly continuous version is zero everywhere off U and satisfies the kernel identity at every point between every pair of interior times. Agreement with the input holds almost everywhere in time and space. General local solutions without this spatial boundary condition need not follow the part semigroup.
+`Interval.partIICKernel : IICKernel X .borel` and `part_ly_of_geometry` now realize
+Theorem C with the zero-trace semigroup. `part_duhamel` enlarges the cutoff support
+inside the domain before taking exhaustion. On **every proper relative open set**
+`partGreen_mass` identifies the Green mass and `partGreen_bound` bounds it by 4. For
+bounded measurable supported data, `partPotential_generator` proves strong L²
+convergence of the difference quotient to the datum. `partPotential_inverse` tests
+against the entire zero-trace form domain and `part_inverse_unique` gives uniqueness.
+`partGreen_local` recovers the local Poisson identity and `partGreen_op` supplies the
+Borel spatial statement when the datum has the required local lifts. The earlier
+fixed-grid package remains available for comparison.
 
-`Interval.part_weak_iff` proves the converse as well. For measurable input on an open time interval, the weak equation with `PartTrace` is equivalent to a continuous L² version of the zero extension satisfying the semigroup law. `part_cauchy_exists` and `part_cauchy_iff` solve the initial-value problem on positive times for every supported L² datum, with uniqueness up to almost-everywhere agreement on the domain. `PartInitial` is an essential strong trace, so changing null time slices does not affect it. `PartVersion.stability` gives L² contraction between solutions. `part_initial_iff_bounded` shows that an essential L² bound near zero is necessary and sufficient for an L² initial trace, using symmetry to control the squared distance between two times by the loss of squared norm.
+### Integrated weak equation and initial data
+
+`part_core_iff` identifies the form-norm closure of compactly supported tests with
+`ZeroTrace`. `part_weak_representation` starts with **`form.Weak I U u` and `PartTrace
+I U u`** on an open interval of times and an arbitrary relative open set. The latter
+requires square-integrable form lifts on compact time windows with zero trace almost
+everywhere in time. No sign, continuity, initial datum or increment bound is assumed.
+Backward testing and time mollification, a common subsequence converging in the form
+norm and gluing across windows produce a continuous L² path. Its jointly continuous
+version is zero everywhere off U and satisfies the kernel identity at every point
+between every pair of interior times. Agreement with the input holds almost everywhere
+in time and space. General local solutions without this spatial boundary condition
+need not follow the part semigroup.
+
+`Interval.part_weak_iff` proves the converse as well. For measurable input on an open
+time interval, the weak equation with `PartTrace` is equivalent to a continuous L²
+version of the zero extension satisfying the semigroup law. `part_cauchy_exists` and
+`part_cauchy_iff` solve the initial-value problem on positive times for every
+supported L² datum, with uniqueness up to almost-everywhere agreement on the domain.
+`PartInitial` is an essential strong trace, so changing null time slices does not
+affect it. `PartVersion.stability` gives L² contraction between solutions.
+`part_initial_iff_bounded` shows that an essential L² bound near zero is necessary and
+sufficient for an L² initial trace, using symmetry to control the squared distance
+between two times by the loss of squared norm.
+
+### Green inverse and decay on proper open sets
+
+[IntervalPartDecay](LiYau/IntervalPartDecay.lean) gives L² decay with
+factor `exp (-t)` on **every proper relative open set**. This uniform
+estimate uses one exterior point and does not claim optimality.
+[IntervalPartResolvent](LiYau/IntervalPartResolvent.lean) integrates
+the orbit in L² and proves the strong generator identity, symmetry and
+the variational inverse on all supported L² data. For evaluation at a
+fixed point, `part_row_estimate` bounds the action by
+`t^(-1/2) exp(-t/2) ‖a‖₂`. The bound is integrable on positive times.
+
+[IntervalPartGreenValue](LiYau/IntervalPartGreenValue.lean) proves that
+the kernel integral itself gives the continuous zero-trace version of
+this inverse, bounded everywhere by the L² norm of the datum.
+[IntervalGreenContinuous](LiYau/IntervalGreenContinuous.lean) proves
+pointwise time integrability even on the diagonal, `0 ≤ partGreen ≤ 1`,
+joint continuity and a square-root modulus in each spatial variable.
+For integrable data `partGreen_L1` gives a continuous potential with
+zero exterior values, supremum bound and Hölder constant at most the
+L¹ norm. The variational identity above is proved for L² data.
 
 ## Resuming on another computer
 
@@ -665,7 +726,7 @@ computer, check for local edits before running `git pull --ff-only` on a clean t
 ## Verified status
 
 On the cloud Linux checkout, `lake build LiYau LiYau.Axioms` succeeded with Lean
-`v4.37.0-rc2`. All 1221 entries in [the audit](LiYau/Axioms.lean) reported only
+`v4.37.0-rc2`. All 1245 entries in [the audit](LiYau/Axioms.lean) reported only
 `propext`, `Classical.choice` and `Quot.sound`. The audit checks logical dependencies.
 Analytic hypotheses passed as arguments or structure fields remain assumptions.
 
@@ -687,4 +748,9 @@ compatibility of the interfaces. It does not instantiate the nontrivial-space re
 
 ## Possible next proof
 
-Extend the variational Green inverse from bounded measurable data to supported L² data using decay of the part flow.
+Prove the Green row identity for a point source. For each x in a proper
+open U, show that the row at x belongs to the zero-trace form domain
+and pairs in energy with every zero-trace test to give its continuous
+value at x. Start with `greenTail_eq` and the uniform energy estimate
+in `greenTail_estimate`, then pass to the limit using `greenTail_limit`.
+This would also give an inverse theorem for finite signed measures.
