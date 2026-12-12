@@ -25,7 +25,7 @@ hypotheses (fields of interface structures) that state
 * **(A)** the results the paper quotes from the literature, and
 * **(B)** standard Dirichlet-form, Γ-calculus and semigroup facts ([FOT] and Lemma `kernel-L2`).
 
-[The axiom audit](LiYau/Axioms.lean) checks 1,303 declarations.
+[The axiom audit](LiYau/Axioms.lean) checks 1,307 declarations.
 One uses no axioms. The others depend only on `propext`, `Classical.choice`
 and `Quot.sound`. The hypotheses supplied through structures remain explicit.
 

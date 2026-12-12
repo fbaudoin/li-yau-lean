@@ -1,3 +1,4 @@
+import LiYau.FormMarkov
 import LiYau.FormHeatWeak
 import LiYau.FormHeatSmooth
 import LiYau.L2Version
@@ -1644,3 +1645,8 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 
 #print axioms LiYau.FormData.IsDirichlet.heat_weak_of_version
 #print axioms LiYau.FormData.IsDirichlet.heat_weak
+#print axioms LiYau.poisson_subMarkov
+
+#print axioms LiYau.FormData.IsDirichlet.heat_subMarkov
+#print axioms LiYau.FormData.IsDirichlet.heat_nonneg
+#print axioms LiYau.FormData.IsDirichlet.heat_weak_nonneg

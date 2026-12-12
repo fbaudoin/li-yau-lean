@@ -827,3 +827,11 @@ these to give a weak solution with the prescribed strong L² initial trace.
 No kernel, doubling, regularity of the measure, or external weak solution
 interface is needed. This is existence for L² data. It does not characterize
 arbitrary local weak solutions. The full audit passed (1,303 entries).
+
+## Sub-Markov semigroup
+
+`FormMarkov` passes interval preservation through the exponential series
+and the strong operator limit. Symmetry and testing against the truncation
+of the negative part give positivity on arbitrary nonnegative L² data.
+`heat_weak_nonneg` chooses an everywhere nonnegative representative.
+No assertion of strict positivity is made. Full audit passed (1,307 entries).
