@@ -199,6 +199,10 @@ import LiYau.IntervalJetGenerator
 import LiYau.IntervalSection
 import LiYau.IntervalLink
 import LiYau.IntervalGeometry
+import LiYau.IntervalConvolution
+import LiYau.IntervalGrid
+import LiYau.IntervalRefinement
+import LiYau.IntervalKilledSemigroup
 import LiYau.Redundancy
 import LiYau.MainForms
 import LiYau.ThmCvF

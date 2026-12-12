@@ -334,7 +334,7 @@ point for continuous cutoffs supported in $U$ with $|L\chi|\le K$.
 Truncating the gradient to $U$ preserves increments within each component
 almost everywhere and gives `killed_energy` with factor $2t$ for local
 form data on a neighbourhood of the closure. Identification with the
-Dirichlet part semigroup and composition for unequal times remain open.
+Dirichlet part semigroup remains open.
 
 [IntervalCutKernel](LiYau/IntervalCutKernel.lean) constructs `cutKernel`
 for Lemma `lem:rev-cut`. [IntervalAverage](LiYau/IntervalAverage.lean)
@@ -370,6 +370,15 @@ constant 2, `poincare_all` and `cheng_yau_all` with scale-independent
 constants. It also proves `no_iiKernel`. On the empty open set,
 `IIKernel.Poisson_const` and `Poisson_ae` would accept an arbitrary
 non-Borel function, contradicting `LinkKernel.Poisson_meas`.
+
+[IntervalConvolution](LiYau/IntervalConvolution.lean) and
+[IntervalGrid](LiYau/IntervalGrid.lean) prove the convolution rules for
+finite survival grids. [IntervalRefinement](LiYau/IntervalRefinement.lean)
+rounds each cut of a fixed subdivision to the mesh of a uniform grid.
+[IntervalKilledSemigroup](LiYau/IntervalKilledSemigroup.lean) proves
+`killed_semigroup` for arbitrary positive times by comparing subdivisions
+and inserting a midpoint. The extended integral version `killed_ck` agrees
+with the formula in `IIKernel.pU_ck` and holds for all endpoints.
 
 [IntervalScore](LiYau/IntervalScore.lean) constructs `scoreKernel`.
 Theorem `theoremB_common` proves both parts of

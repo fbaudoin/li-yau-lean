@@ -178,6 +178,10 @@ import LiYau.IntervalJetGenerator
 import LiYau.IntervalSection
 import LiYau.IntervalLink
 import LiYau.IntervalGeometry
+import LiYau.IntervalConvolution
+import LiYau.IntervalGrid
+import LiYau.IntervalRefinement
+import LiYau.IntervalKilledSemigroup
 import LiYau.Redundancy
 import LiYau.MainForms
 import LiYau.ThmCvF
@@ -1271,3 +1275,18 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Interval.poincare_all
 #print axioms LiYau.Interval.cheng_yau_all
 #print axioms LiYau.Interval.no_iiKernel
+#print axioms LiYau.Interval.KernelBound.assoc
+#print axioms LiYau.Interval.KernelBound.limit
+#print axioms LiYau.Interval.one_step_sub
+#print axioms LiYau.Interval.grid_add
+#print axioms LiYau.Interval.grid_le
+#print axioms LiYau.Interval.dyadic_grid
+#print axioms LiYau.Interval.one_step_majorant
+#print axioms LiYau.Interval.round_split
+#print axioms LiYau.Interval.GridMajorant.comp
+#print axioms LiYau.Interval.GridMajorant.dominates
+#print axioms LiYau.Interval.survive_majorant
+#print axioms LiYau.Interval.killed_sub
+#print axioms LiYau.Interval.killed_comp_le
+#print axioms LiYau.Interval.killed_semigroup
+#print axioms LiYau.Interval.killed_ck

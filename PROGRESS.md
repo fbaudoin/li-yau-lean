@@ -551,6 +551,15 @@ constants. It also proves `no_iiKernel`. On the empty open set,
 `IIKernel.Poisson_const` and `Poisson_ae` would accept an arbitrary
 non-Borel function, contradicting `LinkKernel.Poisson_meas`.
 
+[IntervalConvolution](LiYau/IntervalConvolution.lean) and
+[IntervalGrid](LiYau/IntervalGrid.lean) prove the convolution rules for
+finite survival grids. [IntervalRefinement](LiYau/IntervalRefinement.lean)
+rounds each cut of a fixed subdivision to the mesh of a uniform grid.
+[IntervalKilledSemigroup](LiYau/IntervalKilledSemigroup.lean) proves
+`killed_semigroup` for arbitrary positive times by comparing subdivisions
+and inserting a midpoint. The extended integral version `killed_ck` agrees
+with the formula in `IIKernel.pU_ck` and holds for all endpoints.
+
 ## Resuming on another computer
 
 For a first checkout with GitHub access and Elan installed, run
@@ -571,7 +580,7 @@ computer, check for local edits before running `git pull --ff-only` on a clean t
 ## Verified status
 
 On the cloud Linux checkout, `lake build LiYau LiYau.Axioms` succeeded with Lean
-`v4.37.0-rc2`. All 1018 entries in [the audit](LiYau/Axioms.lean) reported only
+`v4.37.0-rc2`. All 1033 entries in [the audit](LiYau/Axioms.lean) reported only
 `propext`, `Classical.choice` and `Quot.sound`. The audit checks logical dependencies.
 Analytic hypotheses passed as arguments or structure fields remain assumptions.
 
@@ -593,7 +602,6 @@ compatibility of the interfaces. It does not instantiate the nontrivial-space re
 
 ## Possible next proof
 
-Prove the general Chapman–Kolmogorov law directly for the interval
-`killed` kernel. Identification with the part semigroup remains open.
-A Borel-compatible replacement for the `IIKernel` extension field
-will also need to restrict the local form assertion to open sets.
+Construct the Green kernel of the interval survival semigroup, prove
+the mass identity for balls with uniform decay, then the local inverse
+identity. Identification with the part semigroup remains open.
