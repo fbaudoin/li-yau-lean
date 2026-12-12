@@ -1,3 +1,5 @@
+import LiYau.FormBridgeKernel
+import LiYau.FormBridgePair
 import LiYau.FormGradientKernel
 import LiYau.FormKernelPair
 import LiYau.FormBilinearProduct
@@ -2014,3 +2016,9 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.FormData.IsDirichlet.localGamma_log
 #print axioms LiYau.FormData.IsDirichlet.Kernel.pair_ibp
 #print axioms LiYau.FormData.IsDirichlet.Kernel.intrinsicGradient
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.bridge_mass_deriv
+#print axioms LiYau.FormData.IsDirichlet.Kernel.bridge_pair_derivative
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.weak_row_derivative
+#print axioms LiYau.FormData.IsDirichlet.Kernel.intrinsicBridge

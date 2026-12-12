@@ -1072,3 +1072,14 @@ local functions. `FormKernelPair` proves mass monotonicity and the pairing
 derivative for all L² data. `Kernel.intrinsicGradient` assembles all
 GradientKernel fields including integration by parts. Full build and
 audit passed (1,528 checks). Next differentiate bridge pairings.
+
+## BridgeKernel from the form
+
+`FormBridgePair` uses the form-valued kernel derivative and the
+Lipschitz multiplier to differentiate the bridge pairing. The multiplier
+is symmetric in the L² pairing. `FormBridgeKernel` gives the weak
+row derivative with arbitrary L² data and assembles
+`Kernel.intrinsicBridge` under the same assumptions as the gradient
+interface. Full build and audit passed (1,532 checks). Next derive
+Davies–Gaffney by exponential weights, then use kernel row bounds in
+the entropy interpolation.

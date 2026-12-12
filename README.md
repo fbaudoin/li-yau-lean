@@ -61,6 +61,9 @@ spaces and for globally finite-energy solutions on complete intrinsic spaces.
 [FormGradientKernel](LiYau/FormGradientKernel.lean) constructs the gradient
 interface from the same data, using the canonical bilinear density.
 
+[FormBridgeKernel](LiYau/FormBridgeKernel.lean) adds the bridge derivative and
+exact Leibniz rule, yielding the compatible bridge interface.
+
 ## Summary
 
 The abstract part of the paper (Sections 2–6) is formalized: Theorems A, B, C, D, Corollary

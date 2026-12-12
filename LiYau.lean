@@ -1,3 +1,5 @@
+import LiYau.FormBridgeKernel
+import LiYau.FormBridgePair
 import LiYau.FormGradientKernel
 import LiYau.FormKernelPair
 import LiYau.FormBilinearProduct
