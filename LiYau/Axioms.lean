@@ -1,3 +1,10 @@
+import LiYau.FormSharpDecay
+import LiYau.FormSharpSpectrum
+import LiYau.FormCDKernel
+import LiYau.FormEnergyDecay
+import LiYau.BorelKernel
+import LiYau.BorelEnergy
+import LiYau.BorelNear
 import LiYau.FormIntrinsicAP
 import LiYau.PoincareScale
 import LiYau.FormIntrinsicA
@@ -2232,3 +2239,22 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.FormData.LocalDomain.congr_open
 #print axioms LiYau.FormData.IsDirichlet.Kernel.poincare_integral
 #print axioms LiYau.FormData.IsDirichlet.Kernel.poincare
+
+#print axioms LiYau.BorelNear.indicator
+#print axioms LiYau.BorelNear.measurable
+
+#print axioms LiYau.EnergyStructure.borel
+
+#print axioms LiYau.TKernel.borel
+
+#print axioms LiYau.FormData.IsDirichlet.energy_operator_contract
+#print axioms LiYau.FormData.IsDirichlet.energy_contract
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.intrinsicD
+#print axioms LiYau.FormData.IsDirichlet.Kernel.intrinsicCD
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.compact_spectrum
+#print axioms LiYau.FormData.IsDirichlet.Kernel.compact_gap
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.formRates_eq
+#print axioms LiYau.FormData.IsDirichlet.Kernel.compact_abstract

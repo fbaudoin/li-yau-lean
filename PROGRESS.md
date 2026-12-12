@@ -1194,3 +1194,17 @@ for the different parts can be enlarged to a common maximum.
 Full lake build LiYau LiYau.Axioms passed with 1,638 checks,
 standard axioms only. Next construct the Borel form-domain interface
 for the sharp compact result.
+
+## Sharp compact decay from the original form
+
+BorelNear, BorelEnergy and BorelKernel restrict the kernel calculus to
+locally Borel representatives. FormEnergyDecay proves energy contraction
+for general domain elements via approximation by operator-domain data.
+FormCDKernel proves all domain and density fields. FormSharpSpectrum
+identifies the compact orbit spectrum with the positive eigenvalues
+of D.HasOperator and gives the sharp L² operator norm. FormSharpDecay
+proves prop:compact-abstract including optimality over arbitrary
+representatives for a nontrivial compact space under the intrinsic
+form hypotheses and short-time kernel LY. Full lake build LiYau
+LiYau.Axioms passed with 1,650 checks, standard axioms only.
+Next develop the zero-boundary domain and part heat flow on open sets.
