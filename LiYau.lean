@@ -230,6 +230,17 @@ import LiYau.IntervalDifference
 import LiYau.IntervalSubHeat
 import LiYau.IntervalTrace
 import LiYau.IntervalPartTrace
+import LiYau.IntervalSubOperator
+import LiYau.IntervalLoss
+import LiYau.IntervalLossComparison
+import LiYau.IntervalTraceDomain
+import LiYau.IntervalNeumannLoss
+import LiYau.IntervalInteriorMass
+import LiYau.IntervalCompactLoss
+import LiYau.IntervalTraceApprox
+import LiYau.IntervalPartForm
+import LiYau.IntervalPartStrong
+import LiYau.IntervalPartRegularization
 import LiYau.Redundancy
 import LiYau.MainForms
 import LiYau.ThmCvF

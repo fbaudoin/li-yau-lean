@@ -209,6 +209,17 @@ import LiYau.IntervalDifference
 import LiYau.IntervalSubHeat
 import LiYau.IntervalTrace
 import LiYau.IntervalPartTrace
+import LiYau.IntervalSubOperator
+import LiYau.IntervalLoss
+import LiYau.IntervalLossComparison
+import LiYau.IntervalTraceDomain
+import LiYau.IntervalNeumannLoss
+import LiYau.IntervalInteriorMass
+import LiYau.IntervalCompactLoss
+import LiYau.IntervalTraceApprox
+import LiYau.IntervalPartForm
+import LiYau.IntervalPartStrong
+import LiYau.IntervalPartRegularization
 import LiYau.Redundancy
 import LiYau.MainForms
 import LiYau.ThmCvF
@@ -1421,3 +1432,24 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Interval.part_boundary_estimate
 #print axioms LiYau.Interval.part_row_trace
 #print axioms LiYau.Interval.endpoint_part_trace
+#print axioms LiYau.Interval.SubHeat.op_norm
+#print axioms LiYau.Interval.SubHeat.op_add
+#print axioms LiYau.Interval.SubHeat.op_symm
+#print axioms LiYau.Interval.SubHeat.loss_dyadic
+#print axioms LiYau.Interval.SubHeat.BoundedLoss.strong
+#print axioms LiYau.Interval.SubHeat.neumann_loss_le
+#print axioms LiYau.Interval.SubHeat.BoundedLoss.form
+#print axioms LiYau.Interval.form_of_part_loss
+#print axioms LiYau.Interval.truncation_tendsto
+#print axioms LiYau.Interval.neumann_loss_limit
+#print axioms LiYau.Interval.part_interior_mass
+#print axioms LiYau.Interval.part_compact_limit
+#print axioms LiYau.Interval.ZeroTrace.approx
+#print axioms LiYau.Interval.ZeroTrace.bounded
+#print axioms LiYau.Interval.part_loss_limit
+#print axioms LiYau.Interval.part_loss_iff
+#print axioms LiYau.Interval.part_form_iff
+#print axioms LiYau.Interval.part_bilinear
+#print axioms LiYau.Interval.part_strong
+#print axioms LiYau.Interval.SubHeat.smoothing
+#print axioms LiYau.Interval.part_regularization

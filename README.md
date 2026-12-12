@@ -442,6 +442,21 @@ Neumann kernel. [IntervalPartTrace](LiYau/IntervalPartTrace.lean)
 proves zero trace of the continuous representative of each exhausted
 row at every excluded point, including null boundary sets.
 
+[IntervalSubOperator](LiYau/IntervalSubOperator.lean) constructs the
+symmetric L² contractions. [IntervalTraceDomain](LiYau/IntervalTraceDomain.lean)
+proves zero trace from bounded short-time energy differences.
+[IntervalInteriorMass](LiYau/IntervalInteriorMass.lean) gives uniform
+$o(t)$ mass loss on compact subsets, and [IntervalTraceApprox](LiYau/IntervalTraceApprox.lean)
+uses normal contractions to pass from compact support to zero trace.
+For every open $U$, [IntervalPartForm](LiYau/IntervalPartForm.lean)
+proves `part_form_iff`. The finite limit of
+$\langle u-Q_tu,u\rangle/t$ exists exactly on the Neumann form elements
+whose continuous versions vanish everywhere off $U$, and equals their
+Dirichlet energy. `part_bilinear` recovers the polarized form.
+[IntervalPartStrong](LiYau/IntervalPartStrong.lean) proves strong
+continuity at zero on L²(U) by zero extension. [IntervalPartRegularization](LiYau/IntervalPartRegularization.lean)
+bounds the energy after time $t>0$ by $\|u\|_2^2/(2t)$.
+
 [IntervalScore](LiYau/IntervalScore.lean) constructs `scoreKernel`.
 Theorem `theoremB_common` proves both parts of
 `thm:main-semigroup-gradient` with one time-independent constant.

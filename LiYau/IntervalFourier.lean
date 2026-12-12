@@ -71,10 +71,8 @@ lemma truncation_cauchy (u : H) {B : ℝ} (hb : ∀ n, ‖truncation u n‖^2 �
     exact h n m N hn l
   simpa only [A,sub_self,sqrt_zero] using ((tendsto_atTop_ciSup hm bd).const_sub A).sqrt
 
-theorem form_of_truncations (u : H) {B : ℝ} (hb : ∀ n, ‖truncation u n‖^2 ≤ B) :
-    ∃ a : F, form.j a = u ∧ ‖a‖^2 ≤ B := by
-  obtain ⟨a,ha⟩ := cauchySeq_tendsto_of_complete (truncation_cauchy u hb)
-  refine ⟨a,?_,le_of_tendsto' (ha.norm.pow 2) hb⟩
+lemma truncation_identify {u : H} {a : F}
+    (ha : Tendsto (truncation u) atTop (𝓝 a)) : form.j a = u := by
   by_contra e
   obtain ⟨n,hn⟩ := has_mode (sub_ne_zero.mpr e)
   have l := (form.j.continuous.tendsto a).comp ha
@@ -84,6 +82,11 @@ theorem form_of_truncations (u : H) {B : ℝ} (hb : ∀ n, ‖truncation u n‖^
       (truncation_coeff u i).symm))
   rw [inner_sub_right,d,sub_self] at hn
   exact hn rfl
+
+theorem form_of_truncations (u : H) {B : ℝ} (hb : ∀ n, ‖truncation u n‖^2 ≤ B) :
+    ∃ a : F, form.j a = u ∧ ‖a‖^2 ≤ B := by
+  obtain ⟨a,ha⟩ := cauchySeq_tendsto_of_complete (truncation_cauchy u hb)
+  refine ⟨a,truncation_identify ha,le_of_tendsto' (ha.norm.pow 2) hb⟩
 
 end
 end LiYau.Interval

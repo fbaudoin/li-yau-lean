@@ -622,6 +622,21 @@ Neumann kernel. [IntervalPartTrace](LiYau/IntervalPartTrace.lean)
 proves zero trace of the continuous representative of each exhausted
 row at every excluded point, including null boundary sets.
 
+[IntervalSubOperator](LiYau/IntervalSubOperator.lean) constructs the
+symmetric L² contractions. [IntervalTraceDomain](LiYau/IntervalTraceDomain.lean)
+proves zero trace from bounded short-time energy differences.
+[IntervalInteriorMass](LiYau/IntervalInteriorMass.lean) gives uniform
+$o(t)$ mass loss on compact subsets, and [IntervalTraceApprox](LiYau/IntervalTraceApprox.lean)
+uses normal contractions to pass from compact support to zero trace.
+For every open $U$, [IntervalPartForm](LiYau/IntervalPartForm.lean)
+proves `part_form_iff`. The finite limit of
+$\langle u-Q_tu,u\rangle/t$ exists exactly on the Neumann form elements
+whose continuous versions vanish everywhere off $U$, and equals their
+Dirichlet energy. `part_bilinear` recovers the polarized form.
+[IntervalPartStrong](LiYau/IntervalPartStrong.lean) proves strong
+continuity at zero on L²(U) by zero extension. [IntervalPartRegularization](LiYau/IntervalPartRegularization.lean)
+bounds the energy after time $t>0$ by $\|u\|_2^2/(2t)$.
+
 ## Resuming on another computer
 
 For a first checkout with GitHub access and Elan installed, run
@@ -642,7 +657,7 @@ computer, check for local edits before running `git pull --ff-only` on a clean t
 ## Verified status
 
 On the cloud Linux checkout, `lake build LiYau LiYau.Axioms` succeeded with Lean
-`v4.37.0-rc2`. All 1137 entries in [the audit](LiYau/Axioms.lean) reported only
+`v4.37.0-rc2`. All 1158 entries in [the audit](LiYau/Axioms.lean) reported only
 `propext`, `Classical.choice` and `Quot.sound`. The audit checks logical dependencies.
 Analytic hypotheses passed as arguments or structure fields remain assumptions.
 
@@ -664,5 +679,5 @@ compatibility of the interfaces. It does not instantiate the nontrivial-space re
 
 ## Possible next proof
 
-Identify the quadratic form of the exhausted semigroup on arbitrary
-relative open subsets.
+Prove uniqueness of the weak part evolution and connect the exhausted
+kernel to the Poincaré and Green interfaces.
