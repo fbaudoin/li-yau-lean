@@ -16,7 +16,7 @@ hypotheses (fields of interface structures) that state
 * **(B)** standard Dirichlet-form, Γ-calculus and semigroup facts ([FOT] and Lemma `kernel-L2`).
 
 No field states a step of the paper's own arguments. `LiYau/Axioms.lean` prints the axioms of
-705 declarations (every main theorem, `Model.consistent` and `Model.consistent_ext`); all depend only on `propext`,
+720 declarations (every main theorem, `Model.consistent` and `Model.consistent_ext`); all depend only on `propext`,
 `Classical.choice`, `Quot.sound`, and there is no `sorry`.
 
 `Model.consistent` inhabits every interface structure at once on the one-point space (Dirac
@@ -266,8 +266,30 @@ lower bound at small times with Harnack at time one proves necessity.
 [IntervalFlow](LiYau/IntervalFlow.lean) extends the sharp estimate to
 every nonzero finite positive initial measure. On a finite strip, a
 continuous positive solution of the semigroup evolution identity has a
-finite initial trace and satisfies the same estimate. Deriving that
-identity from the integrated interval weak equation remains open.
+finite initial trace and satisfies the same estimate.
+
+### Positive weak solutions on the interval
+
+[IntervalWeakModes](LiYau/IntervalWeakModes.lean) smooths a form lift in
+time and tests it against the Neumann cosine modes. The scalar equations
+and completeness give the semigroup law in L² at times of convergence.
+[IntervalSlices](LiYau/IntervalSlices.lean) uses rational time windows to
+obtain one full-measure set of times for all pairs. By
+[IntervalSmoothing](LiYau/IntervalSmoothing.lean) and
+[IntervalWeakFlow](LiYau/IntervalWeakFlow.lean), every integrated weak
+solution on (0,T) × [0,1] has a jointly continuous representative satisfying
+the semigroup law at every pair of interior times. This step permits
+signed solutions.
+
+[IntervalWeakPositive](LiYau/IntervalWeakPositive.lean) proves
+`Interval.weak_representation` and `Interval.weak_li_yau` directly from
+`form.PositiveWeak T u` and T > 0. [IntervalForever](LiYau/IntervalForever.lean)
+proves the corresponding results on (0,∞) using a single finite nonzero
+regular measure. These are the Neumann interval cases of Proposition
+`prop:positive` with A = 1/2, Λ = 0 and δ = 1. The positive representative
+agrees with u almost everywhere in space-time and has a continuous time
+derivative. At every positive time in the strip, the Li–Yau inequality
+holds almost everywhere in space. The exceptional set can depend on time.
 
 ## Weak solutions from a Dirichlet form
 

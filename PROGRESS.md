@@ -367,6 +367,27 @@ nonzero finite measures, including singular ones. The theorems
 positive evolutions satisfying the semigroup identity. The uniform lower
 bound on a single kernel row ensures finiteness of the initial trace.
 
+## From the integrated interval equation to Proposition `prop:positive`
+
+[IntervalWeakModes](LiYau/IntervalWeakModes.lean) applies time mollification
+to each form lift. Testing against `mode n` makes the backward exponential
+times the corresponding coefficient constant. Almost-everywhere convergence
+of mollifications and `mode_complete` give `window_evolution`.
+[IntervalSlices](LiYau/IntervalSlices.lean) intersects the good sets for
+countably many rational windows. [IntervalSmoothing](LiYau/IntervalSmoothing.lean)
+and [IntervalWeakFlow](LiYau/IntervalWeakFlow.lean) construct a continuous
+version by restarting from an earlier good time. The operator law ensures
+independence of that choice. No sign hypothesis enters `weak_evolution`.
+
+[IntervalWeakPositive](LiYau/IntervalWeakPositive.lean) derives strict
+positivity, finite initial trace representation and the sharp Li–Yau
+estimate from `form.PositiveWeak` on the full spatial interval.
+[IntervalForever](LiYau/IntervalForever.lean) propagates the trace from
+(0,1) to every longer strip by Fubini and the kernel semigroup law.
+`weak_li_yau` and `weak_li_yau_forever` give a continuous version with
+continuous time derivative and the estimate at each time, spatially a.e.
+Neither a continuous representative nor an evolution law is assumed.
+
 ## Resuming on another computer
 
 For a first checkout with GitHub access and Elan installed, run
@@ -387,7 +408,7 @@ computer, check for local edits before running `git pull --ff-only` on a clean t
 ## Verified status
 
 On the cloud Linux checkout, `lake build LiYau LiYau.Axioms` succeeded with Lean
-`v4.37.0-rc2`. All 705 entries in [the audit](LiYau/Axioms.lean) reported only
+`v4.37.0-rc2`. All 720 entries in [the audit](LiYau/Axioms.lean) reported only
 `propext`, `Classical.choice` and `Quot.sound`. The audit checks logical dependencies.
 Analytic hypotheses passed as arguments or structure fields remain assumptions.
 
@@ -404,11 +425,10 @@ compatibility of the interfaces. It does not instantiate the nontrivial-space re
 
 ## Possible next proof
 
-Derive the semigroup identity required by `Interval.evolution_li_yau`
-from `Interval.form.Weak` on (0,T) × [0,1]. Test against the cosine modes,
-use `mode_eigen` to derive scalar evolution and `mode_complete` to
-identify the L² slices. To cover arbitrary positive weak solutions,
-construct the continuous positive representative and verify agreement
-almost everywhere in space-time. Local Poisson identities on balls and
-regular-solution compatibility remain separate local problems. Theorem E
-remains a separate abstract target.
+Localize the interval Poisson characterization in
+[IntervalNeumann](LiYau/IntervalNeumann.lean) to relative open balls.
+Use tests supported inside the ball to recover the derivative of the
+flux. Prove zero flux at each endpoint of [0,1] contained in the ball.
+This is needed for local regular-solution compatibility. The full-strip
+argument uses global cosine tests and does not address local cylinders.
+Theorem E remains a separate abstract target.

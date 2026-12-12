@@ -103,6 +103,12 @@ import LiYau.IntervalEntropy
 import LiYau.IntervalLiYau
 import LiYau.IntervalSharp
 import LiYau.IntervalFlow
+import LiYau.IntervalWeakModes
+import LiYau.IntervalSlices
+import LiYau.IntervalSmoothing
+import LiYau.IntervalWeakFlow
+import LiYau.IntervalWeakPositive
+import LiYau.IntervalForever
 import LiYau.Redundancy
 import LiYau.MainForms
 import LiYau.ThmCvF
@@ -882,3 +888,18 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Interval.flow_li_yau
 #print axioms LiYau.Interval.flow_representation
 #print axioms LiYau.Interval.evolution_li_yau
+#print axioms LiYau.Interval.eq_P_of_modes
+#print axioms LiYau.Interval.smooth_limit
+#print axioms LiYau.Interval.window_evolution
+#print axioms LiYau.Interval.weak_slices
+#print axioms LiYau.Interval.heat_joint
+#print axioms LiYau.Interval.heat_positive
+#print axioms LiYau.Interval.heat_restart
+#print axioms LiYau.Interval.earlier_time
+#print axioms LiYau.Interval.strip_ae
+#print axioms LiYau.Interval.weak_evolution
+#print axioms LiYau.Interval.weak_representation
+#print axioms LiYau.Interval.weak_li_yau
+#print axioms LiYau.Interval.flow_restart
+#print axioms LiYau.Interval.weak_representation_forever
+#print axioms LiYau.Interval.weak_li_yau_forever

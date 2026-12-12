@@ -124,6 +124,12 @@ import LiYau.IntervalEntropy
 import LiYau.IntervalLiYau
 import LiYau.IntervalSharp
 import LiYau.IntervalFlow
+import LiYau.IntervalWeakModes
+import LiYau.IntervalSlices
+import LiYau.IntervalSmoothing
+import LiYau.IntervalWeakFlow
+import LiYau.IntervalWeakPositive
+import LiYau.IntervalForever
 import LiYau.Redundancy
 import LiYau.MainForms
 import LiYau.ThmCvF
