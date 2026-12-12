@@ -201,6 +201,14 @@ import LiYau.IntervalDecay
 import LiYau.IntervalSpectrum
 import LiYau.IntervalOptimal
 import LiYau.IntervalBakry
+import LiYau.IntervalEndpoint
+import LiYau.IntervalExhaustion
+import LiYau.IntervalPart
+import LiYau.IntervalFourier
+import LiYau.IntervalDifference
+import LiYau.IntervalSubHeat
+import LiYau.IntervalTrace
+import LiYau.IntervalPartTrace
 import LiYau.Redundancy
 import LiYau.MainForms
 import LiYau.ThmCvF
@@ -1392,3 +1400,24 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Interval.gradient_quadratic
 #print axioms LiYau.Interval.energy_contraction
 #print axioms LiYau.Interval.compact_decay
+#print axioms LiYau.Interval.killed_full
+#print axioms LiYau.Interval.survival_trace_obstruction
+#print axioms LiYau.Interval.killed_mono
+#print axioms LiYau.Interval.innerCover_exists
+#print axioms LiYau.Interval.killed_le_part
+#print axioms LiYau.Interval.part_limit
+#print axioms LiYau.Interval.part_joint
+#print axioms LiYau.Interval.part_symm
+#print axioms LiYau.Interval.part_nonneg
+#print axioms LiYau.Interval.part_mono
+#print axioms LiYau.Interval.part_le_killed
+#print axioms LiYau.Interval.part_semigroup
+#print axioms LiYau.Interval.part_ck
+#print axioms LiYau.Interval.part_action_limit
+#print axioms LiYau.Interval.form_of_truncations
+#print axioms LiYau.Interval.form_of_heat_loss
+#print axioms LiYau.Interval.SubHeat.row_form
+#print axioms LiYau.Interval.form_oscillation
+#print axioms LiYau.Interval.part_boundary_estimate
+#print axioms LiYau.Interval.part_row_trace
+#print axioms LiYau.Interval.endpoint_part_trace

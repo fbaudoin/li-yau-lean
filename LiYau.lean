@@ -222,6 +222,14 @@ import LiYau.IntervalDecay
 import LiYau.IntervalSpectrum
 import LiYau.IntervalOptimal
 import LiYau.IntervalBakry
+import LiYau.IntervalEndpoint
+import LiYau.IntervalExhaustion
+import LiYau.IntervalPart
+import LiYau.IntervalFourier
+import LiYau.IntervalDifference
+import LiYau.IntervalSubHeat
+import LiYau.IntervalTrace
+import LiYau.IntervalPartTrace
 import LiYau.Redundancy
 import LiYau.MainForms
 import LiYau.ThmCvF

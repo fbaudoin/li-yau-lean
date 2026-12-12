@@ -333,8 +333,8 @@ point for continuous cutoffs supported in $U$ with $|L\chi|\le K$.
 [IntervalJump](LiYau/IntervalJump.lean) proves the global jump estimate.
 Truncating the gradient to $U$ preserves increments within each component
 almost everywhere and gives `killed_energy` with factor $2t$ for local
-form data on a neighbourhood of the closure. Identification with the
-Dirichlet part semigroup remains open.
+form data on a neighbourhood of the closure. The grid kernel can miss an
+excluded endpoint, as proved in `survival_trace_obstruction` below.
 
 [IntervalCutKernel](LiYau/IntervalCutKernel.lean) constructs `cutKernel`
 for Lemma `lem:rev-cut`. [IntervalAverage](LiYau/IntervalAverage.lean)
@@ -426,6 +426,21 @@ is the greatest exponential rate with a time-independent prefactor.
 `eq:compact-decay`. These are direct proofs on the interval. The
 abstract `CDKernel` interface requires measurable versions of all
 domain elements.
+
+[IntervalEndpoint](LiYau/IntervalEndpoint.lean) proves
+`survival_trace_obstruction`. On $B(1,1)=(0,1]$ the grid construction
+`killed` preserves 1 almost everywhere and has no continuous version
+of that action with zero trace at 0. [IntervalExhaustion](LiYau/IntervalExhaustion.lean)
+defines `partKernel` by exhaustion from inside and proves independence
+of the cover. [IntervalPart](LiYau/IntervalPart.lean) proves joint
+measurability, comparison, symmetry and Chapman–Kolmogorov.
+[IntervalFourier](LiYau/IntervalFourier.lean) and [IntervalDifference](LiYau/IntervalDifference.lean)
+give a short-time criterion for the Neumann form domain.
+[IntervalSubHeat](LiYau/IntervalSubHeat.lean) bounds the row energy by
+$p_t(x,x)/t$ for any symmetric nonnegative semigroup dominated by the
+Neumann kernel. [IntervalPartTrace](LiYau/IntervalPartTrace.lean)
+proves zero trace of the continuous representative of each exhausted
+row at every excluded point, including null boundary sets.
 
 [IntervalScore](LiYau/IntervalScore.lean) constructs `scoreKernel`.
 Theorem `theoremB_common` proves both parts of

@@ -607,6 +607,21 @@ is the greatest exponential rate with a time-independent prefactor.
 abstract `CDKernel` interface requires measurable versions of all
 domain elements.
 
+[IntervalEndpoint](LiYau/IntervalEndpoint.lean) proves
+`survival_trace_obstruction`. On $B(1,1)=(0,1]$ the grid construction
+`killed` preserves 1 almost everywhere and has no continuous version
+of that action with zero trace at 0. [IntervalExhaustion](LiYau/IntervalExhaustion.lean)
+defines `partKernel` by exhaustion from inside and proves independence
+of the cover. [IntervalPart](LiYau/IntervalPart.lean) proves joint
+measurability, comparison, symmetry and Chapman–Kolmogorov.
+[IntervalFourier](LiYau/IntervalFourier.lean) and [IntervalDifference](LiYau/IntervalDifference.lean)
+give a short-time criterion for the Neumann form domain.
+[IntervalSubHeat](LiYau/IntervalSubHeat.lean) bounds the row energy by
+$p_t(x,x)/t$ for any symmetric nonnegative semigroup dominated by the
+Neumann kernel. [IntervalPartTrace](LiYau/IntervalPartTrace.lean)
+proves zero trace of the continuous representative of each exhausted
+row at every excluded point, including null boundary sets.
+
 ## Resuming on another computer
 
 For a first checkout with GitHub access and Elan installed, run
@@ -627,7 +642,7 @@ computer, check for local edits before running `git pull --ff-only` on a clean t
 ## Verified status
 
 On the cloud Linux checkout, `lake build LiYau LiYau.Axioms` succeeded with Lean
-`v4.37.0-rc2`. All 1116 entries in [the audit](LiYau/Axioms.lean) reported only
+`v4.37.0-rc2`. All 1137 entries in [the audit](LiYau/Axioms.lean) reported only
 `propext`, `Classical.choice` and `Quot.sound`. The audit checks logical dependencies.
 Analytic hypotheses passed as arguments or structure fields remain assumptions.
 
@@ -645,9 +660,9 @@ compatibility of the interfaces. It does not instantiate the nontrivial-space re
 - The original `IIKernel` cannot be instantiated on the interval. Its
   `Poisson_ae` field conflicts with global Borel measurability on the empty
   open set. The Borel option resolves this for the interval.
-  The identification of the survival kernel with the part semigroup remains open.
+  The grid kernel fails zero trace on a punctured interval. The exhausted kernel passes that check.
 
 ## Possible next proof
 
-Check endpoint deletion for the survival kernel and develop an exhaustion
-by open sets compactly contained in the domain.
+Identify the quadratic form of the exhausted semigroup on arbitrary
+relative open subsets.
