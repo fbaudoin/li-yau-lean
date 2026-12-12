@@ -431,6 +431,45 @@ version for all time derivative orders. The proof uses local uniform
 convergence of derivatives of the time mollifications and a nested
 cylinder estimate. The bound is of Gevrey order two in time.
 
+## Pointwise interval estimates and smooth form paths
+
+[IntervalClassical](LiYau/IntervalClassical.lean) proves `weak_classical_all`
+by passing to locally uniform limits of fluxes and their spatial derivatives.
+This preserves the zero normal derivative at included reflecting endpoints.
+[IntervalEveryTime](LiYau/IntervalEveryTime.lean) proves
+`local_weak_every_time` on the inner open cylinder of radius R/4, with
+C = 5760 and δ = 2. The classical estimate holds everywhere there and the
+form-density estimate holds spatially a.e. for each interior time.
+
+[IntervalCutPath](LiYau/IntervalCutPath.lean) and
+[IntervalWeakRegular](LiYau/IntervalWeakRegular.lean) prove smoothness
+in the form norm after arbitrary admissible Lipschitz cutoffs.
+`weak_regular` needs continuity of the weak representative and allows
+either sign. [IntervalRepresentative](LiYau/IntervalRepresentative.lean)
+obtains `regular_version` directly for nonnegative weak data.
+[IntervalPointwise](LiYau/IntervalPointwise.lean) proves `weak_pointwise`
+and `weak_pointwise_forever`, the sharp estimate with coefficient 1/2 at
+every point of a single regular representative on each strip.
+
+## Interval kernel interfaces
+
+[IntervalPoincare](LiYau/IntervalPoincare.lean) constructs `poincareKernel`
+and `weightedKernel`. [IntervalClosure](LiYau/IntervalClosure.lean) controls
+the full graph norm on smaller patches. [IntervalClosed](LiYau/IntervalClosed.lean)
+uses Fatou and compact exhaustion to prove `local_closed` on arbitrary open
+sets. [IntervalTKernel](LiYau/IntervalTKernel.lean) proves the joint kernel
+gradient and energy continuity requirements and constructs `tKernel`.
+[IntervalTheoremB](LiYau/IntervalTheoremB.lean) derives Theorem B(b) for
+all interval form elements via their continuous versions.
+
+[IntervalCompatibility](LiYau/IntervalCompatibility.lean) proves
+`no_link_accepts_regular`. No `LinkKernel X` can accept every arbitrary
+off-domain extension required by `form.AcceptsRegular`. The proof uses
+a non-Borel slice on the empty product. The unchanged local class accepts
+all regular data. [IntervalBorel](LiYau/IntervalBorel.lean) constructs a
+second class that accepts zero extensions and proves measurability,
+restriction, local energy finiteness, PHI, PE and local Li–Yau for it.
+
 ## Resuming on another computer
 
 For a first checkout with GitHub access and Elan installed, run
@@ -451,7 +490,7 @@ computer, check for local edits before running `git pull --ff-only` on a clean t
 ## Verified status
 
 On the cloud Linux checkout, `lake build LiYau LiYau.Axioms` succeeded with Lean
-`v4.37.0-rc2`. All 832 entries in [the audit](LiYau/Axioms.lean) reported only
+`v4.37.0-rc2`. All 901 entries in [the audit](LiYau/Axioms.lean) reported only
 `propext`, `Classical.choice` and `Quot.sound`. The audit checks logical dependencies.
 Analytic hypotheses passed as arguments or structure fields remain assumptions.
 
@@ -466,12 +505,16 @@ compatibility of the interfaces. It does not instantiate the nontrivial-space re
 - Theorem E, the examples in Sections 7–8, Appendix A and the derivation of the
   analytic interfaces from Dirichlet form theory remain outside the verified scope.
 
+- A concrete `LinkKernel` for the Borel class remains open. Its use with
+  the original `AcceptsRegular` would require a change of interface.
+  The direct interval theorems above do not require this combination.
+
 ## Possible next proof
 
-Upgrade the local weak Li–Yau estimate from a.e. in space-time to
-spatially a.e. at every interior time. Use the locally uniform limits in
-`FormData.Weak.time_derivatives` and [`Interval.slope_stability`](LiYau/IntervalStability.lean) on
-differences of regular approximations to control their spatial gradients.
-Identify the limiting gradient with the derivative of the continuous
-representative, including zero flux at reflecting endpoints. Theorem E
-remains a separate abstract target.
+Starting from `Interval.tKernel` in [IntervalTKernel](LiYau/IntervalTKernel.lean),
+prove the `VKernel.pair_deriv` identity in [Variance](LiYau/Variance.lean)
+for bounded Borel heat data and integrate the carré du champ product rule.
+Further steps toward a Borel `LinkKernel` include the short-time and killed
+semigroup estimates, cutoff and generator calculus, the Davies–Gaffney
+bound and compatibility of heat and kernel sections. Use `accepts_extension`
+where the original unrestricted acceptance condition is impossible.

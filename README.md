@@ -16,7 +16,7 @@ hypotheses (fields of interface structures) that state
 * **(B)** standard Dirichlet-form, Γ-calculus and semigroup facts ([FOT] and Lemma `kernel-L2`).
 
 No field states a step of the paper's own arguments. `LiYau/Axioms.lean` prints the axioms of
-832 declarations (every main theorem, `Model.consistent` and `Model.consistent_ext`); all depend only on `propext`,
+901 declarations (every main theorem, `Model.consistent` and `Model.consistent_ext`); all depend only on `propext`,
 `Classical.choice`, `Quot.sound`, and there is no `sorry`.
 
 `Model.consistent` inhabits every interface structure at once on the one-point space (Dirac
@@ -35,7 +35,7 @@ derives D(a) and the weak conclusion of D(c) at every finite positive
 scale. The representation theorem gives a single positive constant a.e.
 for every positive integrated solution on the infinite strip.
 
-The Neumann interval realizes every field of `EntropyKernel`. Its kernel
+The Neumann interval realizes every field of `TKernel`, including `EntropyKernel`. Its kernel
 satisfies `LY(A, Λ, δ)` exactly when A ≥ δ/2 for Λ ≥ 0 and δ ≥ 1. Theorem E, the examples of Sections 7–8, Appendix A and
 the general derivation of the analytic interfaces remain open.
 
@@ -291,6 +291,31 @@ agrees with u almost everywhere in space-time and has a continuous time
 derivative. At every positive time in the strip, the Li–Yau inequality
 holds almost everywhere in space. The exceptional set can depend on time.
 
+[IntervalPointwise](LiYau/IntervalPointwise.lean) strengthens both results.
+For a positive weak solution, `weak_pointwise` and `weak_pointwise_forever`
+give one regular representative satisfying
+$$(v_x/v)^2-v_t/v\le 1/(2t)$$
+at **every** spatial point and every interior time. Here the spatial
+derivative is relative to [0,1] and vanishes at the two endpoints. The
+original weak solution agrees with this representative almost everywhere
+in space-time.
+
+### Theorem B(b) on the interval
+
+[IntervalPoincare](LiYau/IntervalPoincare.lean) proves the truncated
+gradient test and constructs `weightedKernel`. The proof of
+[`local_closed`](LiYau/IntervalClosed.lean) uses cutoff estimates in the
+graph norm and Fatou's lemma on an exhaustion of each relative open set.
+[IntervalTKernel](LiYau/IntervalTKernel.lean) uses the differentiated
+cosine series to give a jointly measurable kernel gradient and uniform
+energy continuity of the kernel columns. This completes `Interval.tKernel`.
+
+[`Interval.theoremB`](LiYau/IntervalTheoremB.lean) proves the quasi
+Bakry–Émery estimate of `thm:main-semigroup-gradient` (b) for every
+form-domain function and every positive time, spatially almost everywhere.
+It uses the bounded continuous representative of each interval form
+element, with the time-independent constant `TKernel.CB (1/2) 1 (thetaA (1/2))`.
+
 ### Local equations on the reflecting interval
 
 [IntervalLocalPoisson](LiYau/IntervalLocalPoisson.lean) proves
@@ -328,6 +353,7 @@ reflecting endpoint and balls covering the entire space.
 | Same-point and gradient bounds, part (b) | [`regular_HG`](LiYau/IntervalLocalEstimate.lean) | $b=3$, $\eta=1/8$, $C_H=e^{2162}$, $C_\Gamma=64 C_H(1+\theta_0(3,C_H))$ |
 | Local Li–Yau, part (c) | [`regular_local_li_yau`](LiYau/IntervalLocalEstimate.lean) | $C=5760$, $\delta=2$, spatially a.e. at each time in the final $R^2/16$ window |
 | Integrated weak solutions | [`local_weak_li_yau`](LiYau/IntervalLocalEstimate.lean) | Same $C,\delta$ on the open cylinder of radius $R/4$, a.e. in space-time |
+| Pointwise weak estimate | [`local_weak_every_time`](LiYau/IntervalEveryTime.lean) | Same constants at every point of the smaller open cylinder for the classical derivative, spatially a.e. at each time for the form density |
 
 The proof of `regular_phi` uses the continuous spatial flux and its time
 derivative from [IntervalMixed](LiYau/IntervalMixed.lean).
@@ -344,6 +370,28 @@ continuous version on the open cylinder, its jointly continuous time
 derivative and a jointly measurable, locally integrable version of the log
 energy. [`EnergyStructure.transfer_local`](LiYau/FormLocalFoundations.lean)
 makes this transfer available independently of a `LinkKernel` construction.
+
+### Regular representatives and domain conventions
+
+[`weak_regular`](LiYau/IntervalWeakRegular.lean) proves `form.RegularOn`
+for continuous weak solutions of either sign. Every admissible spatial
+cutoff gives a smooth path in the form norm. The proof first obtains
+continuity of the form lifts and then identifies their derivatives by
+integration and injectivity of the inclusion into L².
+[`regular_version`](LiYau/IntervalRepresentative.lean) starts from
+nonnegative integrated weak data alone. It produces one regular version
+whose time derivatives of all orders solve the classical Neumann equation
+on the open product, with zero flux at any included reflecting endpoint.
+
+[`no_link_accepts_regular`](LiYau/IntervalCompatibility.lean) proves
+that no `LinkKernel` on this interval can satisfy `form.AcceptsRegular G.S`.
+Regularity on a product leaves values outside it arbitrary. In particular
+on the empty product it accepts any function, while `Poisson_meas` would
+force every such slice to be Borel on the full interval.
+[IntervalBorel](LiYau/IntervalBorel.lean) instead proves `accepts_extension`
+for canonical zero extensions. This class satisfies PHI, PE, local Li–Yau,
+Poisson measurability, restriction and local energy finiteness.
+A full `LinkKernel` for this Borel class remains open.
 
 ### Time regularity on open sets
 
