@@ -1208,3 +1208,15 @@ representatives for a nontrivial compact space under the intrinsic
 form hypotheses and short-time kernel LY. Full lake build LiYau
 LiYau.Axioms passed with 1,650 checks, standard axioms only.
 Next develop the zero-boundary domain and part heat flow on open sets.
+
+## The part form on every open subspace
+
+PartRestriction, FormPartSpace and FormPartCore define restriction on L²
+and the graph closure of the continuous core supported compactly in U.
+FormPartMarkov proves stability under normal contractions. PartExtension,
+FormPartUniform and FormPartDense give uniform and L² density on U.
+FormPartDirichlet proves all IsDirichlet fields and constructs the
+strongly continuous energy-contracting part heat semigroup, without LY,
+intrinsic assumptions, kernel or boundedness of U. Full lake build
+LiYau LiYau.Axioms passed with 1,667 checks, standard axioms only.
+Next prove domination by the ambient flow and construct a part kernel.

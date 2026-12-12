@@ -1,3 +1,11 @@
+import LiYau.FormPartDirichlet
+import LiYau.FormPartDense
+import LiYau.FormPartUniform
+import LiYau.PartExtension
+import LiYau.FormPartMarkov
+import LiYau.FormPartCore
+import LiYau.FormPartSpace
+import LiYau.PartRestriction
 import LiYau.FormSharpDecay
 import LiYau.FormSharpSpectrum
 import LiYau.FormCDKernel
@@ -2258,3 +2266,28 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 
 #print axioms LiYau.FormData.IsDirichlet.Kernel.formRates_eq
 #print axioms LiYau.FormData.IsDirichlet.Kernel.compact_abstract
+
+#print axioms LiYau.FormData.cutL2_inner
+#print axioms LiYau.FormData.cutL2_norm
+
+#print axioms LiYau.FormData.part_zero
+#print axioms LiYau.FormData.part_norm
+
+#print axioms LiYau.FormData.part_core
+#print axioms LiYau.FormData.IsDirichlet.part_local
+
+#print axioms LiYau.FormData.IsDirichlet.part_contraction
+#print axioms LiYau.FormData.IsDirichlet.part_markov
+
+#print axioms LiYau.FormData.compact_extendZero
+#print axioms LiYau.FormData.continuous_extendZero
+
+#print axioms LiYau.FormData.IsDirichlet.part_uniform_bound
+
+#print axioms LiYau.FormData.IsDirichlet.part_dense
+
+#print axioms LiYau.FormData.IsDirichlet.part_dirichlet
+#print axioms LiYau.FormData.IsDirichlet.partHeat_add
+#print axioms LiYau.FormData.IsDirichlet.partHeat_zero
+#print axioms LiYau.FormData.IsDirichlet.partHeat_continuous
+#print axioms LiYau.FormData.IsDirichlet.partHeat_energy

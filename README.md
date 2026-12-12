@@ -76,6 +76,8 @@ proved on compact spaces and under the kernel Li–Yau estimate with δ > 0.
 
 [FormSharpDecay](LiYau/FormSharpDecay.lean) proves the compact proposition from short-time kernel LY for the original form. [FormSharpSpectrum](LiYau/FormSharpSpectrum.lean) identifies the first positive eigenvalue using the form generator and proves the exact centered operator norm.
 
+[FormPartDirichlet](LiYau/FormPartDirichlet.lean) constructs the regular zero-trace form on every open subspace and its strongly continuous L² heat semigroup.
+
 ## Summary
 
 The abstract part of the paper (Sections 2–6) is formalized: Theorems A, B, C, D, Corollary
@@ -86,7 +88,7 @@ hypotheses (fields of interface structures) that state
 * **(A)** the results the paper quotes from the literature, and
 * **(B)** standard Dirichlet-form, Γ-calculus and semigroup facts ([FOT] and Lemma `kernel-L2`).
 
-[The axiom audit](LiYau/Axioms.lean) checks 1,650 declarations.
+[The axiom audit](LiYau/Axioms.lean) checks 1,667 declarations.
 One uses no axioms. The others depend only on `propext`, `Classical.choice`
 and `Quot.sound`. The hypotheses supplied through structures remain explicit.
 

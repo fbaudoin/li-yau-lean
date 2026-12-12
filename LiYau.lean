@@ -1,3 +1,11 @@
+import LiYau.FormPartDirichlet
+import LiYau.FormPartDense
+import LiYau.FormPartUniform
+import LiYau.PartExtension
+import LiYau.FormPartMarkov
+import LiYau.FormPartCore
+import LiYau.FormPartSpace
+import LiYau.PartRestriction
 import LiYau.FormSharpDecay
 import LiYau.FormSharpSpectrum
 import LiYau.FormCDKernel
