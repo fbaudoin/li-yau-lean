@@ -93,3 +93,12 @@ import LiYau.MainForms
 import LiYau.ThmCvF
 import LiYau.PositiveWeak
 import LiYau.PHIWeak
+import LiYau.InitialTrace
+import LiYau.PositiveTrace
+import LiYau.WeakComparison
+import LiYau.WeakGrowth
+import LiYau.WeakBarrier
+import LiYau.WeakTail
+import LiYau.WeakEvolution
+import LiYau.WeakVersion
+import LiYau.WeakRepresentation

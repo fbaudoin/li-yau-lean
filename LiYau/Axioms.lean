@@ -72,6 +72,15 @@ import LiYau.MainForms
 import LiYau.ThmCvF
 import LiYau.PositiveWeak
 import LiYau.PHIWeak
+import LiYau.InitialTrace
+import LiYau.PositiveTrace
+import LiYau.WeakComparison
+import LiYau.WeakGrowth
+import LiYau.WeakBarrier
+import LiYau.WeakTail
+import LiYau.WeakEvolution
+import LiYau.WeakVersion
+import LiYau.WeakRepresentation
 /-! Axiom audit: only the standard axioms `propext`, `Classical.choice`, `Quot.sound`
 should appear; all paper-specific inputs are hypotheses (fields of `EnergyStructure`,
 `GeodesicSpace`). -/
@@ -413,3 +422,20 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.LinkKernel.localChar_a_scale_invariant_weak
 #print axioms LiYau.Model.consistent_ext
 #print axioms LiYau.SolClass.WeakSolData.PHIwn_of_PHIw
+
+-- Initial measures and positive weak solutions
+#print axioms LiYau.InitialTrace.extract
+#print axioms LiYau.InitialTrace.recover
+#print axioms LiYau.EntropyKernel.representation_of_moments
+#print axioms LiYau.EntropyKernel.representation_of_evolution
+#print axioms LiYau.SolClass.WeakSolData.minimum
+#print axioms LiYau.LinkKernel.strip_growth
+#print axioms LiYau.LinkKernel.barrier
+#print axioms LiYau.LinkKernel.trunc_error
+#print axioms LiYau.LinkKernel.weak_evolution
+#print axioms LiYau.LinkKernel.strip_version
+#print axioms LiYau.LinkKernel.weak_representation
+#print axioms LiYau.LinkKernel.stripRep
+#print axioms LiYau.LinkKernel.positive_LY_strip
+#print axioms LiYau.LinkKernel.weak_representation_forever
+#print axioms LiYau.LinkKernel.positive_LY_forever

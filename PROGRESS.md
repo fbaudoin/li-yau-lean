@@ -35,6 +35,27 @@ depend on the time and the form-domain function.
   applies the two bounds from [CompactPositiveRate.lean](LiYau/CompactPositiveRate.lean).
   No spectral or eigenfunction hypothesis remains in the final proposition.
 
+## Positive weak solutions
+
+[WeakRepresentation.lean](LiYau/WeakRepresentation.lean) proves
+`LinkKernel.weak_representation` and `weak_representation_forever` for
+`eq:representation` in Step 1 of `prop:positive`. One nonzero regular measure
+works for every time, including on the entire positive time axis. Theorems
+`positive_LY_strip` and `positive_LY_forever` give the continuous version,
+continuous time derivative and Li–Yau estimate. `stripRep` constructs the
+previously assumed `PosSolRep` for this class.
+
+These results use the existing `LinkKernel` and `WeakSolData` interfaces,
+including local versions and time mollification, on nonempty proper second-countable
+geodesic spaces with the Borel σ-algebra. They require A, δ > 0 and Λ ≥ 0.
+`OnStrip` imposes local weakness on all translated interior cylinders.
+
+- WeakVersion glues local representatives and handles time translation.
+- WeakComparison, WeakGrowth, WeakBarrier and WeakTail prove the comparison
+  and growth estimates used in `LinkKernel.weak_evolution` in WeakEvolution.
+- InitialTrace and PositiveTrace construct the initial measure and recover the
+  noncompact heat-kernel tests without a total mass bound.
+
 ## Resuming on another computer
 
 For a first checkout with GitHub access and Elan installed, run
@@ -55,27 +76,23 @@ computer, check for local edits before running `git pull --ff-only` on a clean t
 ## Verified status
 
 On the cloud Linux checkout, `lake build LiYau LiYau.Axioms` succeeded with Lean
-`v4.37.0-rc2`. All 338 entries in [the audit](LiYau/Axioms.lean) reported only
+`v4.37.0-rc2`. All 353 entries in [the audit](LiYau/Axioms.lean) reported only
 `propext`, `Classical.choice` and `Quot.sound`. The audit checks logical dependencies.
 Analytic hypotheses passed as arguments or structure fields remain assumptions.
 
 The abstract results of Sections 2–6 include Theorems A–D, the bounded time
-change result, the sharp compact-space proposition and conditional results for positive solutions.
+change result, the sharp compact-space proposition and the positive weak-solution proposition.
 See the [theorem table](README.md#main-theorems-lean-against-the-paper) for the
 precise variants. The one-point model in [Model.lean](LiYau/Model.lean) checks
 compatibility of the interfaces. It does not instantiate the nontrivial-space results.
 
 ## Open work
 
-- [PositiveWeak.lean](LiYau/PositiveWeak.lean) derives the estimate from
-  `PosSolRep.rep`. The representation of positive weak solutions by an initial
-  measure is an external input.
 - Theorem E, the examples in Sections 7–8, Appendix A and the derivation of the
   analytic interfaces from Dirichlet form theory remain outside the verified scope.
 
 ## Possible next proof
 
-For Proposition `positive`, compare `PosSolRep.rep` in PositiveWeak.lean
-with the initial-trace representation in the manuscript. Identify which
-compactness and uniqueness arguments can be derived from the existing
-weak-solution interface before changing any hypotheses.
+Connect the integrated test identity of `def:weak-solution` to `OnStrip`.
+First prove invariance of the identity under time translation and restriction
+to interior cylinders. The current abstract `Weak` predicate has no such law.

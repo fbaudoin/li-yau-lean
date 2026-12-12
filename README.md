@@ -16,7 +16,7 @@ hypotheses (fields of interface structures) that state
 * **(B)** standard Dirichlet-form, Γ-calculus and semigroup facts ([FOT] and Lemma `kernel-L2`).
 
 No field states a step of the paper's own arguments. `LiYau/Axioms.lean` prints the axioms of
-338 declarations (every main theorem, `Model.consistent` and `Model.consistent_ext`); all depend only on `propext`,
+353 declarations (every main theorem, `Model.consistent` and `Model.consistent_ext`); all depend only on `propext`,
 `Classical.choice`, `Quot.sound`, and there is no `sorry`.
 
 `Model.consistent` inhabits every interface structure at once on the one-point space (Dirac
@@ -24,9 +24,8 @@ measure, `p ≡ 1`, `Γ ≡ 0`), so the fields are not contradictory. The model 
 lies outside the paper's two-point setting; in addition every field was checked by hand against
 a strongly local regular Dirichlet space satisfying Assumption 1.1 (see "Field audit").
 
-Not formalized: Theorem E, the examples of Sections 7–8 and Appendix A, Step 1 of Proposition
-`positive` (representation [ESC14], the hypothesis `PosSolRep`), and the proofs of the analytic
-interface fields themselves.
+Theorem E, the examples of Sections 7–8, Appendix A and the proofs of the analytic
+interface fields remain open.
 
 ## Main theorems: Lean against the paper
 
@@ -42,7 +41,7 @@ interface fields themselves.
 | Theorem C (i) ⇔ (ii)–(vi), `R₀ < ∞` | `theoremC_i_iff_ii` … `theoremC_i_iff_vi`; `i_to_*_unif`, `*_to_i_unif` | same, with the paper's dependence of constants; (ii) for continuous `u` (the paper's continuous version), `[Nontrivial X]` |
 | Theorem C(v), (vi) | `LinkDKernel.theoremC_i_iff_vF`, `theoremC_i_iff_viF` (`QBEF`, `QBE2F`) | same, every `f ∈ 𝓕`, on `LinkDKernel`; for bounded Borel `g ∈ 𝓕` on `LinkKernel`: `theoremC_i_iff_v`, `theoremC_i_iff_vi` |
 | Theorem C, `R₀ = ∞` | `theoremC_scale_invariant(_gen)`, `theoremC_{iii,iv,v,vi}_scale_invariant`, `LinkDKernel.theoremC_{vF,viF}_scale_invariant` | same (`Λ = 0`) |
-| Theorem C, "moreover"; Proposition `positive` | `EntropyKernel.positive_LY_weak` | same, every positive weak solution on `(0,T) × X` (`T < ∞`; `T = ∞` by restriction); representation [ESC14] as the hypothesis `PosSolRep` |
+| Theorem C, "moreover" and Proposition `positive` | `LinkKernel.positive_LY_strip`, `LinkKernel.positive_LY_forever` | Every positive weak solution in `WeakSolData.OnStrip` for finite or infinite time on a nonempty proper second-countable geodesic space with Borel σ-algebra, given LY with A, δ > 0 and Λ ≥ 0 |
 | Theorem D(a) | `localChar_i_iff_a_weak`, `localChar_a_scale_invariant_weak` (regular-solution form: `localChar_i_iff_a`, `localChar_a_scale_invariant`) | `r₀ ∈ (0,R₀]`, `C_PH, C_PE ≥ 1`; (PHI) for nonnegative weak solutions with essential sup/inf (`WeakSolData.PHIwn`), as in the paper; equivalent to (PHI) for positive weak solutions (`PHIwn_of_PHIw`) and for regular solutions (`PHIw_of_PHI`, `PHI_of_PHIw`) |
 | Theorem D(b) | `localChar_i_iff_b`, `localChar_b_scale_invariant` | same, with `b, C_H ≥ 1`, `C_Γ > 0`, `0 < η < 1` |
 | Theorem D(c) | `localChar_i_iff_c`; weak solutions `SolClass.hub_weak_gen`, `weak_of_LY` | same, every `R ≤ R₀`; weak solutions through `WeakSolData` |
@@ -69,11 +68,11 @@ interface fields themselves.
 | `IIKernel.harm_cont` | continuous versions of weakly harmonic functions | [HSC01], [Sturm96]; Lemma `local-PHI`(a) |
 | `PIKernel.energy` | `∫_U∫_U (f(x)−f(z))² p^U_t(x,z) ≤ 2t∫_UΓ(f)` | [GHL15, (8.7)–(8.9)], [FOT, Lemma 1.4.1] |
 | `SolClass.WeakSolData.version` | continuous positive versions of positive weak solutions under (PHI) | [Sturm96, Prop. 3.1] |
-| `PosSolRep.rep` | under `LY(A,Λ,δ)`, every positive weak solution on `(0,T) × X` is `∫p_t(·,z)dμ₀(z)` a.e., `μ₀ ≠ 0` | [ESC14, Cor. 4.2, Thm 6.2]; Proposition `positive`, Step 1 |
+| `SolClass.WeakSolData.mollify` | locally uniform approximation of continuous representatives on interior cylinders by regular solutions | time mollification in the weak-solution interface |
 
 **Hypotheses of individual theorems.** `GradientKernel.SpectralGap` for a prescribed rate
-in intermediate lemmas of `compact-abstract` (the final theorem derives the sharp gap), `PosSolRep` (Proposition `positive`, "moreover" of Theorem C);
-`SolClass.WeakSolData` (weak solutions in Theorem D(a), (c)); `LinkDKernel` (`LinkKernel` with
+in intermediate lemmas of `compact-abstract` (the final theorem derives the sharp gap),
+`SolClass.WeakSolData` (Proposition `positive` and Theorem D(a), (c)), `LinkDKernel` (`LinkKernel` with
 the `DKernel` facts, Theorem C(v), (vi) for every `f ∈ 𝓕`);
 `TimeChange` (Corollary `bounded-time-change`: `dμ_h = h²dμ`, `Γ_h = h⁻²Γ`, `a d ≤ d_h ≤ b d`,
 same `𝓕_loc` and weakly harmonic functions); `[Nontrivial X]` or `x₀ ≠ y₀` where two points are
@@ -131,6 +130,20 @@ null sets and additive constants (likewise `Γb`). Every other Γ-calculus field
    on smaller cylinders (`PHIw_of_PHI`, `PHI_of_PHIw`); nonnegative weak solutions through
    `u + 1/(n+1)` (`PHIwn_of_PHIw`).
 
+## Initial measure for positive weak solutions
+
+`W.OnStrip T u` tests `W.Weak` on every interior cylinder in each translated time
+coordinate. This makes the time translations explicit because the abstract predicate
+does not include a translation law. The local version and mollification fields of
+`WeakSolData` are still analytic inputs.
+
+The proof derives evolution between positive times by Harnack comparison and a
+cutoff estimate. It obtains a regular measure from the limit of compactly supported
+tests along an ultrafilter at zero. A later heat kernel controls the tails when
+recovering each heat-kernel integral. The initial measure may have infinite mass.
+`LinkKernel.stripRep` supplies the older `PosSolRep` interface used by
+`EntropyKernel.positive_LY_weak` for this predicate.
+
 ## Paper labels and Lean names
 
 Labels of `tex version/Li_Yau_formalized.tex`, in order. Results of Sections 7–8 and Appendix A are not
@@ -170,7 +183,8 @@ formalized.
 | Corollary `cor:score` | `EntropyKernel.score` |
 | Lemma `lem:bounded-data` | `TKernel.Gk_dom`, `Gk_nonneg`, `rep_const`, `TKernel.bounded_data_c`, `bounded_data_c_all`, `floc_P_all`, `tendsto_P` |
 | Lemma `lem:weighted-heat-Poincare` | `BKernel.weighted_local`, `BKernel.weighted_poincare_of_step1`, `WKernel.step1_cut`, `WKernel.step1`, `WKernel.weighted_poincare` |
-| Proposition `prop:positive` | `EntropyKernel.positive_LY_weak`, `HeatKernelSpace.positive_LY`, `EntropyKernel.time_gauss`, `deriv_dom`, `dom`, `positive_regular`, `EntropyKernel.positive_LY_of_rep` |
+| Equation `eq:representation` | `LinkKernel.weak_representation`, `LinkKernel.weak_representation_forever` |
+| Proposition `prop:positive` | `LinkKernel.positive_LY_strip`, `LinkKernel.positive_LY_forever`, `EntropyKernel.positive_LY_weak`, `HeatKernelSpace.positive_LY`, `EntropyKernel.time_gauss`, `deriv_dom`, `dom`, `positive_regular`, `EntropyKernel.positive_LY_of_rep` |
 | Proposition `prop:compact-abstract` | `CDKernel.compact_abstract`, `TKernel.compact_abstract_a_of_short_time`, `GradientKernel.compact_spectral_theorem`, `CDKernel.compact_abstract_b_spectral`, `CDKernel.gradient_rate_le_eigenvalue` |
 | Definition `def:regular-solution` | `SolClass.Sol` and its fields |
 | Lemma `lem:temporal` | `LiYau.temporal`, `temporal_center`, `SolClass.temporal_sol_at` |
