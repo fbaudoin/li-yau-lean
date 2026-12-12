@@ -191,6 +191,9 @@ import LiYau.IntervalAverage
 import LiYau.IntervalAverageGradient
 import LiYau.IntervalGeneratorChain
 import LiYau.IntervalCutKernel
+import LiYau.IntervalGenerator
+import LiYau.IntervalGeneratorHeat
+import LiYau.IntervalPEKernel
 import LiYau.Redundancy
 import LiYau.MainForms
 import LiYau.ThmCvF

@@ -170,6 +170,9 @@ import LiYau.IntervalAverage
 import LiYau.IntervalAverageGradient
 import LiYau.IntervalGeneratorChain
 import LiYau.IntervalCutKernel
+import LiYau.IntervalGenerator
+import LiYau.IntervalGeneratorHeat
+import LiYau.IntervalPEKernel
 import LiYau.Redundancy
 import LiYau.MainForms
 import LiYau.ThmCvF
@@ -1228,3 +1231,16 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Interval.transition_compact
 #print axioms LiYau.Interval.transition_bounds
 #print axioms LiYau.Interval.cutKernel
+#print axioms LiYau.Interval.generatorBound_iff
+#print axioms LiYau.Interval.generator.locality
+#print axioms LiYau.Interval.generator.cross_memLp
+#print axioms LiYau.Interval.generator.product_local
+#print axioms LiYau.Interval.generator.product
+#print axioms LiYau.Interval.generator.spatial_product
+#print axioms LiYau.Interval.heat_time_ae
+#print axioms LiYau.Interval.generator.heat_deriv
+#print axioms LiYau.Interval.generator.heat_map
+#print axioms LiYau.Interval.generator.ftc
+#print axioms LiYau.Interval.integrated_lip
+#print axioms LiYau.Interval.semigroup_int
+#print axioms LiYau.Interval.peKernel

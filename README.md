@@ -347,6 +347,16 @@ proves both composition bounds for arbitrary representatives by testing
 against the derivative of the outer function times a form test. The cutoff
 uses a rescaled smooth transition with bounded first and second derivatives.
 
+[IntervalPEKernel](LiYau/IntervalPEKernel.lean) constructs `peKernel`.
+[IntervalGenerator](LiYau/IntervalGenerator.lean) proves locality by
+applying gradient locality twice and proves the product rule even for a
+local spatial Poisson solution on a neighbourhood of the cutoff support.
+[IntervalGeneratorHeat](LiYau/IntervalGeneratorHeat.lean) proves generator
+commutation with heat flow and the fundamental theorem down to time zero.
+The integral is finite almost everywhere by positivity, mass conservation
+and Fubini. Under an integrable gradient envelope, `integrated_lip`
+gives the spatial Lipschitz bound and `semigroup_int` follows.
+
 [IntervalScore](LiYau/IntervalScore.lean) constructs `scoreKernel`.
 Theorem `theoremB_common` proves both parts of
 `thm:main-semigroup-gradient` with one time-independent constant.

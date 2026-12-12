@@ -527,6 +527,16 @@ proves both composition bounds for arbitrary representatives by testing
 against the derivative of the outer function times a form test. The cutoff
 uses a rescaled smooth transition with bounded first and second derivatives.
 
+[IntervalPEKernel](LiYau/IntervalPEKernel.lean) constructs `peKernel`.
+[IntervalGenerator](LiYau/IntervalGenerator.lean) proves locality by
+applying gradient locality twice and proves the product rule even for a
+local spatial Poisson solution on a neighbourhood of the cutoff support.
+[IntervalGeneratorHeat](LiYau/IntervalGeneratorHeat.lean) proves generator
+commutation with heat flow and the fundamental theorem down to time zero.
+The integral is finite almost everywhere by positivity, mass conservation
+and Fubini. Under an integrable gradient envelope, `integrated_lip`
+gives the spatial Lipschitz bound and `semigroup_int` follows.
+
 ## Resuming on another computer
 
 For a first checkout with GitHub access and Elan installed, run
@@ -547,7 +557,7 @@ computer, check for local edits before running `git pull --ff-only` on a clean t
 ## Verified status
 
 On the cloud Linux checkout, `lake build LiYau LiYau.Axioms` succeeded with Lean
-`v4.37.0-rc2`. All 983 entries in [the audit](LiYau/Axioms.lean) reported only
+`v4.37.0-rc2`. All 996 entries in [the audit](LiYau/Axioms.lean) reported only
 `propext`, `Classical.choice` and `Quot.sound`. The audit checks logical dependencies.
 Analytic hypotheses passed as arguments or structure fields remain assumptions.
 
@@ -568,8 +578,7 @@ compatibility of the interfaces. It does not instantiate the nontrivial-space re
 
 ## Possible next proof
 
-Construct `Interval.peKernel` using [PoissonLocal](LiYau/PoissonLocal.lean).
-Prove locality and the product rule for the weak Neumann generator, then
-the heat-flow fundamental theorem and its integrated gradient bound.
-The identification of `killed` with the part semigroup and the general
-Chapman–Kolmogorov law (`IIKernel.pU_ck`) remain open.
+Construct `Interval.linkKernel` for `borelClass`. Prove almost-everywhere
+gradient approximation and show the heat and kernel sections have smooth
+form lifts on all positive times. General Chapman–Kolmogorov composition
+and identification of the killed kernel with the part semigroup remain open.
