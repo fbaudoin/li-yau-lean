@@ -641,6 +641,8 @@ bounds the energy after time $t>0$ by $\|u\|_2^2/(2t)$.
 
 `Interval.partIICKernel : IICKernel X .borel` and `part_ly_of_geometry` now realize Theorem C with the zero-trace semigroup. `part_duhamel` enlarges the cutoff support inside the domain before taking exhaustion. On **every proper relative open set** `partGreen_mass` identifies the Green mass and `partGreen_bound` bounds it by 4. For bounded measurable supported data, `partPotential_generator` proves strong L² convergence of the difference quotient to the datum. `partPotential_inverse` tests against the entire zero-trace form domain and `part_inverse_unique` gives uniqueness. `partGreen_local` recovers the local Poisson identity and `partGreen_op` supplies the Borel spatial statement when the datum has the required local lifts. The earlier fixed-grid package remains available for comparison.
 
+`part_core_iff` identifies the form-norm closure of compactly supported tests with `ZeroTrace`. `part_weak_representation` starts with **`form.Weak I U u` and `PartTrace I U u`** on an open interval of times and an arbitrary relative open set. The latter requires square-integrable form lifts on compact time windows with zero trace almost everywhere in time. No sign, continuity, initial datum or increment bound is assumed. Backward testing and time mollification, a common subsequence converging in the form norm and gluing across windows produce a continuous L² path. Its jointly continuous version is zero everywhere off U and satisfies the kernel identity at every point between every pair of interior times. Agreement with the input holds almost everywhere in time and space. General local solutions without this spatial boundary condition need not follow the part semigroup.
+
 ## Resuming on another computer
 
 For a first checkout with GitHub access and Elan installed, run
@@ -661,7 +663,7 @@ computer, check for local edits before running `git pull --ff-only` on a clean t
 ## Verified status
 
 On the cloud Linux checkout, `lake build LiYau LiYau.Axioms` succeeded with Lean
-`v4.37.0-rc2`. All 1193 entries in [the audit](LiYau/Axioms.lean) reported only
+`v4.37.0-rc2`. All 1206 entries in [the audit](LiYau/Axioms.lean) reported only
 `propext`, `Classical.choice` and `Quot.sound`. The audit checks logical dependencies.
 Analytic hypotheses passed as arguments or structure fields remain assumptions.
 
@@ -683,4 +685,4 @@ compatibility of the interfaces. It does not instantiate the nontrivial-space re
 
 ## Possible next proof
 
-Connect the part heat semigroup to the integrated weak equation for L² paths with Dirichlet trace.
+Prove the converse weak equation for part orbits, then identify the initial-value problem.

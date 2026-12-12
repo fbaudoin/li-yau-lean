@@ -231,6 +231,12 @@ import LiYau.IntervalPartInverse
 import LiYau.IntervalPartCoercive
 import LiYau.IntervalPartPoisson
 import LiYau.IntervalPartII
+import LiYau.IntervalPartCore
+import LiYau.IntervalPartDuality
+import LiYau.IntervalPartMollify
+import LiYau.IntervalPartVersion
+import LiYau.IntervalPartWeak
+import LiYau.IntervalPartFormula
 import LiYau.Redundancy
 import LiYau.MainForms
 import LiYau.ThmCvF
@@ -1499,3 +1505,16 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Interval.partIIKernel
 #print axioms LiYau.Interval.partIICKernel
 #print axioms LiYau.Interval.part_ly_of_geometry
+#print axioms LiYau.Interval.traceSpace_closed
+#print axioms LiYau.Interval.ZeroTrace.core
+#print axioms LiYau.Interval.part_core_iff
+#print axioms LiYau.Interval.smooth_part_representation
+#print axioms LiYau.Interval.part_equation_representation
+#print axioms LiYau.Interval.part_smooth_subsequence
+#print axioms LiYau.Interval.part_equation_version
+#print axioms LiYau.Interval.part_weak_equation
+#print axioms LiYau.Interval.part_weak_window
+#print axioms LiYau.Interval.PartVersion.eq
+#print axioms LiYau.Interval.part_weak_version
+#print axioms LiYau.Interval.PartVersion.continuous_rep
+#print axioms LiYau.Interval.part_weak_representation

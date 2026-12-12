@@ -252,6 +252,12 @@ import LiYau.IntervalPartInverse
 import LiYau.IntervalPartCoercive
 import LiYau.IntervalPartPoisson
 import LiYau.IntervalPartII
+import LiYau.IntervalPartCore
+import LiYau.IntervalPartDuality
+import LiYau.IntervalPartMollify
+import LiYau.IntervalPartVersion
+import LiYau.IntervalPartWeak
+import LiYau.IntervalPartFormula
 import LiYau.Redundancy
 import LiYau.MainForms
 import LiYau.ThmCvF
