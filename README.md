@@ -16,7 +16,7 @@ hypotheses (fields of interface structures) that state
 * **(B)** standard Dirichlet-form, Γ-calculus and semigroup facts ([FOT] and Lemma `kernel-L2`).
 
 No field states a step of the paper's own arguments. `LiYau/Axioms.lean` prints the axioms of
-606 declarations (every main theorem, `Model.consistent` and `Model.consistent_ext`); all depend only on `propext`,
+615 declarations (every main theorem, `Model.consistent` and `Model.consistent_ext`); all depend only on `propext`,
 `Classical.choice`, `Quot.sound`, and there is no `sorry`.
 
 `Model.consistent` inhabits every interface structure at once on the one-point space (Dirac
@@ -180,8 +180,17 @@ differentiation against L¹ data and proves the differentiated mass and
 semigroup identities. [IntervalHeatEquation](LiYau/IntervalHeatEquation.lean)
 proves ∂ₜp = ∂²ᵧp and zero endpoint flux using the cosine extension in y.
 The theorem `kernel_poisson` identifies the same derivative with the weak
-Laplacian in the Neumann generator domain. Strict positivity and strong
-continuity at zero on L² remain open.
+Laplacian in the Neumann generator domain.
+[IntervalGaussian](LiYau/IntervalGaussian.lean) applies Mathlib's
+`Complex.tsum_exp_neg_quadratic` to the period-two Gaussian.
+[IntervalPositive](LiYau/IntervalPositive.lean) pairs the positive and
+negative frequencies to prove `kernel_images`. With
+$G_t(z)=e^{-z^2/(4t)}/(2\sqrt{\pi t})$, for every $t>0$ and $x,y\in[0,1]$,
+
+$$p_t(x,y)=\sum_{n\in\mathbb Z}G_t(x-y+2n)+\sum_{n\in\mathbb Z}G_t(x+y+2n).$$
+
+The direct term gives $p_t(x,y)\ge G_t(x-y)\ge G_t(1)>0$, including at
+the endpoints. Strong continuity at zero on L² remains open.
 
 ## Weak solutions from a Dirichlet form
 

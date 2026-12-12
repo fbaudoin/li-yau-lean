@@ -86,6 +86,8 @@ import LiYau.IntervalSemigroup
 import LiYau.IntervalTime
 import LiYau.IntervalTimeIntegral
 import LiYau.IntervalHeatEquation
+import LiYau.IntervalGaussian
+import LiYau.IntervalPositive
 import LiYau.Redundancy
 import LiYau.MainForms
 import LiYau.ThmCvF
@@ -766,3 +768,12 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Interval.row_neumann
 #print axioms LiYau.Interval.kernel_heat_equation
 #print axioms LiYau.Interval.kernel_poisson
+#print axioms LiYau.Interval.image_summable
+#print axioms LiYau.Interval.image_lower
+#print axioms LiYau.Interval.image_pos
+#print axioms LiYau.Interval.harmonic_summable
+#print axioms LiYau.Interval.gaussian_identity
+#print axioms LiYau.Interval.kernel_images
+#print axioms LiYau.Interval.kernel_gaussian_lower
+#print axioms LiYau.Interval.kernel_pos
+#print axioms LiYau.Interval.kernel_uniform_lower

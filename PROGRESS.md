@@ -267,6 +267,18 @@ the pointwise equation at every positive time, including the endpoints.
 `kernel_poisson` uses the interval generator characterization to obtain
 a form-domain row whose weak Laplacian represents the time derivative.
 
+## Strict positivity on the interval
+
+[IntervalGaussian](LiYau/IntervalGaussian.lean) proves absolute convergence
+of the shifted image sum and uses Poisson summation with a purely imaginary
+linear term to obtain `gaussian_identity`. Taking real parts gives the
+period-two cosine series. [IntervalPositive](LiYau/IntervalPositive.lean)
+combines the series at x−y and x+y, counting the zero frequency once.
+`kernel_images` identifies the result with the original kernel.
+`kernel_gaussian_lower`, `kernel_pos` and `kernel_uniform_lower` hold
+for all t > 0 on the closed interval. The last bound is
+exp(−1/(4t))/(2√(πt)), uniform in x and y.
+
 ## Resuming on another computer
 
 For a first checkout with GitHub access and Elan installed, run
@@ -287,7 +299,7 @@ computer, check for local edits before running `git pull --ff-only` on a clean t
 ## Verified status
 
 On the cloud Linux checkout, `lake build LiYau LiYau.Axioms` succeeded with Lean
-`v4.37.0-rc2`. All 606 entries in [the audit](LiYau/Axioms.lean) reported only
+`v4.37.0-rc2`. All 615 entries in [the audit](LiYau/Axioms.lean) reported only
 `propext`, `Classical.choice` and `Quot.sound`. The audit checks logical dependencies.
 Analytic hypotheses passed as arguments or structure fields remain assumptions.
 
@@ -304,9 +316,8 @@ compatibility of the interfaces. It does not instantiate the nontrivial-space re
 
 ## Possible next proof
 
-Establish strict
-positivity, for example by identifying the series with the reflected
-Gaussian sum. Extend convergence at time zero from finite cosine sums
-to general L² data. The full analytic interface, local Poisson identities
+Use positivity, symmetry and mass one to prove L² contraction.
+Then use `mode_complete` and `kernel_finite` to extend convergence at
+time zero from finite cosine sums to general L² data. The full analytic interface, local Poisson identities
 on balls and regular-solution compatibility remain open on the interval.
 Theorem E remains a separate abstract target.

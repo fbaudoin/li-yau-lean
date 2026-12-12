@@ -107,6 +107,8 @@ import LiYau.IntervalSemigroup
 import LiYau.IntervalTime
 import LiYau.IntervalTimeIntegral
 import LiYau.IntervalHeatEquation
+import LiYau.IntervalGaussian
+import LiYau.IntervalPositive
 import LiYau.Redundancy
 import LiYau.MainForms
 import LiYau.ThmCvF
