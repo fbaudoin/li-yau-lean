@@ -746,9 +746,9 @@ compatibility of the interfaces. It does not instantiate the nontrivial-space re
   open set. The Borel option resolves this for the interval.
   The grid kernel fails zero trace on a punctured interval. The exhausted kernel passes that check.
 
-## Optional DirichletForms integration
+## DirichletForms integration
 
-The [Yukaeru experiment](experiments/yukaeru/README.md) builds upstream
+The [Yukaeru adapter](experiments/yukaeru/README.md) builds upstream
 commit `1af15f2` against LiYau's Mathlib pin. The adapter proves a
 linear isometry of energy spaces, transfers regularity and obtains
 positive variational resolvents and normal contractions in our notation.
@@ -756,10 +756,16 @@ The normal-contraction result requires local compactness, second countability,
 Borel measurability and a regular measure. Strong locality remains available
 through `IsDirichlet`. The library does not establish `FormData.Compatible`.
 
-The main build and its 1,245-entry audit remain independent of this
-experiment. Run `bash experiments/yukaeru/check.sh` for the six additional
-checks. All six passed with only the three standard axioms. The upstream
-build emits linter warnings.
+Lake now pins DirichletForms directly without changing Mathlib. In
+`FormRecovery`, the proximal gap controls the squared graph norm of the
+approximation error for shifts at least one. This proves convergence in F,
+strong convergence on all of L² by density, bilinear recovery of the form,
+and divergence of the diagonal off the form domain.
+
+Michael Douglas's [StronglyContinuousSemigroup](https://github.com/mrdouglasny/hille-yosida/blob/680e9499ee866763e737c8d888c1248684ced667/HilleYosida/StronglyContinuousSemigroup.lean)
+compiled standalone against our Mathlib with warnings. It derives resolvent
+bounds from a given semigroup. Generation from the form requires the other
+direction, so this file has not been added as a dependency.
 
 ## Possible next proof
 

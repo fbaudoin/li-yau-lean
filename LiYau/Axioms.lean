@@ -1,3 +1,5 @@
+import LiYau.FormRecovery
+import LiYau.FormResolvent
 import LiYau.GaussianUpper
 import LiYau.SmallTimes
 import LiYau.DeltaLower
@@ -1567,3 +1569,19 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Interval.partGreen_holder
 #print axioms LiYau.Interval.partGreen_continuous
 #print axioms LiYau.Interval.partGreen_L1
+#print axioms LiYau.FormData.IsDirichlet.asRegular
+#print axioms LiYau.FormData.IsDirichlet.variational_resolvent
+#print axioms LiYau.FormData.IsDirichlet.normal_contraction
+
+-- Upstream results to reuse when constructing the heat flow.
+#print axioms DirichletForms.SymmetricForm.scaledResolventMap_isSubMarkov
+#print axioms DirichletForms.SymmetricForm.approxEnergy_bounded_iff_mem_domain
+#print axioms DirichletForms.SymmetricForm.tendsto_approxEnergy
+
+#print axioms LiYau.FormData.IsDirichlet.smooth_gap
+#print axioms LiYau.FormData.IsDirichlet.tendsto_smooth
+#print axioms LiYau.FormData.IsDirichlet.smooth_energy
+#print axioms LiYau.FormData.IsDirichlet.tendsto_yosida_inner
+#print axioms LiYau.FormData.IsDirichlet.yosida_bounded_iff
+#print axioms LiYau.FormData.IsDirichlet.tendsto_yosida_off_domain
+#print axioms LiYau.FormData.IsDirichlet.tendsto_j_smooth

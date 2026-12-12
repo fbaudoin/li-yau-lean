@@ -1,29 +1,13 @@
-# Testing DirichletForms against LiYau
+# DirichletForms integration
 
 The [upstream library](https://github.com/Yukaeru/dirichlet_form_lean_trial/tree/1af15f2b531d92aedd656300658bf097bbc2c473)
-can supply closed-form and resolvent results for the abstract LiYau
-development. This experiment leaves the main Lake configuration and
-the default audit unchanged.
-
-## Reproduce
-
-From the repository root with its pinned toolchain and Mathlib cache installed,
-run the following command on Linux.
-
-```sh
-bash experiments/yukaeru/check.sh
-```
-
-The script uses Git to fetch the pinned commit on the first run. It builds
-the upstream library under `.lake/` using the project's locked dependencies
-and runs Lean on [Bridge.lean](Bridge.lean). It checks the three adapter
-declarations and three upstream theorems with `#print axioms`. The output is
-saved in `.lake/yukaeru-*/audit.log`. The main build does not run this test.
+is a pinned Lake dependency. Build the [adapter](../../LiYau/FormResolvent.lean)
+and the [recovery theorems](../../LiYau/FormRecovery.lean) with
+`lake build LiYau.FormRecovery`. The main axiom audit includes both modules.
 
 Both repositories use Lean 4.37.0-rc2. The upstream Mathlib commit is
-`0c200c9b54fe785fbaeea52be8f47c60245788bc`. The test uses LiYau's
-`2496be756e832a232c402216f47759001af550f5` instead. Only the staged Lake
-dependency specification and manifest change. The upstream Lean sources
+`0c200c9b54fe785fbaeea52be8f47c60245788bc`. The build uses LiYau's
+`2496be756e832a232c402216f47759001af550f5` instead. The upstream Lean sources
 compile without edits, with linter warnings. The upstream license is Apache 2.0.
 
 ## What transfers

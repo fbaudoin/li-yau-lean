@@ -1,3 +1,5 @@
+import LiYau.FormRecovery
+import LiYau.FormResolvent
 import LiYau.MathlibAll
 import LiYau.Interface
 import LiYau.Harnack

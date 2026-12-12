@@ -6,6 +6,11 @@ autoImplicit = false
 relaxedAutoImplicit = false
 
 [[require]]
+name = "DirichletForms"
+git = "https://github.com/Yukaeru/dirichlet_form_lean_trial.git"
+rev = "1af15f2b531d92aedd656300658bf097bbc2c473"
+
+[[require]]
 name = "mathlib"
 scope = "leanprover-community"
 rev = "master"

@@ -1,7 +1,7 @@
 import LiYau.FormDirichlet
 import DirichletForms
 
-/-! Optional compatibility test. Transport the form to the actual range of j in L². -/
+/-! Transport the form to the actual range of j in L². -/
 open MeasureTheory DirichletForms
 namespace LiYau.FormData.IsDirichlet
 noncomputable section
@@ -108,12 +108,3 @@ theorem normal_contraction (φ : ℝ → ℝ) (h0 : φ 0 = 0) (hl : LipschitzWit
 
 end
 end LiYau.FormData.IsDirichlet
-
-#print axioms LiYau.FormData.IsDirichlet.asRegular
-#print axioms LiYau.FormData.IsDirichlet.variational_resolvent
-#print axioms LiYau.FormData.IsDirichlet.normal_contraction
-
--- Upstream results to reuse when constructing the heat flow.
-#print axioms DirichletForms.SymmetricForm.scaledResolventMap_isSubMarkov
-#print axioms DirichletForms.SymmetricForm.approxEnergy_bounded_iff_mem_domain
-#print axioms DirichletForms.SymmetricForm.tendsto_approxEnergy

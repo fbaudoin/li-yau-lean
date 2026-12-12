@@ -5,6 +5,10 @@ F. Baudoin and G. Yang, arXiv:2612.09973. The formalization follows `tex version
 
 Lean 4 (`leanprover/lean4:v4.37.0-rc2`) and Mathlib (master, pinned in `lake-manifest.json`).
 
+The [DirichletForms adapter](LiYau/FormResolvent.lean) uses Yukaeru’s pinned library.
+[FormRecovery](LiYau/FormRecovery.lean) proves resolvent convergence in the graph norm
+and recovers the form domain and bilinear energy in the original LiYau spaces.
+
 ## Summary
 
 The abstract part of the paper (Sections 2–6) is formalized: Theorems A, B, C, D, Corollary
@@ -15,7 +19,7 @@ hypotheses (fields of interface structures) that state
 * **(A)** the results the paper quotes from the literature, and
 * **(B)** standard Dirichlet-form, Γ-calculus and semigroup facts ([FOT] and Lemma `kernel-L2`).
 
-[The axiom audit](LiYau/Axioms.lean) checks 1,245 declarations.
+[The axiom audit](LiYau/Axioms.lean) checks 1,258 declarations.
 One uses no axioms. The others depend only on `propext`, `Classical.choice`
 and `Quot.sound`. The hypotheses supplied through structures remain explicit.
 
