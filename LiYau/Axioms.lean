@@ -108,6 +108,21 @@ import LiYau.FormHarnack
 import LiYau.FormOscillation
 import LiYau.FormVersion
 import LiYau.FormRepresentation
+import LiYau.FormCylinderDensity
+import LiYau.FormDual
+import LiYau.FormFoundations
+import LiYau.FormCharacterization
+import LiYau.FormHeatBounds
+import LiYau.FormHeatCut
+import LiYau.FormHeatGain
+import LiYau.FormHeatIteration
+import LiYau.FormJointDensity
+import LiYau.FormKernelContinuity
+import LiYau.FormLocalApprox
+import LiYau.FormLocalEstimate
+import LiYau.FormLocalFoundations
+import LiYau.FormLogSubsequence
+import LiYau.FormLogVersions
 import LiYau.FormElliptic
 import LiYau.FormResistance
 import LiYau.FormSlices
@@ -579,3 +594,42 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.LinkKernel.form_weakPHI_of_LY
 #print axioms LiYau.LinkKernel.form_LY_of_elliptic
 #print axioms LiYau.LinkKernel.form_representation_forever_of_elliptic
+
+#print axioms LiYau.FormData.Weak.cylinder_density
+#print axioms LiYau.FormData.Weak.cutoff_derivative
+#print axioms LiYau.LinkKernel.weakPHI_from_form
+#print axioms LiYau.LinkKernel.cylinder_version_from_form
+#print axioms LiYau.LinkKernel.weak_foundations
+#print axioms LiYau.LinkKernel.weak_foundations_forever
+#print axioms LiYau.LinkKernel.SquareData.fin
+#print axioms LiYau.LinkKernel.SquareData.add
+#print axioms LiYau.LinkKernel.SquareData.mul
+#print axioms LiYau.LinkKernel.SquareData.int
+#print axioms LiYau.LinkKernel.avg_add
+#print axioms LiYau.LinkKernel.SquareData.abs
+#print axioms LiYau.LinkKernel.SquareData.cont
+#print axioms LiYau.LinkKernel.SquareData.space
+#print axioms LiYau.LinkKernel.SquareData.bound
+#print axioms LiYau.LinkKernel.SquareData.growth
+#print axioms LiYau.LinkKernel.square_cross
+#print axioms LiYau.LinkKernel.localize_chain
+#print axioms LiYau.LinkKernel.Growth.lower
+#print axioms LiYau.LinkKernel.Growth.add_bounded
+#print axioms LiYau.LinkKernel.iterate_growth
+#print axioms LiYau.LinkKernel.Growth.oscillation
+#print axioms LiYau.FormData.Compatible.rapid_density
+#print axioms LiYau.FormData.Compatible.joint_density
+#print axioms LiYau.LinkKernel.poisson_chain_continuous
+#print axioms LiYau.LinkKernel.elliptic_of_LY
+#print axioms LiYau.FormData.Weak.moll_cylinder
+#print axioms LiYau.LinkKernel.local_form_inner
+#print axioms LiYau.LinkKernel.local_form_estimate
+#print axioms LiYau.LinkKernel.local_weak_foundations
+#print axioms LiYau.FormData.Weak.log_subsequence
+#print axioms LiYau.FormData.Weak.log_versions
+#print axioms LiYau.FormData.Weak.moll_interior
+#print axioms LiYau.FormData.inv_square_limit
+#print axioms LiYau.FormData.Weak.log_energy_of_versions
+#print axioms LiYau.FormData.Weak.log_integrable_version
+#print axioms LiYau.LinkKernel.PHI_of_form_PHI
+#print axioms LiYau.LinkKernel.localChar_i_iff_a_form

@@ -12,13 +12,14 @@ variable {X F : Type*} [MetricSpace X] [MeasurableSpace X] [BorelSpace X]
   {D : FormData G.μ F} {u : ℝ → X → ℝ} {a b : ℝ} {o : X} {r R : ℝ}
 
 set_option maxHeartbeats 400000 in
-lemma Weak.log_integrable (hw : D.Weak (Ioo a b) (ball o R) u)
+lemma Weak.log_integrable_version (hw : D.Weak (Ioo a b) (ball o R) u)
     (hc : Compatible G D) (hd : D.IsDirichlet)
     (hcu : ContinuousOn (fun z : ℝ × X => u z.1 z.2) (Ioo a b ×ˢ ball o R))
     (hp : ∀ t ∈ Ioo a b, ∀ x ∈ ball o R, 0 < u t x)
     {c d : ℝ} (hj : Icc c d ⊆ Ioo a b) (hr : 0 < r) (hrR : r < R)
-    (hm : Measurable (logDensity G u)) :
-    IntegrableOn (logDensity G u) (Icc c d ×ˢ ball o r) ((volume : Measure ℝ).prod G.μ) := by
+    {g : ℝ × X → ℝ} (hg : LogVersion G (Icc c d) (ball o r) u g)
+    (hm : Measurable g) :
+    IntegrableOn g (Icc c d ×ˢ ball o r) ((volume : Measure ℝ).prod G.μ) := by
   let V := ball o ((r+R)/2)
   have hv : V ⊆ ball o R := ball_subset_ball (by linarith)
   have hvc : IsCompact (closure V) := (isCompact_closedBall _ _).of_isClosed_subset
@@ -40,7 +41,7 @@ lemma Weak.log_integrable (hw : D.Weak (Ioo a b) (ball o R) u)
     ((hasFiniteIntegral_iff_ofReal (Eventually.of_forall fun t => by positivity)).mp hi.2)
   refine le_trans (b := ∫⁻ t in Icc c d, ENNReal.ofReal (|B| * ‖f t‖^2)) ?_ (lintegral_mono' Measure.restrict_le_self le_rfl)
   apply lintegral_mono_ae
-  filter_upwards [ae_restrict_mem measurableSet_Icc,ae_restrict_of_ae hf.2] with t ht he
+  filter_upwards [ae_restrict_mem measurableSet_Icc,ae_restrict_of_ae hf.2,hg] with t ht he hgt
   have hlog := hc.local_log hd (V := ball o r) (U := V) isOpen_ball isOpen_ball
     (cutoff_lip hℓ) hs (cutoff_mem hℓ) (fun _ h => cutoff_one h) (u := u t)
     (hcu.comp (f := fun x => (t,x)) (by fun_prop) (fun _ h => ⟨hj ht,hv h⟩))
@@ -50,7 +51,8 @@ lemma Weak.log_integrable (hw : D.Weak (Ioo a b) (ball o R) u)
   calc
     _ ≤ ∫⁻ x in ball o r, ENNReal.ofReal (|B| * G.Γ (D.j (f t)) x) ∂G.μ := by
       apply lintegral_mono_ae
-      filter_upwards [hlog,ae_restrict_mem isOpen_ball.measurableSet] with x hx h
+      filter_upwards [hlog,ae_restrict_mem isOpen_ball.measurableSet,hgt] with x hx h hg'
+      rw [hg']
       change ‖G.Γ (fun z => Real.log (u t z)) x‖ₑ ≤ _
       rw [Real.eNorm_eq_ofReal (G.Γ_nonneg _ _),hx]
       apply ENNReal.ofReal_le_ofReal
@@ -64,6 +66,16 @@ lemma Weak.log_integrable (hw : D.Weak (Ioo a b) (ball o R) u)
         integral_const_mul,← hΓ.2,hd.graph]
       exact ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_left
         (le_add_of_nonneg_left (sq_nonneg _)) (abs_nonneg _))
+
+lemma Weak.log_integrable (hw : D.Weak (Ioo a b) (ball o R) u)
+    (hc : Compatible G D) (hd : D.IsDirichlet)
+    (hcu : ContinuousOn (fun z : ℝ × X => u z.1 z.2) (Ioo a b ×ˢ ball o R))
+    (hp : ∀ t ∈ Ioo a b, ∀ x ∈ ball o R, 0 < u t x)
+    {c d : ℝ} (hj : Icc c d ⊆ Ioo a b) (hr : 0 < r) (hrR : r < R)
+    (hm : Measurable (logDensity G u)) :
+    IntegrableOn (logDensity G u) (Icc c d ×ˢ ball o r) ((volume : Measure ℝ).prod G.μ) :=
+  hw.log_integrable_version hc hd hcu hp hj hr hrR (g := logDensity G u)
+    (ae_of_all _ fun _ => ae_of_all _ fun _ => rfl) hm
 
 /-- The two energy conclusions of WeakSolData.mollify on every compact
 subset, assuming joint measurability of the chosen versions. -/

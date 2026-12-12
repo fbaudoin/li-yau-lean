@@ -75,6 +75,34 @@ variable [MeasurableSpace X] [BorelSpace X] [SecondCountableTopology X]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F] {D : FormData μ F}
   {I : Set ℝ} {U : Set X} {u : ℝ → X → ℝ}
 
+theorem Weak.moll_interior (hw : D.Weak I U u)
+    (hm : Measurable (fun q : ℝ × X => u q.1 q.2))
+    (hz : ContinuousOn (fun q : ℝ × X => u q.1 q.2) (I ×ˢ U)) :
+    let w := fun n k => moll (iteratedDeriv k (kernel n)) u
+      ∀ a b c d : ℝ, Icc a b ⊆ I → a < c → d < b →
+      ∀ V : Set X, IsOpen V → IsCompact (closure V) → closure V ⊆ U →
+      ∀ᶠ n in atTop, ∀ k : ℕ, D.Weak (Ioo c d) V (w n k) ∧
+        D.SmoothLift (Ioo c d) V (w n k) ∧
+        ContinuousOn (fun q : ℝ × X => w n k q.1 q.2) (Ioo c d ×ˢ V) ∧
+        ∀ t ∈ Ioo c d, ∀ x ∈ V, HasDerivAt (fun s => w n k s x) (w n (k+1) t x) t := by
+  dsimp only
+  intro a b c d hI ha hb V ho hO hU
+  filter_upwards [hw.regularize hm hz ho hO hU hI ha hb,
+    radius_limit.eventually (gt_mem_nhds (sub_pos.mpr ha)),
+    radius_limit.eventually (gt_mem_nhds (sub_pos.mpr hb))] with n hn hn' hn''
+  intro k
+  have hh := kernel_derivatives n k
+  have hs (t : ℝ) (ht : t ∈ Ioo c d) (s : ℝ) (h : t-s ∈ tsupport (iteratedDeriv k (kernel n))) :
+      s ∈ Icc a b := by
+    have h' := hh.2.2 h
+    rw [kernel,ContDiffBump.tsupport_normed_eq,Metric.mem_closedBall,Real.dist_eq,sub_zero,abs_le] at h'
+    exact ⟨by linarith [ht.1],by linarith [ht.2]⟩
+  have hbox := hz.mono (prod_mono hI hU)
+  refine ⟨(hn k).1,(hn k).2,moll_cont hbox isCompact_Icc hO hh.1 hh.2.1.continuous hs,?_⟩
+  intro t ht x hx
+  rw [iteratedDeriv_succ]
+  exact moll_deriv hbox isCompact_Icc hh.1 hh.2.1 isOpen_Ioo hs ht hx
+
 /-- Starting with the integrated equation and a continuous version, construct
 one sequence for every interior box. Each time derivative is jointly continuous
 and weakly caloric there once the kernel fits inside the time margin. -/
@@ -114,21 +142,6 @@ theorem Weak.approximants (hw : D.Weak I U u) (hi : IsOpen I) (hu : IsOpen U)
     intro y hy
     rw [← show z y.1 y.2 = v y.1 y.2 from ez hy.2]
     exact hn y hy.1
-  intro a b c d hI ha hb V ho hO hU
-  filter_upwards [hw'.regularize hm hz ho hO hU hI ha hb,
-    radius_limit.eventually (gt_mem_nhds (sub_pos.mpr ha)),
-    radius_limit.eventually (gt_mem_nhds (sub_pos.mpr hb))] with n hn hn' hn''
-  intro k
-  have hh := kernel_derivatives n k
-  have hs (t : ℝ) (ht : t ∈ Ioo c d) (s : ℝ) (h : t-s ∈ tsupport (iteratedDeriv k (kernel n))) :
-      s ∈ Icc a b := by
-    have h' := hh.2.2 h
-    rw [kernel,ContDiffBump.tsupport_normed_eq,Metric.mem_closedBall,Real.dist_eq,sub_zero,abs_le] at h'
-    exact ⟨by linarith [ht.1],by linarith [ht.2]⟩
-  have hbox := hz.mono (prod_mono hI hU)
-  refine ⟨(hn k).1,(hn k).2,moll_cont hbox isCompact_Icc hO hh.1 hh.2.1.continuous hs,?_⟩
-  intro t ht x hx
-  rw [iteratedDeriv_succ]
-  exact moll_deriv hbox isCompact_Icc hh.1 hh.2.1 isOpen_Ioo hs ht hx
+  exact hw'.moll_interior hm hz
 
 end LiYau.FormData

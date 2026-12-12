@@ -137,6 +137,40 @@ gives the representation on the infinite strip.
   under a local resistance bound on continuous core functions. This is
   a sufficient condition for a restricted class of spaces.
 
+## Weak-solution foundations under kernel Li–Yau
+
+[FormDual](LiYau/FormDual.lean) proves `Weak.cutoff_derivative` directly
+from the definition for any compactly supported bounded form multiplier.
+The derivative pairs with φ as −ℰ(u,χφ) and lies in L²(J;F*).
+
+[FormKernelContinuity](LiYau/FormKernelContinuity.lean) proves
+`LinkKernel.elliptic_of_LY`. FormHeatBounds starts with a polynomial
+small-time bound for signed L² data. FormHeatCut confines the extra
+Poisson terms to the cutoff region. FormHeatGain and FormHeatIteration
+gain a power of √t at each step along the Laplacian sequence, giving
+continuity without a resistance assumption or weak PHI.
+
+[FormFoundations](LiYau/FormFoundations.lean) derives weak PHI, continuous
+versions, initial measures, continuous time derivatives and the pointwise-in-time
+Li–Yau bound on finite and infinite strips. Use `weak_foundations` or
+`weak_foundations_forever`. These use kernel LY and the existing analytic
+kernel interface, a complete Dirichlet form, `Compatible`, `AcceptsRegular`
+and `AcceptsPoisson`. The last identification sends the integrated spatial
+test identity on balls to the kernel's Poisson predicate.
+[FormCharacterization](LiYau/FormCharacterization.lean) proves D(a) with
+`D.WeakPHI`. Only the converse uses the assumption that regular solutions
+on closed cylinders solve the integrated equation on a neighborhood.
+
+[FormJointDensity](LiYau/FormJointDensity.lean), FormLogVersions,
+FormLogSubsequence and FormCylinderDensity construct measurable densities
+and prove local L¹ convergence with subsequential a.e. convergence.
+FormLocalApprox and FormLocalEstimate transfer the regular estimate.
+[FormLocalFoundations](LiYau/FormLocalFoundations.lean) proves D(c)
+in the forward direction for the integrated equation. Its log density
+agrees with Γ(log v) a.e. in space for almost every interior time.
+The direct proof leaves the older `WeakSolData` interface unchanged and
+does not assert global measurability for arbitrary exterior values.
+
 ## Resuming on another computer
 
 For a first checkout with GitHub access and Elan installed, run
@@ -157,7 +191,7 @@ computer, check for local edits before running `git pull --ff-only` on a clean t
 ## Verified status
 
 On the cloud Linux checkout, `lake build LiYau LiYau.Axioms` succeeded with Lean
-`v4.37.0-rc2`. All 456 entries in [the audit](LiYau/Axioms.lean) reported only
+`v4.37.0-rc2`. All 494 entries in [the audit](LiYau/Axioms.lean) reported only
 `propext`, `Classical.choice` and `Quot.sound`. The audit checks logical dependencies.
 Analytic hypotheses passed as arguments or structure fields remain assumptions.
 
@@ -174,16 +208,9 @@ compatibility of the interfaces. It does not instantiate the nontrivial-space re
 
 ## Possible next proof
 
-Prove `D.EllipticContinuity` beyond the resistance case. A possible
-intermediate target is a local bound for finitely many successive weak
-Laplacians from a local Sobolev inequality and iteration. With bounded
-right-hand side, identify the weak Poisson predicate and use interior
-Poisson estimates to obtain a continuous representative. Avoid invoking
-weak PHI in that argument. The concrete model still needs the form and
-regular-solution identifications.
-
-For the separate `WeakSolData.mollify` interface, localize the measurability
-requirement in [WeakRegularity](LiYau/WeakRegularity.lean). Global
-measurability of Γ(log v) depends on arbitrary values outside the open
-cylinder. Construct jointly measurable interior versions or specify a
-measurable extension before using `Weak.log_energy_compact`.
+Verify the form and kernel identifications in a concrete model, starting
+with `FormData.AcceptsPoisson` and the two directions of regular-solution
+compatibility in FormCharacterization. For a direct converse to D(c),
+bridge the product-a.e. bound to the regular estimate at each time,
+including the upper time endpoint. The existing regular equivalence
+`localChar_i_iff_c` then supplies kernel LY.
