@@ -1,3 +1,12 @@
+import LiYau.FormTraceRegular
+import LiYau.FormPotentialRegular
+import LiYau.FormPositiveIff
+import LiYau.FormPotentialEquation
+import LiYau.FormSliceWeak
+import LiYau.FormLocalPotential
+import LiYau.FormRowMultiplier
+import LiYau.L2Dominated
+import LiYau.FormIMS
 import LiYau.FormPositiveLY
 import LiYau.FormPotentialJet
 import LiYau.FormJetWindow

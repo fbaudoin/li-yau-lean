@@ -25,6 +25,16 @@ for this representation.
 solutions on compact spaces and to globally finite-energy solutions on locally compact
 spaces. It uses the actual form heat kernel and preserves the kernel constants.
 
+[FormPatchOrder](LiYau/FormPatchOrder.lean) proves heat-semigroup domination for positive weak solutions under kernel LY without any global energy condition. [FormSliceMoment](LiYau/FormSliceMoment.lean) gives finite later heat moments everywhere and reduces equality to the reverse inequality for one later moment.
+
+[FormGoodTimes](LiYau/FormGoodTimes.lean) proves exact heat evolution between every pair of times in a common full-measure set under kernel LY alone on a complete intrinsic space with the standing form and kernel hypotheses. It uses no global L² condition on the solution.
+
+[FormPositiveTrace](LiYau/FormPositiveTrace.lean) proves **unique representation of every positive weak solution** on a finite or infinite strip by a nonzero regular initial measure, assuming kernel LY with A, δ positive and Λ nonnegative on the complete intrinsic form. The potential is finite and strictly positive everywhere and jointly continuous. The original measurable representative agrees a.e. No global energy, PHI or finite total mass assumption enters this direction.
+
+[FormPositiveLY](LiYau/FormPositiveLY.lean) transfers the original kernel constants to every positive weak solution and gives jointly continuous time derivatives of every order. [FormJetDom](LiYau/FormJetDom.lean) dominates each time derivative by a multiple of any slightly later heat kernel, uniformly away from time zero.
+
+[FormPositiveIff](LiYau/FormPositiveIff.lean) proves the converse for regular nonzero initial measures whose heat potentials are finite everywhere on the strip. [FormTraceRegular](LiYau/FormTraceRegular.lean) gives one representative on the whole time interval, agreeing almost everywhere for the product measure. Every time derivative solves the weak equation and is smooth in the form norm after localization.
+
 [FormEnergyMeasure](LiYau/FormEnergyMeasure.lean) constructs regular energy measures
 for bounded form elements. [FormEnergyMass](LiYau/FormEnergyMass.lean) proves the
 total mass identity on the continuous core. [FormEnergyUnique](LiYau/FormEnergyUnique.lean)
@@ -90,7 +100,7 @@ hypotheses (fields of interface structures) that state
 
 [FormWBEReps](LiYau/FormWBEReps.lean) proves the same-ball (2,2)-Poincaré inequality directly from the intrinsic form, kernel, doubling and weak Bakry–Émery at a positive scale. [FormRowBound](LiYau/FormRowBound.lean) supplies the required row bounds without LY or PHI.
 
-[The axiom audit](LiYau/Axioms.lean) checks 1,840 declarations.
+[The axiom audit](LiYau/Axioms.lean) checks 1,857 declarations.
 One uses no axioms. The others depend only on `propext`, `Classical.choice`
 and `Quot.sound`. The hypotheses supplied through structures remain explicit.
 
@@ -132,7 +142,7 @@ the general derivation of the analytic interfaces remain open.
 | Theorem C (i) ⇔ (ii)–(vi), `R₀ < ∞` | `theoremC_i_iff_ii` … `theoremC_i_iff_vi`; `i_to_*_unif`, `*_to_i_unif` | same, with the paper's dependence of constants; (ii) for continuous `u` (the paper's continuous version), `[Nontrivial X]` |
 | Theorem C(v), (vi) | `LinkDKernel.theoremC_i_iff_vF`, `theoremC_i_iff_viF` (`QBEF`, `QBE2F`) | same, every `f ∈ 𝓕`, on `LinkDKernel`; for bounded Borel `g ∈ 𝓕` on `LinkKernel`: `theoremC_i_iff_v`, `theoremC_i_iff_vi` |
 | Theorem C, `R₀ = ∞` | `theoremC_scale_invariant(_gen)`, `theoremC_{iii,iv,v,vi}_scale_invariant`, `LinkDKernel.theoremC_{vF,viF}_scale_invariant` | same (`Λ = 0`) |
-| Theorem C, "moreover" and Proposition `positive` | `LinkKernel.weak_foundations`, `LinkKernel.weak_foundations_forever`, `LinkKernel.form_LY_of_elliptic`, `LinkKernel.form_LY_of_weakPHI`, `LinkKernel.positive_form_LY`, `LinkKernel.positive_LY_strip`, `LinkKernel.positive_LY_forever` | Direct finite and infinite strip results as detailed below, or every positive weak solution in `WeakSolData.OnStrip` for finite or infinite time on a nonempty proper second-countable geodesic space with Borel σ-algebra, given LY with A, δ > 0 and Λ ≥ 0 |
+| Theorem C, "moreover" and Proposition `positive` | `FormData.IsDirichlet.Kernel.regular_positive`, `positive_strip_iff`, `positive_forever_iff`, `positive_weak_LY`, `positive_weak_forever_LY` | Complete intrinsic form with heat kernel satisfying LY for A, δ > 0 and Λ ≥ 0. No global energy condition on solutions. |
 | Theorem D(a) | `LinkKernel.localChar_i_iff_a_form` (integrated equation), `localChar_i_iff_a_weak`, `localChar_a_scale_invariant_weak` (regular-solution form: `localChar_i_iff_a`, `localChar_a_scale_invariant`) | `r₀ ∈ (0,R₀]`, `C_PH, C_PE ≥ 1`; (PHI) for nonnegative weak solutions with essential sup/inf (`WeakSolData.PHIwn`), as in the paper; equivalent to (PHI) for positive weak solutions (`PHIwn_of_PHIw`) and for regular solutions (`PHIw_of_PHI`, `PHI_of_PHIw`) |
 | Theorem D(b) | `localChar_i_iff_b`, `localChar_b_scale_invariant` | same, with `b, C_H ≥ 1`, `C_Γ > 0`, `0 < η < 1` |
 | Theorem D(c) | `LinkKernel.localChar_i_iff_c_form` (integrated equation), `LinkKernel.local_weak_foundations` (forward), `localChar_i_iff_c`; weak solutions `SolClass.hub_weak_gen`, `weak_of_LY` | same, every `R ≤ R₀`; also available through `WeakSolData` |
@@ -1031,11 +1041,3 @@ Run `lake build LiYau LiYau.Axioms` to include the axiom audit. The linters `unu
 The project is a git repository (branch `main`). The tag `v1.0-reference` marks the reference
 version: Theorems A–D of the paper, a warning-free build, and 319 audited declarations.
 Build logs, `.lake/`, LaTeX auxiliary files and `_archive/` are not tracked.
-
-[FormPatchOrder](LiYau/FormPatchOrder.lean) proves heat-semigroup domination for positive weak solutions under kernel LY without any global energy condition. [FormSliceMoment](LiYau/FormSliceMoment.lean) gives finite later heat moments everywhere and reduces equality to the reverse inequality for one later moment.
-
-[FormGoodTimes](LiYau/FormGoodTimes.lean) proves exact heat evolution between every pair of times in a common full-measure set under kernel LY alone on a complete intrinsic space with the standing form and kernel hypotheses. It uses no global L² condition on the solution.
-
-[FormPositiveTrace](LiYau/FormPositiveTrace.lean) proves **unique representation of every positive weak solution** on a finite or infinite strip by a nonzero regular initial measure, assuming kernel LY with A, δ positive and Λ nonnegative on the complete intrinsic form. The potential is finite and strictly positive everywhere and jointly continuous. The original measurable representative agrees a.e. No global energy, PHI or finite total mass assumption enters this direction.
-
-[FormPositiveLY](LiYau/FormPositiveLY.lean) transfers the original kernel constants to every positive weak solution and gives jointly continuous time derivatives of every order. [FormJetDom](LiYau/FormJetDom.lean) dominates each time derivative by a multiple of any slightly later heat kernel, uniformly away from time zero.

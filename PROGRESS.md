@@ -1387,3 +1387,16 @@ the full SolutionLY conclusion with the same constants and joint
 continuity at every derivative order. Full lake build LiYau LiYau.Axioms
 passed with 1,840 checks, standard axioms only. Next localize the
 measure integral in the form norm for the converse.
+
+### Positive weak solutions in both directions
+
+FormIMS and FormRowMultiplier bound the localized form norm of each
+time derivative by a later heat kernel. L2Dominated and FormLocalPotential
+integrate these localized rows against the initial measure. FormSliceWeak
+and FormPotentialEquation establish the weak equation by compact testing.
+FormPositiveIff now characterizes positive weak solutions on finite and
+infinite strips under kernel LY by regular nonzero measures with finite
+potentials. FormPotentialRegular and FormTraceRegular give regularity of
+all derivatives and one representative on the entire strip, with the
+original LY constants. Full lake build LiYau LiYau.Axioms passed with
+1,857 checks, standard axioms only. Next connect the form to Theorem C.

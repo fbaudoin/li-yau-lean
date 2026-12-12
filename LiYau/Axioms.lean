@@ -1,3 +1,12 @@
+import LiYau.FormTraceRegular
+import LiYau.FormPotentialRegular
+import LiYau.FormPositiveIff
+import LiYau.FormPotentialEquation
+import LiYau.FormSliceWeak
+import LiYau.FormLocalPotential
+import LiYau.FormRowMultiplier
+import LiYau.L2Dominated
+import LiYau.FormIMS
 import LiYau.FormPositiveLY
 import LiYau.FormPotentialJet
 import LiYau.FormJetWindow
@@ -2640,3 +2649,29 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.FormData.IsDirichlet.Kernel.positive_forever
 #print axioms LiYau.FormData.IsDirichlet.Kernel.trace_LY
 #print axioms LiYau.FormData.IsDirichlet.Kernel.positive_weak_LY
+
+#print axioms LiYau.FormData.IsDirichlet.localization_identity
+#print axioms LiYau.FormData.IsDirichlet.localized_norm
+
+#print axioms LiYau.FormData.dominated_L2_ae
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.localized_jet
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.local_potential_jet
+#print axioms LiYau.FormData.IsDirichlet.Kernel.local_potential_ae
+
+#print axioms LiYau.FormData.patch_of_slice
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.potential_slice
+#print axioms LiYau.FormData.IsDirichlet.Kernel.potential_patch
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.finite_potential_weak
+#print axioms LiYau.FormData.IsDirichlet.Kernel.positive_iff
+#print axioms LiYau.FormData.IsDirichlet.Kernel.positive_strip_iff
+#print axioms LiYau.FormData.IsDirichlet.Kernel.positive_forever_iff
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.potential_regular
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.PositiveTrace.agrees
+#print axioms LiYau.FormData.IsDirichlet.Kernel.regular_positive
+#print axioms LiYau.FormData.IsDirichlet.Kernel.positive_weak_forever_LY
