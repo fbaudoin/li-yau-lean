@@ -115,6 +115,28 @@ with kernel LY, form compatibility and acceptance of regular solutions.
 and Li–Yau bound together. `form_representation_forever_of_weakPHI`
 gives the representation on the infinite strip.
 
+## Regular PHI implies weak PHI under elliptic continuity
+
+- [FormElliptic](LiYau/FormElliptic.lean) isolates `EllipticContinuity`.
+  It asks only for a continuous representative of the first element in a
+  sequence of successive weak Laplacians in the form domain on a ball.
+  Baire category on the closed space of such sequences yields joint
+  continuity of evaluation.
+- [FormSlices](LiYau/FormSlices.lean) uses difference quotients to obtain
+  pointwise derivatives and proves `Equation.regular_mollification`.
+  [FormPositiveMoll](LiYau/FormPositiveMoll.lean) proves positivity
+  preservation by testing averages. [FormSubsequence](LiYau/FormSubsequence.lean)
+  extracts a common a.e. convergent subsequence using the graph norm.
+- [FormTransfer](LiYau/FormTransfer.lean) derives `D.WeakPHI` from regular
+  PHI with unchanged radii and constant. It uses no weak version theorem.
+  [FormRepresentation](LiYau/FormRepresentation.lean) now gives
+  `form_LY_of_elliptic` and `form_representation_forever_of_elliptic`.
+  They retain the kernel LY, complete Dirichlet form, `Compatible` and
+  `AcceptsRegular` assumptions and use elliptic continuity.
+- [FormResistance](LiYau/FormResistance.lean) proves elliptic continuity
+  under a local resistance bound on continuous core functions. This is
+  a sufficient condition for a restricted class of spaces.
+
 ## Resuming on another computer
 
 For a first checkout with GitHub access and Elan installed, run
@@ -135,7 +157,7 @@ computer, check for local edits before running `git pull --ff-only` on a clean t
 ## Verified status
 
 On the cloud Linux checkout, `lake build LiYau LiYau.Axioms` succeeded with Lean
-`v4.37.0-rc2`. All 440 entries in [the audit](LiYau/Axioms.lean) reported only
+`v4.37.0-rc2`. All 456 entries in [the audit](LiYau/Axioms.lean) reported only
 `propext`, `Classical.choice` and `Quot.sound`. The audit checks logical dependencies.
 Analytic hypotheses passed as arguments or structure fields remain assumptions.
 
@@ -152,12 +174,13 @@ compatibility of the interfaces. It does not instantiate the nontrivial-space re
 
 ## Possible next proof
 
-Derive `D.WeakPHI` independently of continuous versions. The existing
-`PHIw_of_PHI` calls `WeakSolData.version`, so using it here would assume
-the regularity being proved. One approach is to prove spatial continuity
-of time-smoothed solutions via elliptic regularity, then pass regular
-PHI to an a.e. convergent subsequence on smaller cylinders. The concrete
-model still needs the form and regular-solution identifications.
+Prove `D.EllipticContinuity` beyond the resistance case. A possible
+intermediate target is a local bound for finitely many successive weak
+Laplacians from a local Sobolev inequality and iteration. With bounded
+right-hand side, identify the weak Poisson predicate and use interior
+Poisson estimates to obtain a continuous representative. Avoid invoking
+weak PHI in that argument. The concrete model still needs the form and
+regular-solution identifications.
 
 For the separate `WeakSolData.mollify` interface, localize the measurability
 requirement in [WeakRegularity](LiYau/WeakRegularity.lean). Global

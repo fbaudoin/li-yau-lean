@@ -9,10 +9,10 @@ namespace LiYau.FormData
 variable {X F : Type*} [MeasurableSpace X] {μ : Measure X}
   [NormedAddCommGroup F] [NormedSpace ℝ F] (D : FormData μ F)
 
-private noncomputable def avgTest {A : Set X} (ha : MeasurableSet A) (hf : μ A ≠ ⊤) :
+noncomputable def avgTest {A : Set X} (ha : MeasurableSet A) (hf : μ A ≠ ⊤) :
     F →L[ℝ] ℝ := (innerSL ℝ (indicatorConstLp 2 ha hf (1:ℝ))).comp D.j
 
-private lemma avgTest_eq {A : Set X} (ha : MeasurableSet A) (hf : μ A ≠ ⊤) (w : F) :
+lemma avgTest_eq {A : Set X} (ha : MeasurableSet A) (hf : μ A ≠ ⊤) (w : F) :
     D.avgTest ha hf w = ∫ x in A, D.j w x ∂μ := by
   change inner ℝ (indicatorConstLp 2 ha hf (1:ℝ)) (D.j w) = _
   rw [L2.inner_def,← integral_indicator ha]

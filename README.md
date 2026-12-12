@@ -16,7 +16,7 @@ hypotheses (fields of interface structures) that state
 * **(B)** standard Dirichlet-form, Γ-calculus and semigroup facts ([FOT] and Lemma `kernel-L2`).
 
 No field states a step of the paper's own arguments. `LiYau/Axioms.lean` prints the axioms of
-440 declarations (every main theorem, `Model.consistent` and `Model.consistent_ext`); all depend only on `propext`,
+456 declarations (every main theorem, `Model.consistent` and `Model.consistent_ext`); all depend only on `propext`,
 `Classical.choice`, `Quot.sound`, and there is no `sorry`.
 
 `Model.consistent` inhabits every interface structure at once on the one-point space (Dirac
@@ -41,7 +41,7 @@ interface fields remain open.
 | Theorem C (i) ⇔ (ii)–(vi), `R₀ < ∞` | `theoremC_i_iff_ii` … `theoremC_i_iff_vi`; `i_to_*_unif`, `*_to_i_unif` | same, with the paper's dependence of constants; (ii) for continuous `u` (the paper's continuous version), `[Nontrivial X]` |
 | Theorem C(v), (vi) | `LinkDKernel.theoremC_i_iff_vF`, `theoremC_i_iff_viF` (`QBEF`, `QBE2F`) | same, every `f ∈ 𝓕`, on `LinkDKernel`; for bounded Borel `g ∈ 𝓕` on `LinkKernel`: `theoremC_i_iff_v`, `theoremC_i_iff_vi` |
 | Theorem C, `R₀ = ∞` | `theoremC_scale_invariant(_gen)`, `theoremC_{iii,iv,v,vi}_scale_invariant`, `LinkDKernel.theoremC_{vF,viF}_scale_invariant` | same (`Λ = 0`) |
-| Theorem C, "moreover" and Proposition `positive` | `LinkKernel.form_LY_of_weakPHI`, `LinkKernel.positive_form_LY`, `LinkKernel.positive_LY_strip`, `LinkKernel.positive_LY_forever` | Direct finite-strip result as detailed below, or every positive weak solution in `WeakSolData.OnStrip` for finite or infinite time on a nonempty proper second-countable geodesic space with Borel σ-algebra, given LY with A, δ > 0 and Λ ≥ 0 |
+| Theorem C, "moreover" and Proposition `positive` | `LinkKernel.form_LY_of_elliptic`, `LinkKernel.form_LY_of_weakPHI`, `LinkKernel.positive_form_LY`, `LinkKernel.positive_LY_strip`, `LinkKernel.positive_LY_forever` | Direct finite-strip result as detailed below, or every positive weak solution in `WeakSolData.OnStrip` for finite or infinite time on a nonempty proper second-countable geodesic space with Borel σ-algebra, given LY with A, δ > 0 and Λ ≥ 0 |
 | Theorem D(a) | `localChar_i_iff_a_weak`, `localChar_a_scale_invariant_weak` (regular-solution form: `localChar_i_iff_a`, `localChar_a_scale_invariant`) | `r₀ ∈ (0,R₀]`, `C_PH, C_PE ≥ 1`; (PHI) for nonnegative weak solutions with essential sup/inf (`WeakSolData.PHIwn`), as in the paper; equivalent to (PHI) for positive weak solutions (`PHIwn_of_PHIw`) and for regular solutions (`PHIw_of_PHI`, `PHI_of_PHIw`) |
 | Theorem D(b) | `localChar_i_iff_b`, `localChar_b_scale_invariant` | same, with `b, C_H ≥ 1`, `C_Γ > 0`, `0 < η < 1` |
 | Theorem D(c) | `localChar_i_iff_c`; weak solutions `SolClass.hub_weak_gen`, `weak_of_LY` | same, every `R ≤ R₀`; weak solutions through `WeakSolData` |
@@ -201,9 +201,36 @@ With the same form and kernel identifications as above,
 `LinkKernel.form_LY_of_weakPHI` constructs this representative, its
 initial measure and its Li–Yau estimate on a finite strip.
 `form_representation_forever_of_weakPHI` constructs one measure for all
-positive times. Weak PHI is an additional hypothesis here. The kernel
-argument gives regular PHI, and the older passage to weak PHI uses
-`WeakSolData.version`, so it cannot discharge this hypothesis independently.
+positive times.
+
+### From regular to weak Harnack comparison
+
+`FormData.weakPHI_of_regular` preserves the radius range and comparison
+constant in Definition `def:hub`(a). Its extra spatial hypothesis,
+`D.EllipticContinuity`, concerns a sequence of form elements on any ball.
+If each successive element is the weak Laplacian of the preceding one
+against every compactly supported form test, the first must have a
+continuous version there. This is a separate sufficient condition proposed
+for the formalization. Its general derivation from the manuscript's
+assumptions remains open.
+
+The proof uses Baire category to obtain local control of these versions.
+Time convolution gives such a sequence through the slice equation for
+every derivative. Testing spatial averages preserves nonnegativity, and
+strong convergence in the form norm gives one a.e. convergent subsequence
+on the open cylinder. Regular PHI on smaller cylinders then passes to the
+limit without assuming a continuous version of the original solution.
+
+`LinkKernel.form_weakPHI_of_LY` applies this argument to the regular PHI
+from kernel LY. Under the form and kernel identifications above and
+`D.EllipticContinuity`, `form_LY_of_elliptic` gives the finite-strip
+conclusions and `form_representation_forever_of_elliptic` gives the
+infinite-time representation. These results have no `WeakSolData`
+argument. For forms satisfying a local resistance bound on core
+functions, `FormData.elliptic_of_resistance` proves the spatial hypothesis.
+This bound requires a constant on each ball such that
+|f(x) − f(y)|² ≤ C ℰ(f,f) for all points of that ball and all continuous
+compactly supported form elements.
 
 The proof derives evolution between positive times by Harnack comparison and a
 cutoff estimate. It obtains a regular measure from the limit of compactly supported
@@ -251,8 +278,8 @@ formalized.
 | Corollary `cor:score` | `EntropyKernel.score` |
 | Lemma `lem:bounded-data` | `TKernel.Gk_dom`, `Gk_nonneg`, `rep_const`, `TKernel.bounded_data_c`, `bounded_data_c_all`, `floc_P_all`, `tendsto_P` |
 | Lemma `lem:weighted-heat-Poincare` | `BKernel.weighted_local`, `BKernel.weighted_poincare_of_step1`, `WKernel.step1_cut`, `WKernel.step1`, `WKernel.weighted_poincare` |
-| Equation `eq:representation` | `LinkKernel.form_LY_of_weakPHI`, `LinkKernel.form_representation_forever_of_weakPHI`, `LinkKernel.positive_form_representation`, `LinkKernel.representation_from_form_forever`, `LinkKernel.weak_representation`, `LinkKernel.weak_representation_forever` |
-| Proposition `prop:positive` | `LinkKernel.form_LY_of_weakPHI`, `LinkKernel.positive_form_LY`, `LinkKernel.positive_LY_strip`, `LinkKernel.positive_LY_forever`, `EntropyKernel.positive_LY_weak`, `HeatKernelSpace.positive_LY`, `EntropyKernel.time_gauss`, `deriv_dom`, `dom`, `positive_regular`, `EntropyKernel.positive_LY_of_rep` |
+| Equation `eq:representation` | `LinkKernel.form_representation_forever_of_elliptic`, `LinkKernel.form_LY_of_elliptic`, `LinkKernel.form_LY_of_weakPHI`, `LinkKernel.form_representation_forever_of_weakPHI`, `LinkKernel.positive_form_representation`, `LinkKernel.representation_from_form_forever`, `LinkKernel.weak_representation`, `LinkKernel.weak_representation_forever` |
+| Proposition `prop:positive` | `LinkKernel.form_LY_of_elliptic`, `LinkKernel.form_LY_of_weakPHI`, `LinkKernel.positive_form_LY`, `LinkKernel.positive_LY_strip`, `LinkKernel.positive_LY_forever`, `EntropyKernel.positive_LY_weak`, `HeatKernelSpace.positive_LY`, `EntropyKernel.time_gauss`, `deriv_dom`, `dom`, `positive_regular`, `EntropyKernel.positive_LY_of_rep` |
 | Proposition `prop:compact-abstract` | `CDKernel.compact_abstract`, `TKernel.compact_abstract_a_of_short_time`, `GradientKernel.compact_spectral_theorem`, `CDKernel.compact_abstract_b_spectral`, `CDKernel.gradient_rate_le_eigenvalue` |
 | Definition `def:regular-solution` | `SolClass.Sol` and its fields, `FormData.RegularOn`, `FormData.Weak.regular_approx`, `FormData.SmoothLift.lipschitz_cutoff` |
 | Lemma `lem:temporal` | `LiYau.temporal`, `temporal_center`, `SolClass.temporal_sol_at` |

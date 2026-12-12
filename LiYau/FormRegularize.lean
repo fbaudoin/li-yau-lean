@@ -36,14 +36,14 @@ lemma Equation.indicator_window (he : D.Equation J O f) {K : Set ℝ} {V : Set X
       exact h (interior_subset (hz (subset_closure hn)))
     simp [hd]
 
-omit [IsLocallyFiniteMeasure μ] in
+omit [SecondCountableTopology X] [IsLocallyFiniteMeasure μ] in
 /-- A smooth local lift satisfying the integrated tests gives a weak
 solution on the interior. Truncate the lift separately on each window. -/
-lemma Equation.toWeak (he : D.Equation J O f) (hc : Continuous f)
-    (ho : IsOpen O) (hm : Measurable (fun q : ℝ × X => v q.1 q.2))
+lemma Equation.toWeakOn (he : D.Equation J O f) (hc : Continuous f)
+    (ho : IsOpen O) (hm : Measurable ((interior J ×ˢ O).indicator (fun q : ℝ × X => v q.1 q.2)))
     (ha : ∀ t ∈ interior J, ⇑(D.j (f t)) =ᵐ[μ.restrict O] v t) :
     D.Weak (interior J) O v := by
-  refine ⟨hm.indicator (isOpen_interior.prod ho).measurableSet,?_⟩
+  refine ⟨hm,?_⟩
   intro K hk _ hs V _ _ hV
   have hv := subset_closure.trans hV
   refine ⟨K.indicator f,⟨?_,?_⟩,?_⟩
@@ -57,6 +57,15 @@ lemma Equation.toWeak (he : D.Equation J O f) (hc : Continuous f)
     filter_upwards [(ae_restrict_iff' ho.measurableSet).mp (ha s (hs h))] with x hx
     exact fun hV' => hx (hv hV')
   exact he.indicator_window (interior_mono (hs.trans interior_subset)) hv
+
+omit [IsLocallyFiniteMeasure μ] in
+/-- A smooth local lift satisfying the integrated tests gives a weak
+solution on the interior. Truncate the lift separately on each window. -/
+lemma Equation.toWeak (he : D.Equation J O f) (hc : Continuous f)
+    (ho : IsOpen O) (hm : Measurable (fun q : ℝ × X => v q.1 q.2))
+    (ha : ∀ t ∈ interior J, ⇑(D.j (f t)) =ᵐ[μ.restrict O] v t) :
+    D.Weak (interior J) O v :=
+  he.toWeakOn hc ho (hm.indicator (isOpen_interior.prod ho).measurableSet) ha
 
 noncomputable def moll (η : ℝ → ℝ) (u : ℝ → X → ℝ) (t : ℝ) (x : X) :=
   smoothTime (fun s => u s x) η t

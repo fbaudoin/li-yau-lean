@@ -129,3 +129,9 @@ import LiYau.FormHarnack
 import LiYau.FormOscillation
 import LiYau.FormVersion
 import LiYau.FormRepresentation
+import LiYau.FormElliptic
+import LiYau.FormResistance
+import LiYau.FormSlices
+import LiYau.FormPositiveMoll
+import LiYau.FormSubsequence
+import LiYau.FormTransfer

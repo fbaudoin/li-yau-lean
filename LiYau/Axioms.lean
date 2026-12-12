@@ -108,6 +108,12 @@ import LiYau.FormHarnack
 import LiYau.FormOscillation
 import LiYau.FormVersion
 import LiYau.FormRepresentation
+import LiYau.FormElliptic
+import LiYau.FormResistance
+import LiYau.FormSlices
+import LiYau.FormPositiveMoll
+import LiYau.FormSubsequence
+import LiYau.FormTransfer
 /-! Axiom audit: only the standard axioms `propext`, `Classical.choice`, `Quot.sound`
 should appear; all paper-specific inputs are hypotheses (fields of `EnergyStructure`,
 `GeodesicSpace`). -/
@@ -557,3 +563,19 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.FormData.Cylinder.version
 #print axioms LiYau.LinkKernel.form_LY_of_weakPHI
 #print axioms LiYau.LinkKernel.form_representation_forever_of_weakPHI
+#print axioms LiYau.FormData.avgTest_eq
+#print axioms LiYau.FormData.Equation.toWeakOn
+#print axioms LiYau.FormData.closed_chains
+#print axioms LiYau.FormData.chain_affine
+#print axioms LiYau.FormData.chain_bound
+#print axioms LiYau.FormData.chain_tendsto
+#print axioms LiYau.FormData.elliptic_of_resistance
+#print axioms LiYau.FormData.regular_slices
+#print axioms LiYau.FormData.trimmed_sub
+#print axioms LiYau.FormData.Equation.regular_mollification
+#print axioms LiYau.FormData.Lift.nonneg_moll
+#print axioms LiYau.FormData.Lift.subsequence
+#print axioms LiYau.FormData.weakPHI_of_regular
+#print axioms LiYau.LinkKernel.form_weakPHI_of_LY
+#print axioms LiYau.LinkKernel.form_LY_of_elliptic
+#print axioms LiYau.LinkKernel.form_representation_forever_of_elliptic
