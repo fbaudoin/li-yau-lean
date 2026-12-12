@@ -405,6 +405,32 @@ Theorem `local_approx_ae` starts with the weak equation alone on a neighborhood
 of the cylinder. The stronger locally uniform convergence in `local_approx`
 requires a continuous representative.
 
+## Local estimates and regularity on the interval
+
+[IntervalPE](LiYau/IntervalPE.lean) proves the Poisson estimate with
+constant 8, including the version with locally lifted unknown and
+essentially bounded measurable datum. [IntervalMixed](LiYau/IntervalMixed.lean)
+derives the mixed derivative of a regular solution by expressing the
+localized flux through bounded linear functionals. The maximum argument
+in [IntervalBernstein](LiYau/IntervalBernstein.lean) and the straight-line
+comparison in [IntervalHarnack](LiYau/IntervalHarnack.lean) give
+`regular_phi` with constant exp(2162) at every scale.
+
+[IntervalLocalEstimate](LiYau/IntervalLocalEstimate.lean) proves
+`integrated_phi`, `continuous_version`, `positive_version`, `regular_HG`,
+`regular_local_li_yau` and `local_weak_li_yau`. For regular solutions the
+log energy estimate holds spatially a.e. for each specified time. For
+integrated positive solutions it holds a.e. in space-time with a measurable
+log density. Both use C = 5760 and δ = 2. The generic
+`EnergyStructure.transfer_local` retains the constants from the regular
+estimate. Existing `LinkKernel` theorem statements are preserved.
+
+[IntervalGevrey](LiYau/IntervalGevrey.lean) proves `gevrey_version` for
+a.e. nonnegative weak solutions on arbitrary open products, with one
+version for all time derivative orders. The proof uses local uniform
+convergence of derivatives of the time mollifications and a nested
+cylinder estimate. The bound is of Gevrey order two in time.
+
 ## Resuming on another computer
 
 For a first checkout with GitHub access and Elan installed, run
@@ -425,7 +451,7 @@ computer, check for local edits before running `git pull --ff-only` on a clean t
 ## Verified status
 
 On the cloud Linux checkout, `lake build LiYau LiYau.Axioms` succeeded with Lean
-`v4.37.0-rc2`. All 762 entries in [the audit](LiYau/Axioms.lean) reported only
+`v4.37.0-rc2`. All 832 entries in [the audit](LiYau/Axioms.lean) reported only
 `propext`, `Classical.choice` and `Quot.sound`. The audit checks logical dependencies.
 Analytic hypotheses passed as arguments or structure fields remain assumptions.
 
@@ -442,9 +468,10 @@ compatibility of the interfaces. It does not instantiate the nontrivial-space re
 
 ## Possible next proof
 
-Prove `Interval.localClass.PHI r C` for explicit positive constants,
-including cylinders meeting a reflecting endpoint. Then apply
-`Interval.weak_phi` to obtain the same Harnack bound for integrated weak
-solutions and `FormData.Weak.continuous_version` for local continuity.
-The full-strip cosine argument alone does not give a local comparison.
-Theorem E remains a separate abstract target.
+Upgrade the local weak Li–Yau estimate from a.e. in space-time to
+spatially a.e. at every interior time. Use the locally uniform limits in
+`FormData.Weak.time_derivatives` and [`Interval.slope_stability`](LiYau/IntervalStability.lean) on
+differences of regular approximations to control their spatial gradients.
+Identify the limiting gradient with the derivative of the continuous
+representative, including zero flux at reflecting endpoints. Theorem E
+remains a separate abstract target.

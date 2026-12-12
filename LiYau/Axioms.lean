@@ -119,6 +119,23 @@ import LiYau.IntervalLocalRules
 import LiYau.IntervalPaths
 import LiYau.IntervalRegular
 import LiYau.IntervalClass
+import LiYau.IntervalPE
+import LiYau.IntervalFluxEval
+import LiYau.IntervalJet
+import LiYau.IntervalMixed
+import LiYau.IntervalMaximum
+import LiYau.IntervalDifferential
+import LiYau.IntervalBarrier
+import LiYau.IntervalBernstein
+import LiYau.IntervalLocalLY
+import LiYau.IntervalLine
+import LiYau.IntervalHarnack
+import LiYau.IntervalLocalEstimate
+import LiYau.FormTimeSmooth
+import LiYau.FormTimeBounds
+import LiYau.IntervalTimeRegularity
+import LiYau.IntervalGevrey
+import LiYau.IntervalStability
 import LiYau.Redundancy
 import LiYau.MainForms
 import LiYau.ThmCvF
@@ -955,3 +972,74 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Interval.elliptic_continuity
 #print axioms LiYau.Interval.local_approx_ae
 #print axioms LiYau.Interval.weak_phi
+
+#print axioms LiYau.EnergyStructure.local_form_inner
+#print axioms LiYau.EnergyStructure.local_form_estimate
+#print axioms LiYau.EnergyStructure.transfer_local
+#print axioms LiYau.Interval.ac_lip
+#print axioms LiYau.Interval.ac_remainder
+#print axioms LiYau.Interval.flux_bound
+#print axioms LiYau.Interval.estimate_of_flux
+#print axioms LiYau.Interval.poisson_estimate
+#print axioms LiYau.Interval.weak_poisson_estimate
+#print axioms LiYau.Interval.truncated_pair
+#print axioms LiYau.Interval.flux_integral
+#print axioms LiYau.Interval.flux_eval
+#print axioms LiYau.Interval.extI_val
+#print axioms LiYau.Interval.ac_classical
+#print axioms LiYau.Interval.joint_flux
+#print axioms LiYau.Interval.CaloricPath.flux_dt
+#print axioms LiYau.Interval.CaloricPath.jet
+#print axioms LiYau.Interval.Regular.classical
+#print axioms LiYau.Interval.time_max
+#print axioms LiYau.Interval.second_max
+#print axioms LiYau.Interval.at_interior
+#print axioms LiYau.Interval.space_max
+#print axioms LiYau.Interval.Dx.mul
+#print axioms LiYau.Interval.Dx.sub
+#print axioms LiYau.Interval.Dx.const_mul
+#print axioms LiYau.Interval.Dx.sq
+#print axioms LiYau.Interval.Dx.div
+#print axioms LiYau.Interval.time_div
+#print axioms LiYau.Interval.HeatJet.quantity_dt
+#print axioms LiYau.Interval.HeatJet.quantity_dx
+#print axioms LiYau.Interval.rate_dx
+#print axioms LiYau.Interval.HeatJet.quantity_dxx
+#print axioms LiYau.Interval.Dx.coord
+#print axioms LiYau.Interval.Dx.cap
+#print axioms LiYau.Interval.cap_dx
+#print axioms LiYau.Interval.cap_dxx
+#print axioms LiYau.Interval.barrier_algebra
+#print axioms LiYau.Interval.dist_sq
+#print axioms LiYau.Interval.Evolution.spatial_test
+#print axioms LiYau.Interval.Evolution.maximum
+#print axioms LiYau.Interval.HeatJet.evolution
+#print axioms LiYau.Interval.interior_centre
+#print axioms LiYau.Interval.HeatJet.local_li_yau
+#print axioms LiYau.Interval.time_slope
+#print axioms LiYau.Interval.HeatJet.line_deriv
+#print axioms LiYau.Interval.interval_line
+#print axioms LiYau.Interval.line_cost
+#print axioms LiYau.Interval.HeatJet.harnack
+#print axioms LiYau.Interval.positive_harnack
+#print axioms LiYau.Interval.regular_phi
+#print axioms LiYau.Interval.slopeD_of_dx
+#print axioms LiYau.Interval.regular_local_li_yau
+#print axioms LiYau.Interval.regular_HG
+#print axioms LiYau.Interval.integrated_phi
+#print axioms LiYau.Interval.continuous_version
+#print axioms LiYau.Interval.positive_version
+#print axioms LiYau.Interval.local_weak_li_yau
+#print axioms LiYau.SolClass.time_derivatives
+#print axioms LiYau.FormData.time_margin
+#print axioms LiYau.FormData.Weak.time_derivatives
+#print axioms LiYau.cyl_nested
+#print axioms LiYau.SolClass.tower_bound
+#print axioms LiYau.SolClass.limit_bound
+#print axioms LiYau.Interval.smooth_of_derivatives
+#print axioms LiYau.Interval.time_regular
+#print axioms LiYau.Interval.smooth_version
+#print axioms LiYau.Interval.factorial_growth
+#print axioms LiYau.Interval.time_gevrey
+#print axioms LiYau.Interval.gevrey_version
+#print axioms LiYau.Interval.slope_stability

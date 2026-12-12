@@ -16,7 +16,7 @@ hypotheses (fields of interface structures) that state
 * **(B)** standard Dirichlet-form, Γ-calculus and semigroup facts ([FOT] and Lemma `kernel-L2`).
 
 No field states a step of the paper's own arguments. `LiYau/Axioms.lean` prints the axioms of
-762 declarations (every main theorem, `Model.consistent` and `Model.consistent_ext`); all depend only on `propext`,
+832 declarations (every main theorem, `Model.consistent` and `Model.consistent_ext`); all depend only on `propext`,
 `Classical.choice`, `Quot.sound`, and there is no `sorry`.
 
 `Model.consistent` inhabits every interface structure at once on the one-point space (Dirac
@@ -313,7 +313,56 @@ almost everywhere on the interior cylinder. Given a continuous version,
 `local_approx` supplies one locally uniformly convergent sequence for all
 smaller cylinders. Theorem `weak_phi` transfers any regular parabolic
 Harnack inequality to weak solutions with the same constant and scale.
-Proving the regular inequality for this class remains open.
+
+### Local Harnack and Li–Yau estimates at every interval scale
+
+The interval results below prove the bounds in Theorem D
+(`thm:local-characterizations`) directly from the Neumann form. Balls use
+the relative metric of [0,1], so each result includes balls meeting a
+reflecting endpoint and balls covering the entire space.
+
+| Estimate | Lean declaration in `LiYau.Interval` | Constants and scope |
+|---|---|---|
+| Poisson, `eq:local-poisson` | [`weak_poisson_estimate`](LiYau/IntervalPE.lean) | 8, with essential bounds on both the unknown and the measurable datum |
+| Harnack, `eq:local-PHI` | [`regular_phi`](LiYau/IntervalHarnack.lean), [`integrated_phi`](LiYau/IntervalLocalEstimate.lean) | $e^{2162}$, pointwise for regular solutions and with essential comparisons for integrated solutions |
+| Same-point and gradient bounds, part (b) | [`regular_HG`](LiYau/IntervalLocalEstimate.lean) | $b=3$, $\eta=1/8$, $C_H=e^{2162}$, $C_\Gamma=64 C_H(1+\theta_0(3,C_H))$ |
+| Local Li–Yau, part (c) | [`regular_local_li_yau`](LiYau/IntervalLocalEstimate.lean) | $C=5760$, $\delta=2$, spatially a.e. at each time in the final $R^2/16$ window |
+| Integrated weak solutions | [`local_weak_li_yau`](LiYau/IntervalLocalEstimate.lean) | Same $C,\delta$ on the open cylinder of radius $R/4$, a.e. in space-time |
+
+The proof of `regular_phi` uses the continuous spatial flux and its time
+derivative from [IntervalMixed](LiYau/IntervalMixed.lean).
+[IntervalBernstein](LiYau/IntervalBernstein.lean) applies a maximum principle
+to the weighted quantity $(u_x/u)^2-2u_t/u$. Moving the cutoff centre slightly
+into the interval excludes a positive maximum at a physical endpoint.
+[IntervalLine](LiYau/IntervalLine.lean) differentiates along a space-time
+line. Integrating the bound and letting an added positive constant tend to
+zero gives the comparison for nonnegative solutions. These constants are
+explicit and have not been optimized.
+
+For `form.Cylinder s o R u`, the weak estimate supplies a strictly positive
+continuous version on the open cylinder, its jointly continuous time
+derivative and a jointly measurable, locally integrable version of the log
+energy. [`EnergyStructure.transfer_local`](LiYau/FormLocalFoundations.lean)
+makes this transfer available independently of a `LinkKernel` construction.
+
+### Time regularity on open sets
+
+[`Interval.gevrey_version`](LiYau/IntervalGevrey.lean) starts with
+`form.Weak I U u` and almost-everywhere nonnegativity on the open product.
+It gives a nonnegative weak representative $v$ with jointly continuous time
+derivatives of all orders. On the half-cylinder inside each closed cylinder
+of radius $r$ in the product, the same $M$ works for every $k\ge 0$ in
+
+$$
+ |\partial_t^k v| \le M
+ \left(32 e^2\theta_0(3,e^{2162})/r^2\right)^k (k!)^2.
+$$
+
+[`Interval.time_regular`](LiYau/IntervalTimeRegularity.lean) and
+`Interval.time_gevrey` also apply to signed weak solutions given a continuous
+version. [FormTimeSmooth](LiYau/FormTimeSmooth.lean) passes successive time
+derivatives through locally uniform approximation. [FormTimeBounds](LiYau/FormTimeBounds.lean)
+applies the first-derivative estimate on nested cylinders.
 
 ## Weak solutions from a Dirichlet form
 

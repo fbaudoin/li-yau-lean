@@ -7,22 +7,24 @@ import LiYau.FormFoundations
 open MeasureTheory Set Metric Filter Topology
 open LiYau.FormData
 
-namespace LiYau.LinkKernel
+namespace LiYau.EnergyStructure
 
 variable {X F : Type*} [MetricSpace X] [MeasurableSpace X] [BorelSpace X]
   [ProperSpace X] [SecondCountableTopology X]
-  [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F] (G : LinkKernel X)
+  [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F] (G : EnergyStructure X)
+  [IsLocallyFiniteMeasure G.μ] {S : SolClass X}
+  (hμ : S.μ = G.μ) (hΓeq : S.Γ = G.Γ)
   {D : FormData G.μ F} {s R R₀ C δ : ℝ} {o : X} {u : ℝ → X → ℝ} {w : ℝ × X → ℝ}
-  (hc : Compatible G.toEnergyStructure D) (hd : D.IsDirichlet) (hrg : D.AcceptsRegular G.S)
+  (hc : Compatible G D) (hd : D.IsDirichlet) (hrg : D.AcceptsRegular S)
   (hw : D.Weak (Ioo (s-R^2) s) (ball o R) u)
   (hm : Measurable (fun z : ℝ × X => u z.1 z.2))
   (hu : ContinuousOn (fun z : ℝ × X => u z.1 z.2) (ocyl s o R))
   (hp : ∀ q ∈ ocyl s o R, 0 < u q.1 q.2)
-  (hL : G.S.LocLY R₀ C δ)
+  (hL : S.LocLY R₀ C δ)
   (ht : TendstoLocallyUniformlyOn
     (fun n (q : ℝ × X) => moll (deriv (kernel n)) u q.1 q.2) w atTop (ocyl s o R))
 
-include hc hd hrg hw hm hu hp hL ht
+include hμ hΓeq hc hd hrg hw hm hu hp hL ht
 
 set_option maxHeartbeats 600000 in
 lemma local_form_inner {t r : ℝ} (hr : 0 < r) (hrR : r < R) (hr₀ : r ≤ R₀)
@@ -30,10 +32,8 @@ lemma local_form_inner {t r : ℝ} (hr : 0 < r) (hrR : r < R) (hr₀ : r ≤ R�
     ∀ᵐ τ ∂(volume : Measure ℝ), τ ∈ Ioo (t-r^2/16) t →
       ∀ᵐ x ∂G.μ, x ∈ ball o (r/4) →
         G.Γ (fun y => Real.log (u τ y)) x - δ * (w (τ,x) / u τ x) ≤ C/r^2 := by
-  have : IsLocallyFiniteMeasure G.μ :=
-    ⟨fun z => ⟨ball z 1,ball_mem_nhds z one_pos,G.measure_ball_lt_top z 1⟩⟩
   have hΓ (a : F) : Measurable (G.Γ (D.j a)) := by
-    rw [← G.S_Γ]; exact G.S.Γ_meas _
+    rw [← hΓeq]; exact S.Γ_meas _
   obtain ⟨p,hp',he⟩ := hw.log_subsequence hc hd hΓ hm hu
     (fun τ hτ x hx => hp (τ,x) ⟨hτ,hx⟩) (c := t-r^2/16) (d := t)
     (by nlinarith) (by nlinarith) hst (by positivity : 0 < r/4) (by linarith)
@@ -50,11 +50,11 @@ lemma local_form_inner {t r : ℝ} (hr : 0 < r) (hrR : r < R) (hr₀ : r ≤ R�
   filter_upwards [(ae_restrict_iff' measurableSet_Icc).mp he] with τ heτ hτ
   have hine := heτ (Ioo_subset_Icc_self hτ)
   have hineq : ∀ᶠ n in atTop, ∀ᵐ x ∂G.μ.restrict (ball o (r/4)),
-      logDensity G.toEnergyStructure (moll (kernel (p n)) u) (τ,x) -
+      logDensity G (moll (kernel (p n)) u) (τ,x) -
         δ * (moll (deriv (kernel (p n))) u τ x / moll (kernel (p n)) u τ x) ≤ C/r^2 := by
     filter_upwards [hp'.tendsto_atTop.eventually (hreg.and hpos)] with n hn
     have hh := hL t o r hr hr₀ _ _ hn.1 hn.2 τ hτ.1 hτ.2.le
-    rw [G.S_μ,G.S_Γ] at hh
+    rw [hμ,hΓeq] at hh
     exact hh
   obtain ⟨N,hN⟩ := eventually_atTop.1 hineq
   apply (ae_restrict_iff' measurableSet_ball).mp
@@ -84,7 +84,7 @@ theorem local_form_estimate (hR : 0 < R) (hRR : R ≤ R₀) :
       ∀ᵐ x ∂G.μ, x ∈ ball o (r j/4) →
         G.Γ (fun y => Real.log (u τ y)) x - δ * (w (τ,x) / u τ x) ≤ C/(r j)^2 := by
     filter_upwards [hr.eventually (lt_mem_nhds hR)] with j hj
-    exact G.local_form_inner hc hd hrg hw hm hu hp hL ht hj (hr' j) ((hr' j).le.trans hRR)
+    exact G.local_form_inner hμ hΓeq hc hd hrg hw hm hu hp hL ht hj (hr' j) ((hr' j).le.trans hRR)
       (by unfold t; nlinarith [hr' j]) (by unfold t; nlinarith [hr' j])
   obtain ⟨N,hN⟩ := eventually_atTop.1 he
   filter_upwards [ae_all_iff.mpr (fun j => ae_all_iff.mpr (fun h : N ≤ j => hN j h))] with τ hτ hτ'
@@ -99,5 +99,43 @@ theorem local_form_estimate (hR : 0 < R) (hRR : R ≤ R₀) :
   filter_upwards [eventually_ge_atTop M,(hr.div_const 4).eventually
     (lt_mem_nhds (mem_ball.mp hx'))] with j h1 h2
   exact hx j h1 h2
+
+end LiYau.EnergyStructure
+
+namespace LiYau.LinkKernel
+
+variable {X F : Type*} [MetricSpace X] [MeasurableSpace X] [BorelSpace X]
+  [ProperSpace X] [SecondCountableTopology X]
+  [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F] (G : LinkKernel X)
+  {D : FormData G.μ F} {s R R₀ C δ : ℝ} {o : X} {u : ℝ → X → ℝ} {w : ℝ × X → ℝ}
+  (hc : Compatible G.toEnergyStructure D) (hd : D.IsDirichlet) (hrg : D.AcceptsRegular G.S)
+  (hw : D.Weak (Ioo (s-R^2) s) (ball o R) u)
+  (hm : Measurable (fun z : ℝ × X => u z.1 z.2))
+  (hu : ContinuousOn (fun z : ℝ × X => u z.1 z.2) (ocyl s o R))
+  (hp : ∀ q ∈ ocyl s o R, 0 < u q.1 q.2)
+  (hL : G.S.LocLY R₀ C δ)
+  (ht : TendstoLocallyUniformlyOn
+    (fun n (q : ℝ × X) => moll (deriv (kernel n)) u q.1 q.2) w atTop (ocyl s o R))
+
+include hc hd hrg hw hm hu hp hL ht
+
+lemma local_form_inner {t r : ℝ} (hr : 0 < r) (hrR : r < R) (hr₀ : r ≤ R₀)
+    (hs : s-R^2 < t-r^2) (hst : t < s) :
+    ∀ᵐ τ ∂(volume : Measure ℝ), τ ∈ Ioo (t-r^2/16) t →
+      ∀ᵐ x ∂G.μ, x ∈ ball o (r/4) →
+        G.Γ (fun y => Real.log (u τ y)) x - δ * (w (τ,x) / u τ x) ≤ C/r^2 := by
+  have : IsLocallyFiniteMeasure G.μ :=
+    ⟨fun z => ⟨ball z 1,ball_mem_nhds z one_pos,G.measure_ball_lt_top z 1⟩⟩
+  exact G.toEnergyStructure.local_form_inner G.S_μ G.S_Γ hc hd hrg hw hm hu hp hL ht
+    hr hrR hr₀ hs hst
+
+theorem local_form_estimate (hR : 0 < R) (hRR : R ≤ R₀) :
+    ∀ᵐ τ ∂(volume : Measure ℝ), τ ∈ Ioo (s-R^2/16) s →
+      ∀ᵐ x ∂G.μ, x ∈ ball o (R/4) →
+        G.Γ (fun y => Real.log (u τ y)) x - δ * (w (τ,x) / u τ x) ≤ C/R^2 := by
+  have : IsLocallyFiniteMeasure G.μ :=
+    ⟨fun z => ⟨ball z 1,ball_mem_nhds z one_pos,G.measure_ball_lt_top z 1⟩⟩
+  exact G.toEnergyStructure.local_form_estimate G.S_μ G.S_Γ hc hd hrg hw hm hu hp hL ht
+    hR hRR
 
 end LiYau.LinkKernel

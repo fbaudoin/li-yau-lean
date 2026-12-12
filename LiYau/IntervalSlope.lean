@@ -7,7 +7,7 @@ open scoped NNReal
 
 namespace LiYau.Interval
 
-private lemma ac_lip {p : ℝ → ℝ} (hp : AbsolutelyContinuousOnInterval p 0 1)
+lemma ac_lip {p : ℝ → ℝ} (hp : AbsolutelyContinuousOnInterval p 0 1)
     {x : X} {r : ℝ} {k : ℝ≥0}
     (hb : ∀ᵐ (z : X) ∂volume.restrict (ball x r), ‖deriv p z‖ ≤ (k:ℝ)) :
     LipschitzOnWith k (fun y : X => p y) (ball x r) := by
