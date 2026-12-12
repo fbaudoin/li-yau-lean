@@ -1341,3 +1341,19 @@ pointwise solution is required. Equality is still open. Next prove the
 reverse moment bound by large spatial cutoffs and the generator product
 formula. Full lake build LiYau LiYau.Axioms passed with 1,801 checks,
 standard axioms only.
+
+## Exact evolution of unrestricted positive weak solutions
+
+LargeCut and FormLargeCut give bounds independent of radius by averaging
+on [1,2]. FormCutRow and FormCutDerivative give the localized derivative
+using the generator product rule. FormFarVolume, FormFarUpper and
+FormFarLower compare Gaussian decay on short intervals against future
+ball tests. FormCutError, FormCutInner, FormCutWindow and FormCutMoment
+bound the boundary contribution by a constant times exp(−r²) times
+a later ball integral. FormReverseMoment removes the cutoff, giving
+equality on short intervals. FormPatchEvolution chains through dense
+times. Kernel.good_times in FormGoodTimes
+gives the exact evolution on a common full set in any open interval
+under the same intrinsic form and LY hypotheses. Full build
+lake build LiYau LiYau.Axioms passed with 1,822 checks, standard axioms
+only. Next construct the every-time version and its initial measure.

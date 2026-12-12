@@ -1,3 +1,17 @@
+import LiYau.FormGoodTimes
+import LiYau.FormPatchEvolution
+import LiYau.FormReverseMoment
+import LiYau.FormCutMoment
+import LiYau.FormCutWindow
+import LiYau.FormCutInner
+import LiYau.FormCutError
+import LiYau.FormFarUpper
+import LiYau.FormFarLower
+import LiYau.FormFarVolume
+import LiYau.FormCutDerivative
+import LiYau.FormCutRow
+import LiYau.FormLargeCut
+import LiYau.LargeCut
 import LiYau.FormSliceMoment
 import LiYau.FormPropagate
 import LiYau.FormPatchOrder
@@ -2557,3 +2571,38 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.FormData.IsDirichlet.Kernel.harnack_row
 #print axioms LiYau.FormData.IsDirichlet.Kernel.slice_moment
 #print axioms LiYau.FormData.IsDirichlet.Kernel.propagate_eq_of_moment
+
+#print axioms LiYau.CutKernel.lip_error
+#print axioms LiYau.CutKernel.large_cut
+
+#print axioms LiYau.FormData.IsDirichlet.SpatialCut.flat
+#print axioms LiYau.FormData.IsDirichlet.Kernel.spatial_cuts
+
+#print axioms LiYau.FormData.IsDirichlet.SpatialCut.multiplier
+#print axioms LiYau.FormData.IsDirichlet.Kernel.row_laplacian
+#print axioms LiYau.FormData.IsDirichlet.Kernel.cut_row_laplacian
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.cut_derivative
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.far_volume
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.far_lower
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.far_upper
+
+#print axioms LiYau.FormData.IsDirichlet.SpatialCut.error
+
+#print axioms LiYau.FormData.SmoothPatch.signed_compare
+#print axioms LiYau.FormData.one_sided_mvt
+
+#print axioms LiYau.FormData.PatchWindow.backward
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.cut_moment
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.reverse_moment
+#print axioms LiYau.FormData.IsDirichlet.Kernel.propagate_short
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.chain_dense
+#print axioms LiYau.FormData.IsDirichlet.Kernel.patch_evolution
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.good_times
