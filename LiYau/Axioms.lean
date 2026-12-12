@@ -1,3 +1,4 @@
+import LiYau.FormLoss
 import LiYau.FormMarkov
 import LiYau.FormHeatWeak
 import LiYau.FormHeatSmooth
@@ -1650,3 +1651,11 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.FormData.IsDirichlet.heat_subMarkov
 #print axioms LiYau.FormData.IsDirichlet.heat_nonneg
 #print axioms LiYau.FormData.IsDirichlet.heat_weak_nonneg
+
+#print axioms LiYau.FormData.IsDirichlet.heat_pairing_limit
+#print axioms LiYau.FormData.IsDirichlet.loss_operator_limit
+#print axioms LiYau.FormData.IsDirichlet.loss_bound
+#print axioms LiYau.FormData.IsDirichlet.loss_limit
+#print axioms LiYau.FormData.IsDirichlet.loss_off_domain
+#print axioms LiYau.FormData.IsDirichlet.loss_bounded_iff
+#print axioms LiYau.FormData.IsDirichlet.heat_form_limit

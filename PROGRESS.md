@@ -835,3 +835,12 @@ and the strong operator limit. Symmetry and testing against the truncation
 of the negative part give positivity on arbitrary nonnegative L² data.
 `heat_weak_nonneg` chooses an everywhere nonnegative representative.
 No assertion of strict positivity is made. Full audit passed (1,307 entries).
+
+## Short-time identification
+
+For the semigroup constructed from D, `FormLoss.lean` proves that
+(‖f‖² − ⟨P(t)f,f⟩)/t tends to E(u,u) for f = j u and tends to
++∞ otherwise. Eventual boundedness at zero therefore characterizes F.
+`heat_form_limit` proves the bilinear version by polarization. All 1,314
+audit entries passed. Next use the kernel representation assumed in
+the manuscript to derive Lemma `lem:kernel-L2`.
