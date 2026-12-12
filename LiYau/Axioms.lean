@@ -1,3 +1,8 @@
+import LiYau.FormEnergyUnique
+import LiYau.FormEnergyMass
+import LiYau.FormEnergyMeasure
+import LiYau.FormEnergyPositive
+import LiYau.FormCore
 import LiYau.FormGlue
 import LiYau.FormLocalDomain
 import LiYau.FormAlgebra
@@ -1778,3 +1783,19 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.FormData.IsDirichlet.lift_compact
 #print axioms LiYau.FormData.IsDirichlet.compact_support_lift
 #print axioms LiYau.FormData.compatible_of_local
+
+#print axioms LiYau.FormData.IsDirichlet.coreLift_ae
+#print axioms LiYau.FormData.IsDirichlet.core_bound
+#print axioms LiYau.FormData.IsDirichlet.coreMul_ae
+
+#print axioms LiYau.FormData.IsDirichlet.heat_upper
+#print axioms LiYau.FormData.IsDirichlet.heat_jensen
+#print axioms LiYau.FormData.IsDirichlet.energy_functional_nonneg
+
+#print axioms LiYau.FormData.IsDirichlet.core_measure
+#print axioms LiYau.FormData.IsDirichlet.exists_energy_measure
+
+#print axioms LiYau.FormData.IsDirichlet.coreMeasure_integral
+#print axioms LiYau.FormData.IsDirichlet.coreMeasure_mass
+
+#print axioms LiYau.FormData.IsDirichlet.core_ext

@@ -25,6 +25,11 @@ for this representation.
 solutions on compact spaces and to globally finite-energy solutions on locally compact
 spaces. It uses the actual form heat kernel and preserves the kernel constants.
 
+[FormEnergyMeasure](LiYau/FormEnergyMeasure.lean) constructs regular energy measures
+for bounded form elements. [FormEnergyMass](LiYau/FormEnergyMass.lean) proves the
+total mass identity on the continuous core. [FormEnergyUnique](LiYau/FormEnergyUnique.lean)
+proves uniqueness using compact cutoffs.
+
 ## Summary
 
 The abstract part of the paper (Sections 2–6) is formalized: Theorems A, B, C, D, Corollary

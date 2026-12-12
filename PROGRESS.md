@@ -935,3 +935,18 @@ supported local functions. This discharges the compact lifting clause of
 identity still needs proof. These results assume local compactness,
 second countability, Borel measurability and regularity of the measure.
 Full build and audit passed (1,402 entries).
+
+## Energy measures from the form
+
+For bounded form elements, `FormEnergyPositive.energy_functional_nonneg`
+(in namespace `LiYau.FormData.IsDirichlet`) follows from the semigroup
+square inequality and short-time recovery. `FormCore` supplies continuous
+core tests and products. `FormEnergyMeasure.exists_energy_measure` uses
+positive extension and Riesz representation. `FormEnergyMass.coreMeasure_mass`
+uses strong locality to identify the total mass for continuous core
+elements. `FormEnergyUnique.core_ext` proves uniqueness among regular
+measures by cutoff-localized uniform approximation, even for infinite
+measures. The hypotheses are those of the local algebra above. No kernel
+or absolute continuity is needed here. Next use assumption (a) on the core
+and extend densities to the complete domain.
+Verification passed with `lake build LiYau LiYau.Axioms` (1,413 checks).
