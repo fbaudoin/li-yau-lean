@@ -1,3 +1,8 @@
+import LiYau.FormGaussianKernel
+import LiYau.FormDaviesKernel
+import LiYau.FormDavies
+import LiYau.FormDaviesFlow
+import LiYau.FormDaviesWeight
 import LiYau.FormBridgeKernel
 import LiYau.FormBridgePair
 import LiYau.FormGradientKernel
@@ -2022,3 +2027,20 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 
 #print axioms LiYau.FormData.IsDirichlet.Kernel.weak_row_derivative
 #print axioms LiYau.FormData.IsDirichlet.Kernel.intrinsicBridge
+
+#print axioms LiYau.FormData.IsDirichlet.davies_multiplier
+#print axioms LiYau.FormData.IsDirichlet.davies_energy
+
+#print axioms LiYau.FormData.IsDirichlet.heatWeight_deriv
+#print axioms LiYau.FormData.IsDirichlet.heatWeight_antitone
+
+#print axioms LiYau.FormData.IsDirichlet.davies_L2
+
+#print axioms LiYau.FormData.IsDirichlet.intrinsic_dg
+#print axioms LiYau.FormData.IsDirichlet.Kernel.heat_indicator
+#print axioms LiYau.FormData.IsDirichlet.Kernel.inner_tendsto
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.dg_short
+#print axioms LiYau.FormData.IsDirichlet.Kernel.dg_avg
+#print axioms LiYau.FormData.IsDirichlet.Kernel.intrinsicGaussian
+#print axioms LiYau.FormData.IsDirichlet.Kernel.intrinsicShort

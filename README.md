@@ -136,7 +136,7 @@ the general derivation of the analytic interfaces remain open.
 | `HeatKernelSpace.{cont, cont', hasDerivAt, integrable, sq_integrable}` | joint continuity in `(t,x,y)`, continuous `∂ₜp`, `p_t(x,·) ∈ L¹ ∩ L²` | Derived by `Kernel.toHeatKernelSpace` from the form kernel, full support, σ-finiteness and finite balls |
 | `TKernel.kernel_ucont` | `y ↦ p_t(·,y)` continuous into `𝓕` | Lemma `kernel-L2`(a) |
 | `EnergyStructure.{lipschitz, slope}` | intrinsic Rademacher, slope bound | Derived in `intrinsic_rademacher` and `intrinsic_slope` |
-| `LinkKernel.dg_L2` (averaged forms `GaussianKernel.davies_gaffney`, `ShortTimeKernel.davies_gaffney_avg`; derived on `LinkKernel` as `dg_avg`, `dg_short`) | Davies–Gaffney | [Sturm95, Thm 1.8] |
+| `LinkKernel.dg_L2` (averaged forms `GaussianKernel.davies_gaffney`, `ShortTimeKernel.davies_gaffney_avg`; derived on `LinkKernel` as `dg_avg`, `dg_short`) | Davies–Gaffney | Derived by `intrinsic_dg`, `Kernel.intrinsicGaussian` and `Kernel.intrinsicShort` |
 | `CKernel.sturm` | exponential volume growth ⇒ `P_t1 = 1` | [Sturm94, Thm 4] |
 | `LinkKernel.local_PHI` | (VD)+(P) up to `R₀` ⇒ (PHI) up to `c'R₀`, constants from `c`, `C_P` | [HSC01, Thm 2.7], [Sturm96, Thm 3.5]; Lemma `local-PHI`(a) |
 | `IIKernel.local_ndl` | near-diagonal lower bound, uniform in `R₀` | [HSC01, Thm 2.7]; Lemma `local-PHI`(b) |
@@ -888,7 +888,7 @@ formalized.
 | Theorem `thm:intro-Li` | not formalized |
 | Lemma `lem:Lipschitz-calculus` | (b) `FormData.Compatible.multiplier`; (a), (c) fields `EnergyStructure.lipschitz`, `slope` (group A); (gradient-test) field `PoincareKernel.test_fn` (B) |
 | Lemma `lem:kernel-L2` | Proved for the constructed flow from Assumption (c) in `FormKernelRows`, `FormKernelJet`, `FormKernelTime`. Abstract interfaces still expose fields. |
-| Lemma `lem:Davies-Gaffney` | field `LinkKernel.dg_L2` (group A); `dg_avg`, `dg_short` |
+| Lemma `lem:Davies-Gaffney` | `davies_L2`, `intrinsic_dg`, `Kernel.dg_avg`, `Kernel.dg_short` |
 | Lemma `lem:kernel-from-VD-PI` | fields of `IIKernel` for the time-changed form (group A) |
 | Lemma `lem:kernel-gradient` | (a) fields `TKernel.{Gk, Gk_meas, Gk_version}` (B); (b) `TKernel.grad_rep_cpt` (from field `kernel_ucont`, Lemma `kernel-L2`(a)), `TKernel.floc_P`, `floc_P_all`; (c) `TKernel.grad_rep` |
 | Definition `def:weak-solution` | `FormData.Weak`, `FormData.weak_iff_tests`, `FormData.lift_iff_local`, `FormData.Weak.cutoff_derivative` |

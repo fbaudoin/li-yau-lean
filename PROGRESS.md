@@ -1083,3 +1083,15 @@ row derivative with arbitrary L² data and assembles
 interface. Full build and audit passed (1,532 checks). Next derive
 Davies–Gaffney by exponential weights, then use kernel row bounds in
 the entropy interpolation.
+
+## Davies–Gaffney from the form
+
+FormDaviesWeight through FormGaussianKernel prove the exponential
+weight inequality and heat decay, then use truncated distance to the
+support to get the squared L² bound with exp(−R²/(2t)). The kernel
+form intrinsic_dg allows measurable data, including infinite RHS.
+Kernel.intrinsicGaussian and Kernel.intrinsicShort supply both averaged
+bounds with exp(−R²/(4t)) and the heat content limit from strong continuity.
+No LY assumption. Full lake build LiYau LiYau.Axioms passed with
+1,544 checks, standard axioms only. Next prove entropy interpolation
+for bounded positive-time rows and discharge boundedness under LY.
