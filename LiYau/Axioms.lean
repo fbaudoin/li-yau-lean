@@ -1,3 +1,13 @@
+import LiYau.FormWBEReps
+import LiYau.FormWBEPI
+import LiYau.FormRowLip
+import LiYau.FormRowBound
+import LiYau.FormRowApprox
+import LiYau.RowIterate
+import LiYau.RowNear
+import LiYau.RowFar
+import LiYau.RowVolume
+import LiYau.RowTail
 import LiYau.FormPEKernel
 import LiYau.FormBoundedCut
 import LiYau.FormLaplacianAlgebra
@@ -2481,3 +2491,32 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.FormData.IsDirichlet.Kernel.boundedCut
 
 #print axioms LiYau.FormData.IsDirichlet.Kernel.intrinsicPE
+#print axioms LiYau.rowTail_sum
+#print axioms LiYau.rowTail_small
+
+#print axioms LiYau.ShortTimeKernel.volume_move
+#print axioms LiYau.ShortTimeKernel.rowWeight_move
+#print axioms LiYau.ShortTimeKernel.rowWeight_dyadic
+
+#print axioms LiYau.ShortTimeKernel.row_ring
+#print axioms LiYau.ShortTimeKernel.row_far
+
+#print axioms LiYau.ShortTimeKernel.row_near_diff
+#print axioms LiYau.ShortTimeKernel.row_step
+
+#print axioms LiYau.ShortTimeKernel.row_smoothing
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.capped_ck
+#print axioms LiYau.FormData.IsDirichlet.Kernel.capped_dom
+#print axioms LiYau.FormData.IsDirichlet.Kernel.capped_limit
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.wbe_row_estimate
+#print axioms LiYau.FormData.IsDirichlet.Kernel.rowBound_wbe
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.wbe_lipschitz
+#print axioms LiYau.FormData.IsDirichlet.Kernel.intrinsicShort_lip
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.wbePE
+#print axioms LiYau.FormData.IsDirichlet.Kernel.wbe_PI
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.wbe_poincare

@@ -1305,3 +1305,21 @@ L² generator domain is an algebra. Full lake build LiYau LiYau.Axioms
 passed with 1,762 checks, standard axioms only. Next remove RowBound
 from the reverse direction using doubling, weak smoothing and the
 Davies–Gaffney tail bounds.
+
+## Short-time row bounds and the same-ball Poincaré inequality
+
+RowTail and RowVolume control the exponential cost of moving inverse
+volumes through annuli. RowFar and RowNear give the two error terms
+in a heat step. RowIterate eliminates the starting supremum by iterating
+a factor of 1/2. FormRowLip, FormRowApprox and FormRowBound apply this
+to bounded truncations of rows. Kernel.rowBound_wbe requires only
+doubling and weak Bakry–Émery at one positive scale in addition to
+the intrinsic form and kernel hypotheses. In particular no PHI,
+Gaussian upper bound or Li–Yau estimate enters the argument.
+Kernel.wbePE and Kernel.wbe_PI remove RowBound in this direction.
+Kernel.wbe_poincare proves Proposition semigroup-PI for arbitrary
+local representatives on the closure, with wbePIConstant depending
+only on the two constants of (iii).
+Full lake build LiYau LiYau.Axioms passed with 1,782 checks, standard
+axioms only. Next pursue unrestricted noncompact positive solutions
+via comparison with compactly supported truncations of backward heat.
