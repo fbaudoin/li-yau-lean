@@ -16,7 +16,7 @@ hypotheses (fields of interface structures) that state
 * **(B)** standard Dirichlet-form, Γ-calculus and semigroup facts ([FOT] and Lemma `kernel-L2`).
 
 No field states a step of the paper's own arguments. `LiYau/Axioms.lean` prints the axioms of
-326 declarations (every main theorem, `Model.consistent` and `Model.consistent_ext`); all depend only on `propext`,
+338 declarations (every main theorem, `Model.consistent` and `Model.consistent_ext`); all depend only on `propext`,
 `Classical.choice`, `Quot.sound`, and there is no `sorry`.
 
 `Model.consistent` inhabits every interface structure at once on the one-point space (Dirac
@@ -25,9 +25,8 @@ lies outside the paper's two-point setting; in addition every field was checked 
 a strongly local regular Dirichlet space satisfying Assumption 1.1 (see "Field audit").
 
 Not formalized: Theorem E, the examples of Sections 7–8 and Appendix A, Step 1 of Proposition
-`positive` (representation [ESC14], the hypothesis `PosSolRep`), the identification of the sharp
-spectral gap with the first positive eigenvalue and optimality in `compact-abstract` (b), and the proofs of the fields
-themselves.
+`positive` (representation [ESC14], the hypothesis `PosSolRep`), and the proofs of the analytic
+interface fields themselves.
 
 ## Main theorems: Lean against the paper
 
@@ -49,7 +48,7 @@ themselves.
 | Theorem D(c) | `localChar_i_iff_c`; weak solutions `SolClass.hub_weak_gen`, `weak_of_LY` | same, every `R ≤ R₀`; weak solutions through `WeakSolData` |
 | Corollary `bounded-time-change` | `TimeChange.LY_transfer`, `LY_iff_scale_inv_gen` | same, `[Nontrivial X]` |
 | Proposition `compact-abstract` (a) | `TKernel.compact_abstract_a_of_short_time` | From the short-time inequality on a compact space, for `A, Λ, δ ≥ 0` and `t₀ > 0`. |
-| Proposition `compact-abstract` (b) | `CDKernel.compact_abstract_b_positive_rate`, `CDKernel.compact_abstract_b_spectral` | For `δ > 0`, some positive rate works for every `t > 0` and `f ∈ 𝓕`, a.e. for each pair. Any supplied positive L² gap also works. A positive-energy eigenfunction bounds the rate from above. Existence of a first eigenfunction remains open. |
+| Proposition `compact-abstract` (b) | `CDKernel.compact_abstract`, `GradientKernel.compact_spectral_theorem` | On a nontrivial compact space, the first positive eigenvalue of −L is the greatest admissible gradient decay rate. The constant is uniform in time and in the function, with an a.e. conclusion for each pair. The proof allows `δ > 0`, `A, Λ ≥ 0`, `t₀ > 0`. |
 
 ## Hypotheses
 
@@ -73,7 +72,7 @@ themselves.
 | `PosSolRep.rep` | under `LY(A,Λ,δ)`, every positive weak solution on `(0,T) × X` is `∫p_t(·,z)dμ₀(z)` a.e., `μ₀ ≠ 0` | [ESC14, Cor. 4.2, Thm 6.2]; Proposition `positive`, Step 1 |
 
 **Hypotheses of individual theorems.** `GradientKernel.SpectralGap` for a prescribed rate
-in the spectral variants of `compact-abstract` (existence proved by `exists_spectralGap`), `PosSolRep` (Proposition `positive`, "moreover" of Theorem C);
+in intermediate lemmas of `compact-abstract` (the final theorem derives the sharp gap), `PosSolRep` (Proposition `positive`, "moreover" of Theorem C);
 `SolClass.WeakSolData` (weak solutions in Theorem D(a), (c)); `LinkDKernel` (`LinkKernel` with
 the `DKernel` facts, Theorem C(v), (vi) for every `f ∈ 𝓕`);
 `TimeChange` (Corollary `bounded-time-change`: `dμ_h = h²dμ`, `Γ_h = h⁻²Γ`, `a d ≤ d_h ≤ b d`,
@@ -172,7 +171,7 @@ formalized.
 | Lemma `lem:bounded-data` | `TKernel.Gk_dom`, `Gk_nonneg`, `rep_const`, `TKernel.bounded_data_c`, `bounded_data_c_all`, `floc_P_all`, `tendsto_P` |
 | Lemma `lem:weighted-heat-Poincare` | `BKernel.weighted_local`, `BKernel.weighted_poincare_of_step1`, `WKernel.step1_cut`, `WKernel.step1`, `WKernel.weighted_poincare` |
 | Proposition `prop:positive` | `EntropyKernel.positive_LY_weak`, `HeatKernelSpace.positive_LY`, `EntropyKernel.time_gauss`, `deriv_dom`, `dom`, `positive_regular`, `EntropyKernel.positive_LY_of_rep` |
-| Proposition `prop:compact-abstract` | `GradientKernel.compact_mass`, `GradientKernel.exists_spectralGap`, `TKernel.compact_abstract_a_of_short_time`, `CDKernel.compact_abstract_b_positive_rate`, `CDKernel.compact_abstract_b_spectral`, `CDKernel.gradient_rate_le_eigenvalue`, `TKernel.compact_abstract_a_spectral`, `GradientKernel.p_lower`, `GradientKernel.compact_abstract_a`, `TKernel.compact_abstract_b_large`, `rep_const`, `Gk_version`, `DKernel.compact_abstract_b`, `compact_abstract_b_all` |
+| Proposition `prop:compact-abstract` | `CDKernel.compact_abstract`, `TKernel.compact_abstract_a_of_short_time`, `GradientKernel.compact_spectral_theorem`, `CDKernel.compact_abstract_b_spectral`, `CDKernel.gradient_rate_le_eigenvalue` |
 | Definition `def:regular-solution` | `SolClass.Sol` and its fields |
 | Lemma `lem:temporal` | `LiYau.temporal`, `temporal_center`, `SolClass.temporal_sol_at` |
 | Proposition `prop:local-mechanism` | `LiYau.local_mechanism` |
@@ -232,8 +231,20 @@ formalized.
   `‖Pₜg‖₂² ≤ (1 − m μ(X)) ‖g‖₂²`. This yields the rate `λ = m μ(X)/4` on that
   interval. The semigroup property doubles the time, and self-adjointness with
   Young's inequality halves it. The resulting bound holds for every positive time
-  with prefactor one. It proves the upper bound needed in Step 2. Equality in
-  `eq:spectral-gap` at the sharp exponent remains open.
+  with prefactor one.
+* For the sharp rate, Arzelà–Ascoli gives compact closure of the time-one image of
+  the mean-zero L² unit ball in the uniform norm. If `u` maximizes the squared
+  L² norm on this closure and `M = ‖u‖₂²`, self-adjointness gives
+  `M² ≤ ‖P₁u‖₂² ≤ M²`. Strong continuity on a centered distance function
+  gives `M > 0` on a nontrivial space. The previous gap gives `M < 1`.
+  Iteration and halving give the rate `−log(M)/2` at all times. Equality
+  gives a continuous eigenfunction. The strong right derivative at zero
+  defines the L² generator eigenvalue equation in `PositiveEigenvalues`.
+  Differentiating conservation of mass and the squared norm estimate rules
+  out smaller positive eigenvalues. `centeredOp_norm` proves `eq:spectral-gap`.
+* For optimality in `eq:compact-decay`, smoothing gives form-domain membership.
+  Compact Poincaré gives positive energy. Applying L² contraction to the square
+  root of the energy density excludes any larger gradient rate.
 * Proposition `compact-abstract`, Step 2: the time derivative by differentiating the semigroup
   identity under the integral.
 * Corollary `bounded-time-change`: the two forms live on types `X`, `Y` linked by a measurable

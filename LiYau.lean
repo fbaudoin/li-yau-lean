@@ -72,6 +72,10 @@ import LiYau.CompactDensity
 import LiYau.CompactDecay
 import LiYau.CompactGap
 import LiYau.CompactPositiveRate
+import LiYau.CompactNorm
+import LiYau.CompactSpectrum
+import LiYau.CompactGenerator
+import LiYau.CompactSharp
 import LiYau.TimeChange
 import LiYau.ThmCUniform
 import LiYau.TimeChangeSI

@@ -1,6 +1,6 @@
 # Li–Yau formalization | 12 December 2026
 
-This session started from `4bac187` on
+The sharp compact-space proof builds on local commit `04618ac` in
 [fbaudoin/li-yau-lean](https://github.com/fbaudoin/li-yau-lean).
 The current manuscript is `tex version/Li_Yau_formalized.tex`.
 
@@ -16,16 +16,24 @@ chain rule. Thus `TKernel.compact_abstract_a_of_short_time` proves
 Proposition `prop:compact-abstract` (a) from the short-time inequality alone
 within the compact `TKernel` interface.
 
-[CompactPositiveRate.lean](LiYau/CompactPositiveRate.lean) proves (b) for
-some positive exponent in `CDKernel.compact_abstract_b_positive_rate`.
-The same constant and exponent work for all positive times and all form-domain
-functions, with the exceptional set allowed to depend on both. The companion
-`CDKernel.compact_abstract_b_spectral` accepts any given positive L² gap.
-`CDKernel.gradient_rate_le_eigenvalue` proves that any such gradient rate
-is at most the eigenvalue of any positive-energy form-domain eigenfunction
-satisfying the semigroup identity pointwise. It uses L² contraction on
-`√Γ(f)` and the homogeneity of energy. No eigenfunction is assumed for
-the existence result.
+[CompactSharp.lean](LiYau/CompactSharp.lean) completes both parts of
+`prop:compact-abstract`. In `CDKernel.compact_abstract`, the least positive
+eigenvalue of the negative strong L² generator is the greatest gradient
+decay rate. The proof works with `A, Λ ≥ 0`, `δ > 0`, `t₀ > 0` on nontrivial
+compact spaces within the existing interface. The exceptional set can
+depend on the time and the form-domain function.
+
+- [CompactNorm.lean](LiYau/CompactNorm.lean) uses Arzelà–Ascoli to maximize
+  the time-one L² contraction ratio on mean-zero data.
+- [CompactSpectrum.lean](LiYau/CompactSpectrum.lean) proves positivity,
+  all-time sharp decay and the pointwise heat eigenfunction identity.
+- [CompactGenerator.lean](LiYau/CompactGenerator.lean) proves minimality among
+  positive generator eigenvalues using the strong L² right derivative.
+  `GradientKernel.compact_spectral_theorem` in CompactSharp includes the
+  exact operator norm in `eq:spectral-gap` for every nonnegative time.
+- CompactSharp derives form-domain membership and positive energy, then
+  applies the two bounds from [CompactPositiveRate.lean](LiYau/CompactPositiveRate.lean).
+  No spectral or eigenfunction hypothesis remains in the final proposition.
 
 ## Resuming on another computer
 
@@ -47,32 +55,27 @@ computer, check for local edits before running `git pull --ff-only` on a clean t
 ## Verified status
 
 On the cloud Linux checkout, `lake build LiYau LiYau.Axioms` succeeded with Lean
-`v4.37.0-rc2`. All 326 entries in [the audit](LiYau/Axioms.lean) reported only
+`v4.37.0-rc2`. All 338 entries in [the audit](LiYau/Axioms.lean) reported only
 `propext`, `Classical.choice` and `Quot.sound`. The audit checks logical dependencies.
 Analytic hypotheses passed as arguments or structure fields remain assumptions.
 
 The abstract results of Sections 2–6 include Theorems A–D, the bounded time
-change result, and conditional results for positive solutions and compact spaces.
+change result, the sharp compact-space proposition and conditional results for positive solutions.
 See the [theorem table](README.md#main-theorems-lean-against-the-paper) for the
 precise variants. The one-point model in [Model.lean](LiYau/Model.lean) checks
 compatibility of the interfaces. It does not instantiate the nontrivial-space results.
 
 ## Open work
 
-- For `prop:compact-abstract` (b), the sharp operator norm identity
-  `eq:spectral-gap`, identification of the first positive eigenvalue and
-  optimality in `eq:compact-decay` remain open.
 - [PositiveWeak.lean](LiYau/PositiveWeak.lean) derives the estimate from
   `PosSolRep.rep`. The representation of positive weak solutions by an initial
   measure is an external input.
 - Theorem E, the examples in Sections 7–8, Appendix A and the derivation of the
   analytic interfaces from Dirichlet form theory remain outside the verified scope.
 
-## Suggested next proof
+## Possible next proof
 
-On a nontrivial compact space, realize the time-one operator on mean-zero
-L² and prove compactness using the continuous kernel. Obtain a maximizing
-eigenfunction and prove that its continuous representative satisfies the
-semigroup eigenfunction identity for every positive time. To apply
-`gradient_rate_le_eigenvalue`, also show form-domain membership and positive
-energy. To apply `compact_abstract_b_spectral`, prove the matching L² gap.
+For Proposition `positive`, compare `PosSolRep.rep` in PositiveWeak.lean
+with the initial-trace representation in the manuscript. Identify which
+compactness and uniqueness arguments can be derived from the existing
+weak-solution interface before changing any hypotheses.

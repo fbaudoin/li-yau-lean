@@ -54,6 +54,10 @@ import LiYau.CompactDensity
 import LiYau.CompactDecay
 import LiYau.CompactGap
 import LiYau.CompactPositiveRate
+import LiYau.CompactNorm
+import LiYau.CompactSpectrum
+import LiYau.CompactGenerator
+import LiYau.CompactSharp
 import LiYau.TimeChange
 import LiYau.TimeChangeSI
 import LiYau.TimeChangeGen
@@ -268,6 +272,18 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.CDKernel.compact_abstract_b_spectral
 #print axioms LiYau.CDKernel.compact_abstract_b_positive_rate
 #print axioms LiYau.CDKernel.gradient_rate_le_eigenvalue
+#print axioms LiYau.GradientKernel.norm_max
+#print axioms LiYau.GradientKernel.decay_all
+#print axioms LiYau.GradientKernel.norm_pos
+#print axioms LiYau.GradientKernel.extremal_eigen
+#print axioms LiYau.GradientKernel.sharp_gap
+#print axioms LiYau.GradientKernel.eigen_lower
+#print axioms LiYau.GradientKernel.first_eigenvalue
+#print axioms LiYau.GradientKernel.centeredOp_norm
+#print axioms LiYau.GradientKernel.compact_spectral_theorem
+#print axioms LiYau.CDKernel.heatEigen_Fd
+#print axioms LiYau.CDKernel.mode_energy_pos
+#print axioms LiYau.CDKernel.compact_abstract
 #print axioms LiYau.TimeChange.doubling
 #print axioms LiYau.TimeChange.cheng_yau
 #print axioms LiYau.TimeChange.poincare

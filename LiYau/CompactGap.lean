@@ -15,10 +15,11 @@ namespace LiYau.GradientKernel
 variable {X : Type*} [MetricSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
   [SecondCountableTopology X] [CompactSpace X] (G : GradientKernel X)
 
-private noncomputable def heat (t : ℝ) (g : X → ℝ) (x : X) :=
+noncomputable def heat (t : ℝ) (g : X → ℝ) (x : X) :=
   ∫ y, G.p t x y * g y ∂G.μ
 
-private noncomputable def energy (g : X → ℝ) := ∫ x, g x ^ 2 ∂G.μ
+/-- Squared L² norm of a real function. -/
+noncomputable def l2Sq (g : X → ℝ) := ∫ x, g x ^ 2 ∂G.μ
 
 omit [OpensMeasurableSpace X] [SecondCountableTopology X] in
 /-- On a compact space, the constant one is an admissible test function.
@@ -57,12 +58,12 @@ theorem compact_mass (t : ℝ) (ht : 0 < t) (x : X) : ∫ y, G.p t x y ∂G.μ =
   simpa [heat, f] using congrFun eq x
 
 omit [OpensMeasurableSpace X] [SecondCountableTopology X] [CompactSpace X] in
-private lemma joint {t : ℝ} (ht : 0 < t) : Continuous fun q : X × X => G.p t q.1 q.2 :=
+lemma heat_joint {t : ℝ} (ht : 0 < t) : Continuous fun q : X × X => G.p t q.1 q.2 :=
   G.cont.comp_continuous (by fun_prop : Continuous fun q : X × X => ((t, q.1, q.2) : ℝ × X × X))
     (fun _ => ⟨ht, mem_univ _⟩)
 
 omit [SecondCountableTopology X] in
-private lemma row {t : ℝ} (ht : 0 < t) {g : X → ℝ} (hg : Integrable g G.μ) (x : X) :
+lemma heat_row_integrable {t : ℝ} (ht : 0 < t) {g : X → ℝ} (hg : Integrable g G.μ) (x : X) :
     Integrable (fun y => G.p t x y * g y) G.μ := by
   obtain ⟨B,hB⟩ := G.p_bound ht
   exact hg.bdd_mul (G.p_cont ht x).aestronglyMeasurable
@@ -71,13 +72,13 @@ private lemma row {t : ℝ} (ht : 0 < t) {g : X → ℝ} (hg : Integrable g G.μ
 section
 variable [IsFiniteMeasure G.μ]
 
-private lemma pairing {t : ℝ} (ht : 0 < t) {f g : X → ℝ}
+lemma heat_pairing {t : ℝ} (ht : 0 < t) {f g : X → ℝ}
     (hf : Integrable f G.μ) (hg : Integrable g G.μ) :
     Integrable (fun x => f x * G.heat t g x) G.μ ∧
     ∫ x, f x * G.heat t g x ∂G.μ = ∫ y, G.heat t f y * g y ∂G.μ := by
   obtain ⟨B,hB⟩ := G.p_bound ht
   have hi : Integrable (fun q : X × X => G.p t q.1 q.2 * (f q.1 * g q.2)) (G.μ.prod G.μ) :=
-    (hf.mul_prod hg).bdd_mul (G.joint ht).aestronglyMeasurable
+    (hf.mul_prod hg).bdd_mul (G.heat_joint ht).aestronglyMeasurable
       (Eventually.of_forall fun q => by rw [Real.norm_eq_abs]; exact hB q.1 q.2)
   have he : (fun x => f x * G.heat t g x) =
       fun x => ∫ y, G.p t x y * (f x * g y) ∂G.μ := by
@@ -91,16 +92,16 @@ private lemma pairing {t : ℝ} (ht : 0 < t) {f g : X → ℝ}
   rw [heat, ← integral_mul_const]
   exact integral_congr_ae (Eventually.of_forall fun x => by dsimp; rw [G.symm t x y]; ring)
 
-private lemma preserve (hm : ∀ t > 0, ∀ x, ∫ y, G.p t x y ∂G.μ = 1)
+lemma heat_preserve (hm : ∀ t > 0, ∀ x, ∫ y, G.p t x y ∂G.μ = 1)
     {t : ℝ} (ht : 0 < t) {g : X → ℝ} (hg : Integrable g G.μ) :
     Integrable (G.heat t g) G.μ ∧ ∫ x, G.heat t g x ∂G.μ = ∫ x, g x ∂G.μ := by
   have h : ∀ x, G.heat t (fun _ => 1) x = 1 := fun x => by simp [heat, hm t ht x]
-  simpa only [one_mul, h] using G.pairing ht (integrable_const (1 : ℝ)) hg
+  simpa only [one_mul, h] using G.heat_pairing ht (integrable_const (1 : ℝ)) hg
 
 private lemma twice {t : ℝ} (ht : 0 < t) {g : X → ℝ} (hg : Integrable g G.μ) :
     G.heat t (G.heat t g) = G.heat (t+t) g := by
   funext x
-  refine (G.pairing ht (G.integrable t ht x) hg).2.trans ?_
+  refine (G.heat_pairing ht (G.integrable t ht x) hg).2.trans ?_
   refine integral_congr_ae (Eventually.of_forall fun y => ?_)
   have h : G.heat t (G.p t x) y = G.p (t+t) x y := by
     rw [heat, G.semigroup t ht t ht x y]
@@ -108,13 +109,13 @@ private lemma twice {t : ℝ} (ht : 0 < t) {g : X → ℝ} (hg : Integrable g G.
   dsimp only
   rw [h]
 
-private lemma square (hm : ∀ t > 0, ∀ x, ∫ y, G.p t x y ∂G.μ = 1)
+lemma heat_square (hm : ∀ t > 0, ∀ x, ∫ y, G.p t x y ∂G.μ = 1)
     {t : ℝ} (ht : 0 < t) {g : X → ℝ} (hg : Integrable g G.μ) :
     Integrable (fun x => G.heat t g x ^ 2) G.μ ∧
-    G.energy (G.heat t g) = ∫ x, g x * G.heat (t+t) g x ∂G.μ := by
-  have h := G.pairing ht (G.preserve hm ht hg).1 hg
+    G.l2Sq (G.heat t g) = ∫ x, g x * G.heat (t+t) g x ∂G.μ := by
+  have h := G.heat_pairing ht (G.heat_preserve hm ht hg).1 hg
   rw [G.twice ht hg] at h
-  simpa only [energy, sq, mul_comm] using h
+  simpa only [l2Sq, sq, mul_comm] using h
 
 omit [SecondCountableTopology X] in
 /-- Integrate the inequality `m (a-g)² ≤ p (a-g)²` along one row. -/
@@ -123,10 +124,10 @@ private lemma row_gap {s m : ℝ} (hs : 0 < s) (x : X)
     {g : X → ℝ} (hg : Integrable g G.μ) (h2 : Integrable (fun y => g y ^ 2) G.μ)
     (hz : ∫ y, g y ∂G.μ = 0) (a : ℝ) :
     2 * a * G.heat s g x ≤ (1 - m * G.μ.real univ) * a ^ 2 +
-      G.heat s (fun y => g y ^ 2) x - m * G.energy g := by
+      G.heat s (fun y => g y ^ 2) x - m * G.l2Sq g := by
   have hi := G.integrable s hs x
-  have h1 := G.row hs hg x
-  have hq := G.row hs h2 x
+  have h1 := G.heat_row_integrable hs hg x
+  have hq := G.heat_row_integrable hs h2 x
   have h := integral_mono
     ((((integrable_const (a ^ 2)).sub (hg.const_mul (2*a))).add h2).const_mul m)
     (((hi.mul_const (a ^ 2)).sub (h1.const_mul (2*a))).add hq)
@@ -139,60 +140,60 @@ private lemma row_gap {s m : ℝ} (hs : 0 < s) (x : X)
     integral_add' ((hi.mul_const (a^2)).sub (h1.const_mul (2*a))) hq,
     integral_sub' (hi.mul_const (a^2)) (h1.const_mul (2*a)), integral_mul_const, hm,
     integral_const_mul] at h
-  unfold heat energy
+  unfold heat l2Sq
   linarith
 
-private lemma contract (hm : ∀ t > 0, ∀ x, ∫ y, G.p t x y ∂G.μ = 1)
+lemma heat_contract (hm : ∀ t > 0, ∀ x, ∫ y, G.p t x y ∂G.μ = 1)
     {t m : ℝ} (ht : 0 < t) (hl : ∀ x y, m ≤ G.p (t+t) x y)
     {g : X → ℝ} (hg : Integrable g G.μ) (h2 : Integrable (fun y => g y ^ 2) G.μ)
     (hz : ∫ y, g y ∂G.μ = 0) :
-    G.energy (G.heat t g) ≤ (1 - m * G.μ.real univ) * G.energy g := by
+    G.l2Sq (G.heat t g) ≤ (1 - m * G.μ.real univ) * G.l2Sq g := by
   have hs := add_pos ht ht
-  have hp := G.preserve hm hs h2
-  have hi := (G.pairing hs hg hg).1
+  have hp := G.heat_preserve hm hs h2
+  have hi := (G.heat_pairing hs hg hg).1
   have ha := h2.const_mul (1 - m * G.μ.real univ)
-  have hc : Integrable (fun _ : X => m * G.energy g) G.μ := integrable_const _
+  have hc : Integrable (fun _ : X => m * G.l2Sq g) G.μ := integrable_const _
   have h := integral_mono (hi.const_mul 2) ((ha.add hp.1).sub hc) (fun x => by
     dsimp
     rw [← mul_assoc]
     exact G.row_gap hs x (hl x) (hm _ hs x) hg h2 hz (g x))
   rw [integral_const_mul, integral_sub' (ha.add hp.1) hc, integral_add' ha hp.1,
-    integral_const_mul, hp.2, integral_const, smul_eq_mul, ← (G.square hm ht hg).2] at h
-  unfold energy at *
+    integral_const_mul, hp.2, integral_const, smul_eq_mul, ← (G.heat_square hm ht hg).2] at h
+  unfold l2Sq at *
   linarith
 
-private def decay (lam t : ℝ) : Prop :=
+def decay (lam t : ℝ) : Prop :=
   ∀ g : X → ℝ, Integrable g G.μ → Integrable (fun x => g x ^ 2) G.μ →
     ∫ x, g x ∂G.μ = 0 →
-    G.energy (G.heat t g) ≤ Real.exp (-(2 * lam * t)) * G.energy g
+    G.l2Sq (G.heat t g) ≤ Real.exp (-(2 * lam * t)) * G.l2Sq g
 
 private lemma double_decay (hm : ∀ t > 0, ∀ x, ∫ y, G.p t x y ∂G.μ = 1)
     {t lam : ℝ} (ht : 0 < t) (h : G.decay lam t) : G.decay lam (t+t) := by
   intro g hg h2 hz
-  obtain ⟨hi,he⟩ := G.preserve hm ht hg
+  obtain ⟨hi,he⟩ := G.heat_preserve hm ht hg
   rw [← G.twice ht hg, mul_add, neg_add, Real.exp_add, mul_assoc]
-  exact (h _ hi (G.square hm ht hg).1 (he.trans hz)).trans
+  exact (h _ hi (G.heat_square hm ht hg).1 (he.trans hz)).trans
     (mul_le_mul_of_nonneg_left (h g hg h2 hz) (Real.exp_pos _).le)
 
 /-- Self-adjointness and Young's inequality recover the square root of the bound. -/
-private lemma half_decay (hm : ∀ t > 0, ∀ x, ∫ y, G.p t x y ∂G.μ = 1)
+lemma half_decay (hm : ∀ t > 0, ∀ x, ∫ y, G.p t x y ∂G.μ = 1)
     {t lam : ℝ} (ht : 0 < t) (h : G.decay lam (t+t)) : G.decay lam t := by
   intro g hg h2 hz
   let c := Real.exp (-(2 * lam * t))
   have hc : 0 < c := Real.exp_pos _
   have hs := add_pos ht ht
-  have hi := (G.pairing hs hg hg).1
-  have hq := (G.square hm hs hg).1
+  have hi := (G.heat_pairing hs hg hg).1
+  have hq := (G.heat_square hm hs hg).1
   have hy := integral_mono (hi.const_mul (2*c)) ((h2.const_mul (c^2)).add hq)
     (fun x => by dsimp; nlinarith only [sq_nonneg (c * g x - G.heat (t+t) g x)])
-  rw [integral_const_mul, ← (G.square hm ht hg).2, integral_add' (h2.const_mul (c^2)) hq,
+  rw [integral_const_mul, ← (G.heat_square hm ht hg).2, integral_add' (h2.const_mul (c^2)) hq,
     integral_const_mul] at hy
   have hd := h g hg h2 hz
   rw [mul_add, neg_add, Real.exp_add] at hd
   apply le_of_mul_le_mul_left _ hc
-  change c * G.energy (G.heat t g) ≤ c * (c * G.energy g)
-  change G.energy (G.heat (t+t) g) ≤ c * c * G.energy g at hd
-  change 2*c * G.energy (G.heat t g) ≤ c^2 * G.energy g + G.energy (G.heat (t+t) g) at hy
+  change c * G.l2Sq (G.heat t g) ≤ c * (c * G.l2Sq g)
+  change G.l2Sq (G.heat (t+t) g) ≤ c * c * G.l2Sq g at hd
+  change 2*c * G.l2Sq (G.heat t g) ≤ c^2 * G.l2Sq g + G.l2Sq (G.heat (t+t) g) at hy
   linarith
 
 end
@@ -236,7 +237,7 @@ theorem exists_spectralGap :
       rw [Measure.measure_univ_eq_zero.mp h0, integral_zero_measure] at h
       exact zero_ne_one h
     exact ENNReal.toReal_pos hne (measure_ne_top _ _)
-  obtain ⟨q, -, hq⟩ := isCompact_univ.exists_isMinOn univ_nonempty (G.joint one_pos).continuousOn
+  obtain ⟨q, -, hq⟩ := isCompact_univ.exists_isMinOn univ_nonempty (G.heat_joint one_pos).continuousOn
   let m := G.p 1 q.1 q.2
   have hm0 : 0 < m := G.pos 1 one_pos _ _
   have hmin : ∀ x y, m ≤ G.p 1 x y := fun x y => hq (mem_univ (x,y))
@@ -247,7 +248,7 @@ theorem exists_spectralGap :
     intro t ht ht' g hg h2 hz
     have low := G.p_lower one_pos (show 1 < t+t by linarith) hmin
       (fun x y => (le_abs_self _).trans (hB x y)) hm
-    refine (G.contract hm (by linarith : 0 < t) low hg h2 hz).trans ?_
+    refine (G.heat_contract hm (by linarith : 0 < t) low hg h2 hz).trans ?_
     apply mul_le_mul_of_nonneg_right _ (integral_nonneg fun x => sq_nonneg (g x))
     refine le_trans ?_ (Real.add_one_le_exp _)
     have he : 4 * lam = m * G.μ.real univ := by unfold lam; ring
