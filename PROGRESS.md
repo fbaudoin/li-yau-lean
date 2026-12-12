@@ -861,3 +861,14 @@ semigroup. All four conclusions now follow for this kernel.
 Only the spatial measurability of open sets is needed in addition to
 the form and kernel assumptions. The main build and audit passed
 (1,344 declarations). Next derive mass bounds and construct HeatKernelSpace.
+
+## Kernel mass and abstract interface
+
+`FormKernelMass` proves that every row has integral at most one by
+testing the sub-Markov operator against indicators and using full support
+and σ-finiteness. `Kernel.toHeatKernelSpace` supplies the existing abstract
+interface given an energy structure with the same measure and finite balls.
+The kernel is zero at nonpositive times to meet the all-time symmetry
+convention. This constructor does not identify the abstract Γ with the form.
+The full audit passed (1,350 entries). Next prove uniqueness of global
+finite-energy weak evolutions and separate it from the local theory.

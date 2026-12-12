@@ -25,7 +25,7 @@ hypotheses (fields of interface structures) that state
 * **(A)** the results the paper quotes from the literature, and
 * **(B)** standard Dirichlet-form, Γ-calculus and semigroup facts ([FOT] and Lemma `kernel-L2`).
 
-[The axiom audit](LiYau/Axioms.lean) checks 1,344 declarations.
+[The axiom audit](LiYau/Axioms.lean) checks 1,350 declarations.
 One uses no axioms. The others depend only on `propext`, `Classical.choice`
 and `Quot.sound`. The hypotheses supplied through structures remain explicit.
 
@@ -84,7 +84,7 @@ the general derivation of the analytic interfaces remain open.
 | `GeodesicSpace.exists_curve` | the intrinsic distance is geodesic | Assumption 1.1(b), Stollmann (2010), Hopf–Rinow–Cohn-Vossen |
 | `EnergyStructure.isOpenPosMeasure`, `HeatKernelSpace.measure_ball_lt_top` | `μ` has full support, balls have finite measure | Section 1.2, Assumption 1.1 |
 | `HeatKernelSpace.{pos, symm, cont, semigroup}` | positivity, symmetry, continuity, Chapman–Kolmogorov | Assumption 1.1(c) |
-| `HeatKernelSpace.{cont, cont', hasDerivAt, integrable, sq_integrable}` | joint continuity in `(t,x,y)`, continuous `∂ₜp`, `p_t(x,·) ∈ L¹ ∩ L²` | Lemma `kernel-L2`(c) |
+| `HeatKernelSpace.{cont, cont', hasDerivAt, integrable, sq_integrable}` | joint continuity in `(t,x,y)`, continuous `∂ₜp`, `p_t(x,·) ∈ L¹ ∩ L²` | Derived by `Kernel.toHeatKernelSpace` from the form kernel, full support, σ-finiteness and finite balls |
 | `TKernel.kernel_ucont` | `y ↦ p_t(·,y)` continuous into `𝓕` | Lemma `kernel-L2`(a) |
 | `EnergyStructure.{lipschitz, slope}` | intrinsic Rademacher, slope bound | Lemma `Lipschitz-calculus`(a), (c), [DSS21] |
 | `LinkKernel.dg_L2` (averaged forms `GaussianKernel.davies_gaffney`, `ShortTimeKernel.davies_gaffney_avg`; derived on `LinkKernel` as `dg_avg`, `dg_short`) | Davies–Gaffney | [Sturm95, Thm 1.8] |

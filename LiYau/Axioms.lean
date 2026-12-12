@@ -1,3 +1,4 @@
+import LiYau.FormKernelMass
 import LiYau.FormKernelTime
 import LiYau.FormKernelJet
 import LiYau.FormKernelRows
@@ -1697,3 +1698,10 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.FormData.IsDirichlet.Kernel.formRow_equation
 #print axioms LiYau.FormData.IsDirichlet.Kernel.formRow_iteratedDeriv
 #print axioms LiYau.FormData.IsDirichlet.Kernel.formRow_continuous
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.subMarkov_pointwise
+#print axioms LiYau.FormData.IsDirichlet.Kernel.finite_mass_bound
+#print axioms LiYau.FormData.IsDirichlet.Kernel.mass_lintegral
+#print axioms LiYau.FormData.IsDirichlet.Kernel.integrable
+#print axioms LiYau.FormData.IsDirichlet.Kernel.mass_le_one
+#print axioms LiYau.FormData.IsDirichlet.Kernel.toHeatKernelSpace
