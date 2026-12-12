@@ -1418,3 +1418,19 @@ FormWBEGaussian specializes these results directly to condition (iii).
 Full lake build LiYau LiYau.Axioms passed with 1,882 checks, only
 standard axioms. Next derive time and spatial gradient bounds under
 (iii) for a direct approach to the remaining reverse implication.
+
+### Gaussian gradients and weak Poisson estimates from (iii)
+
+FormGaussianTime and FormGradientGauss prove Gaussian bounds for the
+time derivative and spatial gradient and give Kernel.wbe_to_ggb.
+FormClassMatch through FormSolClass generalize the interval argument
+for differentiating patches, testing the equation and taking weighted
+sums. FormClassKernel supplies kernel sections and heat orbits.
+FormPoissonCut localizes weak Poisson data to the global generator
+domain. FormPoissonWarm bounds the contribution from exterior data
+by O(t), and FormInteriorLimit passes to a subsequence in the form norm.
+FormScaledCut and FormWBEPE finish Kernel.wbe_poisson_ae and
+Kernel.wbe_poisson with constant 4 * interiorCost c C up to radius R.
+FormClassPatch supplies a differentiable extension on compact time windows.
+Full lake build LiYau LiYau.Axioms passed with 1,916 checks, only standard
+axioms. Next derive local comparison and parabolic Harnack from (iii).

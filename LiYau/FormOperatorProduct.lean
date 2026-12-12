@@ -15,10 +15,11 @@ open Real
 open Metric
 variable {φ φ' : ℝ → ℝ} {M N : ℝ}
 
-theorem operator_product {w : Lp ℝ 2 μ} {c : F}
+theorem operator_product_test {w : Lp ℝ 2 μ} {c : F}
     (e : ⇑(D.j a) =ᵐ[μ] f) (j : ⇑(D.j b) =ᵐ[μ] g)
     (i : ∀ x, |f x| ≤ M) (k : ∀ x, |g x| ≤ N)
-    (l : D.HasOperator (D.j a) u) (r : D.HasOperator (D.j b) v)
+    (l : D.HasOperator (D.j a) u) (r : ∀ z, (∀ᵐ x ∂μ, x ∉ tsupport f → D.j z x = 0) →
+      D.energy b z = inner ℝ v (D.j z))
     (q : ⇑(D.j c) =ᵐ[μ] fun x => f x * g x)
     (p : ⇑w =ᵐ[μ] fun x => f x * v x + g x * u x - 2*h.localBilin d f g x) :
     D.HasOperator (D.j c) w := by
@@ -26,10 +27,14 @@ theorem operator_product {w : Lp ℝ 2 μ} {c : F}
   intro z
   obtain ⟨B,hB⟩ := z.val.hasCompactSupport.exists_bound_of_continuous z.val.continuous
   have t : ∀ x, |z.val x| ≤ B := hB
-  obtain ⟨_,m⟩ := h.product_lift e (h.coreLift_ae z) i t
+  obtain ⟨u₁,m⟩ := h.product_lift e (h.coreLift_ae z) i t
   obtain ⟨_,n⟩ := h.product_lift j (h.coreLift_ae z) k t
   have y := integral_add (h.residual_integral d e n u).1 (h.residual_integral d j m v).1
-  rw [h.residual_vanish d e l n,h.residual_vanish d j r m,add_zero] at y
+  have s : ∀ᵐ x ∂μ, x ∉ tsupport f → D.j u₁ x = 0 := by
+    filter_upwards [m] with x hx h'
+    rw [hx,image_eq_zero_of_notMem_tsupport h',zero_mul]
+  rw [h.residual_vanish d e l n,(h.residual_integral d j m v).2,r u₁ s,
+    sub_self,add_zero] at y
   rw [← y]
   have fa : D.LocalDomain univ f := LocalDomain.of_global e
   have fb : D.LocalDomain univ g := LocalDomain.of_global j
@@ -42,6 +47,18 @@ theorem operator_product {w : Lp ℝ 2 μ} {c : F}
   rw [h.localBilin_symm d _ z.val,hx,hy,hz,he,h.localBilin_symm d f z.val,
     h.localBilin_symm d g z.val,h.localBilin_symm d f g]
   ring
+
+theorem operator_product {w : Lp ℝ 2 μ} {c : F}
+    (e : ⇑(D.j a) =ᵐ[μ] f) (j : ⇑(D.j b) =ᵐ[μ] g)
+    (i : ∀ x, |f x| ≤ M) (k : ∀ x, |g x| ≤ N)
+    (l : D.HasOperator (D.j a) u) (r : D.HasOperator (D.j b) v)
+    (q : ⇑(D.j c) =ᵐ[μ] fun x => f x * g x)
+    (p : ⇑w =ᵐ[μ] fun x => f x * v x + g x * u x - 2*h.localBilin d f g x) :
+    D.HasOperator (D.j c) w := by
+  obtain ⟨l₁,e₁,q₁⟩ := r
+  have hb := h.injective e₁
+  subst l₁
+  exact h.operator_product_test d e j i k l (fun z _ => q₁ z) q p
 
 theorem bilin_mem_L2 (e : ⇑(D.j b) =ᵐ[μ] g)
     (i : ∀ᵐ x ∂μ, √(h.localGamma d f x) ≤ M) :

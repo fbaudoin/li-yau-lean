@@ -1,3 +1,26 @@
+import LiYau.FormClassPatch
+import LiYau.FormWBEPE
+import LiYau.FormScaledCut
+import LiYau.FormInteriorLimit
+import LiYau.FormPoissonWarm
+import LiYau.FormPoissonCut
+import LiYau.RowScale
+import LiYau.FormClassKernel
+import LiYau.FormSolClass
+import LiYau.FormOpenLog
+import LiYau.FormClassSums
+import LiYau.FormClassLift
+import LiYau.FormClassicalOn
+import LiYau.FormClassPath
+import LiYau.FormClassSlice
+import LiYau.FormClassMatch
+import LiYau.FormRightSums
+import LiYau.PositiveSlope
+import LiYau.GaussianNeighborhood
+import LiYau.FormGradientGauss
+import LiYau.FormWBEInterior
+import LiYau.FormGaussianTime
+import LiYau.FormSecond
 import LiYau.RowDecay
 import LiYau.FormWBEGaussian
 import LiYau.RowGlobal
@@ -2722,3 +2745,59 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 
 #print axioms LiYau.tail_rate
 #print axioms LiYau.ShortTimeKernel.row_smoothing_uniform
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.second_diagonal
+#print axioms LiYau.FormData.IsDirichlet.Kernel.rowD_one_bound
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.time_from_diagonal
+#print axioms LiYau.FormData.IsDirichlet.Kernel.wbe_time_gaussian
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.wbe_interior
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.wbe_spatial_gaussian
+#print axioms LiYau.FormData.IsDirichlet.Kernel.wbe_to_ggb
+
+#print axioms LiYau.PEKernel.local_grad_on
+#print axioms LiYau.positive_slope
+#print axioms LiYau.ae_ball_center
+#print axioms LiYau.gaussian_neighborhood
+
+#print axioms LiYau.FormData.right_sums
+
+#print axioms LiYau.FormData.Matches.derivative
+
+#print axioms LiYau.FormData.Weak.slice_identity
+
+#print axioms LiYau.FormData.CaloricPath.dt
+
+#print axioms LiYau.FormData.LocalSol.spatial
+#print axioms LiYau.FormData.WeakPoisson.localDomain
+
+#print axioms LiYau.FormData.RegularOn.classical
+
+#print axioms LiYau.FormData.weighted_sums
+
+#print axioms LiYau.FormData.IsDirichlet.log_open
+#print axioms LiYau.FormData.IsDirichlet.localGamma_chain_on
+
+#print axioms LiYau.FormData.IsDirichlet.solutionClass
+#print axioms LiYau.FormData.IsDirichlet.accepts_regular
+#print axioms LiYau.FormData.IsDirichlet.accepts_poisson
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.classical_section
+#print axioms LiYau.FormData.IsDirichlet.Kernel.classical_pair
+
+#print axioms LiYau.ShortTimeKernel.far_scale
+
+#print axioms LiYau.FormData.WeakPoisson.cut
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.wbe_warm_source
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.wbe_interior_limit
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.wbe_spatial_cut
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.wbe_poisson_ae
+#print axioms LiYau.FormData.IsDirichlet.Kernel.wbe_poisson
+
+#print axioms LiYau.FormData.CaloricPath.patch

@@ -1,3 +1,4 @@
+import LiYau.FormClassMatch
 import LiYau.IntervalRiemann
 import LiYau.IntervalOperator
 
@@ -69,22 +70,7 @@ lemma Matches.derivative {I : Set ℝ} {a : ℝ → F} {v : ℝ → X → ℝ} {
     (hi : IsOpen I) (hv : IsOpen V) (ht : t ∈ I)
     (hc : ContDiffOn ℝ ∞ a I) (h : ∀ r ∈ I, Matches V (a r) (v r))
     (hd : ∀ x ∈ V, HasDerivAt (fun r => v r x) (g x) t) :
-    Matches V (deriv a t) g := by
-  obtain ⟨r,hl⟩ := exists_seq_tendsto (𝓝[≠] t)
-  have ha := ((hc.differentiableOn (by simp)).differentiableAt (hi.mem_nhds ht)).hasDerivAt
-  have hj := form.j.continuous.continuousAt.tendsto.comp
-    ((hasDerivAt_iff_tendsto_slope.mp ha).comp hl)
-  obtain ⟨p,hp,he⟩ := (tendstoInMeasure_of_tendsto_Lp hj).exists_seq_tendsto_ae
-  have hh : ∀ᵐ x ∂volume.restrict V, ∀ n : ℕ, r n ∈ I →
-      form.j (slope a t (r n)) x = slope (fun s => v s x) t (r n) := by
-    refine ae_all_iff.mpr fun n => ae_all_iff.mpr fun hn => ?_
-    have hm := ((h _ hn).sub (h _ ht)).smul (r n - t)⁻¹
-    simp only [slope_def_module,smul_eq_mul]
-    exact hm
-  unfold Matches
-  filter_upwards [ae_restrict_mem hv.measurableSet,hh,ae_restrict_of_ae he] with x hx e l
-  have H := hl.comp hp.tendsto_atTop
-  exact tendsto_nhds_unique_of_eventuallyEq l ((hasDerivAt_iff_tendsto_slope.mp (hd x hx)).comp H)
-    ((H.eventually (mem_nhdsWithin_of_mem_nhds (hi.mem_nhds ht))).mono fun n hn => e _ hn)
+    Matches V (deriv a t) g :=
+  FormData.Matches.derivative (D := form) hi hv ht hc h hd
 
 end LiYau.Interval

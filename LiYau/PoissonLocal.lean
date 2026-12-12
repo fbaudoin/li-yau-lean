@@ -141,7 +141,7 @@ set_option maxHeartbeats 3000000 in
 /-- **Proposition `smoothing-poisson`, Steps 1–2**: under (iii), if `g ∈ Dom(L)` is Borel with
 `|g| ≤ S`, `Lg = k` with `|k| ≤ M` a.e. on `B(o,ρ)`, `ρ ≤ R₀`, and `√Γ(g)` is a priori
 bounded on `B(o,ρ)`, then `(ρ - d(o,z))√Γ(g)(z) ≤ 3A` for a.e. `z ∈ B(o,ρ)`. -/
-theorem local_grad
+theorem local_grad_on
     (hgeo : ∀ y x : X, ∀ t : ℝ, 0 ≤ t → ∃ z, dist y z ≤ t ∧ dist z x ≤ max (dist y x - t) 0)
     {R0 c Cw : ℝ} (hc : 1 ≤ c)
     (hD : ∀ (x : X) (r : ℝ), 0 < r → r ≤ R0 →
@@ -153,7 +153,7 @@ theorem local_grad
         Cw / Real.sqrt t * M)
     (hR0 : 0 < R0) {o : X} {ρ : ℝ} (hρ : 0 < ρ) (hρR : ρ ≤ R0)
     {g k : X → ℝ} (hL : G.LDom g k) (hgm : Measurable g) (hkm : Measurable k)
-    {S M : ℝ} (hS0 : 0 ≤ S) (hS : ∀ x, |g x| ≤ S) (hM0 : 0 ≤ M)
+    {S M : ℝ} (hS0 : 0 ≤ S) (hS : ∀ x ∈ ball o ρ, |g x| ≤ S) (hM0 : 0 ≤ M)
     (hM : ∀ᵐ x ∂G.μ, x ∈ ball o ρ → |k x| ≤ M)
     {N0 : ℝ} (hN0 : ∀ᵐ x ∂G.μ, x ∈ ball o ρ → Real.sqrt (G.Γ g x) ≤ N0) :
     ∀ᵐ z ∂G.μ, z ∈ ball o ρ →
@@ -222,7 +222,7 @@ theorem local_grad
           rw [abs_mul, abs_of_nonneg (hχ01 x).1]
           exact (mul_le_of_le_one_left (abs_nonneg _) (hχ01 x).2).trans (hMx hxo)
         have t2 : |g x * hχ x| ≤ S * (Cc / r ^ 2) := by
-          rw [abs_mul]; exact mul_le_mul (hS x) hbx (abs_nonneg _) hS0
+          rw [abs_mul]; exact mul_le_mul (hS x hxo) hbx (abs_nonneg _) hS0
         have t3 : |2 * G.Γb χ g x| ≤ 2 * (Real.sqrt (CΓ / r ^ 2) * (4 * N / r)) := by
           rw [abs_mul, abs_two]
           refine mul_le_mul_of_nonneg_left (hcsx.trans ?_) (by norm_num)
@@ -244,8 +244,15 @@ theorem local_grad
         exact abs_nonpos_iff.1 this
       rw [hkk]; simp only [h1, h0x hx, h2, zero_mul, mul_zero, add_zero]
     have hχgb : ∀ x, |χ x * g x| ≤ S := fun x => by
-      rw [abs_mul, abs_of_nonneg (hχ01 x).1]
-      exact (mul_le_of_le_one_left (abs_nonneg _) (hχ01 x).2).trans (hS x)
+      by_cases hx : x ∈ tsupport χ
+      · have hb := hχs3 hx
+        rw [mem_closedBall, dist_comm] at hb
+        have hxo : x ∈ ball o ρ := by
+          rw [mem_ball, dist_comm]
+          linarith [dist_triangle o w x]
+        rw [abs_mul, abs_of_nonneg (hχ01 x).1]
+        exact (mul_le_of_le_one_left (abs_nonneg _) (hχ01 x).2).trans (hS x hxo)
+      rwa [image_eq_zero_of_notMem_tsupport hx,zero_mul,abs_zero]
     have hχgc : HasCompactSupport (fun x => χ x * g x) := hχcs.mul_right
     set T := e ^ 2 * r ^ 2 with hT
     have hT0 : 0 < T := by positivity
@@ -287,6 +294,27 @@ theorem local_grad
   refine (hz hzB).trans ?_
   rw [div_le_iff₀ (by linarith)]
   nlinarith
+
+/-- Global boundedness is enough for the local estimate. -/
+theorem local_grad
+    (hgeo : ∀ y x : X, ∀ t : ℝ, 0 ≤ t → ∃ z, dist y z ≤ t ∧ dist z x ≤ max (dist y x - t) 0)
+    {R0 c Cw : ℝ} (hc : 1 ≤ c)
+    (hD : ∀ (x : X) (r : ℝ), 0 < r → r ≤ R0 →
+      G.μ (ball x (2 * r)) ≤ ENNReal.ofReal c * G.μ (ball x r))
+    (hCw : 0 ≤ Cw)
+    (hwBE : ∀ t : ℝ, 0 < t → t ≤ R0 ^ 2 → ∀ g : X → ℝ, Measurable g → ∀ M : ℝ,
+      (∀ y, |g y| ≤ M) → HasCompactSupport g →
+      ∀ᵐ z ∂G.μ, Real.sqrt (G.Γ (fun z => ∫ y, G.p t z y * g y ∂G.μ) z) ≤
+        Cw / Real.sqrt t * M)
+    (hR0 : 0 < R0) {o : X} {ρ : ℝ} (hρ : 0 < ρ) (hρR : ρ ≤ R0)
+    {g k : X → ℝ} (hL : G.LDom g k) (hgm : Measurable g) (hkm : Measurable k)
+    {S M : ℝ} (hS0 : 0 ≤ S) (hS : ∀ x, |g x| ≤ S) (hM0 : 0 ≤ M)
+    (hM : ∀ᵐ x ∂G.μ, x ∈ ball o ρ → |k x| ≤ M)
+    {N0 : ℝ} (hN0 : ∀ᵐ x ∂G.μ, x ∈ ball o ρ → Real.sqrt (G.Γ g x) ≤ N0) :
+    ∀ᵐ z ∂G.μ, z ∈ ball o ρ →
+      (ρ - dist o z) * Real.sqrt (G.Γ g z) ≤ 3 * G.A2 c Cw S M ρ :=
+  G.local_grad_on hgeo hc hD hCw hwBE hR0 hρ hρR hL hgm hkm hS0
+    (fun x _ => hS x) hM0 hM hN0
 
 end PEKernel
 
