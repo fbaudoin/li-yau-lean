@@ -100,6 +100,9 @@ import LiYau.IntervalCalculus
 import LiYau.IntervalStructure
 import LiYau.IntervalBridge
 import LiYau.IntervalEntropy
+import LiYau.IntervalLiYau
+import LiYau.IntervalSharp
+import LiYau.IntervalFlow
 import LiYau.Redundancy
 import LiYau.MainForms
 import LiYau.ThmCvF
@@ -867,3 +870,15 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Interval.entropyKernel
 #print axioms LiYau.Interval.entropy_deriv
 #print axioms LiYau.Interval.entropy_antitone
+#print axioms LiYau.Interval.geodesic
+#print axioms LiYau.Interval.image_harnack
+#print axioms LiYau.Interval.kernel_harnack
+#print axioms LiYau.Interval.li_yau
+#print axioms LiYau.Interval.li_yau_pointwise
+#print axioms LiYau.Interval.bridge_limits
+#print axioms LiYau.Interval.coefficient_lower
+#print axioms LiYau.Interval.li_yau_iff
+#print axioms LiYau.Interval.flow_pos
+#print axioms LiYau.Interval.flow_li_yau
+#print axioms LiYau.Interval.flow_representation
+#print axioms LiYau.Interval.evolution_li_yau

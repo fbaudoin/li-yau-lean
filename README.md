@@ -16,7 +16,7 @@ hypotheses (fields of interface structures) that state
 * **(B)** standard Dirichlet-form, Γ-calculus and semigroup facts ([FOT] and Lemma `kernel-L2`).
 
 No field states a step of the paper's own arguments. `LiYau/Axioms.lean` prints the axioms of
-693 declarations (every main theorem, `Model.consistent` and `Model.consistent_ext`); all depend only on `propext`,
+705 declarations (every main theorem, `Model.consistent` and `Model.consistent_ext`); all depend only on `propext`,
 `Classical.choice`, `Quot.sound`, and there is no `sorry`.
 
 `Model.consistent` inhabits every interface structure at once on the one-point space (Dirac
@@ -35,8 +35,8 @@ derives D(a) and the weak conclusion of D(c) at every finite positive
 scale. The representation theorem gives a single positive constant a.e.
 for every positive integrated solution on the infinite strip.
 
-The Neumann interval now realizes every field of `EntropyKernel` on a
-nontrivial space. Theorem E, the examples of Sections 7–8, Appendix A and
+The Neumann interval realizes every field of `EntropyKernel`. Its kernel
+satisfies `LY(A, Λ, δ)` exactly when A ≥ δ/2 for Λ ≥ 0 and δ ≥ 1. Theorem E, the examples of Sections 7–8, Appendix A and
 the general derivation of the analytic interfaces remain open.
 
 ## Main theorems: Lean against the paper
@@ -228,15 +228,15 @@ the derivative, the contraction inequality and the C¹ chain rule.
 kernel. The proof of `Interval.compatible` identifies this energy structure
 with the closed form. Applying the abstract multiplier theorem gives
 `Interval.multiplier`, the energy estimate in part (b) for every form
-element. A Li–Yau inequality for this kernel is a separate assertion.
+element.
 
 [IntervalBridge](LiYau/IntervalBridge.lean) constructs `Interval.bridgeKernel`.
 For each 0 < s < t and all x,y, `bridge_cross` identifies ∂ₜpₜ(x,y) with
 −∫ Γ(pₛ(x,·),pₜ₋ₛ(y,·)). The theorem `bridge_pair_deriv` differentiates
 the weighted product integral for continuous form tests. For Lipschitz
 tests, `bridge_deriv` gives the cancellation formula of Lemma `lem:bridge`
-(b). These identities hold without a Li–Yau hypothesis. The abstract
-bridge endpoint limits still require that hypothesis.
+(b). These identities hold without a Li–Yau hypothesis. The theorem
+`Interval.bridge_limits` below supplies both endpoint limits.
 
 [IntervalEntropy](LiYau/IntervalEntropy.lean) constructs `Interval.entropyKernel`.
 For u = pₛ(x,·), b = pₜ₋ₛ(y,·) and 0 < s < t, `phi_deriv` proves
@@ -246,6 +246,28 @@ Strict positivity allows Φ(u) = u log u directly. The resulting
 on (0,t) without assuming a Li–Yau inequality. This is the kernel-row
 derivative used in Lemma `lem:phi-interpolation`. The integrated formula
 for general bounded Borel data has a broader scope.
+
+### Sharp interval Li–Yau inequality
+
+[IntervalLiYau](LiYau/IntervalLiYau.lean) proves `Interval.li_yau` with
+A = 1/2, Λ = 0 and δ = 1. Completing the square gives a two-time
+comparison for each Gaussian image. Both image families have the same
+Harnack factor, so summing gives `kernel_harnack`. The abstract converse
+then gives Definition `def:LY` for every time and pole. For each such
+pair the energy inequality holds almost everywhere in the second variable.
+The classical derivative version `li_yau_pointwise` holds everywhere,
+including both reflecting endpoints. The theorem `bridge_limits` proves
+the limits in Lemma `lem:bridge` (b) for every continuous test.
+
+[IntervalSharp](LiYau/IntervalSharp.lean) proves `li_yau_iff`. At fixed
+Λ ≥ 0 and δ ≥ 1 the smallest A is δ/2. Comparing the diagonal Gaussian
+lower bound at small times with Harnack at time one proves necessity.
+
+[IntervalFlow](LiYau/IntervalFlow.lean) extends the sharp estimate to
+every nonzero finite positive initial measure. On a finite strip, a
+continuous positive solution of the semigroup evolution identity has a
+finite initial trace and satisfies the same estimate. Deriving that
+identity from the integrated interval weak equation remains open.
 
 ## Weak solutions from a Dirichlet form
 

@@ -351,6 +351,22 @@ the negative integral of the backward row times Γ(u)/u and
 `entropy_antitone` gives monotonicity on the open time interval.
 These results require no Li–Yau bound and concern kernel rows only.
 
+## Sharp Li–Yau bound on the interval
+
+[IntervalLiYau](LiYau/IntervalLiYau.lean) proves geodesicity, sums the
+Gaussian Harnack comparisons and applies `LY_iff_kernel_harnack` to
+obtain `li_yau` with parameters (1/2, 0, 1). The theorem
+`li_yau_pointwise` uses continuity and full support to give the classical
+derivative inequality at every point of [0,1]. Both bridge endpoint
+limits now hold for all continuous tests. [IntervalSharp](LiYau/IntervalSharp.lean)
+proves that for Λ ≥ 0 and δ ≥ 1, the inequality holds iff A ≥ δ/2.
+
+[IntervalFlow](LiYau/IntervalFlow.lean) proves `flow_li_yau` for arbitrary
+nonzero finite measures, including singular ones. The theorems
+`flow_representation` and `evolution_li_yau` apply on (0,T) to continuous
+positive evolutions satisfying the semigroup identity. The uniform lower
+bound on a single kernel row ensures finiteness of the initial trace.
+
 ## Resuming on another computer
 
 For a first checkout with GitHub access and Elan installed, run
@@ -371,7 +387,7 @@ computer, check for local edits before running `git pull --ff-only` on a clean t
 ## Verified status
 
 On the cloud Linux checkout, `lake build LiYau LiYau.Axioms` succeeded with Lean
-`v4.37.0-rc2`. All 693 entries in [the audit](LiYau/Axioms.lean) reported only
+`v4.37.0-rc2`. All 705 entries in [the audit](LiYau/Axioms.lean) reported only
 `propext`, `Classical.choice` and `Quot.sound`. The audit checks logical dependencies.
 Analytic hypotheses passed as arguments or structure fields remain assumptions.
 
@@ -388,11 +404,11 @@ compatibility of the interfaces. It does not instantiate the nontrivial-space re
 
 ## Possible next proof
 
-Prove the sharp interval bound `LY (1/2) 0 1`. First prove the
-two-time Harnack inequality for a single Gaussian by completing the
-square. Sum over the translated and reflected terms of `kernel_images`
-and apply `LY_of_harnack` from [HarnackConverse](LiYau/HarnackConverse.lean)
-to each log kernel row. This would also supply the hypothesis for the
-bridge endpoint limits. Local Poisson identities on balls and
-regular-solution compatibility remain open. Theorem E remains a separate
-abstract target.
+Derive the semigroup identity required by `Interval.evolution_li_yau`
+from `Interval.form.Weak` on (0,T) × [0,1]. Test against the cosine modes,
+use `mode_eigen` to derive scalar evolution and `mode_complete` to
+identify the L² slices. To cover arbitrary positive weak solutions,
+construct the continuous positive representative and verify agreement
+almost everywhere in space-time. Local Poisson identities on balls and
+regular-solution compatibility remain separate local problems. Theorem E
+remains a separate abstract target.
