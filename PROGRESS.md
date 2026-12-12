@@ -800,3 +800,10 @@ operator domain and use contraction to pass to all L² data. The resulting
 `IsDirichlet.heatMap` is a linear contraction semigroup for nonnegative
 times. Negative times are assigned the identity for convenience.
 The build `lake build LiYau LiYau.Axioms` passed (1,282 audit entries).
+
+## Strong heat equation
+
+`FormHeatEquation` proves strong continuity, symmetry, preservation of the
+operator domain, the integrated evolution identity, and `generator_iff`.
+The right derivative at zero exists with value -g exactly when
+`D.HasOperator f g`. The full build and audit passed for 1,290 declarations.
