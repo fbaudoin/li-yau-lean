@@ -338,6 +338,19 @@ The cross-energy formula `bridge_cross` and the Lipschitz-test identity
 `eq:bridge-derivative` of Lemma `lem:bridge` for all 0 < s < t.
 The construction does not use a Li–Yau bound.
 
+## Interval entropy interpolation
+
+[IntervalEntropy](LiYau/IntervalEntropy.lean) constructs `Interval.entropyKernel`.
+The signed derivative identity `slopeD_chain` yields both bilinear chain
+rules. The common differentiation argument `weighted_time_deriv` in
+[IntervalBridge](LiYau/IntervalBridge.lean) now allows a C¹ transform
+of the forward row. For C² transforms on (0,∞), `phi_pair_deriv` uses
+the Neumann identity twice and `phi_deriv` cancels the mixed terms.
+The entropy pairing holds for ε ≥ 0. At ε = 0, `entropy_deriv` gives
+the negative integral of the backward row times Γ(u)/u and
+`entropy_antitone` gives monotonicity on the open time interval.
+These results require no Li–Yau bound and concern kernel rows only.
+
 ## Resuming on another computer
 
 For a first checkout with GitHub access and Elan installed, run
@@ -358,7 +371,7 @@ computer, check for local edits before running `git pull --ff-only` on a clean t
 ## Verified status
 
 On the cloud Linux checkout, `lake build LiYau LiYau.Axioms` succeeded with Lean
-`v4.37.0-rc2`. All 683 entries in [the audit](LiYau/Axioms.lean) reported only
+`v4.37.0-rc2`. All 693 entries in [the audit](LiYau/Axioms.lean) reported only
 `propext`, `Classical.choice` and `Quot.sound`. The audit checks logical dependencies.
 Analytic hypotheses passed as arguments or structure fields remain assumptions.
 
@@ -375,11 +388,11 @@ compatibility of the interfaces. It does not instantiate the nontrivial-space re
 
 ## Possible next proof
 
-Construct the interval `EntropyKernel` in [LogTimeUpper](LiYau/LogTimeUpper.lean).
-First retain the signed derivative identity in the proof of `gamma_chain`
-to derive the bilinear chain rules. Use `ibp_form` with `kernel_lift`
-for the two-row identity and adapt the compact time window argument
-to the entropy integral. The interval Li–Yau inequality, unconditional
-bridge endpoint limits, local Poisson identities on balls and
+Prove the sharp interval bound `LY (1/2) 0 1`. First prove the
+two-time Harnack inequality for a single Gaussian by completing the
+square. Sum over the translated and reflected terms of `kernel_images`
+and apply `LY_of_harnack` from [HarnackConverse](LiYau/HarnackConverse.lean)
+to each log kernel row. This would also supply the hypothesis for the
+bridge endpoint limits. Local Poisson identities on balls and
 regular-solution compatibility remain open. Theorem E remains a separate
 abstract target.

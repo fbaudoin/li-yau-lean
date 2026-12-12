@@ -16,7 +16,7 @@ hypotheses (fields of interface structures) that state
 * **(B)** standard Dirichlet-form, Γ-calculus and semigroup facts ([FOT] and Lemma `kernel-L2`).
 
 No field states a step of the paper's own arguments. `LiYau/Axioms.lean` prints the axioms of
-683 declarations (every main theorem, `Model.consistent` and `Model.consistent_ext`); all depend only on `propext`,
+693 declarations (every main theorem, `Model.consistent` and `Model.consistent_ext`); all depend only on `propext`,
 `Classical.choice`, `Quot.sound`, and there is no `sorry`.
 
 `Model.consistent` inhabits every interface structure at once on the one-point space (Dirac
@@ -35,7 +35,7 @@ derives D(a) and the weak conclusion of D(c) at every finite positive
 scale. The representation theorem gives a single positive constant a.e.
 for every positive integrated solution on the infinite strip.
 
-The Neumann interval now realizes every field of `BridgeKernel` on a
+The Neumann interval now realizes every field of `EntropyKernel` on a
 nontrivial space. Theorem E, the examples of Sections 7–8, Appendix A and
 the general derivation of the analytic interfaces remain open.
 
@@ -237,6 +237,15 @@ the weighted product integral for continuous form tests. For Lipschitz
 tests, `bridge_deriv` gives the cancellation formula of Lemma `lem:bridge`
 (b). These identities hold without a Li–Yau hypothesis. The abstract
 bridge endpoint limits still require that hypothesis.
+
+[IntervalEntropy](LiYau/IntervalEntropy.lean) constructs `Interval.entropyKernel`.
+For u = pₛ(x,·), b = pₜ₋ₛ(y,·) and 0 < s < t, `phi_deriv` proves
+d/ds ∫ b Φ(u) = −∫ b Φ″(u) Γ(u) for every Φ of class C² on (0,∞).
+Strict positivity allows Φ(u) = u log u directly. The resulting
+`entropy_antitone` proves that the weighted entropy is nonincreasing
+on (0,t) without assuming a Li–Yau inequality. This is the kernel-row
+derivative used in Lemma `lem:phi-interpolation`. The integrated formula
+for general bounded Borel data has a broader scope.
 
 ## Weak solutions from a Dirichlet form
 

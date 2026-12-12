@@ -99,6 +99,7 @@ import LiYau.IntervalSlope
 import LiYau.IntervalCalculus
 import LiYau.IntervalStructure
 import LiYau.IntervalBridge
+import LiYau.IntervalEntropy
 import LiYau.Redundancy
 import LiYau.MainForms
 import LiYau.ThmCvF
@@ -856,3 +857,13 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Interval.bridge_pair_deriv
 #print axioms LiYau.Interval.bridgeKernel
 #print axioms LiYau.Interval.bridge_deriv
+#print axioms LiYau.Interval.slopeD_chain
+#print axioms LiYau.Interval.weighted_time_deriv
+#print axioms LiYau.Interval.cross_chain
+#print axioms LiYau.Interval.cross_prod_chain
+#print axioms LiYau.Interval.phi_pair_deriv
+#print axioms LiYau.Interval.phi_deriv
+#print axioms LiYau.Interval.ent_pair_deriv
+#print axioms LiYau.Interval.entropyKernel
+#print axioms LiYau.Interval.entropy_deriv
+#print axioms LiYau.Interval.entropy_antitone

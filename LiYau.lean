@@ -120,6 +120,7 @@ import LiYau.IntervalSlope
 import LiYau.IntervalCalculus
 import LiYau.IntervalStructure
 import LiYau.IntervalBridge
+import LiYau.IntervalEntropy
 import LiYau.Redundancy
 import LiYau.MainForms
 import LiYau.ThmCvF

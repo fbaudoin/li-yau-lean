@@ -69,10 +69,10 @@ theorem gamma_contraction {T : ℝ → ℝ} (hl : LipschitzWith 1 T) (hf : local
   rw [gamma,gamma,d,← c,← sq_abs,← sq_abs (deriv p _)]
   exact pow_le_pow_left₀ (abs_nonneg _) (contraction_deriv hl a b) _
 
-theorem gamma_chain {Φ Φ' : ℝ → ℝ} {I : Set ℝ} (hi : ∀ z, f z ∈ I)
+theorem slopeD_chain {Φ Φ' : ℝ → ℝ} {I : Set ℝ} (hi : ∀ z, f z ∈ I)
     (hd : ∀ r ∈ I, HasDerivAt Φ (Φ' r) r) (hc : ContinuousOn Φ' I)
     (h : Continuous f) (hf : localForm univ f) :
-    localForm univ (Φ ∘ f) ∧ ∀ᵐ x ∂volume, gamma (Φ ∘ f) x = Φ' (f x)^2 * gamma f x := by
+    localForm univ (Φ ∘ f) ∧ ∀ᵐ x ∂volume, slopeD (Φ ∘ f) x = Φ' (f x) * slopeD f x := by
   obtain ⟨u,hu⟩ := localForm_lift hf
   obtain ⟨p,hp,he,dp⟩ := representative u
   have eq : (fun x : X => p x) = f := (Continuous.ae_eq_iff_eq volume (acContinuous hp) h).mp
@@ -98,8 +98,17 @@ theorem gamma_chain {Φ Φ' : ℝ → ℝ} {I : Set ℝ} (hi : ∀ z, f z ∈ I)
     hv.mono fun x a => a.trans (congrArg Φ (congrFun eq x))
   refine ⟨localForm_iff.mpr ⟨v,hv'⟩,?_⟩
   filter_upwards [slopeD_form hu,slopeD_form hv',hlp.coeFn_toLp] with x a b c
-  rw [gamma,gamma,a,b,ev,c,mul_pow]
+  rw [a,b,ev,c]
   rfl
+
+theorem gamma_chain {Φ Φ' : ℝ → ℝ} {I : Set ℝ} (hi : ∀ z, f z ∈ I)
+    (hd : ∀ r ∈ I, HasDerivAt Φ (Φ' r) r) (hc : ContinuousOn Φ' I)
+    (h : Continuous f) (hf : localForm univ f) :
+    localForm univ (Φ ∘ f) ∧ ∀ᵐ x ∂volume, gamma (Φ ∘ f) x = Φ' (f x)^2 * gamma f x := by
+  obtain ⟨hl,he⟩ := slopeD_chain hi hd hc h hf
+  refine ⟨hl,?_⟩
+  filter_upwards [he] with x hx
+  rw [gamma,gamma,hx,mul_pow]
 
 theorem gamma_smul (a : ℝ) (hf : localForm univ f) :
     localForm univ (fun z => a * f z) ∧

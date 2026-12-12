@@ -27,18 +27,22 @@ theorem weak_deriv (ht : 0 < t) (x : X) {g : X → ℝ} (hg : MemLp g 2 volume) 
   simpa only [timeSeries_zero] using timeSeries_integral_deriv 0 ht x hi
 
 /-- Differentiate the two rows at opposite speeds, before integration by parts. -/
-theorem bridge_time_deriv (hc : Continuous φ) (x y : X) (hs : s ∈ Ioo 0 t) :
-    HasDerivAt (fun r => ∫ z, φ z * (kernel r x z * kernel (t-r) y z))
-      (∫ z, timeSeries 1 s x z * (φ z * kernel (t-s) y z) -
-        timeSeries 1 (t-s) y z * (φ z * kernel s x z)) s := by
+theorem weighted_time_deriv {Φ Φ' : ℝ → ℝ}
+    (hdΦ : ∀ u > 0, HasDerivAt Φ (Φ' u) u) (hcΦ : ContinuousOn Φ' (Ioi 0))
+    (hc : Continuous φ) (x y : X) (hs : s ∈ Ioo 0 t) :
+    HasDerivAt (fun r => ∫ z, φ z * (Φ (kernel r x z) * kernel (t-r) y z))
+      (∫ z, timeSeries 1 s x z * (φ z * (Φ' (kernel s x z) * kernel (t-s) y z)) -
+        timeSeries 1 (t-s) y z * (φ z * Φ (kernel s x z))) s := by
   obtain ⟨a,ha,has⟩ := exists_between hs.1
   obtain ⟨b,hsb,hb⟩ := exists_between hs.2
   have hw := Icc_mem_nhds has hsb
   have hpos : ∀ r ∈ Icc a b, 0 < r ∧ 0 < t-r :=
     fun _ hr => ⟨ha.trans_le hr.1,sub_pos.mpr (hr.2.trans_lt hb)⟩
   let W := Icc a b ×ˢ (univ : Set X)
-  let D := fun r z => timeSeries 1 r x z * (φ z * kernel (t-r) y z) -
-    timeSeries 1 (t-r) y z * (φ z * kernel r x z)
+  have hΦ : ContinuousOn Φ (Ioi 0) :=
+    fun u hu => (hdΦ u hu).continuousAt.continuousWithinAt
+  let D := fun r z => timeSeries 1 r x z * (φ z * (Φ' (kernel r x z) * kernel (t-r) y z)) -
+    timeSeries 1 (t-r) y z * (φ z * Φ (kernel r x z))
   have hd : ContinuousOn (fun p : ℝ × X => D p.1 p.2) W := by
     have hu : MapsTo (fun p : ℝ × X => (p.1,x,p.2)) W (Ioi 0 ×ˢ univ) :=
       fun p hp => ⟨(hpos _ hp.1).1,mem_univ _⟩
@@ -47,26 +51,42 @@ theorem bridge_time_deriv (hc : Continuous φ) (x y : X) (hs : s ∈ Ioo 0 t) :
     have hφ := (hc.comp (continuous_snd (X := ℝ))).continuousOn (s := W)
     have cu : ContinuousOn (fun p : ℝ × X => (p.1,x,p.2)) W := by fun_prop
     have cv : ContinuousOn (fun p : ℝ × X => (t-p.1,y,p.2)) W := by fun_prop
+    have hm : MapsTo (fun p : ℝ × X => kernel p.1 x p.2) W (Ioi 0) :=
+      fun p hp => kernel_pos (hpos _ hp.1).1 x p.2
+    have hu' : ContinuousOn (fun p : ℝ × X => kernel p.1 x p.2) W :=
+      by simpa only [Function.comp_def] using kernel_continuous.comp cu hu
     have H := (((timeSeries_continuous 1).comp cu hu).mul
-      (hφ.mul (kernel_continuous.comp cv hv))).sub
-      (((timeSeries_continuous 1).comp cv hv).mul (hφ.mul (kernel_continuous.comp cu hu)))
+      (hφ.mul ((hcΦ.comp hu' hm).mul (kernel_continuous.comp cv hv)))).sub
+      (((timeSeries_continuous 1).comp cv hv).mul (hφ.mul (hΦ.comp hu' hm)))
     simpa only [Function.comp_def,Pi.mul_def,Pi.sub_def,D] using H
   obtain ⟨C,hC⟩ := (isCompact_Icc.prod isCompact_univ).exists_bound_of_continuousOn hd
-  have hF : ∀ r ∈ Icc a b, Continuous (fun z => φ z * (kernel r x z * kernel (t-r) y z)) :=
-    fun r hr => hc.mul ((kernel_slice (hpos r hr).1 x).mul (kernel_slice (hpos r hr).2 y))
+  have hF : ∀ r ∈ Icc a b, Continuous (fun z => φ z * (Φ (kernel r x z) * kernel (t-r) y z)) :=
+    fun r hr => hc.mul ((hΦ.comp_continuous (kernel_slice (hpos r hr).1 x)
+      (kernel_pos (hpos r hr).1 x)).mul (kernel_slice (hpos r hr).2 y))
   have hD : Continuous (D s) := hd.comp_continuous (f := fun z => (s,z))
     (by fun_prop) (fun _ => ⟨mem_of_mem_nhds hw,mem_univ _⟩)
   refine (hasDerivAt_integral_of_dominated_loc_of_deriv_le
-    (F := fun r z => φ z * (kernel r x z * kernel (t-r) y z)) (F' := D)
+    (F := fun r z => φ z * (Φ (kernel r x z) * kernel (t-r) y z)) (F' := D)
     (bound := fun _ => C) hw (Filter.Eventually.mono hw fun r hr => (hF r hr).aestronglyMeasurable)
     ((hF s (mem_of_mem_nhds hw)).integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _))
     hD.aestronglyMeasurable (ae_of_all _ fun z r hr => hC (r,z) ⟨hr,mem_univ _⟩)
     (integrable_const C) (ae_of_all _ fun z r hr => ?_)).2
-  have h := ((kernel_hasDerivAt (hpos r hr).1 x z).fun_mul
+  have hrow := (hdΦ _ (kernel_pos (hpos r hr).1 x z)).comp r
+    (kernel_hasDerivAt (hpos r hr).1 x z)
+  have h := (hrow.fun_mul
     ((kernel_hasDerivAt (hpos r hr).2 y z).comp_const_sub t r)).const_mul (φ z)
   convert h using 1
-  unfold D
-  ring
+  · simp only [Function.comp_def]
+  · simp only [D,Function.comp_apply]
+    ring
+
+/-- Differentiate the two rows at opposite speeds, before integration by parts. -/
+theorem bridge_time_deriv (hc : Continuous φ) (x y : X) (hs : s ∈ Ioo 0 t) :
+    HasDerivAt (fun r => ∫ z, φ z * (kernel r x z * kernel (t-r) y z))
+      (∫ z, timeSeries 1 s x z * (φ z * kernel (t-s) y z) -
+        timeSeries 1 (t-s) y z * (φ z * kernel s x z)) s := by
+  simpa only [one_mul,id_eq] using weighted_time_deriv (Φ := id) (Φ' := fun _ => 1)
+    (fun u _ => hasDerivAt_id u) continuousOn_const hc x y hs
 
 /-- The two integrands in the weak Neumann identity are integrable separately. -/
 lemma kernel_pairing (ht : 0 < t) (x : X) {g : X → ℝ} {v : F}
