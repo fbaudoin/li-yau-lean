@@ -38,6 +38,10 @@ the core. Its integral is the energy, and its square root is subadditive.
 bounded elements. [FormGammaLocality](LiYau/FormGammaLocality.lean) proves strong
 locality for all form elements.
 
+[FormLocalGamma](LiYau/FormLocalGamma.lean) and [FormLocalIdentity](LiYau/FormLocalIdentity.lean)
+construct a local Borel version, recover the global energy and prove invariance under
+adding constants. The local domain uses open neighborhood representatives.
+
 ## Summary
 
 The abstract part of the paper (Sections 2–6) is formalized: Theorems A, B, C, D, Corollary

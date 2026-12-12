@@ -1,3 +1,6 @@
+import LiYau.FormLocalLinear
+import LiYau.FormLocalIdentity
+import LiYau.FormLocalGamma
 import LiYau.FormGammaLocality
 import LiYau.FormGammaConstant
 import LiYau.FormGammaTest

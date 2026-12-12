@@ -976,3 +976,15 @@ and `FormGammaLocality.formGamma_local` removes boundedness by clipping.
 Global elements agreeing up to a constant a.e. on an open set have the
 same density there a.e. Full build and audit passed (1,436 checks).
 Next glue a local version and derive the compatibility identity.
+
+## Canonical local energy density
+
+`FormLocalGamma` glues over a countable subcover and chooses a nonnegative
+Borel density on the maximal region admitting local representatives up
+to constants, zero outside. `FormLocalIdentity` proves locality on
+open sets, exact invariance under additive constants and a.e. changes,
+and the global energy identity. `FormLocalLinear` derives the scalar and
+triangle rules. Together with `FormGlue` this supplies both compatibility
+proofs for the canonical domain and density. A constructor of the full
+EnergyStructure still needs the nonlinear rules and metric results.
+Full build and audit passed (1,446 checks).
