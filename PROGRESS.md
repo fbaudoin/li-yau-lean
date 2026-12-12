@@ -1244,3 +1244,18 @@ the part form on compactly supported continuous representatives and
 proves KilledRows.duhamel for the actual GeneratorBound predicate.
 Full lake build LiYau LiYau.Axioms passed with 1,695 checks, standard
 axioms only. Next prove the same-set jump bound in PIKernel.energy.
+
+## Killed energy and the intrinsic Poincaré kernel
+
+FormJumpPoint through FormJumpOperator derive the same-set estimate
+with constant 2 by time doubling and comparison with ambient heat.
+The short-time argument uses bounded measurable tests, including
+the indicator of the open set, without a null-boundary assumption.
+FormHeatApprox, FormJumpFatou, FormJumpBounded and FormJumpLocal
+pass to arbitrary local representatives by heat approximation and
+shifted truncation. Kernel.intrinsicPI in FormPIKernel now supplies
+all PIKernel fields with the actual GeneratorBound predicate, under
+the hypotheses of intrinsicC (including RowBound). The jump estimate
+itself only needs compact closure and the ambient kernel.
+Full lake build LiYau LiYau.Axioms passed with 1,712 checks, standard
+axioms only. Next construct the cutoff calculus of CutKernel.

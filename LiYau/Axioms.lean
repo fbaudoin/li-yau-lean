@@ -1,3 +1,15 @@
+import LiYau.FormPIKernel
+import LiYau.FormHeatApprox
+import LiYau.FormJumpSlope
+import LiYau.FormJumpLimit
+import LiYau.FormJumpTest
+import LiYau.FormJumpLocal
+import LiYau.FormJumpBounded
+import LiYau.FormJumpFatou
+import LiYau.FormJumpOperator
+import LiYau.FormJumpAmbient
+import LiYau.FormJumpDouble
+import LiYau.FormJumpPoint
 import LiYau.FormPartDuhamel
 import LiYau.FormHeatCeiling
 import LiYau.HilbertRowOrder
@@ -2346,3 +2358,32 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.FormData.part_operator
 #print axioms LiYau.FormData.IsDirichlet.killed_duhamel
 #print axioms LiYau.FormData.IsDirichlet.Kernel.KilledRows.duhamel
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.KilledRows.jump_point
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.KilledRows.jump_double
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.KilledRows.jump_ambient
+#print axioms LiYau.FormData.IsDirichlet.Kernel.KilledRows.jump_eq
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.KilledRows.jump_operator
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.KilledRows.jump_fatou
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.KilledRows.jump_bounded
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.KilledRows.energy
+
+#print axioms LiYau.FormData.IsDirichlet.gamma_bounded_test
+
+#print axioms LiYau.FormData.IsDirichlet.gamma_operator_test
+#print axioms LiYau.FormData.IsDirichlet.jump_pair_limit
+
+#print axioms LiYau.FormData.IsDirichlet.jump_ambient_limit
+
+#print axioms LiYau.FormData.IsDirichlet.heatLift_limit
+#print axioms LiYau.FormData.IsDirichlet.heat_abs_bound
+#print axioms LiYau.FormData.IsDirichlet.formGamma_set_continuous
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.partKernel_open
+#print axioms LiYau.FormData.IsDirichlet.Kernel.intrinsicPI

@@ -88,7 +88,7 @@ hypotheses (fields of interface structures) that state
 * **(A)** the results the paper quotes from the literature, and
 * **(B)** standard Dirichlet-form, Γ-calculus and semigroup facts ([FOT] and Lemma `kernel-L2`).
 
-[The axiom audit](LiYau/Axioms.lean) checks 1,695 declarations.
+[The axiom audit](LiYau/Axioms.lean) checks 1,712 declarations.
 One uses no axioms. The others depend only on `propext`, `Classical.choice`
 and `Quot.sound`. The hypotheses supplied through structures remain explicit.
 
@@ -155,7 +155,7 @@ the general derivation of the analytic interfaces remain open.
 | `LinkKernel.local_PHI` | (VD)+(P) up to `R₀` ⇒ (PHI) up to `c'R₀`, constants from `c`, `C_P` | [HSC01, Thm 2.7], [Sturm96, Thm 3.5]; Lemma `local-PHI`(a) |
 | `IIKernel.local_ndl` | near-diagonal lower bound, uniform in `R₀` | [HSC01, Thm 2.7]; Lemma `local-PHI`(b) |
 | `IIKernel.harm_cont` | continuous versions of weakly harmonic functions | [HSC01], [Sturm96]; Lemma `local-PHI`(a) |
-| `PIKernel.energy` | `∫_U∫_U (f(x)−f(z))² p^U_t(x,z) ≤ 2t∫_UΓ(f)` | [GHL15, (8.7)–(8.9)], [FOT, Lemma 1.4.1] |
+| `PIKernel.energy` | `∫_U∫_U (f(x)−f(z))² p^U_t(x,z) ≤ 2t∫_UΓ(f)` | Proved in [FormJumpLocal](LiYau/FormJumpLocal.lean) for the part form |
 | `SolClass.WeakSolData.version` | continuous positive versions of positive weak solutions under (PHI) | [Sturm96, Prop. 3.1] |
 | `SolClass.WeakSolData.mollify` | locally uniform approximation of continuous representatives on interior cylinders by regular solutions | time mollification in the weak-solution interface |
 
