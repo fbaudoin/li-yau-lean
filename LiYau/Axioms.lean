@@ -1,3 +1,4 @@
+import LiYau.FormOperator
 import LiYau.FormRecovery
 import LiYau.FormResolvent
 import LiYau.GaussianUpper
@@ -1585,3 +1586,13 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.FormData.IsDirichlet.yosida_bounded_iff
 #print axioms LiYau.FormData.IsDirichlet.tendsto_yosida_off_domain
 #print axioms LiYau.FormData.IsDirichlet.tendsto_j_smooth
+
+#print axioms LiYau.FormData.IsDirichlet.smooth_hasOperator
+#print axioms LiYau.FormData.IsDirichlet.yosida_apply
+#print axioms LiYau.FormData.IsDirichlet.tendsto_yosida_iff
+#print axioms LiYau.FormData.IsDirichlet.operator_unique
+#print axioms LiYau.FormData.IsDirichlet.operator_dense
+#print axioms LiYau.FormData.IsDirichlet.operator_iff_resolvent
+#print axioms LiYau.FormData.IsDirichlet.operator_closed
+#print axioms LiYau.FormData.IsDirichlet.operator_symm
+#print axioms LiYau.FormData.IsDirichlet.operator_selfadjoint

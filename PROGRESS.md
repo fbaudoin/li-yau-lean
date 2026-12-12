@@ -782,3 +782,11 @@ and pairs in energy with every zero-trace test to give its continuous
 value at x. Start with `greenTail_eq` and the uniform energy estimate
 in `greenTail_estimate`, then pass to the limit using `greenTail_limit`.
 This would also give an inverse theorem for finite signed measures.
+
+## Operator associated with the form
+
+`FormData.HasOperator f g` means that f = j u and E(u,v) = ⟨g,j v⟩
+for all v. In `FormOperator` this graph is densely defined, single-valued,
+closed and self-adjoint. Membership is equivalent both to the unit resolvent
+identity and to strong convergence of the Yosida approximants to g. The
+operator sign is nonnegative. The generator for the heat equation is its negative.
