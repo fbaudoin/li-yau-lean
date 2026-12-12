@@ -182,6 +182,7 @@ import LiYau.IntervalConvolution
 import LiYau.IntervalGrid
 import LiYau.IntervalRefinement
 import LiYau.IntervalKilledSemigroup
+import LiYau.IntervalGreen
 import LiYau.Redundancy
 import LiYau.MainForms
 import LiYau.ThmCvF
@@ -1290,3 +1291,12 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Interval.killed_comp_le
 #print axioms LiYau.Interval.killed_semigroup
 #print axioms LiYau.Interval.killed_ck
+#print axioms LiYau.Interval.survive_joint
+#print axioms LiYau.Interval.killed_joint
+#print axioms LiYau.Interval.green_meas
+#print axioms LiYau.Interval.green_symm
+#print axioms LiYau.Interval.green_nonneg
+#print axioms LiYau.Interval.lifetime_bound
+#print axioms LiYau.Interval.green_integrable
+#print axioms LiYau.Interval.green_mass
+#print axioms LiYau.IIKernel.green_mass_of_ck

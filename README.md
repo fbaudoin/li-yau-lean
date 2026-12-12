@@ -380,6 +380,14 @@ rounds each cut of a fixed subdivision to the mesh of a uniform grid.
 and inserting a midpoint. The extended integral version `killed_ck` agrees
 with the formula in `IIKernel.pU_ck` and holds for all endpoints.
 
+[IntervalGreen](LiYau/IntervalGreen.lean) proves joint measurability in
+time and space of the killed kernel. The time integral `greenKernel`
+is symmetric, measurable and nonnegative. On balls with uniform survival
+mass at most $\theta<1$ at time $T>0$, `green_integrable` and `green_mass`
+give integrability and the Tonelli identity. The geometric bound
+$T/(1-\theta)$ uses `IIKernel.green_mass_of_ck`, which isolates the
+part of the existing proof that needs only a `PIKernel` and composition.
+
 [IntervalScore](LiYau/IntervalScore.lean) constructs `scoreKernel`.
 Theorem `theoremB_common` proves both parts of
 `thm:main-semigroup-gradient` with one time-independent constant.

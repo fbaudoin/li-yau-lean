@@ -560,6 +560,14 @@ rounds each cut of a fixed subdivision to the mesh of a uniform grid.
 and inserting a midpoint. The extended integral version `killed_ck` agrees
 with the formula in `IIKernel.pU_ck` and holds for all endpoints.
 
+[IntervalGreen](LiYau/IntervalGreen.lean) proves joint measurability in
+time and space of the killed kernel. The time integral `greenKernel`
+is symmetric, measurable and nonnegative. On balls with uniform survival
+mass at most $\theta<1$ at time $T>0$, `green_integrable` and `green_mass`
+give integrability and the Tonelli identity. The geometric bound
+$T/(1-\theta)$ uses `IIKernel.green_mass_of_ck`, which isolates the
+part of the existing proof that needs only a `PIKernel` and composition.
+
 ## Resuming on another computer
 
 For a first checkout with GitHub access and Elan installed, run
@@ -580,7 +588,7 @@ computer, check for local edits before running `git pull --ff-only` on a clean t
 ## Verified status
 
 On the cloud Linux checkout, `lake build LiYau LiYau.Axioms` succeeded with Lean
-`v4.37.0-rc2`. All 1033 entries in [the audit](LiYau/Axioms.lean) reported only
+`v4.37.0-rc2`. All 1042 entries in [the audit](LiYau/Axioms.lean) reported only
 `propext`, `Classical.choice` and `Quot.sound`. The audit checks logical dependencies.
 Analytic hypotheses passed as arguments or structure fields remain assumptions.
 
@@ -602,6 +610,5 @@ compatibility of the interfaces. It does not instantiate the nontrivial-space re
 
 ## Possible next proof
 
-Construct the Green kernel of the interval survival semigroup, prove
-the mass identity for balls with uniform decay, then the local inverse
-identity. Identification with the part semigroup remains open.
+Prove the local inverse identity for `greenKernel` using compactly
+supported tests. Identification with the part semigroup remains open.

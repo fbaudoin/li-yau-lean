@@ -203,6 +203,7 @@ import LiYau.IntervalConvolution
 import LiYau.IntervalGrid
 import LiYau.IntervalRefinement
 import LiYau.IntervalKilledSemigroup
+import LiYau.IntervalGreen
 import LiYau.Redundancy
 import LiYau.MainForms
 import LiYau.ThmCvF

@@ -219,62 +219,66 @@ theorem local_ndl_at (R0 c CP : ℝ) (hR0 : 0 < R0) (hc : 1 ≤ c)
 
 /-- Geometric decay of the killed mass: if `P^U_T 1_U ≤ θ` on `U = B(x,s)`, then
 `∫₀^∞ P^U_t 1_U(w) dt ≤ T/(1-θ)` for `w ∈ U`. -/
-theorem green_mass {x : X} {s T θ : ℝ} (hT : 0 < T) (hθ : θ < 1)
-    (hball : ∀ w ∈ ball x s, ∫ y in ball x s, G.pU (ball x s) T w y ∂G.μ ≤ θ) {w : X}
+theorem green_mass_of_ck (P : PIKernel X)
+    (hck : ∀ U : Set X, IsOpen U → ∀ t r : ℝ, 0 < t → 0 < r → ∀ w ∈ U, ∀ y ∈ U,
+      ENNReal.ofReal (P.pU U (t + r) w y) =
+        ∫⁻ z in U, ENNReal.ofReal (P.pU U t w z) * ENNReal.ofReal (P.pU U r z y) ∂P.μ)
+    {x : X} {s T θ : ℝ} (hT : 0 < T) (hθ : θ < 1)
+    (hball : ∀ w ∈ ball x s, ∫ y in ball x s, P.pU (ball x s) T w y ∂P.μ ≤ θ) {w : X}
     (hw : w ∈ ball x s) :
-    ∫⁻ t in Ioi 0, ∫⁻ y in ball x s, ENNReal.ofReal (G.pU (ball x s) t w y) ∂G.μ ≤
+    ∫⁻ t in Ioi 0, ∫⁻ y in ball x s, ENNReal.ofReal (P.pU (ball x s) t w y) ∂P.μ ≤
       ENNReal.ofReal (T / (1 - θ)) := by
-  have : IsLocallyFiniteMeasure G.μ :=
-    ⟨fun z => ⟨ball z 1, ball_mem_nhds z one_pos, G.measure_ball_lt_top z 1⟩⟩
+  have : IsLocallyFiniteMeasure P.μ :=
+    ⟨fun z => ⟨ball z 1, ball_mem_nhds z one_pos, P.measure_ball_lt_top z 1⟩⟩
   set U := ball x s with hU
   obtain ⟨Mw, hMw⟩ : ∃ Mw : X → ℝ → ℝ≥0∞, Mw = fun w t =>
-      ∫⁻ y in U, ENNReal.ofReal (G.pU U t w y) ∂G.μ := ⟨_, rfl⟩
-  have hpm : ∀ t w, Measurable fun y => G.pU U t w y := fun t w =>
-    (G.pU_meas U t).comp measurable_prodMk_left
-  have hpUi : ∀ t, 0 < t → ∀ w, Integrable (fun y => G.pU U t w y) G.μ := fun t ht w =>
-    (G.integrable t ht w).mono' (hpm t w).aestronglyMeasurable (ae_of_all _ fun y => by
-      rw [Real.norm_eq_abs, abs_of_nonneg (G.pU_nonneg _ _ _ _)]
-      exact G.pU_le _ isOpen_ball _ ht w y)
+      ∫⁻ y in U, ENNReal.ofReal (P.pU U t w y) ∂P.μ := ⟨_, rfl⟩
+  have hpm : ∀ t w, Measurable fun y => P.pU U t w y := fun t w =>
+    (P.pU_meas U t).comp measurable_prodMk_left
+  have hpUi : ∀ t, 0 < t → ∀ w, Integrable (fun y => P.pU U t w y) P.μ := fun t ht w =>
+    (P.integrable t ht w).mono' (hpm t w).aestronglyMeasurable (ae_of_all _ fun y => by
+      rw [Real.norm_eq_abs, abs_of_nonneg (P.pU_nonneg _ _ _ _)]
+      exact P.pU_le _ isOpen_ball _ ht w y)
   have hθ0 : 0 ≤ θ := (setIntegral_nonneg measurableSet_ball fun y _ =>
-    G.pU_nonneg _ _ _ _).trans (hball w hw)
+    P.pU_nonneg _ _ _ _).trans (hball w hw)
   -- (i) `Mw ≤ 1`
   have h1 : ∀ t, 0 < t → ∀ w, Mw w t ≤ 1 := fun t ht w => by
     rw [hMw]
-    calc ∫⁻ y in U, ENNReal.ofReal (G.pU U t w y) ∂G.μ
-        ≤ ∫⁻ y, ENNReal.ofReal (G.p t w y) ∂G.μ :=
+    calc ∫⁻ y in U, ENNReal.ofReal (P.pU U t w y) ∂P.μ
+        ≤ ∫⁻ y, ENNReal.ofReal (P.p t w y) ∂P.μ :=
           (setLIntegral_le_lintegral _ _).trans (lintegral_mono fun y =>
-            ENNReal.ofReal_le_ofReal (G.pU_le _ isOpen_ball _ ht w y))
-      _ = ENNReal.ofReal (∫ y, G.p t w y ∂G.μ) :=
-          (ofReal_integral_eq_lintegral_ofReal (G.integrable t ht w)
-            (ae_of_all _ fun y => (G.pos t ht w y).le)).symm
-      _ ≤ 1 := ENNReal.ofReal_le_one.mpr (G.mass_le_one t ht w)
+            ENNReal.ofReal_le_ofReal (P.pU_le _ isOpen_ball _ ht w y))
+      _ = ENNReal.ofReal (∫ y, P.p t w y ∂P.μ) :=
+          (ofReal_integral_eq_lintegral_ofReal (P.integrable t ht w)
+            (ae_of_all _ fun y => (P.pos t ht w y).le)).symm
+      _ ≤ 1 := ENNReal.ofReal_le_one.mpr (P.mass_le_one t ht w)
   -- (ii) `Mz T ≤ θ` on `U`
   have h2 : ∀ z ∈ U, Mw z T ≤ ENNReal.ofReal θ := fun z hz => by
     rw [hMw]; dsimp only
     rw [← ofReal_integral_eq_lintegral_ofReal (hpUi T hT z).integrableOn
-      (ae_of_all _ fun y => G.pU_nonneg _ _ _ _)]
+      (ae_of_all _ fun y => P.pU_nonneg _ _ _ _)]
     exact ENNReal.ofReal_le_ofReal (hball z hz)
   -- (iii) `Mw (t + T) ≤ θ Mw t`
   have h3 : ∀ t, 0 < t → ∀ w ∈ U, Mw w (t + T) ≤ ENNReal.ofReal θ * Mw w t := by
     intro t ht w hw
     have hm : Measurable (uncurry fun (y z : X) =>
-        ENNReal.ofReal (G.pU U t w z) * ENNReal.ofReal (G.pU U T z y)) :=
-      (((G.pU_meas U t).comp (measurable_const.prodMk measurable_snd)).ennreal_ofReal).mul
-        (((G.pU_meas U T).comp (measurable_snd.prodMk measurable_fst)).ennreal_ofReal)
+        ENNReal.ofReal (P.pU U t w z) * ENNReal.ofReal (P.pU U T z y)) :=
+      (((P.pU_meas U t).comp (measurable_const.prodMk measurable_snd)).ennreal_ofReal).mul
+        (((P.pU_meas U T).comp (measurable_snd.prodMk measurable_fst)).ennreal_ofReal)
     calc Mw w (t + T)
-        = ∫⁻ y in U, ∫⁻ z in U, ENNReal.ofReal (G.pU U t w z) *
-            ENNReal.ofReal (G.pU U T z y) ∂G.μ ∂G.μ := by
+        = ∫⁻ y in U, ∫⁻ z in U, ENNReal.ofReal (P.pU U t w z) *
+            ENNReal.ofReal (P.pU U T z y) ∂P.μ ∂P.μ := by
           rw [hMw]
           exact setLIntegral_congr_fun measurableSet_ball fun y hy =>
-            G.pU_ck U isOpen_ball t T ht hT w hw y hy
-      _ = ∫⁻ z in U, ∫⁻ y in U, ENNReal.ofReal (G.pU U t w z) *
-            ENNReal.ofReal (G.pU U T z y) ∂G.μ ∂G.μ :=
+            hck U isOpen_ball t T ht hT w hw y hy
+      _ = ∫⁻ z in U, ∫⁻ y in U, ENNReal.ofReal (P.pU U t w z) *
+            ENNReal.ofReal (P.pU U T z y) ∂P.μ ∂P.μ :=
           lintegral_lintegral_swap hm.aemeasurable
-      _ = ∫⁻ z in U, ENNReal.ofReal (G.pU U t w z) * Mw z T ∂G.μ := by
+      _ = ∫⁻ z in U, ENNReal.ofReal (P.pU U t w z) * Mw z T ∂P.μ := by
           rw [hMw]
           exact lintegral_congr fun z =>
             lintegral_const_mul _ (hpm T z).ennreal_ofReal
-      _ ≤ ∫⁻ z in U, ENNReal.ofReal (G.pU U t w z) * ENNReal.ofReal θ ∂G.μ :=
+      _ ≤ ∫⁻ z in U, ENNReal.ofReal (P.pU U t w z) * ENNReal.ofReal θ ∂P.μ :=
           setLIntegral_mono' measurableSet_ball fun z hz => by gcongr; exact h2 z hz
       _ = ENNReal.ofReal θ * Mw w t := by
           rw [lintegral_mul_const _ (hpm t w).ennreal_ofReal, mul_comm, hMw]
@@ -317,7 +321,7 @@ theorem green_mass {x : X} {s T θ : ℝ} (hT : 0 < T) (hθ : θ < 1)
     rw [← ENNReal.ofReal_tsum_of_nonneg (fun k => by positivity)
       ((summable_geometric_of_lt_one hθ0 hθ).mul_right T)]
     rw [tsum_mul_right, tsum_geometric_of_lt_one hθ0 hθ, div_eq_mul_inv, mul_comm]
-  calc ∫⁻ t in Ioi 0, ∫⁻ y in U, ENNReal.ofReal (G.pU U t w y) ∂G.μ
+  calc ∫⁻ t in Ioi 0, ∫⁻ y in U, ENNReal.ofReal (P.pU U t w y) ∂P.μ
       = ∫⁻ t in Ioi 0, Mw w t := by rw [hMw]
     _ ≤ ∫⁻ t in ⋃ k : ℕ, Ioc ((k : ℝ) * T) ((k + 1 : ℕ) * T), Mw w t :=
         lintegral_mono_set hcover
@@ -333,6 +337,15 @@ theorem green_mass {x : X} {s T θ : ℝ} (hT : 0 < T) (hθ : θ < 1)
                 ENNReal.ofReal_pow hθ0]
               congr 2; push_cast; ring
     _ = ENNReal.ofReal (T / (1 - θ)) := hgeom
+
+/-- Geometric decay of the killed mass: if `P^U_T 1_U ≤ θ` on `U = B(x,s)`, then
+`∫₀^∞ P^U_t 1_U(w) dt ≤ T/(1-θ)` for `w ∈ U`. -/
+theorem green_mass {x : X} {s T θ : ℝ} (hT : 0 < T) (hθ : θ < 1)
+    (hball : ∀ w ∈ ball x s, ∫ y in ball x s, G.pU (ball x s) T w y ∂G.μ ≤ θ) {w : X}
+    (hw : w ∈ ball x s) :
+    ∫⁻ t in Ioi 0, ∫⁻ y in ball x s, ENNReal.ofReal (G.pU (ball x s) t w y) ∂G.μ ≤
+      ENNReal.ofReal (T / (1 - θ)) :=
+  green_mass_of_ck G.toPIKernel G.pU_ck hT hθ hball hw
 
 /-- **Step 1 of Proposition `local-poisson`** (the Green-operator bound (Green-bound)):
 if `P^U_T 1_U ≤ θ < 1` on `U = B(x,s)` and `Lf = g` on `U` with `|g| ≤ M`, then
