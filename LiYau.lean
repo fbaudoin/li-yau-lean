@@ -182,6 +182,11 @@ import LiYau.IntervalDaviesEnergy
 import LiYau.IntervalDavies
 import LiYau.IntervalRevKernel
 import LiYau.IntervalScore
+import LiYau.IntervalSurvival
+import LiYau.IntervalKilled
+import LiYau.IntervalDuhamel
+import LiYau.IntervalJump
+import LiYau.IntervalPIKernel
 import LiYau.Redundancy
 import LiYau.MainForms
 import LiYau.ThmCvF

@@ -161,6 +161,11 @@ import LiYau.IntervalDaviesEnergy
 import LiYau.IntervalDavies
 import LiYau.IntervalRevKernel
 import LiYau.IntervalScore
+import LiYau.IntervalSurvival
+import LiYau.IntervalKilled
+import LiYau.IntervalDuhamel
+import LiYau.IntervalJump
+import LiYau.IntervalPIKernel
 import LiYau.Redundancy
 import LiYau.MainForms
 import LiYau.ThmCvF
@@ -1178,3 +1183,28 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Interval.gradientConstant
 #print axioms LiYau.Interval.gaussian_gradient
 #print axioms LiYau.Interval.theoremB_common
+#print axioms LiYau.Interval.linked_open
+#print axioms LiYau.Interval.survive_meas
+#print axioms LiYau.Interval.survive_nonneg
+#print axioms LiYau.Interval.survive_zero
+#print axioms LiYau.Interval.survive_le
+#print axioms LiYau.Interval.survive_anti
+#print axioms LiYau.Interval.killed_meas
+#print axioms LiYau.Interval.killed_limit
+#print axioms LiYau.Interval.killed_nonneg
+#print axioms LiYau.Interval.killed_le
+#print axioms LiYau.Interval.killed_zero
+#print axioms LiYau.Interval.survive_symm
+#print axioms LiYau.Interval.killed_symm
+#print axioms LiYau.Interval.killed_half
+#print axioms LiYau.Interval.survive_test
+#print axioms LiYau.Interval.killed_mass_lower
+#print axioms LiYau.Interval.generatorBound.heat_lower
+#print axioms LiYau.Interval.generatorBound.restrict_component
+#print axioms LiYau.Interval.killed_duhamel
+#print axioms LiYau.Interval.shift_energy
+#print axioms LiYau.Interval.global_jump
+#print axioms LiYau.Interval.linked_constant
+#print axioms LiYau.Interval.local_increments
+#print axioms LiYau.Interval.killed_energy
+#print axioms LiYau.Interval.piKernel

@@ -319,6 +319,23 @@ consequence and the initial heat-content limit give `shortTimeKernel`.
 Combining this with `vKernel` gives `revKernel`, and conservation of
 mass gives `cKernel`.
 
+[IntervalPIKernel](LiYau/IntervalPIKernel.lean) constructs `piKernel`
+for the killed-kernel estimates used in Proposition `prop:semigroup-PI`.
+For a relative open set $U$, [IntervalSurvival](LiYau/IntervalSurvival.lean)
+starts with the Neumann kernel restricted to pairs in the same component
+of $U$. Each refinement composes two half-time kernels.
+[IntervalKilled](LiYau/IntervalKilled.lean) proves that the decreasing
+limit is measurable, symmetric, nonnegative, dominated by the Neumann
+kernel and satisfies the half-time composition identity.
+[IntervalDuhamel](LiYau/IntervalDuhamel.lean) uses the weak Neumann
+Poisson equation to prove the mass lower bound $\chi(x)-tK$ at every
+point for continuous cutoffs supported in $U$ with $|L\chi|\le K$.
+[IntervalJump](LiYau/IntervalJump.lean) proves the global jump estimate.
+Truncating the gradient to $U$ preserves increments within each component
+almost everywhere and gives `killed_energy` with factor $2t$ for local
+form data on a neighbourhood of the closure. Identification with the
+Dirichlet part semigroup and composition for unequal times remain open.
+
 [IntervalScore](LiYau/IntervalScore.lean) constructs `scoreKernel`.
 Theorem `theoremB_common` proves both parts of
 `thm:main-semigroup-gradient` with one time-independent constant.

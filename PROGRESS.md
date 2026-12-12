@@ -503,6 +503,19 @@ It constructs `shortTimeKernel`, `revKernel` and `cKernel`.
 proves `theoremB_common`, with one constant for both parts of Theorem B
 and a pointwise Gaussian bound for the classical derivative.
 
+[IntervalPIKernel](LiYau/IntervalPIKernel.lean) constructs `piKernel`,
+discharging all `PIKernel` fields for the interval. The dyadic kernels
+in [IntervalSurvival](LiYau/IntervalSurvival.lean) exclude transitions
+between distinct components even across a single missing point.
+[IntervalKilled](LiYau/IntervalKilled.lean) proves convergence and
+`killed_half`. [IntervalDuhamel](LiYau/IntervalDuhamel.lean) defines
+`generatorBound` using `Poisson`, localizes it to individual components
+and proves `killed_duhamel` pointwise. [IntervalJump](LiYau/IntervalJump.lean)
+bounds the time derivative of the squared L² norm of $P_t f-2f$ by
+twice the initial energy. The resulting `global_jump` and the gradient
+restriction in `local_increments` give `killed_energy` for every relative
+open set, with the original factor $2t$ and local form hypothesis.
+
 ## Resuming on another computer
 
 For a first checkout with GitHub access and Elan installed, run
@@ -523,7 +536,7 @@ computer, check for local edits before running `git pull --ff-only` on a clean t
 ## Verified status
 
 On the cloud Linux checkout, `lake build LiYau LiYau.Axioms` succeeded with Lean
-`v4.37.0-rc2`. All 942 entries in [the audit](LiYau/Axioms.lean) reported only
+`v4.37.0-rc2`. All 967 entries in [the audit](LiYau/Axioms.lean) reported only
 `propext`, `Classical.choice` and `Quot.sound`. The audit checks logical dependencies.
 Analytic hypotheses passed as arguments or structure fields remain assumptions.
 
@@ -544,10 +557,10 @@ compatibility of the interfaces. It does not instantiate the nontrivial-space re
 
 ## Possible next proof
 
-The next interface after `Interval.cKernel` is `PIKernel` in
-[SemigroupPI](LiYau/SemigroupPI.lean). Construct the killed heat kernel
-on relative open subsets, with reflection at included physical endpoints
-and absorption at the other boundary points. Prove measurability,
-nonnegativity and domination by the Neumann kernel, then the `duhamel`
-and `energy` inequalities. Cutoff and generator calculus and compatibility
-of heat and kernel sections remain on the route to a Borel `LinkKernel`.
+Construct `Interval.cutKernel` from `piKernel` using
+[RevCut](LiYau/RevCut.lean). Start with `avg_dom` by integrating
+`heat_poisson` over the positive time window from $s$ to $2s$ and
+identifying the generator with the heat difference quotient.
+Then prove `grad_avg` and the two composition bounds for a smooth cutoff.
+The identification of `killed` with the part semigroup and the general
+Chapman–Kolmogorov law (`IIKernel.pU_ck`) remain open.
