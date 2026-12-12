@@ -1,3 +1,16 @@
+import LiYau.HilbertRowOrder
+import LiYau.HilbertEvaluation
+import LiYau.HilbertRows
+import LiYau.FormPartCK
+import LiYau.FormPartKernel
+import LiYau.FormKilledEvolution
+import LiYau.FormKilledRows
+import LiYau.FormKilledEstimate
+import LiYau.FormKilledFlow
+import LiYau.FormPartDomination
+import LiYau.FormPartComparison
+import LiYau.FormPosPart
+import LiYau.FormPartIdeal
 import LiYau.FormPartDirichlet
 import LiYau.FormPartDense
 import LiYau.FormPartUniform
@@ -2291,3 +2304,35 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.FormData.IsDirichlet.partHeat_zero
 #print axioms LiYau.FormData.IsDirichlet.partHeat_continuous
 #print axioms LiYau.FormData.IsDirichlet.partHeat_energy
+
+#print axioms LiYau.FormData.IsDirichlet.part_positive
+
+#print axioms LiYau.FormData.IsDirichlet.posPart_deriv
+
+#print axioms LiYau.FormData.IsDirichlet.energy_posPart
+#print axioms LiYau.FormData.IsDirichlet.partExcess_deriv
+
+#print axioms LiYau.FormData.IsDirichlet.part_dominated
+
+#print axioms LiYau.FormData.IsDirichlet.killed_add
+#print axioms LiYau.FormData.IsDirichlet.killed_symm
+#print axioms LiYau.FormData.IsDirichlet.killed_bounds
+
+#print axioms LiYau.FormData.IsDirichlet.killed_modulus
+#print axioms LiYau.FormData.IsDirichlet.Kernel.killed_rows
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.consistent_rows
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.killedRows_exists
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.KilledRows.spatial
+#print axioms LiYau.FormData.IsDirichlet.Kernel.KilledRows.dominated
+#print axioms LiYau.FormData.IsDirichlet.Kernel.KilledRows.represents_kernel
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.KilledRows.semigroup
+#print axioms LiYau.FormData.IsDirichlet.Kernel.KilledRows.ck
+#print axioms LiYau.FormData.IsDirichlet.Kernel.KilledRows.joint
+#print axioms LiYau.hilbert_aeStronglyMeasurable
+#print axioms LiYau.evaluation_rows
+#print axioms LiYau.rows_le_ae
+#print axioms LiYau.rows_eq_ae

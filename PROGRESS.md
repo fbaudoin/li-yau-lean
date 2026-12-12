@@ -1220,3 +1220,18 @@ strongly continuous energy-contracting part heat semigroup, without LY,
 intrinsic assumptions, kernel or boundedness of U. Full lake build
 LiYau LiYau.Axioms passed with 1,667 checks, standard axioms only.
 Next prove domination by the ambient flow and construct a part kernel.
+
+## The killed kernel on general open sets
+
+FormPartIdeal to FormPartDomination compare the two flows using the
+squared L² norm of the positive excess. HilbertRows, HilbertEvaluation
+and HilbertRowOrder turn almost-everywhere evaluation bounds into
+strongly measurable Hilbert-space rows. FormKilledFlow to
+FormKilledEvolution choose versions on a countable family of times,
+then propagate them to every positive time. FormPartKernel and
+FormPartCK prove pointwise nonnegativity, symmetry, domination,
+vanishing outside the open set, joint measurability and the full
+Chapman–Kolmogorov law. Kernel.killedRows_exists uses the ambient
+form kernel and σ-finiteness, without LY. Full lake build LiYau
+LiYau.Axioms passed with 1,689 checks, standard axioms only.
+Next derive the Duhamel and local energy estimates of PIKernel.
