@@ -109,6 +109,16 @@ import LiYau.IntervalSmoothing
 import LiYau.IntervalWeakFlow
 import LiYau.IntervalWeakPositive
 import LiYau.IntervalForever
+import LiYau.IntervalCutoff
+import LiYau.IntervalLocalPoisson
+import LiYau.IntervalRiemann
+import LiYau.IntervalMatch
+import LiYau.IntervalSliceEquation
+import LiYau.IntervalWeightedSums
+import LiYau.IntervalLocalRules
+import LiYau.IntervalPaths
+import LiYau.IntervalRegular
+import LiYau.IntervalClass
 import LiYau.Redundancy
 import LiYau.MainForms
 import LiYau.ThmCvF
@@ -903,3 +913,45 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Interval.flow_restart
 #print axioms LiYau.Interval.weak_representation_forever
 #print axioms LiYau.Interval.weak_li_yau_forever
+#print axioms LiYau.Interval.enlarge
+#print axioms LiYau.Interval.local_cutoff
+#print axioms LiYau.Interval.cutoff_derivative
+#print axioms LiYau.Interval.localize_flux
+#print axioms LiYau.Interval.LocalPoisson.flux
+#print axioms LiYau.Interval.FluxOn.parts
+#print axioms LiYau.Interval.local_poisson_iff
+#print axioms LiYau.Interval.ball_poisson_iff
+#print axioms LiYau.Interval.right_sums
+#print axioms LiYau.Interval.Matches.add
+#print axioms LiYau.Interval.Matches.sub
+#print axioms LiYau.Interval.Matches.smul
+#print axioms LiYau.Interval.Matches.sum
+#print axioms LiYau.Interval.Matches.energy_limit
+#print axioms LiYau.Interval.Matches.derivative
+#print axioms LiYau.Interval.slice_equation
+#print axioms LiYau.Interval.weighted_sums
+#print axioms LiYau.Interval.local_gamma_smul
+#print axioms LiYau.Interval.local_gamma_log
+#print axioms LiYau.Interval.CaloricPath.diff
+#print axioms LiYau.Interval.CaloricPath.restrict
+#print axioms LiYau.Interval.CaloricPath.dt
+#print axioms LiYau.Interval.CaloricPath.add
+#print axioms LiYau.Interval.CaloricPath.smul
+#print axioms LiYau.Interval.constant_path
+#print axioms LiYau.Interval.regular_path
+#print axioms LiYau.Interval.Regular.cont
+#print axioms LiYau.Interval.Regular.mono
+#print axioms LiYau.Interval.Regular.dt
+#print axioms LiYau.Interval.Regular.add
+#print axioms LiYau.Interval.Regular.affine
+#print axioms LiYau.Interval.Regular.spatial
+#print axioms LiYau.Interval.Spatial.floc
+#print axioms LiYau.Interval.LocalSol.spatial
+#print axioms LiYau.Interval.localClass
+#print axioms LiYau.Interval.accepts_regular
+#print axioms LiYau.Interval.spatial_iff
+#print axioms LiYau.Interval.accepts_poisson
+#print axioms LiYau.Interval.local_approx
+#print axioms LiYau.Interval.elliptic_continuity
+#print axioms LiYau.Interval.local_approx_ae
+#print axioms LiYau.Interval.weak_phi

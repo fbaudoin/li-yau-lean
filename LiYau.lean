@@ -130,6 +130,16 @@ import LiYau.IntervalSmoothing
 import LiYau.IntervalWeakFlow
 import LiYau.IntervalWeakPositive
 import LiYau.IntervalForever
+import LiYau.IntervalCutoff
+import LiYau.IntervalLocalPoisson
+import LiYau.IntervalRiemann
+import LiYau.IntervalMatch
+import LiYau.IntervalSliceEquation
+import LiYau.IntervalWeightedSums
+import LiYau.IntervalLocalRules
+import LiYau.IntervalPaths
+import LiYau.IntervalRegular
+import LiYau.IntervalClass
 import LiYau.Redundancy
 import LiYau.MainForms
 import LiYau.ThmCvF

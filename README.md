@@ -16,7 +16,7 @@ hypotheses (fields of interface structures) that state
 * **(B)** standard Dirichlet-form, Γ-calculus and semigroup facts ([FOT] and Lemma `kernel-L2`).
 
 No field states a step of the paper's own arguments. `LiYau/Axioms.lean` prints the axioms of
-720 declarations (every main theorem, `Model.consistent` and `Model.consistent_ext`); all depend only on `propext`,
+762 declarations (every main theorem, `Model.consistent` and `Model.consistent_ext`); all depend only on `propext`,
 `Classical.choice`, `Quot.sound`, and there is no `sorry`.
 
 `Model.consistent` inhabits every interface structure at once on the one-point space (Dirac
@@ -290,6 +290,30 @@ regular measure. These are the Neumann interval cases of Proposition
 agrees with u almost everywhere in space-time and has a continuous time
 derivative. At every positive time in the strip, the Li–Yau inequality
 holds almost everywhere in space. The exceptional set can depend on time.
+
+### Local equations on the reflecting interval
+
+[IntervalLocalPoisson](LiYau/IntervalLocalPoisson.lean) proves
+`local_poisson_iff` for relative open sets and `ball_poisson_iff` for balls.
+On every smaller concentric ball the weak gradient has an absolutely
+continuous representative with derivative equal to the Poisson right-hand
+side almost everywhere. The flux vanishes at each included endpoint of
+[0,1]. No boundary condition is imposed at an interior edge of the ball.
+
+[IntervalClass](LiYau/IntervalClass.lean) constructs `Interval.localClass`.
+Theorems `accepts_regular` and `accepts_poisson` connect the integrated form
+definitions to this class. For form elements `spatial_iff` gives both
+directions of the Poisson identification. The proof of the slice equation
+(`eq:slice-equation`) works at every interior time for regular solutions
+(`def:regular-solution`).
+
+For an integrated weak solution, `local_approx_ae` constructs regular
+approximations on expanding time windows with a subsequence converging
+almost everywhere on the interior cylinder. Given a continuous version,
+`local_approx` supplies one locally uniformly convergent sequence for all
+smaller cylinders. Theorem `weak_phi` transfers any regular parabolic
+Harnack inequality to weak solutions with the same constant and scale.
+Proving the regular inequality for this class remains open.
 
 ## Weak solutions from a Dirichlet form
 

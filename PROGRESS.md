@@ -388,6 +388,23 @@ estimate from `form.PositiveWeak` on the full spatial interval.
 continuous time derivative and the estimate at each time, spatially a.e.
 Neither a continuous representative nor an evolution law is assumed.
 
+## Local Neumann interval
+
+[IntervalCutoff](LiYau/IntervalCutoff.lean) localizes the flux by a Lipschitz
+cutoff. [IntervalLocalPoisson](LiYau/IntervalLocalPoisson.lean) recovers the
+test identity by integration by parts and characterizes it on relative open
+sets and balls, including balls meeting either reflecting endpoint.
+
+[IntervalSliceEquation](LiYau/IntervalSliceEquation.lean) derives the equation
+at every time from the integrated equation for smooth local form lifts.
+[IntervalClass](LiYau/IntervalClass.lean) constructs `localClass`, proves
+`accepts_regular`, `spatial_iff` and `accepts_poisson`, and verifies the
+weighted Riemann sum limit and logarithmic chain rule. The interval form
+also satisfies `elliptic_continuity` by absolute continuity of representatives.
+Theorem `local_approx_ae` starts with the weak equation alone on a neighborhood
+of the cylinder. The stronger locally uniform convergence in `local_approx`
+requires a continuous representative.
+
 ## Resuming on another computer
 
 For a first checkout with GitHub access and Elan installed, run
@@ -408,7 +425,7 @@ computer, check for local edits before running `git pull --ff-only` on a clean t
 ## Verified status
 
 On the cloud Linux checkout, `lake build LiYau LiYau.Axioms` succeeded with Lean
-`v4.37.0-rc2`. All 720 entries in [the audit](LiYau/Axioms.lean) reported only
+`v4.37.0-rc2`. All 762 entries in [the audit](LiYau/Axioms.lean) reported only
 `propext`, `Classical.choice` and `Quot.sound`. The audit checks logical dependencies.
 Analytic hypotheses passed as arguments or structure fields remain assumptions.
 
@@ -425,10 +442,9 @@ compatibility of the interfaces. It does not instantiate the nontrivial-space re
 
 ## Possible next proof
 
-Localize the interval Poisson characterization in
-[IntervalNeumann](LiYau/IntervalNeumann.lean) to relative open balls.
-Use tests supported inside the ball to recover the derivative of the
-flux. Prove zero flux at each endpoint of [0,1] contained in the ball.
-This is needed for local regular-solution compatibility. The full-strip
-argument uses global cosine tests and does not address local cylinders.
+Prove `Interval.localClass.PHI r C` for explicit positive constants,
+including cylinders meeting a reflecting endpoint. Then apply
+`Interval.weak_phi` to obtain the same Harnack bound for integrated weak
+solutions and `FormData.Weak.continuous_version` for local continuity.
+The full-strip cosine argument alone does not give a local comparison.
 Theorem E remains a separate abstract target.
