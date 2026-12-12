@@ -16,7 +16,7 @@ hypotheses (fields of interface structures) that state
 * **(B)** standard Dirichlet-form, Γ-calculus and semigroup facts ([FOT] and Lemma `kernel-L2`).
 
 No field states a step of the paper's own arguments. `LiYau/Axioms.lean` prints the axioms of
-923 declarations (every main theorem, `Model.consistent` and `Model.consistent_ext`); all depend only on `propext`,
+942 declarations (every main theorem, `Model.consistent` and `Model.consistent_ext`); all depend only on `propext`,
 `Classical.choice`, `Quot.sound`, and there is no `sorry`.
 
 `Model.consistent` inhabits every interface structure at once on the one-point space (Dirac
@@ -35,7 +35,7 @@ derives D(a) and the weak conclusion of D(c) at every finite positive
 scale. The representation theorem gives a single positive constant a.e.
 for every positive integrated solution on the infinite strip.
 
-The Neumann interval realizes every field of `VKernel`, including `TKernel` and `EntropyKernel`. Its kernel
+The Neumann interval realizes the `CKernel` and `ScoreKernel` interfaces, including `RevKernel` and `VKernel`. Its kernel
 satisfies `LY(A, Λ, δ)` exactly when A ≥ δ/2 for Λ ≥ 0 and δ ≥ 1. Theorem E, the examples of Sections 7–8, Appendix A and
 the general derivation of the analytic interfaces remain open.
 
@@ -300,7 +300,31 @@ derivative is relative to [0,1] and vanishes at the two endpoints. The
 original weak solution agrees with this representative almost everywhere
 in space-time.
 
-### Theorem B(b) on the interval
+### Davies–Gaffney and Theorem B on the interval
+
+[IntervalDaviesEnergy](LiYau/IntervalDaviesEnergy.lean) and
+[IntervalDavies](LiYau/IntervalDavies.lean) prove the weighted energy
+estimate and pass to square-integrable initial data by strong continuity.
+For data supported almost everywhere on E and a measurable set S at
+distance at least $D\ge 0$ from E, `davies_l2` gives
+
+$$
+\int_S (P_t f)^2 \le e^{-D^2/(2t)}\int f^2,\qquad t>0.
+$$
+
+[IntervalRevKernel](LiYau/IntervalRevKernel.lean) proves the extended
+integral version `dg_L2` and the double-integral bound `davies_gaffney`
+of `eq:ana-Davies-Gaffney` with exponent $-D^2/(4t)$. The averaged
+consequence and the initial heat-content limit give `shortTimeKernel`.
+Combining this with `vKernel` gives `revKernel`, and conservation of
+mass gives `cKernel`.
+
+[IntervalScore](LiYau/IntervalScore.lean) constructs `scoreKernel`.
+Theorem `theoremB_common` proves both parts of
+`thm:main-semigroup-gradient` with one time-independent constant.
+The Gaussian bound holds for the continuous column derivative at every
+point, including both endpoints. The form-domain estimate holds spatially
+almost everywhere for each positive time.
 
 [IntervalPoincare](LiYau/IntervalPoincare.lean) proves the truncated
 gradient test and constructs `weightedKernel`. The proof of

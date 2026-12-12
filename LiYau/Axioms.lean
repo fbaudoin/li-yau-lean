@@ -157,6 +157,10 @@ import LiYau.IntervalPairTime
 import LiYau.IntervalHeatPoisson
 import LiYau.IntervalVKernel
 import LiYau.IntervalHeatContent
+import LiYau.IntervalDaviesEnergy
+import LiYau.IntervalDavies
+import LiYau.IntervalRevKernel
+import LiYau.IntervalScore
 import LiYau.Redundancy
 import LiYau.MainForms
 import LiYau.ThmCvF
@@ -1155,3 +1159,22 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Interval.vKernel
 #print axioms LiYau.Interval.weak_bakry_emery
 #print axioms LiYau.Interval.inner_tendsto
+#print axioms LiYau.Interval.weightExp
+#print axioms LiYau.Interval.weight_cont
+#print axioms LiYau.Interval.weight_slope
+#print axioms LiYau.Interval.weighted_parts
+#print axioms LiYau.Interval.weighted_deriv
+#print axioms LiYau.Interval.weighted_antitone
+#print axioms LiYau.Interval.weighted_initial
+#print axioms LiYau.Interval.davies_l2
+#print axioms LiYau.Interval.dg_L2
+#print axioms LiYau.Interval.integral_square_bound
+#print axioms LiYau.Interval.davies_gaffney
+#print axioms LiYau.Interval.davies_gaffney_avg
+#print axioms LiYau.Interval.shortTimeKernel
+#print axioms LiYau.Interval.revKernel
+#print axioms LiYau.Interval.cKernel
+#print axioms LiYau.Interval.scoreKernel
+#print axioms LiYau.Interval.gradientConstant
+#print axioms LiYau.Interval.gaussian_gradient
+#print axioms LiYau.Interval.theoremB_common

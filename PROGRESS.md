@@ -489,6 +489,20 @@ weak Bakry–Émery estimate `weak_bakry_emery` for bounded Borel functions.
 [IntervalHeatContent](LiYau/IntervalHeatContent.lean) proves `inner_tendsto`,
 the initial heat-content limit for every measurable subset of the interval.
 
+## Davies–Gaffney and Gaussian gradients on the interval
+
+[IntervalDaviesEnergy](LiYau/IntervalDaviesEnergy.lean) tests the generator
+equation against the heat flow times an exponential weight. Completing
+the square proves `weighted_antitone`. [IntervalDavies](LiYau/IntervalDavies.lean)
+controls the initial excess using the L² error of the heat flow and optimizes
+the weight to prove `davies_l2` with exponent −D²/(2t).
+[IntervalRevKernel](LiYau/IntervalRevKernel.lean) proves `dg_L2` and
+the double-integral estimate `davies_gaffney` with exponent −D²/(4t).
+It constructs `shortTimeKernel`, `revKernel` and `cKernel`.
+[IntervalScore](LiYau/IntervalScore.lean) constructs `scoreKernel` and
+proves `theoremB_common`, with one constant for both parts of Theorem B
+and a pointwise Gaussian bound for the classical derivative.
+
 ## Resuming on another computer
 
 For a first checkout with GitHub access and Elan installed, run
@@ -509,7 +523,7 @@ computer, check for local edits before running `git pull --ff-only` on a clean t
 ## Verified status
 
 On the cloud Linux checkout, `lake build LiYau LiYau.Axioms` succeeded with Lean
-`v4.37.0-rc2`. All 923 entries in [the audit](LiYau/Axioms.lean) reported only
+`v4.37.0-rc2`. All 942 entries in [the audit](LiYau/Axioms.lean) reported only
 `propext`, `Classical.choice` and `Quot.sound`. The audit checks logical dependencies.
 Analytic hypotheses passed as arguments or structure fields remain assumptions.
 
@@ -530,11 +544,10 @@ compatibility of the interfaces. It does not instantiate the nontrivial-space re
 
 ## Possible next proof
 
-The remaining field of `ShortTimeKernel` in [DeltaLower](LiYau/DeltaLower.lean)
-is `davies_gaffney_avg`. Apply `heat_poisson` to indicator data and test
-against the heat flow multiplied by an exponential of the distance to the
-initial set. Bound the derivative of the weighted squared L² norm, use
-strong continuity at zero, then optimize the exponential weight. Together
-with `inner_tendsto` and `vKernel`, this would give `RevKernel`.
-The killed semigroup, cutoff and generator calculus, and compatibility of
-heat and kernel sections remain on the route to a Borel `LinkKernel`.
+The next interface after `Interval.cKernel` is `PIKernel` in
+[SemigroupPI](LiYau/SemigroupPI.lean). Construct the killed heat kernel
+on relative open subsets, with reflection at included physical endpoints
+and absorption at the other boundary points. Prove measurability,
+nonnegativity and domination by the Neumann kernel, then the `duhamel`
+and `energy` inequalities. Cutoff and generator calculus and compatibility
+of heat and kernel sections remain on the route to a Borel `LinkKernel`.

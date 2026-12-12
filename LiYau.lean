@@ -178,6 +178,10 @@ import LiYau.IntervalPairTime
 import LiYau.IntervalHeatPoisson
 import LiYau.IntervalVKernel
 import LiYau.IntervalHeatContent
+import LiYau.IntervalDaviesEnergy
+import LiYau.IntervalDavies
+import LiYau.IntervalRevKernel
+import LiYau.IntervalScore
 import LiYau.Redundancy
 import LiYau.MainForms
 import LiYau.ThmCvF
