@@ -241,6 +241,10 @@ import LiYau.IntervalTraceApprox
 import LiYau.IntervalPartForm
 import LiYau.IntervalPartStrong
 import LiYau.IntervalPartRegularization
+import LiYau.IntervalPartFlow
+import LiYau.IntervalPartUnique
+import LiYau.IntervalPartPointwise
+import LiYau.IntervalPartContinuous
 import LiYau.Redundancy
 import LiYau.MainForms
 import LiYau.ThmCvF

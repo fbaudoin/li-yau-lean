@@ -237,20 +237,19 @@ theorem local_ndl_at (R0 c CP : ℝ) (hR0 : 0 < R0) (hc : 1 ≤ c)
   obtain ⟨cn, hcn, h⟩ := G.local_ndl c CP hc
   exact ⟨cn, hcn, h R0 hR0 hD hP⟩
 
-/-- Geometric decay of the killed mass: if `P^U_T 1_U ≤ θ` on `U = B(x,s)`, then
+/-- Geometric decay of the killed mass: if `P^U_T 1_U ≤ θ` on an open set `U`, then
 `∫₀^∞ P^U_t 1_U(w) dt ≤ T/(1-θ)` for `w ∈ U`. -/
-theorem green_mass_of_ck (P : PIKernel X)
+theorem green_mass_of_ck_open (P : PIKernel X)
     (hck : ∀ U : Set X, IsOpen U → ∀ t r : ℝ, 0 < t → 0 < r → ∀ w ∈ U, ∀ y ∈ U,
       ENNReal.ofReal (P.pU U (t + r) w y) =
         ∫⁻ z in U, ENNReal.ofReal (P.pU U t w z) * ENNReal.ofReal (P.pU U r z y) ∂P.μ)
-    {x : X} {s T θ : ℝ} (hT : 0 < T) (hθ : θ < 1)
-    (hball : ∀ w ∈ ball x s, ∫ y in ball x s, P.pU (ball x s) T w y ∂P.μ ≤ θ) {w : X}
-    (hw : w ∈ ball x s) :
-    ∫⁻ t in Ioi 0, ∫⁻ y in ball x s, ENNReal.ofReal (P.pU (ball x s) t w y) ∂P.μ ≤
+    {U : Set X} (ho : IsOpen U) {T θ : ℝ} (hT : 0 < T) (hθ : θ < 1)
+    (hball : ∀ w ∈ U, ∫ y in U, P.pU U T w y ∂P.μ ≤ θ) {w : X}
+    (hw : w ∈ U) :
+    ∫⁻ t in Ioi 0, ∫⁻ y in U, ENNReal.ofReal (P.pU U t w y) ∂P.μ ≤
       ENNReal.ofReal (T / (1 - θ)) := by
   have : IsLocallyFiniteMeasure P.μ :=
     ⟨fun z => ⟨ball z 1, ball_mem_nhds z one_pos, P.measure_ball_lt_top z 1⟩⟩
-  set U := ball x s with hU
   obtain ⟨Mw, hMw⟩ : ∃ Mw : X → ℝ → ℝ≥0∞, Mw = fun w t =>
       ∫⁻ y in U, ENNReal.ofReal (P.pU U t w y) ∂P.μ := ⟨_, rfl⟩
   have hpm : ∀ t w, Measurable fun y => P.pU U t w y := fun t w =>
@@ -258,8 +257,8 @@ theorem green_mass_of_ck (P : PIKernel X)
   have hpUi : ∀ t, 0 < t → ∀ w, Integrable (fun y => P.pU U t w y) P.μ := fun t ht w =>
     (P.integrable t ht w).mono' (hpm t w).aestronglyMeasurable (ae_of_all _ fun y => by
       rw [Real.norm_eq_abs, abs_of_nonneg (P.pU_nonneg _ _ _ _)]
-      exact P.pU_le _ isOpen_ball _ ht w y)
-  have hθ0 : 0 ≤ θ := (setIntegral_nonneg measurableSet_ball fun y _ =>
+      exact P.pU_le _ ho _ ht w y)
+  have hθ0 : 0 ≤ θ := (setIntegral_nonneg ho.measurableSet fun y _ =>
     P.pU_nonneg _ _ _ _).trans (hball w hw)
   -- (i) `Mw ≤ 1`
   have h1 : ∀ t, 0 < t → ∀ w, Mw w t ≤ 1 := fun t ht w => by
@@ -267,7 +266,7 @@ theorem green_mass_of_ck (P : PIKernel X)
     calc ∫⁻ y in U, ENNReal.ofReal (P.pU U t w y) ∂P.μ
         ≤ ∫⁻ y, ENNReal.ofReal (P.p t w y) ∂P.μ :=
           (setLIntegral_le_lintegral _ _).trans (lintegral_mono fun y =>
-            ENNReal.ofReal_le_ofReal (P.pU_le _ isOpen_ball _ ht w y))
+            ENNReal.ofReal_le_ofReal (P.pU_le _ ho _ ht w y))
       _ = ENNReal.ofReal (∫ y, P.p t w y ∂P.μ) :=
           (ofReal_integral_eq_lintegral_ofReal (P.integrable t ht w)
             (ae_of_all _ fun y => (P.pos t ht w y).le)).symm
@@ -289,8 +288,8 @@ theorem green_mass_of_ck (P : PIKernel X)
         = ∫⁻ y in U, ∫⁻ z in U, ENNReal.ofReal (P.pU U t w z) *
             ENNReal.ofReal (P.pU U T z y) ∂P.μ ∂P.μ := by
           rw [hMw]
-          exact setLIntegral_congr_fun measurableSet_ball fun y hy =>
-            hck U isOpen_ball t T ht hT w hw y hy
+          exact setLIntegral_congr_fun ho.measurableSet fun y hy =>
+            hck U ho t T ht hT w hw y hy
       _ = ∫⁻ z in U, ∫⁻ y in U, ENNReal.ofReal (P.pU U t w z) *
             ENNReal.ofReal (P.pU U T z y) ∂P.μ ∂P.μ :=
           lintegral_lintegral_swap hm.aemeasurable
@@ -299,7 +298,7 @@ theorem green_mass_of_ck (P : PIKernel X)
           exact lintegral_congr fun z =>
             lintegral_const_mul _ (hpm T z).ennreal_ofReal
       _ ≤ ∫⁻ z in U, ENNReal.ofReal (P.pU U t w z) * ENNReal.ofReal θ ∂P.μ :=
-          setLIntegral_mono' measurableSet_ball fun z hz => by gcongr; exact h2 z hz
+          setLIntegral_mono' ho.measurableSet fun z hz => by gcongr; exact h2 z hz
       _ = ENNReal.ofReal θ * Mw w t := by
           rw [lintegral_mul_const _ (hpm t w).ennreal_ofReal, mul_comm, hMw]
   -- (iv) `Mw t ≤ θ^k` on `(kT, (k+1)T]`
@@ -357,6 +356,18 @@ theorem green_mass_of_ck (P : PIKernel X)
                 ENNReal.ofReal_pow hθ0]
               congr 2; push_cast; ring
     _ = ENNReal.ofReal (T / (1 - θ)) := hgeom
+
+/-- The ball case of the open-set estimate. -/
+theorem green_mass_of_ck (P : PIKernel X)
+    (hck : ∀ U : Set X, IsOpen U → ∀ t r : ℝ, 0 < t → 0 < r → ∀ w ∈ U, ∀ y ∈ U,
+      ENNReal.ofReal (P.pU U (t + r) w y) =
+        ∫⁻ z in U, ENNReal.ofReal (P.pU U t w z) * ENNReal.ofReal (P.pU U r z y) ∂P.μ)
+    {x : X} {s T θ : ℝ} (hT : 0 < T) (hθ : θ < 1)
+    (hball : ∀ w ∈ ball x s, ∫ y in ball x s, P.pU (ball x s) T w y ∂P.μ ≤ θ) {w : X}
+    (hw : w ∈ ball x s) :
+    ∫⁻ t in Ioi 0, ∫⁻ y in ball x s, ENNReal.ofReal (P.pU (ball x s) t w y) ∂P.μ ≤
+      ENNReal.ofReal (T / (1 - θ)) :=
+  green_mass_of_ck_open P hck isOpen_ball hT hθ hball hw
 
 /-- Geometric decay of the killed mass: if `P^U_T 1_U ≤ θ` on `U = B(x,s)`, then
 `∫₀^∞ P^U_t 1_U(w) dt ≤ T/(1-θ)` for `w ∈ U`. -/

@@ -220,6 +220,10 @@ import LiYau.IntervalTraceApprox
 import LiYau.IntervalPartForm
 import LiYau.IntervalPartStrong
 import LiYau.IntervalPartRegularization
+import LiYau.IntervalPartFlow
+import LiYau.IntervalPartUnique
+import LiYau.IntervalPartPointwise
+import LiYau.IntervalPartContinuous
 import LiYau.Redundancy
 import LiYau.MainForms
 import LiYau.ThmCvF
@@ -1453,3 +1457,16 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Interval.part_strong
 #print axioms LiYau.Interval.SubHeat.smoothing
 #print axioms LiYau.Interval.part_regularization
+#print axioms LiYau.Interval.part_continuous
+#print axioms LiYau.Interval.part_flow
+#print axioms LiYau.Interval.PartFlow.dissipation
+#print axioms LiYau.Interval.PartFlow.contract
+#print axioms LiYau.Interval.PartFlow.unique
+#print axioms LiYau.Interval.part_representation
+#print axioms LiYau.Interval.part_initial
+#print axioms LiYau.Interval.part_time_right
+#print axioms LiYau.Interval.part_row_continuous
+#print axioms LiYau.Interval.part_action_continuous
+#print axioms LiYau.Interval.part_continuousOn
+#print axioms LiYau.Interval.part_half_mass
+#print axioms LiYau.IIKernel.green_mass_of_ck_open

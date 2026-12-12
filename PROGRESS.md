@@ -637,6 +637,8 @@ Dirichlet energy. `part_bilinear` recovers the polarized form.
 continuity at zero on L²(U) by zero extension. [IntervalPartRegularization](LiYau/IntervalPartRegularization.lean)
 bounds the energy after time $t>0$ by $\|u\|_2^2/(2t)$.
 
+`Interval.part_flow` solves the right weak evolution on all relative open sets for supported L² initial data. `PartFlow.dissipation`, `PartFlow.contract` and `part_representation` give uniqueness and the kernel formula for L²-continuous paths with the right test equation and squared L² increments o(h) at positive times. The increment assumption is part of `PartFlow`, separate from `FormData.Weak`. `part_continuousOn` gives joint continuity of the kernel for positive times, including at the boundary. `part_half_mass` gives survival at most 1/2 by time 2 on every proper relative open set. `IIKernel.green_mass_of_ck_open` now applies the geometric estimate on arbitrary open sets.
+
 ## Resuming on another computer
 
 For a first checkout with GitHub access and Elan installed, run
@@ -657,7 +659,7 @@ computer, check for local edits before running `git pull --ff-only` on a clean t
 ## Verified status
 
 On the cloud Linux checkout, `lake build LiYau LiYau.Axioms` succeeded with Lean
-`v4.37.0-rc2`. All 1158 entries in [the audit](LiYau/Axioms.lean) reported only
+`v4.37.0-rc2`. All 1171 entries in [the audit](LiYau/Axioms.lean) reported only
 `propext`, `Classical.choice` and `Quot.sound`. The audit checks logical dependencies.
 Analytic hypotheses passed as arguments or structure fields remain assumptions.
 
@@ -679,5 +681,4 @@ compatibility of the interfaces. It does not instantiate the nontrivial-space re
 
 ## Possible next proof
 
-Prove uniqueness of the weak part evolution and connect the exhausted
-kernel to the Poincaré and Green interfaces.
+Construct the Green inverse and the Borel Theorem C package for this zero-trace semigroup.

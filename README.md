@@ -457,6 +457,8 @@ Dirichlet energy. `part_bilinear` recovers the polarized form.
 continuity at zero on L²(U) by zero extension. [IntervalPartRegularization](LiYau/IntervalPartRegularization.lean)
 bounds the energy after time $t>0$ by $\|u\|_2^2/(2t)$.
 
+`Interval.part_flow` solves the right weak evolution on all relative open sets for supported L² initial data. `PartFlow.dissipation`, `PartFlow.contract` and `part_representation` give uniqueness and the kernel formula for L²-continuous paths with the right test equation and squared L² increments o(h) at positive times. The increment assumption is part of `PartFlow`, separate from `FormData.Weak`. `part_continuousOn` gives joint continuity of the kernel for positive times, including at the boundary. `part_half_mass` gives survival at most 1/2 by time 2 on every proper relative open set. `IIKernel.green_mass_of_ck_open` now applies the geometric estimate on arbitrary open sets.
+
 [IntervalScore](LiYau/IntervalScore.lean) constructs `scoreKernel`.
 Theorem `theoremB_common` proves both parts of
 `thm:main-semigroup-gradient` with one time-independent constant.
