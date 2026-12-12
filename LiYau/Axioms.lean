@@ -154,6 +154,9 @@ import LiYau.IntervalRepresentative
 import LiYau.IntervalPointwise
 import LiYau.IntervalVariance
 import LiYau.IntervalPairTime
+import LiYau.IntervalHeatPoisson
+import LiYau.IntervalVKernel
+import LiYau.IntervalHeatContent
 import LiYau.Redundancy
 import LiYau.MainForms
 import LiYau.ThmCvF
@@ -1143,3 +1146,12 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Interval.heat_pair_time
 #print axioms LiYau.Interval.set_pair_time
 #print axioms LiYau.Interval.poisson_pair
+#print axioms LiYau.Interval.heat_indicator
+#print axioms LiYau.Interval.continuous_rows
+#print axioms LiYau.Interval.row_lifts
+#print axioms LiYau.Interval.poisson_integral
+#print axioms LiYau.Interval.heat_poisson
+#print axioms LiYau.Interval.heat_pair_deriv
+#print axioms LiYau.Interval.vKernel
+#print axioms LiYau.Interval.weak_bakry_emery
+#print axioms LiYau.Interval.inner_tendsto

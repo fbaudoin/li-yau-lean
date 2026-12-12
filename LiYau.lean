@@ -175,6 +175,9 @@ import LiYau.IntervalRepresentative
 import LiYau.IntervalPointwise
 import LiYau.IntervalVariance
 import LiYau.IntervalPairTime
+import LiYau.IntervalHeatPoisson
+import LiYau.IntervalVKernel
+import LiYau.IntervalHeatContent
 import LiYau.Redundancy
 import LiYau.MainForms
 import LiYau.ThmCvF

@@ -16,7 +16,7 @@ hypotheses (fields of interface structures) that state
 * **(B)** standard Dirichlet-form, Γ-calculus and semigroup facts ([FOT] and Lemma `kernel-L2`).
 
 No field states a step of the paper's own arguments. `LiYau/Axioms.lean` prints the axioms of
-914 declarations (every main theorem, `Model.consistent` and `Model.consistent_ext`); all depend only on `propext`,
+923 declarations (every main theorem, `Model.consistent` and `Model.consistent_ext`); all depend only on `propext`,
 `Classical.choice`, `Quot.sound`, and there is no `sorry`.
 
 `Model.consistent` inhabits every interface structure at once on the one-point space (Dirac
@@ -35,7 +35,7 @@ derives D(a) and the weak conclusion of D(c) at every finite positive
 scale. The representation theorem gives a single positive constant a.e.
 for every positive integrated solution on the infinite strip.
 
-The Neumann interval realizes every field of `TKernel`, including `EntropyKernel`. Its kernel
+The Neumann interval realizes every field of `VKernel`, including `TKernel` and `EntropyKernel`. Its kernel
 satisfies `LY(A, Λ, δ)` exactly when A ≥ δ/2 for Λ ≥ 0 and δ ≥ 1. Theorem E, the examples of Sections 7–8, Appendix A and
 the general derivation of the analytic interfaces remain open.
 
@@ -321,8 +321,16 @@ the square and product rules for the energy density, and L² continuity at
 zero and at positive times. [IntervalPairTime](LiYau/IntervalPairTime.lean)
 differentiates the variance pairing for integrable data on both heat flows.
 The Neumann integration-by-parts identity `poisson_pair` applies to pairs
-in the generator domain. Identifying the differentiated heat flows with
-these generator pairs remains open.
+in the generator domain. [IntervalHeatPoisson](LiYau/IntervalHeatPoisson.lean)
+proves `heat_poisson` for all integrable data by integrating kernel rows in
+the form norm. At every positive time, the generator of the heat flow is
+its time derivative. [IntervalVKernel](LiYau/IntervalVKernel.lean) combines
+these identities in `heat_pair_deriv` and constructs `Interval.vKernel`.
+
+Theorem `Interval.weak_bakry_emery` gives the gradient estimate
+`eq:iii-gradient` for all positive times and all bounded Borel functions.
+For $|f|\le M$, the bound is $CM/\sqrt{2t}$ spatially almost everywhere,
+with the same $C$ as in `Interval.theoremB`.
 
 ### Local equations on the reflecting interval
 

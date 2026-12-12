@@ -481,6 +481,14 @@ of the backward flow. Both inputs may be integrable. The specialization
 converts the two generator terms to the required energy integrals for
 Neumann Poisson pairs.
 
+[IntervalHeatPoisson](LiYau/IntervalHeatPoisson.lean) constructs continuous
+form-valued kernel rows. Integrating them against any L¹ datum proves
+`heat_poisson` at each positive time. [IntervalVKernel](LiYau/IntervalVKernel.lean)
+proves `heat_pair_deriv`, completes `vKernel` and derives the all-time
+weak Bakry–Émery estimate `weak_bakry_emery` for bounded Borel functions.
+[IntervalHeatContent](LiYau/IntervalHeatContent.lean) proves `inner_tendsto`,
+the initial heat-content limit for every measurable subset of the interval.
+
 ## Resuming on another computer
 
 For a first checkout with GitHub access and Elan installed, run
@@ -501,7 +509,7 @@ computer, check for local edits before running `git pull --ff-only` on a clean t
 ## Verified status
 
 On the cloud Linux checkout, `lake build LiYau LiYau.Axioms` succeeded with Lean
-`v4.37.0-rc2`. All 914 entries in [the audit](LiYau/Axioms.lean) reported only
+`v4.37.0-rc2`. All 923 entries in [the audit](LiYau/Axioms.lean) reported only
 `propext`, `Classical.choice` and `Quot.sound`. The audit checks logical dependencies.
 Analytic hypotheses passed as arguments or structure fields remain assumptions.
 
@@ -522,13 +530,11 @@ compatibility of the interfaces. It does not instantiate the nontrivial-space re
 
 ## Possible next proof
 
-To finish `VKernel.pair_deriv` in [Variance](LiYau/Variance.lean), prove
-that for bounded Borel f and r > 0, `heat r f` and `heatJet 1 f r` have
-lifts A and B satisfying `Poisson A B`. One route is to integrate the
-form-valued kernel rows against f using `kernel_poisson` and continuity
-of the row flux. Then combine `set_pair_time` with `poisson_pair` and
-assemble the interval `VKernel` extending `Interval.tKernel`.
-Further steps toward a Borel `LinkKernel` include the short-time and killed
-semigroup estimates, cutoff and generator calculus, the Davies–Gaffney
-bound and compatibility of heat and kernel sections. Use `accepts_extension`
-where the original unrestricted acceptance condition is impossible.
+The remaining field of `ShortTimeKernel` in [DeltaLower](LiYau/DeltaLower.lean)
+is `davies_gaffney_avg`. Apply `heat_poisson` to indicator data and test
+against the heat flow multiplied by an exponential of the distance to the
+initial set. Bound the derivative of the weighted squared L² norm, use
+strong continuity at zero, then optimize the exponential weight. Together
+with `inner_tendsto` and `vKernel`, this would give `RevKernel`.
+The killed semigroup, cutoff and generator calculus, and compatibility of
+heat and kernel sections remain on the route to a Borel `LinkKernel`.

@@ -90,20 +90,21 @@ theorem heat_pair_time {f g : X → ℝ} (hf : Integrable f volume) (hg : Integr
     (A' := heatJet 1 g) (B' := heatJet 1 f) (c hg) (c hf)
     (heatJet_cont 1 hg) (heatJet_cont 1 hf) (d hg) (d hf) hs
 
+lemma heat_indicator {E : Set X} (hE : MeasurableSet E) (s : ℝ) (x : X) :
+    heat s (E.indicator (fun _ => 1)) x = ∫ z in E, kernel s z x := by
+  rw [heat,← integral_indicator hE]
+  apply integral_congr_ae
+  apply ae_of_all
+  intro z
+  by_cases h : z ∈ E <;> simp [h,kernel_symm s x z]
+
 theorem set_pair_time {f : X → ℝ} (hf : Integrable f volume)
     {E : Set X} (hE : MeasurableSet E) {s t : ℝ} (hs : s ∈ Ioo 0 t) :
     HasDerivAt (fun r => ∫ y, (∫ x in E, kernel r x y) * heat (t-r) f y ^ 2)
       (∫ y, heatJet 1 (E.indicator (fun _ => 1)) s y * heat (t-s) f y ^ 2 -
         2 * (heatJet 1 f (t-s) y * ((∫ x in E, kernel s x y) * heat (t-s) f y))) s := by
   have H := heat_pair_time hf ((integrable_const (1:ℝ)).indicator hE) hs
-  have he (r : ℝ) (y : X) :
-      heat r (E.indicator (fun _ => 1)) y = ∫ x in E, kernel r x y := by
-    rw [heat,← integral_indicator hE]
-    apply integral_congr_ae
-    apply ae_of_all
-    intro x
-    by_cases h : x ∈ E <;> simp [h,kernel_symm r y x]
-  simp only [he] at H
+  simp only [heat_indicator hE] at H
   exact H
 
 /-- Integration by parts for the forward and backward generator terms. -/
