@@ -1,3 +1,8 @@
+import LiYau.FormEntropyKernel
+import LiYau.FormEntropyPair
+import LiYau.FormEntropyEstimate
+import LiYau.FormEntropyLift
+import LiYau.FormEntropyTaylor
 import LiYau.FormGaussianKernel
 import LiYau.FormDaviesKernel
 import LiYau.FormDavies

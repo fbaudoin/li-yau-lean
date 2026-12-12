@@ -63,6 +63,10 @@ interface from the same data, using the canonical bilinear density.
 
 [FormBridgeKernel](LiYau/FormBridgeKernel.lean) adds the bridge derivative and
 exact Leibniz rule, yielding the compatible bridge interface.
+[FormGaussianKernel](LiYau/FormGaussianKernel.lean) supplies the averaged
+Davies–Gaffney bounds. [FormEntropyKernel](LiYau/FormEntropyKernel.lean)
+proves the entropy derivative for bounded positive-time rows, a condition
+proved on compact spaces and under the kernel Li–Yau estimate with δ > 0.
 
 ## Summary
 
@@ -74,7 +78,7 @@ hypotheses (fields of interface structures) that state
 * **(A)** the results the paper quotes from the literature, and
 * **(B)** standard Dirichlet-form, Γ-calculus and semigroup facts ([FOT] and Lemma `kernel-L2`).
 
-[The axiom audit](LiYau/Axioms.lean) checks 1,402 declarations.
+[The axiom audit](LiYau/Axioms.lean) checks 1,555 declarations.
 One uses no axioms. The others depend only on `propext`, `Classical.choice`
 and `Quot.sound`. The hypotheses supplied through structures remain explicit.
 

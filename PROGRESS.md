@@ -1095,3 +1095,15 @@ bounds with exp(−R²/(4t)) and the heat content limit from strong continuity.
 No LY assumption. Full lake build LiYau LiYau.Axioms passed with
 1,544 checks, standard axioms only. Next prove entropy interpolation
 for bounded positive-time rows and discharge boundedness under LY.
+
+## Entropy interpolation from form calculus
+
+FormEntropyTaylor, Lift, Estimate and Pair prove the paired first
+variation of regularized entropy. The Taylor remainder is bounded
+by squared L² increments of the two rows. Only the earlier fixed
+row bounds are needed, propagated forward by the mass bound.
+FormEntropyKernel supplies the entire EntropyKernel under RowBound,
+automatic on compact spaces or from LY with δ > 0. The sup-kernel
+proof in LogTimeUpper now applies already to GradientKernel.
+Full lake build LiYau LiYau.Axioms passed with 1,555 checks,
+standard axioms only. Next use these results for noncompact traces.

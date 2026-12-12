@@ -1,3 +1,8 @@
+import LiYau.FormEntropyKernel
+import LiYau.FormEntropyPair
+import LiYau.FormEntropyEstimate
+import LiYau.FormEntropyLift
+import LiYau.FormEntropyTaylor
 import LiYau.FormGaussianKernel
 import LiYau.FormDaviesKernel
 import LiYau.FormDavies
@@ -2044,3 +2049,19 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.FormData.IsDirichlet.Kernel.dg_avg
 #print axioms LiYau.FormData.IsDirichlet.Kernel.intrinsicGaussian
 #print axioms LiYau.FormData.IsDirichlet.Kernel.intrinsicShort
+
+#print axioms LiYau.FormData.IsDirichlet.entropy_taylor
+#print axioms LiYau.FormData.IsDirichlet.quadratic_deriv
+
+#print axioms LiYau.FormData.IsDirichlet.entropy_lift
+#print axioms LiYau.FormData.IsDirichlet.entropy_gradient_lift
+
+#print axioms LiYau.FormData.IsDirichlet.entropy_estimate
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.entropy_derivative
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.intrinsicEntropy
+#print axioms LiYau.FormData.IsDirichlet.Kernel.rowBound_compact
+#print axioms LiYau.FormData.IsDirichlet.Kernel.rowBound_LY
+#print axioms LiYau.FormData.IsDirichlet.Kernel.entropyOfLY
+#print axioms LiYau.GradientKernel.row_sup

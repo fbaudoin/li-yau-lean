@@ -563,7 +563,7 @@ variable [SecondCountableTopology X] [GeodesicSpace X]
 
 /-- Paper (sup-kernel), general time: `p_s(x,z) V(x, 2√s) ≤ 2^{A/δ} e^{Λs/δ + δ}`.
 With `s = t/4` this is (sup-kernel). -/
-theorem sup_kernel {A Λ δ : ℝ} (hδ : 0 < δ) (hLY : G.LY A Λ δ) {s : ℝ} (hs : 0 < s)
+theorem _root_.LiYau.GradientKernel.row_sup (G : GradientKernel X) {A Λ δ : ℝ} (hδ : 0 < δ) (hLY : G.LY A Λ δ) {s : ℝ} (hs : 0 < s)
     (x z : X) :
     G.p s x z * G.V x (2 * Real.sqrt s) ≤ 2 ^ (A / δ) * Real.exp (Λ * s / δ + δ) := by
   have hC0 : 0 < 2 ^ (A / δ) * Real.exp (Λ * s / δ + δ) :=
@@ -613,6 +613,11 @@ theorem sup_kernel {A Λ δ : ℝ} (hδ : 0 < δ) (hLY : G.LY A Λ δ) {s : ℝ}
     _ ≤ 2 ^ (A / δ) * Real.exp (Λ * s / δ + δ) * 1 :=
         mul_le_mul_of_nonneg_left (G.mass_le_one _ h2s z) hC0.le
     _ = _ := mul_one _
+
+theorem sup_kernel {A Λ δ : ℝ} (hδ : 0 < δ) (hLY : G.LY A Λ δ) {s : ℝ} (hs : 0 < s)
+    (x z : X) :
+    G.p s x z * G.V x (2 * Real.sqrt s) ≤ 2 ^ (A / δ) * Real.exp (Λ * s / δ + δ) :=
+  G.toGradientKernel.row_sup hδ hLY hs x z
 
 
 
