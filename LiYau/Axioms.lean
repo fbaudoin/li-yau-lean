@@ -1,3 +1,10 @@
+import LiYau.FormVKernel
+import LiYau.FormVarianceKernel
+import LiYau.FormKernelL2
+import LiYau.FormBoundedLeibniz
+import LiYau.FormVarianceFlow
+import LiYau.FormVarianceTaylor
+import LiYau.FormVariation
 import LiYau.FormIntrinsicBF
 import LiYau.FormSlopeHeat
 import LiYau.FormIntrinsicB
@@ -2167,3 +2174,21 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 
 #print axioms LiYau.FormData.IsDirichlet.Kernel.gradient_domain
 #print axioms LiYau.parametric_L2_version
+
+#print axioms LiYau.FormData.IsDirichlet.variation_estimate
+
+#print axioms LiYau.FormData.IsDirichlet.variance_taylor
+#print axioms LiYau.FormData.IsDirichlet.variance_pair_L2
+
+#print axioms LiYau.FormData.IsDirichlet.variance_flow
+
+#print axioms LiYau.FormData.IsDirichlet.bounded_leibniz
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.pair_L2_zero
+#print axioms LiYau.FormData.IsDirichlet.Kernel.pair_L2_cont
+#print axioms LiYau.FormData.IsDirichlet.Kernel.pair_form
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.variance_derivative
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.intrinsicV
+#print axioms LiYau.FormData.IsDirichlet.Kernel.intrinsicRev

@@ -1156,3 +1156,15 @@ domain element by continuity of the square-root density in L², for
 arbitrary a.e. representatives. All three use CBmain A δ (thetaA A).
 Full lake build LiYau LiYau.Axioms passed with 1,607 checks,
 standard axioms only. Next construct the variance interface.
+
+## Variance interpolation and reverse interface
+
+FormBoundedLeibniz proves the exact product identity even for bounded
+discontinuous local functions. FormVariation factors out the common
+quadratic error estimate from entropy and variance. FormVarianceFlow
+derives the variance pairing derivative from the heat equations.
+FormKernelL2 and FormVarianceKernel supply the integral versions and
+strong continuity. FormVKernel builds VKernel and RevKernel from the
+form kernel with bounded positive-time rows. Full lake build LiYau
+LiYau.Axioms passed with 1,618 checks, standard axioms only. Next
+prove the exponential volume growth criterion for conservativity.
