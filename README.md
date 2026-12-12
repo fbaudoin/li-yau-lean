@@ -1,0 +1,254 @@
+# Lean formalization of "Li–Yau inequalities for heat kernels on Dirichlet spaces"
+
+F. Baudoin and G. Yang, arXiv:2612.09973. The formalization follows `tex version/Li-Yau.tex`
+(December 2026 version, 3127 lines); earlier versions are `Li-Yau-v1.tex`, `Li-Yau-v2.tex`.
+
+Lean 4 (`leanprover/lean4:v4.37.0-rc2`) and Mathlib (master, pinned in `lake-manifest.json`).
+
+## Summary
+
+The abstract part of the paper (Sections 2–6) is formalized: Theorems A, B, C, D, Corollary
+`bounded-time-change`, Propositions `positive` and `compact-abstract`, and the abstract step of
+Corollary `BG-LY`, with every lemma they use. The proofs are complete relative to explicit
+hypotheses (fields of interface structures) that state
+
+* **(A)** the results the paper quotes from the literature, and
+* **(B)** standard Dirichlet-form, Γ-calculus and semigroup facts ([FOT] and Lemma `kernel-L2`).
+
+No field states a step of the paper's own arguments. `LiYau/Axioms.lean` prints the axioms of
+319 declarations (every main theorem, `Model.consistent` and `Model.consistent_ext`); all depend only on `propext`,
+`Classical.choice`, `Quot.sound`, and there is no `sorry`.
+
+`Model.consistent` inhabits every interface structure at once on the one-point space (Dirac
+measure, `p ≡ 1`, `Γ ≡ 0`), so the fields are not contradictory. The model is degenerate and
+lies outside the paper's two-point setting; in addition every field was checked by hand against
+a strongly local regular Dirichlet space satisfying Assumption 1.1 (see "Field audit").
+
+Not formalized: Theorem E, the examples of Sections 7–8 and Appendix A, Step 1 of Proposition
+`positive` (representation [ESC14], the hypothesis `PosSolRep`), Step 1 of Proposition
+`compact-abstract` (spectral gap) and the optimality of `λ₁`, and the proofs of the fields
+themselves.
+
+## Main theorems: Lean against the paper
+
+| Paper | Lean | Comparison |
+|---|---|---|
+| Definition `def:LY` | `HeatKernelSpace.LY A Λ δ` | same; Lean allows `δ > 0`, and `δ ≥ 1` follows when `X` has two points (`one_le_delta_real`) |
+| Theorem A(a) | `GradientKernel.conservative` | same |
+| Theorem A(b) | `volume_growth'`, `volume_entropy` | explicit constant `4(1 + δR²/(4θr²))^{A/δ} e^{√Λ R + 1/2}`; (main-entropy): `log V(x,R) ≤ (√Λ + ε)R` for large `R` |
+| Theorem A(c), lower | `gaussian_lower_paper'` (also `gaussian_lower`, `gaussian_lower_paper`) | the paper's form, `c = (2θ)^{A/δ}e^{−A/(2δ)}/4`, `C = max(A/(2δ) + 1/δ, δ/2)` |
+| Theorem A(c), upper | `gaussian_upper_explicit`, `gaussian_upper_eps` | same, constant `CUeps A δ ε` |
+| Theorem A(d) | `poincare_A` (`Λr² ≤ 1`), `poincare_A_K` (`Λr² ≤ K²`) | `L^p` form, every `p ≥ 1`; needs only `f ∈ 𝓕_loc(B)` Borel and integrable on `B`; constant polynomial in `K` times `e^{cK}` |
+| Theorem B(a), (b) | `ScoreKernel.gradient_gaussian_main`, `TKernel.theoremB_main`, `DKernel.theoremB_F_main` | same, one constant `CBmain A δ θ ≥ 1` for both parts; per part `CGrad A δ θ` (`gradient_gaussian_explicit`), `CB A δ θ` (`theoremB`, `theoremB_F`) |
+| Theorem C (i) ⇔ (ii)–(vi), `R₀ < ∞` | `theoremC_i_iff_ii` … `theoremC_i_iff_vi`; `i_to_*_unif`, `*_to_i_unif` | same, with the paper's dependence of constants; (ii) for continuous `u` (the paper's continuous version), `[Nontrivial X]` |
+| Theorem C(v), (vi) | `LinkDKernel.theoremC_i_iff_vF`, `theoremC_i_iff_viF` (`QBEF`, `QBE2F`) | same, every `f ∈ 𝓕`, on `LinkDKernel`; for bounded Borel `g ∈ 𝓕` on `LinkKernel`: `theoremC_i_iff_v`, `theoremC_i_iff_vi` |
+| Theorem C, `R₀ = ∞` | `theoremC_scale_invariant(_gen)`, `theoremC_{iii,iv,v,vi}_scale_invariant`, `LinkDKernel.theoremC_{vF,viF}_scale_invariant` | same (`Λ = 0`) |
+| Theorem C, "moreover"; Proposition `positive` | `EntropyKernel.positive_LY_weak` | same, every positive weak solution on `(0,T) × X` (`T < ∞`; `T = ∞` by restriction); representation [ESC14] as the hypothesis `PosSolRep` |
+| Theorem D(a) | `localChar_i_iff_a_weak`, `localChar_a_scale_invariant_weak` (regular-solution form: `localChar_i_iff_a`, `localChar_a_scale_invariant`) | `r₀ ∈ (0,R₀]`, `C_PH, C_PE ≥ 1`; (PHI) for nonnegative weak solutions with essential sup/inf (`WeakSolData.PHIwn`), as in the paper; equivalent to (PHI) for positive weak solutions (`PHIwn_of_PHIw`) and for regular solutions (`PHIw_of_PHI`, `PHI_of_PHIw`) |
+| Theorem D(b) | `localChar_i_iff_b`, `localChar_b_scale_invariant` | same, with `b, C_H ≥ 1`, `C_Γ > 0`, `0 < η < 1` |
+| Theorem D(c) | `localChar_i_iff_c`; weak solutions `SolClass.hub_weak_gen`, `weak_of_LY` | same, every `R ≤ R₀`; weak solutions through `WeakSolData` |
+| Corollary `bounded-time-change` | `TimeChange.LY_transfer`, `LY_iff_scale_inv_gen` | same, `[Nontrivial X]` |
+| Proposition `compact-abstract` | `compact_abstract_a_spectral`, `CDKernel.compact_abstract_b_F` | same, spectral gap as hypothesis |
+
+## Hypotheses
+
+**(A) Results quoted from the literature.**
+
+| Field | Statement | Source |
+|---|---|---|
+| `GeodesicSpace.exists_curve` | the intrinsic distance is geodesic | Assumption 1.1(b), Stollmann (2010), Hopf–Rinow–Cohn-Vossen |
+| `EnergyStructure.isOpenPosMeasure`, `HeatKernelSpace.measure_ball_lt_top` | `μ` has full support, balls have finite measure | Section 1.2, Assumption 1.1 |
+| `HeatKernelSpace.{pos, symm, cont, semigroup}` | positivity, symmetry, continuity, Chapman–Kolmogorov | Assumption 1.1(c) |
+| `HeatKernelSpace.{cont, cont', hasDerivAt, integrable, sq_integrable}` | joint continuity in `(t,x,y)`, continuous `∂ₜp`, `p_t(x,·) ∈ L¹ ∩ L²` | Lemma `kernel-L2`(c) |
+| `TKernel.kernel_ucont` | `y ↦ p_t(·,y)` continuous into `𝓕` | Lemma `kernel-L2`(a) |
+| `EnergyStructure.{lipschitz, slope}` | intrinsic Rademacher, slope bound | Lemma `Lipschitz-calculus`(a), (c), [DSS21] |
+| `LinkKernel.dg_L2` (averaged forms `GaussianKernel.davies_gaffney`, `ShortTimeKernel.davies_gaffney_avg`; derived on `LinkKernel` as `dg_avg`, `dg_short`) | Davies–Gaffney | [Sturm95, Thm 1.8] |
+| `CKernel.sturm` | exponential volume growth ⇒ `P_t1 = 1` | [Sturm94, Thm 4] |
+| `LinkKernel.local_PHI` | (VD)+(P) up to `R₀` ⇒ (PHI) up to `c'R₀`, constants from `c`, `C_P` | [HSC01, Thm 2.7], [Sturm96, Thm 3.5]; Lemma `local-PHI`(a) |
+| `IIKernel.local_ndl` | near-diagonal lower bound, uniform in `R₀` | [HSC01, Thm 2.7]; Lemma `local-PHI`(b) |
+| `IIKernel.harm_cont` | continuous versions of weakly harmonic functions | [HSC01], [Sturm96]; Lemma `local-PHI`(a) |
+| `PIKernel.energy` | `∫_U∫_U (f(x)−f(z))² p^U_t(x,z) ≤ 2t∫_UΓ(f)` | [GHL15, (8.7)–(8.9)], [FOT, Lemma 1.4.1] |
+| `SolClass.WeakSolData.version` | continuous positive versions of positive weak solutions under (PHI) | [Sturm96, Prop. 3.1] |
+| `PosSolRep.rep` | under `LY(A,Λ,δ)`, every positive weak solution on `(0,T) × X` is `∫p_t(·,z)dμ₀(z)` a.e., `μ₀ ≠ 0` | [ESC14, Cor. 4.2, Thm 6.2]; Proposition `positive`, Step 1 |
+
+**Hypotheses of individual theorems.** `GradientKernel.SpectralGap` (Proposition
+`compact-abstract`, Step 1); `PosSolRep` (Proposition `positive`, "moreover" of Theorem C);
+`SolClass.WeakSolData` (weak solutions in Theorem D(a), (c)); `LinkDKernel` (`LinkKernel` with
+the `DKernel` facts, Theorem C(v), (vi) for every `f ∈ 𝓕`);
+`TimeChange` (Corollary `bounded-time-change`: `dμ_h = h²dμ`, `Γ_h = h⁻²Γ`, `a d ≤ d_h ≤ b d`,
+same `𝓕_loc` and weakly harmonic functions); `[Nontrivial X]` or `x₀ ≠ y₀` where two points are
+used.
+
+**(B) Textbook Dirichlet-form facts.**
+
+| Topic | Fields | Source |
+|---|---|---|
+| Energy density on `𝓕_loc` | `EnergyStructure.{Floc, Γ, Γ_nonneg, Floc_sUnion, Floc_mono, tk_lin, tk_add_le, tk_smul, Γ_add_const, Γ_local, Γ_congr, wc_abs, wc_mul, wc_chain}`; `GradientKernel.{Γb, Γ_measurable, cs, chain_log}`; `BridgeKernel.{Γb_symm, Γb_leibniz}`; `EntropyKernel.{Γb_chain, Γb_prod_chain}`; `VKernel.{Γb_sq, Γb_mul}`; `TKernel.tk_closed` | [FOT, §1.1, §3.2] |
+| Semigroup in `L²` | `GradientKernel.{mass_le_one, mass_antitone, ibp, Ph_continuous, l2_strong}`; `ShortTimeKernel.inner_tendsto`; `BridgeKernel.{kernel_Floc, weak_deriv, bridge_pair_deriv}`; `EntropyKernel.{ibp_kernel, ent_pair_deriv}`; `VKernel.{Fd_Floc, P_Fd, P_Floc_L2, energy_P, pair_deriv, P_memLp, l2_cont0, l2_cont}` | [FOT, §1.3, Lemmas 1.3.2–1.3.3]; Lemma `kernel-L2` |
+| Form domain `𝓕` | `PoincareKernel.{Fd, ibpF, ae_convF, test_fn}`; `WKernel.wc_Fd`; `DKernel.{Fd_L2, Fd_Floc, Fd_sub, Fd_P, dense}`; `CDKernel.Fd_energy` | [FOT, §1.1, §3.2] |
+| Kernel gradient | `TKernel.{Gk, Gk_meas, Gk_version}` | Lemma `kernel-gradient`(a) |
+| Killed semigroups, Green operator | `PIKernel.{pU, pU_meas, pU_nonneg, pU_le, Lb, duhamel}`; `IIKernel.{pU_ck, gU, gU_meas, gU_nonneg, gU_mass, green_op}` | [FOT, §4.4] |
+| Generator, cut-offs | `CutKernel.{Θ, Θ_*, aΘ, bΘ, avg_dom, grad_avg, lap_comp, Γ_comp}`; `PEKernel.{LDom, Lb_LDom, L_local, Γb_meas, product, ftc, semigroup_int}`; `LinkKernel.{LDom_P, approx}`; `IICKernel.poisson_dom` | [FOT, §1.3, §3.2] |
+| Weak and regular solutions | `LinkKernel.{S, S_μ, S_Γ, Poisson_meas, Poisson_mono, Poisson_product, Poisson_energy, heat_sol, kernel_sol, logp_Floc}`; `IIKernel.{Poisson_Floc, Poisson_lin, Poisson_const, Poisson_ae}`; `CYKernel.harmonic_sol`; `SolClass.{Sol, sol_*, Poisson, slice, Floc, Floc_*, Γ_meas, Γ_add_le, Γ_smul, sol_Floc, riemann, chain_log}`; `WeakSolData.{Weak, sol_weak, NonnegWeak, weak_nonneg, nonneg_add, mollify}` | Definitions `weak-solution`, `regular-solution`; Lemma `Lipschitz-calculus`(b) |
+
+Structures: `EnergyStructure → HeatKernelSpace → GradientKernel → BridgeKernel → EntropyKernel`;
+`PoincareKernel`; `BKernel → WKernel → TKernel → VKernel → RevKernel → CKernel → PIKernel →
+CutKernel → PEKernel → LinkKernel → CYKernel → IIKernel → IICKernel`; side structures
+`ShortTimeKernel`, `GaussianKernel`, `ScoreKernel`, `DKernel`, `CDKernel`, `TimeChange`,
+`SolClass`, `SolClass.WeakSolData`, `LinkDKernel`, `PosSolRep`.
+
+## Field audit
+
+**Convention on `Γ` for arbitrary functions.** `EnergyStructure.Γ` is defined on every
+`f : X → ℝ`. The fields that quantify over all functions (`Γ_local`, `Γ_congr`, `Γ_add_const`,
+`GradientKernel.cs`, `Γ_measurable`, `TimeChange.Γ_eq`) hold for this choice: `U_f` is the
+largest open set with `f ∈ 𝓕_loc(U_f)` (it exists by `Floc_sUnion`), and `Γ f` is a Borel
+version of the energy density of `f` on `U_f`, extended by `0`, chosen once per class modulo
+null sets and additive constants (likewise `Γb`). Every other Γ-calculus field carries its
+`𝓕_loc`, `𝓕` or `Dom(L)` hypotheses; without them subadditivity of `√Γ` fails (take
+`f, g ∉ 𝓕_loc` with `f + g ∈ 𝓕_loc`).
+
+## What the text leaves implicit
+
+1. `Γ` of an arbitrary function: the convention above.
+2. Theorem C, (v) ⇒ (i) applies (qBE) to `g = P_{t−s}f`, `f` bounded Borel with compact support,
+   which needs `P_r f ∈ 𝓕` (`P_r(L²) ⊆ Dom(L)`, [FOT, Lemma 1.3.3]; field `VKernel.P_Fd`).
+   (i) ⇒ (v) for every `f ∈ 𝓕` needs Theorem B(b) for all `f ∈ 𝓕` (density of bounded
+   elements and closedness, `DKernel.theoremB_F`).
+3. Theorem D, weak solutions on every `Q̄_R`, `R ≤ R₀`: local regularity [Sturm96, Prop. 3.1]
+   needs (PHI), which holds up to `cR₀` only; the versions on small cylinders are glued
+   (`hub_weak_gen`).
+4. Lebesgue points when doubling holds only up to `R₀`: a uniformly local doubling property is
+   derived (`unifLocDoubling_of_doubling`) to apply Mathlib's differentiation theorem.
+5. Lemma `kernel-gradient`(b): the Riemann sums are identified with `P_tg` pointwise, and the
+   gradient bound passes to the limit in `L¹(U)` through `|√Γ(a) − √Γ(b)| ≤ √Γ(a − b)`.
+6. Measurability and integrability hypotheses (Borel test functions, integrability on balls in
+   Theorem A(d), Borel versions of `Γ`, integrals in `[0,∞]`).
+7. Two points: Lemma `LY-delta-lower-bound` needs `x₀ ≠ y₀`.
+8. (PHI) for weak and for regular solutions are equivalent with the same constant: weak ⇒
+   regular since `v + c` is a positive weak solution and a.e. inequalities between continuous
+   functions hold pointwise (`le_of_ae_ae`); regular ⇒ weak through the time mollifications
+   on smaller cylinders (`PHIw_of_PHI`, `PHI_of_PHIw`); nonnegative weak solutions through
+   `u + 1/(n+1)` (`PHIwn_of_PHIw`).
+
+## Paper labels and Lean names
+
+Labels of `tex version/Li-Yau.tex`, in order. Results of Sections 7–8 and Appendix A are not
+formalized.
+
+| Label | Lean |
+|---|---|
+| Definition `def:LY` | `HeatKernelSpace.LY` |
+| Theorem `thm:geometry` | (a) `GradientKernel.conservative`; (b) `volume_growth'`, `volume_entropy`; (c) `gaussian_lower_paper'`, `gaussian_lower`, `GaussianKernel.gaussian_upper_explicit`, `gaussian_upper_eps`; (d) `PoincareKernel.poincare_A`, `poincare_A_K` |
+| Theorem `thm:main-semigroup-gradient` | (a), (b) with one constant: `gradient_gaussian_main`, `theoremB_main`, `theoremB_F_main`; (a) `ScoreKernel.gradient_gaussian_explicit`, `gradient_gaussian`; (b) `TKernel.theoremB` (bounded Borel `f ∈ 𝓕_loc`), `DKernel.theoremB_F` (all `f ∈ 𝓕`) |
+| Theorem `thm:elliptic-LY` | `theoremC_i_iff_ii` (`IIKernel`), `theoremC_i_iff_iii`, `theoremC_i_iff_iv`, `theoremC_i_iff_v`, `theoremC_i_iff_vi` (`LinkKernel`), `LinkDKernel.theoremC_i_iff_vF`, `theoremC_i_iff_viF` (every `f ∈ 𝓕`); `*_unif`, `*_scale_invariant` |
+| Definition `def:hub` | `SolClass.PHI` (regular solutions), `SolClass.WeakSolData.PHIwn` (nonnegative weak solutions), `PHIw` (positive weak solutions), `SolClass.PE` |
+| Theorem `thm:local-characterizations` | `LinkKernel.localChar_a_scale_invariant`, `LinkKernel.localChar_b_scale_invariant`, `LinkKernel.localChar_i_iff_a`, `localChar_i_iff_a_weak`, `localChar_a_scale_invariant_weak`, `LinkKernel.localChar_i_iff_b`, `LinkKernel.localChar_i_iff_c`, `SolClass.HG_locLY`, `locLY_kernel`, `LinkKernel.locLY_to_i` |
+| Theorem `thm:intro-Li` | not formalized |
+| Lemma `lem:Lipschitz-calculus` | (a), (c) fields `EnergyStructure.lipschitz`, `slope` (group A); (gradient-test) field `PoincareKernel.test_fn` (B) |
+| Lemma `lem:kernel-L2` | fields of `HeatKernelSpace` (group A); (a) in the energy form: `TKernel.kernel_ucont` (group A) |
+| Lemma `lem:Davies-Gaffney` | field `LinkKernel.dg_L2` (group A); `dg_avg`, `dg_short` |
+| Lemma `lem:kernel-from-VD-PI` | fields of `IIKernel` for the time-changed form (group A) |
+| Lemma `lem:kernel-gradient` | (a) fields `TKernel.{Gk, Gk_meas, Gk_version}` (B); (b) `TKernel.grad_rep_cpt` (from field `kernel_ucont`, Lemma `kernel-L2`(a)), `TKernel.floc_P`, `floc_P_all`; (c) `TKernel.grad_rep` |
+| Definition `def:weak-solution` | `SolClass.Poisson`; `SolClass.WeakSolData.Weak` |
+| Lemma `lem:Harnack-form` | `LiYau.harnack_of_LY`, `LiYau.LY_of_harnack`, `LiYau.LY_iff_harnack`, `HeatKernelSpace.positive_LY` |
+| Corollary `cor:kernel-Harnack` | `HeatKernelSpace.LY_iff_kernel_harnack`, `kernel_harnack_of_LY`, `EntropyKernel.time_gauss`, `deriv_dom`, `dom`, `positive_regular` |
+| Remark `rem:small-times` | `HeatKernelSpace.LY_of_small_times`, `harnack_shift`, `LY_shift` |
+| Lemma `lem:LY-delta-lower-bound` | `ShortTimeKernel.one_le_delta`, `one_le_delta_real`, `comparison`, `inner_le` |
+| Lemma `lem:ana-gradients` | `GradientKernel.fisher`, `GradientKernel.Hk_integral`, `GradientKernel.KT`, `KT_symm`, `KT_lintegral` |
+| Corollary `cor:SD-LY` | `TKernel.smoothing`, `Gk_le_Hk` |
+| Lemma `lem:first-variation` | `GradientKernel.tendsto_zero`, `cauchy_bound`, `GradientKernel.first_variation`, `PoincareKernel.first_variation_F` |
+| Proposition `prop:ana-moment` | `GradientKernel.moment` |
+| Lemma `lem:on-diagonal` | `HeatKernelSpace.half_mass_in_ball`, `on_diagonal` |
+| Lemma `lem:ana-local-PI` | (ana-pointwise-PI) `PoincareKernel.median_pointwise` (with `kernel_lower_ball`, `median_side`); (ana-weak-PI) `PoincareKernel.local_PI` (via `pointwise_oscillation`) |
+| Lemma `lem:remove-dilation` | `LiYau.remove_dilation`, `exists_chain`, `term_bound`, `weighted_holder_tsum`, `lintegral_F_le`, `PIKernel.semigroup_PI`, `unifLocDoubling_of_doubling`, `lebesgue_chain'` |
+| Lemma `lem:phi-interpolation` | `Φ(v) = v²`: derivative step `VKernel.var_deriv` (theorem, from `pair_deriv`, `Γb_sq`, `Γb_mul`), endpoint limits `VKernel.{var_lim0, var_limt}` (theorems, from `l2_cont0`, `l2_cont`, `P_memLp`) and `EntropyKernel.entropy_deriv` (`Φ = F_ε`, now a theorem); integrated in `VKernel.variance_sub`, `EntropyKernel.time_deriv_entropy` |
+| Lemma `lem:variance-subcommutation` | `VKernel.variance_sub`, `var_nonneg`, `lintegral_sq_le_of_mass`, `variance_sub_sqrt`, `VKernel.vi_to_wBE`, `vq_to_wBE` |
+| Lemma `lem:bridge` | `BridgeKernel.bridge_tendsto_zero`, `bridge_tendsto_t`, `tendsto_approx` |
+| Lemma `lem:bridge-estimates` | (a) `BridgeKernel.bridge_fisher`, `bridge_deriv_bound`; (b) `EntropyKernel.sup_kernel`, `EntropyKernel.time_deriv_entropy` |
+| Lemma `lem:log-time-kernel` | `BridgeKernel.log_time_lower`, `bridge_lipschitz`, `dist_le_bridge`, `EntropyKernel.log_time_upper`, `EntropyKernel.time_gauss`, `deriv_dom`, `dom`, `positive_regular` |
+| Corollary `cor:score` | `EntropyKernel.score` |
+| Lemma `lem:bounded-data` | `TKernel.Gk_dom`, `Gk_nonneg`, `rep_const`, `TKernel.bounded_data_c`, `bounded_data_c_all`, `floc_P_all`, `tendsto_P` |
+| Lemma `lem:weighted-heat-Poincare` | `BKernel.weighted_local`, `BKernel.weighted_poincare_of_step1`, `WKernel.step1_cut`, `WKernel.step1`, `WKernel.weighted_poincare` |
+| Proposition `prop:positive` | `EntropyKernel.positive_LY_weak`, `HeatKernelSpace.positive_LY`, `EntropyKernel.time_gauss`, `deriv_dom`, `dom`, `positive_regular`, `EntropyKernel.positive_LY_of_rep` |
+| Proposition `prop:compact-abstract` | `TKernel.compact_abstract_a_spectral`, `GradientKernel.p_lower`, `GradientKernel.compact_abstract_a`, `TKernel.compact_abstract_b_large`, `rep_const`, `Gk_version`, `DKernel.compact_abstract_b`, `compact_abstract_b_all` |
+| Definition `def:regular-solution` | `SolClass.Sol` and its fields |
+| Lemma `lem:temporal` | `LiYau.temporal`, `temporal_center`, `SolClass.temporal_sol_at` |
+| Proposition `prop:local-mechanism` | `LiYau.local_mechanism` |
+| Lemma `lem:backward-harmonic` | `SolClass.bh_H`, `bh_H'`, `bh_G`, `temporal_sol` |
+| Proposition `prop:hub-LY` | (a) regular solutions `SolClass.hub_regular`; weak solutions `SolClass.hub_weak`, `hub_weak_gen`, `weak_of_LY` (with `dt_bound`, `deriv_of_approx`, `locLY_weak`, `WeakSolData`); (b) `SolClass.hub_kernel` |
+| Lemma `lem:rev-vol` | `LiYau.rev_vol1`, `rev_vol2`, `rev_vol3`, `vol_step`, `vol_iter`, `PIKernel.semigroup_PI`, `unifLocDoubling_of_doubling`, `lebesgue_chain'` |
+| Lemma `lem:local-PHI` | `CYKernel.elliptic_harnack` |
+| Lemma `lem:rev-SD` | `ShortTimeKernel.dg_point`, `ShortTimeKernel.annulus_bound`, `annulus_lint`, `ShortTimeKernel.tail_bound`, `cover_annuli`, `RevKernel.tail_of_wBE`, `moment_of_wBE`, `hLip_of_wBE` |
+| Lemma `lem:rev-cut` | `CutKernel.rev_cut`, `TKernel.P_clamp_continuous` |
+| Proposition `prop:semigroup-PI` | `LiYau.avg_overlap`, `CutKernel.semigroup_PI_iii` |
+| Lemma `lem:rev-resolvent` | `PEKernel.rev_resolvent`, `PEKernel.local_grad`, `PEKernel.resolvent` |
+| Proposition `prop:smoothing-poisson` | `PEKernel.local_grad`, `LinkKernel.poisson_est`, `CYKernel.cheng_yau`, `LiYau.absorption_step`, `absorption` |
+| Proposition `prop:local-poisson` | Steps 1–5 `IIKernel.kill_mass`, `bounded_CY`, `replacement`, `lipschitz_lebesgue`, `PE_ii`; Step 6 `IIKernel.PE_extend`, `IICKernel.osc_bound`, `poisson_sg`, `ii_to_i_unif_gen` |
+| Corollary `cor:bounded-time-change` | `TimeChange.doubling`, `TimeChange.poincare`, `TimeChange.cheng_yau`, `ii_transfer`, `TimeChange.LY_transfer`, `TimeChange.LY_transfer_scale_inv`, `LY_iff_scale_inv`, `TimeChange.LY_transfer_scale_inv_gen` |
+| Proposition `prop:intrinsic-id` | not formalized |
+| Corollary `cor:BG-LY` | abstract step: `HeatKernelSpace.LY_of_variable_coeff`, `LY_of_variable_coeff_rho` |
+| Corollary `cor:BG-Poincare` | not formalized |
+| Lemma `lem:DG-local` | not formalized |
+| Proposition `prop:Hormander-local-LY` | not formalized |
+| Theorem `thm:compact-LY` | not formalized |
+| Proposition `prop:homogeneous-LY` | not formalized |
+| Theorem `thm:Lie-groups` | not formalized |
+| Proposition `prop:Carnot-LY` | not formalized |
+| Corollary `cor:poly-gradient` | not formalized |
+| Lemma `lem:tree-form` | not formalized |
+| Theorem `thm:tree-linear` | not formalized |
+| Lemma `lem:tree-CY` | not formalized |
+| Proposition `prop:euclidean-books` | not formalized |
+## Proof notes (routes that differ from the text)
+
+* Lemma `Harnack-form` (1) ⇒ (2): instead of differentiating `r ↦ f(r, γ(r))` a.e. (Rademacher),
+  a right lower Dini derivative is bounded and Mathlib's comparison lemma
+  `image_le_of_liminf_slope_right_le_deriv_boundary` is used.
+* Remark `small-times`: for `t ≥ t₀` take `s = t₀t/(t+t₀)`, `a = t − s`, so that
+  `A/s = A/t₀ + A/t`; the Harnack inequality for `(s,y) ↦ p_{a+s}(x,y)` is integrated against
+  `p_a(x,·)`.
+* Lemma `LY-delta-lower-bound`: (LY-delta-comparison) from Lemma `Harnack-form` between `ct < t`;
+  `δ ≤ 0` is handled by time reversal (`DeltaNeg.lean`). Davies–Gaffney is used in averaged form.
+* Lemma `ana-local-PI`: the truncation step is not needed (Schur's test in `[0,∞]`). Lemma
+  `remove-dilation`: the chain of centres is built from the geodesic step property; small balls
+  are closed balls, so Mathlib's Lebesgue differentiation applies; a comparison of measures
+  replaces the maximal function.
+* Lemma `log-time-kernel`: lower bound by an approximate-identity argument (`tendsto_approx`) and
+  comparison with an explicit `B(s)`; upper bound (Lemma `bridge-estimates`(b)) without Tonelli,
+  via `Ψ_n' ≥ 0` (`entropy_deriv`) and dominated convergence.
+* Lemma `variance-subcommutation` and Theorem C, (v) ⇒ (vi): squaring is done in `[0,∞]`
+  (Hölder for `p_s(x,·)` of mass `≤ 1`); the a.e. inequality comes from integrals over sets of
+  finite measure.
+* Proposition `local-mechanism`, Step 2: right-endpoint Riemann sums (`SolClass.riemann`) are
+  compared with the integral using that the bound `σ^{−1/2}w(s)` is nonincreasing
+  (`riemann_le`).
+* Lemma `rev-SD`(b): the bound is kept as an explicit series.
+* Proposition `compact-abstract`, Step 2: the time derivative by differentiating the semigroup
+  identity under the integral.
+* Corollary `bounded-time-change`: the two forms live on types `X`, `Y` linked by a measurable
+  equivalence; the mean-value step uses the average (factor `2²`) instead of an infimum.
+
+## Repository
+
+* `LiYau/` — the library (`LiYau.lean` imports it); `LiYau/Axioms.lean` — the audit;
+  `LiYau/Model.lean` — the consistency model; `LiYau/MathlibAll.lean` — the single Mathlib import.
+* `tex version/` — the paper (`Li-Yau.tex` current, `Li-Yau-v1.tex`, `Li-Yau-v2.tex` earlier).
+* `tools/build-server.sh` — runs builds on request (watches `build.request`, writes `build.log`,
+  `build.status`); `tools/bb.sh <id> <Module>` submits a build and waits.
+* `_archive/` — not built: development backups, the formalization of Section 5 of the first
+  version (`_archive/section5`), old helper scripts.
+
+## Building
+
+`lake exe cache get && lake build`. All `import Mathlib` go through `LiYau/MathlibAll.lean`
+(`module` + `public import Mathlib`): importing Mathlib directly from non-`module` files made lake
+repeat a module-system warning for every job and abort with a stack overflow (9 Dec 2026).
+A full build is 18 558 jobs and emits no warnings. The linters `unusedSectionVars` and
+`unreachableTactic` are switched off in the files that need it.
+
+## Version control
+
+The project is a git repository (branch `main`). The tag `v1.0-reference` marks the reference
+version: Theorems A–D of the paper, a warning-free build, and 319 audited declarations.
+Build logs, `.lake/`, LaTeX auxiliary files and `_archive/` are not tracked.

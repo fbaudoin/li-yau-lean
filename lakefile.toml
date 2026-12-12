@@ -1,0 +1,14 @@
+name = "LiYau"
+defaultTargets = ["LiYau"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "master"
+
+[[lean_lib]]
+name = "LiYau"

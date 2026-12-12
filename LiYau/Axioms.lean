@@ -1,0 +1,390 @@
+import LiYau.GaussianUpper
+import LiYau.SmallTimes
+import LiYau.DeltaLower
+import LiYau.Bridge
+import LiYau.LogTimeUpper
+import LiYau.GradientGaussian
+import LiYau.KT
+import LiYau.LocalPI
+import LiYau.LocalPIMedian
+import LiYau.PoincareA
+import LiYau.WeightedLocal
+import LiYau.Step1
+import LiYau.WeightedPoincare
+import LiYau.TheoremB
+import LiYau.TheoremBLarge
+import LiYau.Temporal
+import LiYau.LocalMechanism
+import LiYau.Hub
+import LiYau.RevVol
+import LiYau.Characterization
+import LiYau.ThmC
+import LiYau.ThmC2
+import LiYau.ThmC3
+import LiYau.Variance
+import LiYau.RevSD
+import LiYau.GLipschitz
+import LiYau.Conservative
+import LiYau.RevTV
+import LiYau.Overlap
+import LiYau.SemigroupPI
+import LiYau.SemigroupPI2
+import LiYau.RevCut
+import LiYau.Absorption
+import LiYau.PoissonLocal
+import LiYau.LinkKernel
+import LiYau.PoissonEst
+import LiYau.IIItoI
+import LiYau.TheoremC
+import LiYau.ChengYau
+import LiYau.IIKernel
+import LiYau.IIReplacement
+import LiYau.IIPE
+import LiYau.IIToI
+import LiYau.TheoremCFinal
+import LiYau.Positive
+import LiYau.PositiveReg
+import LiYau.TheoremBF
+import LiYau.BoundedData
+import LiYau.TheoremDWeak
+import LiYau.WeakRegularity
+import LiYau.CompactAbstractB
+import LiYau.DeltaNeg
+import LiYau.CompactDensity
+import LiYau.CompactDecay
+import LiYau.TimeChange
+import LiYau.TimeChangeSI
+import LiYau.TimeChangeGen
+import LiYau.ThmCScale
+import LiYau.ThmCv
+import LiYau.ThmCvi
+import LiYau.ThmCiv
+import LiYau.BGLY
+import LiYau.Model
+import LiYau.Redundancy
+import LiYau.MainForms
+import LiYau.ThmCvF
+import LiYau.PositiveWeak
+import LiYau.PHIWeak
+/-! Axiom audit: only the standard axioms `propext`, `Classical.choice`, `Quot.sound`
+should appear; all paper-specific inputs are hypotheses (fields of `EnergyStructure`,
+`GeodesicSpace`). -/
+#print axioms LiYau.LY_iff_harnack
+#print axioms LiYau.HeatKernelSpace.LY_iff_kernel_harnack
+#print axioms LiYau.HeatKernelSpace.kernel_harnack_of_LY
+#print axioms LiYau.HeatKernelSpace.volume_growth
+#print axioms LiYau.HeatKernelSpace.on_diagonal
+#print axioms LiYau.GradientKernel.fisher
+#print axioms LiYau.GradientKernel.Hk_integral
+#print axioms LiYau.GradientKernel.first_variation
+#print axioms LiYau.GradientKernel.moment
+#print axioms LiYau.GradientKernel.conservative
+#print axioms LiYau.GradientKernel.volume_growth'
+#print axioms LiYau.GradientKernel.gaussian_lower
+#print axioms LiYau.GaussianKernel.gaussian_upper
+#print axioms LiYau.GaussianKernel.gaussian_upper_eps
+#print axioms LiYau.GradientKernel.tendsto_zero
+#print axioms LiYau.GradientKernel.cauchy_bound
+#print axioms LiYau.HeatKernelSpace.LY_of_small_times
+#print axioms LiYau.HeatKernelSpace.LY_shift
+#print axioms LiYau.ShortTimeKernel.one_le_delta
+#print axioms LiYau.BridgeKernel.log_time_lower
+#print axioms LiYau.BridgeKernel.dist_le_bridge
+#print axioms LiYau.BridgeKernel.bridge_lipschitz
+#print axioms LiYau.BridgeKernel.bridge_fisher
+#print axioms LiYau.BridgeKernel.tendsto_approx
+#print axioms LiYau.BridgeKernel.bridge_tendsto_zero
+#print axioms LiYau.BridgeKernel.bridge_tendsto_t
+#print axioms LiYau.EntropyKernel.time_deriv_entropy
+#print axioms LiYau.EntropyKernel.sup_kernel
+#print axioms LiYau.EntropyKernel.fisher0
+#print axioms LiYau.EntropyKernel.deriv_le_fisher
+#print axioms LiYau.EntropyKernel.end_lower
+#print axioms LiYau.EntropyKernel.end_upper
+#print axioms LiYau.EntropyKernel.Ix_tendsto
+#print axioms LiYau.Fe_tangent
+#print axioms LiYau.EntropyKernel.log_time_upper
+#print axioms LiYau.EntropyKernel.score
+#print axioms LiYau.ScoreKernel.gradient_gaussian
+#print axioms LiYau.GradientKernel.KT_lintegral
+#print axioms LiYau.GradientKernel.KT_symm
+#print axioms LiYau.PoincareKernel.first_variation_F
+#print axioms LiYau.PoincareKernel.pointwise_oscillation
+#print axioms LiYau.schur
+#print axioms LiYau.PoincareKernel.local_PI
+#print axioms LiYau.remove_dilation
+#print axioms LiYau.PoincareKernel.lebesgue_chain
+#print axioms LiYau.PoincareKernel.poincare_A
+#print axioms LiYau.PoincareKernel.poincare_A_K
+#print axioms LiYau.BKernel.kernel_upper
+#print axioms LiYau.BKernel.kernel_lower
+#print axioms LiYau.BKernel.weighted_local
+#print axioms LiYau.BKernel.kernel_drift
+#print axioms LiYau.BKernel.weighted_poincare_of_step1
+#print axioms LiYau.BKernel.kernel_score_W
+#print axioms LiYau.GradientKernel.hasDerivAt_int
+#print axioms LiYau.WKernel.step1_cut
+#print axioms LiYau.WKernel.step1
+#print axioms LiYau.WKernel.weighted_poincare
+#print axioms LiYau.TKernel.Gk_dom
+#print axioms LiYau.TKernel.rep_const
+#print axioms LiYau.TKernel.quasiBE_short
+#print axioms LiYau.TKernel.floc_P
+#print axioms LiYau.TKernel.KB_eq
+#print axioms LiYau.TKernel.P_semigroup
+#print axioms LiYau.TKernel.lintegral_semigroup
+#print axioms LiYau.TKernel.quasiBE_iter
+#print axioms LiYau.TKernel.quasiBE
+#print axioms LiYau.TKernel.theoremB
+#print axioms LiYau.temporal
+#print axioms LiYau.local_mechanism
+#print axioms LiYau.temporal_center
+#print axioms LiYau.SolClass.bh_H
+#print axioms LiYau.SolClass.bh_G
+#print axioms LiYau.SolClass.temporal_sol
+#print axioms LiYau.SolClass.hub_regular
+#print axioms LiYau.SolClass.hub_kernel
+#print axioms LiYau.rev_vol1
+#print axioms LiYau.rev_vol2
+#print axioms LiYau.rev_vol3
+#print axioms LiYau.SolClass.HG_of_PHI_PE
+#print axioms LiYau.SolClass.HG_regular
+#print axioms LiYau.SolClass.HG_kernel
+#print axioms LiYau.TKernel.smoothing
+#print axioms LiYau.TKernel.i_to_VD
+#print axioms LiYau.TKernel.i_to_wBE
+#print axioms LiYau.TKernel.i_to_qBE
+#print axioms LiYau.ScoreKernel.i_to_GGB
+#print axioms LiYau.annuli
+#print axioms LiYau.gauss_vol
+#print axioms LiYau.TKernel.iv_to_wBE
+#print axioms LiYau.lintegral_sq_le_of_mass
+#print axioms LiYau.VKernel.var_nonneg
+#print axioms LiYau.VKernel.variance_sub
+#print axioms LiYau.VKernel.v_to_wBE
+#print axioms LiYau.tailb_summable
+#print axioms LiYau.ShortTimeKernel.dg_point
+#print axioms LiYau.ShortTimeKernel.annulus_bound
+#print axioms LiYau.ShortTimeKernel.tail_bound
+#print axioms LiYau.ShortTimeKernel.moment_bound
+#print axioms LiYau.ShortTimeKernel.moment_const_ne_top
+#print axioms LiYau.ShortTimeKernel.rev_lipschitz
+#print axioms LiYau.lipschitz_of_local
+#print axioms LiYau.TKernel.P_continuous
+#print axioms LiYau.VKernel.wBE_lipschitz
+#print axioms LiYau.RevKernel.hLip_of_wBE
+#print axioms LiYau.RevKernel.tail_of_wBE
+#print axioms LiYau.RevKernel.moment_of_wBE
+#print axioms LiYau.RevKernel.mass_continuous
+#print axioms LiYau.CKernel.conservative_iii
+#print axioms LiYau.CKernel.rev_lipschitz_iii
+#print axioms LiYau.VKernel.rev_TV
+#print axioms LiYau.ofReal_sq_triangle
+#print axioms LiYau.avg_overlap
+#print axioms LiYau.PIKernel.weak_PI
+#print axioms LiYau.unifLocDoubling_of_doubling
+#print axioms LiYau.lebesgue_chain'
+#print axioms LiYau.PIKernel.semigroup_PI
+#print axioms LiYau.TKernel.P_clamp_continuous
+#print axioms LiYau.plateau_lipschitz
+#print axioms LiYau.CutKernel.rev_cut
+#print axioms LiYau.CutKernel.semigroup_PI_iii
+#print axioms LiYau.absorption_step
+#print axioms LiYau.absorption
+#print axioms LiYau.PEKernel.Γ_const
+#print axioms LiYau.PEKernel.rev_resolvent
+#print axioms LiYau.PEKernel.local_grad
+#print axioms LiYau.LinkKernel.int_pF
+#print axioms LiYau.LinkKernel.F_vanish
+#print axioms LiYau.LinkKernel.poisson_est
+#print axioms LiYau.LinkKernel.PE_iii
+#print axioms LiYau.LinkKernel.poincR0_iii
+#print axioms LiYau.LinkKernel.iii_to_i
+#print axioms LiYau.HeatKernelSpace.LY_mono
+#print axioms LiYau.LinkKernel.theoremC_i_iff_iii
+#print axioms LiYau.CYKernel.elliptic_harnack
+#print axioms LiYau.CYKernel.cheng_yau
+#print axioms LiYau.CYKernel.iii_to_ii
+#print axioms LiYau.ae_le_on_open
+#print axioms LiYau.exists_at_dist
+#print axioms LiYau.lipschitz_along
+#print axioms LiYau.IIKernel.kill_mass
+#print axioms LiYau.IIKernel.bounded_CY
+#print axioms LiYau.IIKernel.replacement
+#print axioms LiYau.setAverage_le_of_ae
+#print axioms LiYau.approx_cont
+#print axioms LiYau.IIKernel.lipschitz_lebesgue
+#print axioms LiYau.IIKernel.PE_ii
+#print axioms LiYau.IIKernel.exists_far
+#print axioms LiYau.IIKernel.ii_to_i
+#print axioms LiYau.IIKernel.theoremC_i_iff_ii
+#print axioms LiYau.SolClass.CondHG_rescale
+#print axioms LiYau.LinkKernel.PHI_PE_to_i
+#print axioms LiYau.LinkKernel.HG_to_LY
+#print axioms LiYau.LinkKernel.LY_to_i
+#print axioms LiYau.LinkKernel.i_to_PHI_PE
+#print axioms LiYau.LinkKernel.localChar_i_iff_a
+#print axioms LiYau.LinkKernel.localChar_i_iff_b
+#print axioms LiYau.HeatKernelSpace.positive_LY
+#print axioms LiYau.EntropyKernel.time_gauss
+#print axioms LiYau.EntropyKernel.K0_mono
+#print axioms LiYau.EntropyKernel.deriv_dom
+#print axioms LiYau.EntropyKernel.dom
+#print axioms LiYau.EntropyKernel.positive_regular
+#print axioms LiYau.EntropyKernel.positive_LY_of_rep
+#print axioms LiYau.setLIntegral_le_sqrt
+#print axioms LiYau.DKernel.P_contraction
+#print axioms LiYau.DKernel.theoremB_F
+#print axioms LiYau.SolClass.HG_locLY
+#print axioms LiYau.SolClass.locLY_kernel
+#print axioms LiYau.LinkKernel.locLY_to_i
+#print axioms LiYau.LinkKernel.localChar_i_iff_c
+#print axioms LiYau.ae_le_of_setIntegral_tendsto
+#print axioms LiYau.SolClass.locLY_weak
+#print axioms LiYau.GradientKernel.p_lower
+#print axioms LiYau.GradientKernel.compact_abstract_a
+#print axioms LiYau.TKernel.compact_abstract_b_large
+#print axioms LiYau.DKernel.compact_abstract_b
+#print axioms LiYau.DKernel.compact_poincare
+#print axioms LiYau.DKernel.compact_abstract_b_all
+#print axioms LiYau.ShortTimeKernel.inner_le_of
+#print axioms LiYau.ShortTimeKernel.false_of_comparison
+#print axioms LiYau.ShortTimeKernel.comparison_neg
+#print axioms LiYau.ShortTimeKernel.comparison_zero
+#print axioms LiYau.ShortTimeKernel.one_le_delta_real
+#print axioms LiYau.DKernel.density_ext
+#print axioms LiYau.CDKernel.sqrtΓ_integrable
+#print axioms LiYau.CDKernel.compact_abstract_b_F
+#print axioms LiYau.GradientKernel.p_upper
+#print axioms LiYau.GradientKernel.P_shift
+#print axioms LiYau.TKernel.kernel_decay
+#print axioms LiYau.TKernel.compact_abstract_a_spectral
+#print axioms LiYau.TimeChange.doubling
+#print axioms LiYau.TimeChange.cheng_yau
+#print axioms LiYau.TimeChange.poincare
+#print axioms LiYau.TimeChange.ii_transfer
+#print axioms LiYau.TimeChange.LY_transfer
+#print axioms LiYau.LinkKernel.local_PHI_at
+#print axioms LiYau.IIKernel.local_ndl_at
+#print axioms LiYau.IIKernel.LY_of_forall_scales
+#print axioms LiYau.IIKernel.i_to_ii_unif
+#print axioms LiYau.IIKernel.ii_to_i_unif
+#print axioms LiYau.IIKernel.theoremC_scale_invariant
+#print axioms LiYau.TimeChange.symm
+#print axioms LiYau.TimeChange.unbounded_Y
+#print axioms LiYau.TimeChange.LY_transfer_scale_inv
+#print axioms LiYau.TimeChange.LY_iff_scale_inv
+#print axioms LiYau.IIKernel.ae_of_local
+#print axioms LiYau.IIKernel.PE_extend
+#print axioms LiYau.IICKernel.osc_bound
+#print axioms LiYau.IICKernel.ii_to_i_unif_gen
+#print axioms LiYau.IICKernel.theoremC_scale_invariant_gen
+#print axioms LiYau.TimeChange.LY_transfer_scale_inv_gen
+#print axioms LiYau.TimeChange.LY_iff_scale_inv_gen
+#print axioms LiYau.HeatKernelSpace.LY_of_forall_scales_max
+#print axioms LiYau.LinkKernel.PHI_PE_LY
+#print axioms LiYau.LinkKernel.HG_LY
+#print axioms LiYau.LinkKernel.i_to_iii_unif
+#print axioms LiYau.LinkKernel.iii_to_i_unif
+#print axioms LiYau.LinkKernel.theoremC_iii_scale_invariant
+#print axioms LiYau.LinkKernel.localChar_a_scale_invariant
+#print axioms LiYau.LinkKernel.localChar_b_scale_invariant
+#print axioms LiYau.LinkKernel.i_to_v_unif
+#print axioms LiYau.LinkKernel.v_to_i_unif
+#print axioms LiYau.LinkKernel.theoremC_i_iff_v
+#print axioms LiYau.LinkKernel.theoremC_v_scale_invariant
+#print axioms LiYau.GaussianKernel.gaussian_upper_eps_unif
+#print axioms LiYau.gauss_vol_unif
+#print axioms LiYau.ScoreKernel.gradient_gaussian_unif
+#print axioms LiYau.ScoreKernel.i_to_GGB_unif
+#print axioms LiYau.TKernel.iv_to_wBE_unif
+#print axioms LiYau.TKernel.GGB_Gk
+#print axioms LiYau.LinkKernel.toScoreKernel
+#print axioms LiYau.LinkKernel.i_to_iv_unif
+#print axioms LiYau.LinkKernel.iv_to_i_unif
+#print axioms LiYau.LinkKernel.theoremC_i_iff_iv
+#print axioms LiYau.LinkKernel.theoremC_iv_scale_invariant
+#print axioms LiYau.LinkKernel.dg_avg
+#print axioms LiYau.HeatKernelSpace.LY_of_variable_coeff
+#print axioms LiYau.HeatKernelSpace.LY_of_variable_coeff_rho
+#print axioms LiYau.Model.consistent
+#print axioms LiYau.Model.M
+#print axioms LiYau.Model.T1
+#print axioms LiYau.IICKernel.cons_of_compact
+#print axioms LiYau.LinkKernel.dg_short
+#print axioms LiYau.GradientKernel.mass_antitone_of
+#print axioms LiYau.thetaA_spec
+#print axioms LiYau.VKernel.qBE2_of_qBE
+#print axioms LiYau.VKernel.variance_sub_sqrt
+#print axioms LiYau.VKernel.vq_to_wBE
+#print axioms LiYau.VKernel.vi_to_wBE
+#print axioms LiYau.LinkKernel.QBE2_of_QBE
+#print axioms LiYau.LinkKernel.i_to_vi_unif
+#print axioms LiYau.LinkKernel.vi_to_i_unif
+#print axioms LiYau.LinkKernel.theoremC_i_iff_vi
+#print axioms LiYau.LinkKernel.theoremC_vi_scale_invariant
+#print axioms LiYau.PoincareKernel.kernel_lower_ball
+#print axioms LiYau.PoincareKernel.median_side
+#print axioms LiYau.PoincareKernel.median_pointwise
+#print axioms LiYau.TKernel.tendsto_P
+#print axioms LiYau.TKernel.bounded_data_c
+#print axioms LiYau.TKernel.floc_P_all
+#print axioms LiYau.TKernel.bounded_data_c_all
+#print axioms LiYau.SolClass.temporal_sol_at
+#print axioms LiYau.SolClass.dt_bound
+#print axioms LiYau.SolClass.exists_cyl
+#print axioms LiYau.SolClass.deriv_of_approx
+#print axioms LiYau.SolClass.hub_weak
+#print axioms LiYau.LinkKernel.weak_of_LY
+#print axioms LiYau.Model.const_of_ae
+#print axioms LiYau.PEKernel.resolvent
+#print axioms LiYau.IICKernel.poisson_sg
+#print axioms LiYau.CutKernel.lap_avg
+#print axioms LiYau.VKernel.var_fubini
+#print axioms LiYau.VKernel.var_deriv
+#print axioms LiYau.EntropyKernel.bridge_cross
+#print axioms LiYau.EntropyKernel.entropy_deriv
+#print axioms LiYau.BridgeKernel.deriv_semigroup
+#print axioms LiYau.BridgeKernel.bridge_deriv
+#print axioms LiYau.VKernel.var_lim0
+#print axioms LiYau.VKernel.var_limt
+#print axioms LiYau.tendsto_integral_mul_L2
+#print axioms LiYau.pt_testW
+#print axioms LiYau.WKernel.test_W
+#print axioms LiYau.SolClass.riemann_le
+#print axioms LiYau.SolClass.sum_sqrt_le
+#print axioms LiYau.SolClass.time_int
+#print axioms LiYau.IIKernel.green_mass
+#print axioms LiYau.IIKernel.green
+#print axioms LiYau.TKernel.grad_rep
+#print axioms LiYau.exists_partition
+#print axioms LiYau.sum_mul_sq_le_weighted
+#print axioms LiYau.sqrt_le_lin
+#print axioms LiYau.TKernel.riemann_diff_energy
+#print axioms LiYau.TKernel.grad_rep_cpt_local
+#print axioms LiYau.TKernel.grad_rep_cpt
+#print axioms LiYau.IIKernel.Γ_ae
+#print axioms LiYau.DKernel.Γ_lip
+#print axioms LiYau.SolClass.hub_weak_gen
+#print axioms LiYau.GaussianKernel.gaussian_upper_explicit
+#print axioms LiYau.ScoreKernel.gradient_gaussian_explicit
+#print axioms LiYau.VKernel.P_Floc
+#print axioms LiYau.SolClass.PE_const_mono
+#print axioms LiYau.GradientKernel.volume_entropy
+#print axioms LiYau.GradientKernel.gaussian_lower_paper
+#print axioms LiYau.GradientKernel.gaussian_lower_paper'
+#print axioms LiYau.ScoreKernel.gradient_gaussian_main
+#print axioms LiYau.TKernel.theoremB_main
+#print axioms LiYau.DKernel.theoremB_F_main
+#print axioms LiYau.LinkDKernel.i_to_vF_unif
+#print axioms LiYau.LinkDKernel.theoremC_i_iff_vF
+#print axioms LiYau.LinkDKernel.theoremC_i_iff_viF
+#print axioms LiYau.LinkDKernel.theoremC_vF_scale_invariant
+#print axioms LiYau.LinkDKernel.theoremC_viF_scale_invariant
+#print axioms LiYau.EntropyKernel.positive_LY_weak
+#print axioms LiYau.SolClass.WeakSolData.PHIw_of_PHI
+#print axioms LiYau.SolClass.WeakSolData.PHI_of_PHIw
+#print axioms LiYau.LinkKernel.localChar_i_iff_a_weak
+#print axioms LiYau.LinkKernel.localChar_a_scale_invariant_weak
+#print axioms LiYau.Model.consistent_ext
+#print axioms LiYau.SolClass.WeakSolData.PHIwn_of_PHIw
