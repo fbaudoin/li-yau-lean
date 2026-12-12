@@ -1,3 +1,5 @@
+import LiYau.FormCompactTrace
+import LiYau.FormPointOrbit
 import LiYau.FormGlobal
 import LiYau.FormOrbit
 import LiYau.FormTimeSubsequence

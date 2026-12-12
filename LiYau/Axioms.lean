@@ -1,3 +1,5 @@
+import LiYau.FormCompactTrace
+import LiYau.FormPointOrbit
 import LiYau.FormGlobal
 import LiYau.FormOrbit
 import LiYau.FormTimeSubsequence
@@ -1722,3 +1724,16 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.FormData.IsDirichlet.Orbit.eq
 #print axioms LiYau.FormData.IsDirichlet.global_orbit
 #print axioms LiYau.FormData.IsDirichlet.compact_orbit
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.version_ae
+#print axioms LiYau.FormData.IsDirichlet.Kernel.version_continuous
+#print axioms LiYau.FormData.IsDirichlet.Kernel.version_agrees
+#print axioms LiYau.FormData.IsDirichlet.Kernel.version_pair
+#print axioms LiYau.FormData.IsDirichlet.Kernel.inner_test
+#print axioms LiYau.FormData.IsDirichlet.Kernel.version_evolves
+#print axioms LiYau.FormData.IsDirichlet.Kernel.version_moments
+#print axioms LiYau.FormData.IsDirichlet.Kernel.version_pos
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.compact_representation
+#print axioms LiYau.FormData.IsDirichlet.Kernel.compact_positive_strip
+#print axioms LiYau.FormData.IsDirichlet.Kernel.compact_positive_forever

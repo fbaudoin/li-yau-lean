@@ -883,3 +883,15 @@ condition on the local weak solution is `GlobalEnergy`, a global F-valued
 L² lift on every compact time interval. On compact spaces this follows from
 the definition itself. The subsequence lemma is shared with the interval proof.
 The main build and audit passed for 1,362 declarations.
+
+## Positive compact representation
+
+`FormPointOrbit` constructs a continuous version and proves the pointwise
+evolution law and convergence of heat-kernel pairings at time zero for
+global finite-energy orbits. `FormCompactTrace` uses compactness to test
+the extracted trace measure against each kernel row. On nonempty compact
+spaces, `compact_positive_strip` and `compact_positive_forever` produce
+one finite, regular, nonzero measure representing the weak solution for
+a.e. time and a.e. spatial point, with an everywhere positive continuous
+version at positive times. No Li–Yau estimate or Harnack assumption enters.
+The full build and audit passed (1,373 entries).
