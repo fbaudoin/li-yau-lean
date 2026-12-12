@@ -216,6 +216,12 @@ import LiYau.IntervalGreenOperator
 import LiYau.IntervalNearDiagonal
 import LiYau.IntervalBorelRules
 import LiYau.IntervalII
+import LiYau.IntervalSine
+import LiYau.IntervalIntertwine
+import LiYau.IntervalDecay
+import LiYau.IntervalSpectrum
+import LiYau.IntervalOptimal
+import LiYau.IntervalBakry
 import LiYau.Redundancy
 import LiYau.MainForms
 import LiYau.ThmCvF

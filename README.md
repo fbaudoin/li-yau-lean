@@ -412,6 +412,21 @@ conventions. `ly_of_geometry` applies the compact reverse implication
 of `thm:elliptic-LY` to the interval. The geometric inputs here use the
 independently proved kernel estimate via weak Bakry–Émery.
 
+[IntervalSine](LiYau/IntervalSine.lean) and [IntervalIntertwine](LiYau/IntervalIntertwine.lean)
+identify the derivative of the Neumann flow with the sine kernel acting
+on the initial weak derivative. [IntervalDecay](LiYau/IntervalDecay.lean)
+and [IntervalBakry](LiYau/IntervalBakry.lean) prove the square-root and
+quadratic Bakry–Émery estimates with constant 1 at every positive time
+for every form element, including arbitrary versions. [IntervalSpectrum](LiYau/IntervalSpectrum.lean)
+proves that the positive generator eigenvalues are exactly $(n\pi)^2$ for
+positive integers $n$. [IntervalOptimal](LiYau/IntervalOptimal.lean)
+proves that 1 is the smallest uniform contraction constant and $\pi^2$
+is the greatest exponential rate with a time-independent prefactor.
+`compact_decay` gives the extended integral formulation of
+`eq:compact-decay`. These are direct proofs on the interval. The
+abstract `CDKernel` interface requires measurable versions of all
+domain elements.
+
 [IntervalScore](LiYau/IntervalScore.lean) constructs `scoreKernel`.
 Theorem `theoremB_common` proves both parts of
 `thm:main-semigroup-gradient` with one time-independent constant.

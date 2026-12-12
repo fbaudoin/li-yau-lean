@@ -195,6 +195,12 @@ import LiYau.IntervalGreenOperator
 import LiYau.IntervalNearDiagonal
 import LiYau.IntervalBorelRules
 import LiYau.IntervalII
+import LiYau.IntervalSine
+import LiYau.IntervalIntertwine
+import LiYau.IntervalDecay
+import LiYau.IntervalSpectrum
+import LiYau.IntervalOptimal
+import LiYau.IntervalBakry
 import LiYau.Redundancy
 import LiYau.MainForms
 import LiYau.ThmCvF
@@ -1366,3 +1372,23 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Interval.iicKernel
 #print axioms LiYau.Interval.ly_of_geometry
 #print axioms LiYau.PoissonScope.apply
+#print axioms LiYau.Interval.sine_images
+#print axioms LiYau.Interval.sine_domination
+#print axioms LiYau.Interval.sine_derivative
+#print axioms LiYau.Interval.heat_slope
+#print axioms LiYau.Interval.heat_intertwine
+#print axioms LiYau.Interval.sine_exponential
+#print axioms LiYau.Interval.gradient_contraction
+#print axioms LiYau.Interval.gradient_decay
+#print axioms LiYau.Interval.symmetric_P
+#print axioms LiYau.Interval.positive_eigenvalues
+#print axioms LiYau.Interval.first_eigenvalue
+#print axioms LiYau.Interval.GradientBound.lower
+#print axioms LiYau.Interval.optimal_contraction
+#print axioms LiYau.Interval.optimal_decay
+#print axioms LiYau.Interval.compact_gradient
+#print axioms LiYau.Interval.gradientBound_iff
+#print axioms LiYau.Interval.theoremB_sharp
+#print axioms LiYau.Interval.gradient_quadratic
+#print axioms LiYau.Interval.energy_contraction
+#print axioms LiYau.Interval.compact_decay
