@@ -1,3 +1,4 @@
+import LiYau.FormSmoothing
 import LiYau.FormHeatEquation
 import LiYau.FormFlow
 import LiYau.BoundedFlow
@@ -1624,3 +1625,9 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.FormData.IsDirichlet.heat_symm
 #print axioms LiYau.FormData.IsDirichlet.generator_iff
 #print axioms LiYau.FormData.IsDirichlet.heat_hasOperator
+
+#print axioms LiYau.FormData.IsDirichlet.operator_nonneg
+#print axioms LiYau.FormData.IsDirichlet.heat_energy_deriv
+#print axioms LiYau.FormData.IsDirichlet.heat_operator_bound
+#print axioms LiYau.FormData.IsDirichlet.heat_operator_estimate
+#print axioms LiYau.FormData.IsDirichlet.heat_equation

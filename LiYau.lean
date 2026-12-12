@@ -1,3 +1,4 @@
+import LiYau.FormSmoothing
 import LiYau.FormHeatEquation
 import LiYau.FormFlow
 import LiYau.BoundedFlow

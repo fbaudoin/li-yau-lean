@@ -807,3 +807,11 @@ The build `lake build LiYau LiYau.Axioms` passed (1,282 audit entries).
 operator domain, the integrated evolution identity, and `generator_iff`.
 The right derivative at zero exists with value -g exactly when
 `D.HasOperator f g`. The full build and audit passed for 1,290 declarations.
+
+## Positive-time smoothing
+
+In `FormSmoothing`, `heat_equation` gives P(t)f in the operator domain,
+derivative -A P(t)f and t ‖A P(t)f‖ ≤ ‖f‖ for **all** real L² data and t > 0.
+The estimate follows by differentiating a weighted sum of the squared norm
+and the energy on the operator domain, then using closedness and density.
+Full build and audit passed for 1,295 declarations.
