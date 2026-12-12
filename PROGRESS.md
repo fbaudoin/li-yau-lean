@@ -1059,3 +1059,16 @@ The noncompact result requires global finite energy on interior time
 intervals. No auxiliary energy or kernel interface needs to be supplied.
 Full build and audit passed (1,510 checks). Next construct the bilinear
 density and the GradientKernel interface.
+
+## Bilinear calculus and GradientKernel
+
+`FormBilinear` polarizes the canonical local energy density on the
+common local region, with zero elsewhere and Cauchy–Schwarz for every
+pair of functions. `FormBilinearRules` proves bilinearity, symmetry
+and recovery of the original form. `FormBilinearChain` uses a countable
+family of affine remainders to obtain the exact C¹ rule.
+`FormBilinearProduct` gives Leibniz by polarizing squares for continuous
+local functions. `FormKernelPair` proves mass monotonicity and the pairing
+derivative for all L² data. `Kernel.intrinsicGradient` assembles all
+GradientKernel fields including integration by parts. Full build and
+audit passed (1,528 checks). Next differentiate bridge pairings.

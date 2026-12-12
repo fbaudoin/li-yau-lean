@@ -1,3 +1,9 @@
+import LiYau.FormGradientKernel
+import LiYau.FormKernelPair
+import LiYau.FormBilinearProduct
+import LiYau.FormBilinearChain
+import LiYau.FormBilinearRules
+import LiYau.FormBilinear
 import LiYau.FormIntrinsicLY
 import LiYau.FormIntrinsicHeat
 import LiYau.FormIntrinsicBalls
@@ -1984,3 +1990,27 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 
 #print axioms LiYau.FormData.IsDirichlet.intrinsic_global_LY
 #print axioms LiYau.FormData.IsDirichlet.intrinsic_compact_LY
+
+#print axioms LiYau.FormData.IsDirichlet.region_iff
+#print axioms LiYau.FormData.IsDirichlet.localBilin_measurable
+#print axioms LiYau.FormData.IsDirichlet.localBilin_symm
+#print axioms LiYau.FormData.IsDirichlet.localBilin_cs
+
+#print axioms LiYau.FormData.IsDirichlet.localBilin_mass
+#print axioms LiYau.FormData.IsDirichlet.localBilin_add
+#print axioms LiYau.FormData.IsDirichlet.localBilin_smul
+#print axioms LiYau.FormData.IsDirichlet.localBilin_self
+
+#print axioms LiYau.FormData.IsDirichlet.localBilin_linear
+#print axioms LiYau.FormData.IsDirichlet.localBilin_chain
+
+#print axioms LiYau.FormData.IsDirichlet.localBilin_product
+#print axioms LiYau.FormData.IsDirichlet.localBilin_prod_chain
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.pair_derivative
+#print axioms LiYau.FormData.IsDirichlet.Kernel.pair_strong
+#print axioms LiYau.FormData.IsDirichlet.Kernel.mass_antitone
+
+#print axioms LiYau.FormData.IsDirichlet.localGamma_log
+#print axioms LiYau.FormData.IsDirichlet.Kernel.pair_ibp
+#print axioms LiYau.FormData.IsDirichlet.Kernel.intrinsicGradient

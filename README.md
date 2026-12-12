@@ -58,6 +58,9 @@ and the heat-kernel interface. [FormIntrinsicLY](LiYau/FormIntrinsicLY.lean)
 transfers the differential inequality directly from the form kernel on compact
 spaces and for globally finite-energy solutions on complete intrinsic spaces.
 
+[FormGradientKernel](LiYau/FormGradientKernel.lean) constructs the gradient
+interface from the same data, using the canonical bilinear density.
+
 ## Summary
 
 The abstract part of the paper (Sections 2–6) is formalized: Theorems A, B, C, D, Corollary

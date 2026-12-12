@@ -1,3 +1,9 @@
+import LiYau.FormGradientKernel
+import LiYau.FormKernelPair
+import LiYau.FormBilinearProduct
+import LiYau.FormBilinearChain
+import LiYau.FormBilinearRules
+import LiYau.FormBilinear
 import LiYau.FormIntrinsicLY
 import LiYau.FormIntrinsicHeat
 import LiYau.FormIntrinsicBalls
