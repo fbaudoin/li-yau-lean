@@ -1,3 +1,11 @@
+import LiYau.FormPEKernel
+import LiYau.FormBoundedCut
+import LiYau.FormLaplacianAlgebra
+import LiYau.FormWBEResolvent
+import LiYau.FormWBE
+import LiYau.FormOperatorProduct
+import LiYau.FormGeneratorFlow
+import LiYau.FormGeneratorLocal
 import LiYau.CutTransition
 import LiYau.FormCutKernel
 import LiYau.FormGeneratorChain
@@ -2448,3 +2456,28 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.FormData.IsDirichlet.Kernel.intrinsicCut
 
 #print axioms LiYau.Interval.transition_deriv_zero
+
+#print axioms LiYau.FormData.IsDirichlet.test_separate
+#print axioms LiYau.FormData.IsDirichlet.laplacian_local
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.laplacian_heat
+#print axioms LiYau.FormData.IsDirichlet.Kernel.gamma_heat_approx
+#print axioms LiYau.FormData.IsDirichlet.Kernel.laplacian_ftc
+
+#print axioms LiYau.FormData.IsDirichlet.operator_product
+#print axioms LiYau.FormData.IsDirichlet.bilin_mem_L2
+#print axioms LiYau.FormData.IsDirichlet.laplacian_product
+
+#print axioms LiYau.FormData.IsDirichlet.bounded_L2_approx
+#print axioms LiYau.FormData.IsDirichlet.Kernel.wbe_L2
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.wbe_resolvent
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.boundedLaplacian_heat
+#print axioms LiYau.FormData.IsDirichlet.Kernel.boundedLaplacian_slope
+#print axioms LiYau.FormData.IsDirichlet.Kernel.boundedLaplacian_product
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.avg_bounded
+#print axioms LiYau.FormData.IsDirichlet.Kernel.boundedCut
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.intrinsicPE

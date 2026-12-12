@@ -1287,3 +1287,21 @@ nonempty spaces under the same form hypotheses as intrinsicPI.
 Full lake build LiYau LiYau.Axioms passed with 1,745 checks, standard
 axioms only. Next construct the generator product and locality rules
 and identify a generator domain closed under the required products.
+
+## The bounded generator algebra under weak Bakry–Émery
+
+FormGeneratorLocal and FormGeneratorFlow prove locality, heat stability,
+the integral identity and a.e. gradient approximation for the full L²
+generator. FormOperatorProduct proves the actual product law when the
+cross term lies in L², in particular for bounded inputs with one bounded
+slope. FormWBE extends (iii)'s gradient bound to bounded L² data by
+compact exhaustion. FormWBEResolvent removes the support restriction
+on the resolvent estimate. FormLaplacianAlgebra consequently proves
+closure of BoundedLaplacian (bounded functions in Dom(L) with essentially
+bounded Laplacian) under products and heat. Kernel.intrinsicPE uses
+this algebra, with bounded cutoffs from FormBoundedCut, under HasWBE
+at a positive scale and RowBound. This does not claim that the full
+L² generator domain is an algebra. Full lake build LiYau LiYau.Axioms
+passed with 1,762 checks, standard axioms only. Next remove RowBound
+from the reverse direction using doubling, weak smoothing and the
+Davies–Gaffney tail bounds.
