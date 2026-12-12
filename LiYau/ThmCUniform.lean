@@ -29,7 +29,7 @@ set_option linter.unusedSectionVars false
 namespace IIKernel
 
 variable {X : Type*} [MetricSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
-  [SecondCountableTopology X] [ProperSpace X] [GeodesicSpace X] [BorelSpace X] (G : IIKernel X)
+  [SecondCountableTopology X] [ProperSpace X] [GeodesicSpace X] [BorelSpace X] {scope : PoissonScope} (G : IIKernel X scope)
 
 /-- `LY(A, A/R₀², δ)` for every `R₀ > 0` gives `LY(A, 0, δ)`. -/
 theorem LY_of_forall_scales {A δ : ℝ} (hA : 0 ≤ A)

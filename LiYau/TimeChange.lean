@@ -31,7 +31,7 @@ set_option linter.unusedSectionVars false
 paper's (time-change-form) and (time-change-balls); `h` is taken with `a ≤ h ≤ b` everywhere
 (it may be modified on a `μ`-null set). -/
 structure TimeChange {X Y : Type*} [MetricSpace X] [MeasurableSpace X] [MetricSpace Y]
-    [MeasurableSpace Y] (G : IIKernel X) (H : IIKernel Y) where
+    [MeasurableSpace Y] {sx sy : PoissonScope} (G : IIKernel X sx) (H : IIKernel Y sy) where
   /-- The identity of the underlying set, from `(X, d)` to `(X, d_h)`. -/
   e : X ≃ᵐ Y
   a : ℝ
@@ -61,7 +61,7 @@ variable {X Y : Type*} [MetricSpace X] [MeasurableSpace X] [OpensMeasurableSpace
   [SecondCountableTopology X] [ProperSpace X] [GeodesicSpace X] [BorelSpace X]
   [MetricSpace Y] [MeasurableSpace Y] [OpensMeasurableSpace Y]
   [SecondCountableTopology Y] [ProperSpace Y] [GeodesicSpace Y] [BorelSpace Y]
-  {G : IIKernel X} {H : IIKernel Y} (T : TimeChange G H)
+  {sx sy : PoissonScope} {G : IIKernel X sx} {H : IIKernel Y sy} (T : TimeChange G H)
 
 theorem hb : 0 < T.b := lt_of_lt_of_le T.ha T.hab
 
@@ -92,7 +92,7 @@ theorem ball_image (x : X) (ρ : ℝ) : ball x ρ ⊆ T.e ⁻¹' ball (T.e x) (T
   rw [mem_ball] at hz; rw [mem_preimage, mem_ball]
   exact (T.dist_upper z x).trans_lt (mul_lt_mul_of_pos_left hz T.hb)
 
-theorem locFinite (G : IIKernel X) : IsLocallyFiniteMeasure G.μ :=
+theorem locFinite {scope : PoissonScope} (G : IIKernel X scope) : IsLocallyFiniteMeasure G.μ :=
   ⟨fun z => ⟨ball z 1, ball_mem_nhds z one_pos, G.measure_ball_lt_top z 1⟩⟩
 
 theorem dens_meas : Measurable fun x => ENNReal.ofReal (T.h x ^ 2) :=

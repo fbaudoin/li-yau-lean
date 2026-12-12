@@ -24,13 +24,13 @@ variable {X Y : Type*} [MetricSpace X] [MeasurableSpace X] [OpensMeasurableSpace
   [SecondCountableTopology Y] [ProperSpace Y] [GeodesicSpace Y] [BorelSpace Y]
 
 /-- Nontriviality passes along `e`. -/
-theorem nontrivial_Y {G : IIKernel X} {H : IIKernel Y} (T : TimeChange G H) [Nontrivial X] :
+theorem nontrivial_Y {sx sy : PoissonScope} {G : IIKernel X sx} {H : IIKernel Y sy} (T : TimeChange G H) [Nontrivial X] :
     Nontrivial Y := by
   obtain ⟨a, b, hab⟩ := exists_pair_ne X
   exact ⟨⟨T.e a, T.e b, fun h => hab (T.e.injective h)⟩⟩
 
 /-- **Corollary `bounded-time-change`, scale-invariant case** (any nontrivial `X`). -/
-theorem LY_transfer_scale_inv_gen {G : IICKernel X} {H : IICKernel Y}
+theorem LY_transfer_scale_inv_gen {sx sy : PoissonScope} {G : IICKernel X sx} {H : IICKernel Y sy}
     (T : TimeChange G.toIIKernel H.toIIKernel) [Nontrivial X]
     (hLY : ∃ A δ : ℝ, 0 < A ∧ 0 < δ ∧ G.LY A 0 δ) :
     ∃ A δ : ℝ, 0 < A ∧ 0 < δ ∧ H.LY A 0 δ := by
@@ -47,7 +47,7 @@ theorem LY_transfer_scale_inv_gen {G : IICKernel X} {H : IICKernel Y}
 
 /-- **Corollary `bounded-time-change`**, last assertion, on every nontrivial space: the
 scale-invariant Li–Yau inequality holds for `L_h` iff it holds for `L`. -/
-theorem LY_iff_scale_inv_gen {G : IICKernel X} {H : IICKernel Y}
+theorem LY_iff_scale_inv_gen {sx sy : PoissonScope} {G : IICKernel X sx} {H : IICKernel Y sy}
     (T : TimeChange G.toIIKernel H.toIIKernel) [Nontrivial X] :
     (∃ A δ : ℝ, 0 < A ∧ 0 < δ ∧ G.LY A 0 δ) ↔ (∃ A δ : ℝ, 0 < A ∧ 0 < δ ∧ H.LY A 0 δ) := by
   have := T.nontrivial_Y

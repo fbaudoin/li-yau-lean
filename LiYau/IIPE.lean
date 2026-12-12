@@ -108,7 +108,7 @@ theorem approx_cont {X : Type*} [MetricSpace X] [MeasurableSpace X] [BorelSpace 
 namespace IIKernel
 
 variable {X : Type*} [MetricSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
-  [SecondCountableTopology X] [ProperSpace X] [GeodesicSpace X] (G : IIKernel X)
+  [SecondCountableTopology X] [ProperSpace X] [GeodesicSpace X] {scope : PoissonScope} (G : IIKernel X scope)
 
 set_option maxHeartbeats 2000000 in
 /-- **Step 4 of Proposition `local-poisson`**: at approximate continuity points `x, y` with

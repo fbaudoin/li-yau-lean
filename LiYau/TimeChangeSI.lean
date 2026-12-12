@@ -28,7 +28,7 @@ variable {X Y : Type*} [MetricSpace X] [MeasurableSpace X] [OpensMeasurableSpace
   [SecondCountableTopology X] [ProperSpace X] [GeodesicSpace X] [BorelSpace X]
   [MetricSpace Y] [MeasurableSpace Y] [OpensMeasurableSpace Y]
   [SecondCountableTopology Y] [ProperSpace Y] [GeodesicSpace Y] [BorelSpace Y]
-  {G : IIKernel X} {H : IIKernel Y} (T : TimeChange G H)
+  {sx sy : PoissonScope} {G : IIKernel X sx} {H : IIKernel Y sy} (T : TimeChange G H)
 
 theorem preimage_symm_preimage (S : Set X) : T.e ⁻¹' (T.e.symm ⁻¹' S) = S := by
   ext x; simp

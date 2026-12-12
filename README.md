@@ -400,6 +400,18 @@ representative and Neumann flux. [IntervalGreenOperator](LiYau/IntervalGreenOper
 proves `green_op`, the full Borel Poisson assertion in Step 1 of
 Proposition `local-poisson`.
 
+[IntervalBorelRules](LiYau/IntervalBorelRules.lean) proves local Poisson
+linearity, invariance under changes almost everywhere, continuous
+representatives and the global generator equation. [IntervalNearDiagonal](LiYau/IntervalNearDiagonal.lean)
+gives the all-scale lower bound with constant $e^{-4}/(2\sqrt\pi)$.
+[IntervalII](LiYau/IntervalII.lean) constructs `iiKernel` and `iicKernel`
+with `PoissonScope.borel`. This option requires local form membership on
+open sets and a measurable replacement in the extension law. The default
+remains unrestricted. Theorem C and the time change proofs handle both
+conventions. `ly_of_geometry` applies the compact reverse implication
+of `thm:elliptic-LY` to the interval. The geometric inputs here use the
+independently proved kernel estimate via weak Bakry–Émery.
+
 [IntervalScore](LiYau/IntervalScore.lean) constructs `scoreKernel`.
 Theorem `theoremB_common` proves both parts of
 `thm:main-semigroup-gradient` with one time-independent constant.

@@ -26,7 +26,7 @@ set_option linter.unusedSectionVars false
 namespace IIKernel
 
 variable {X : Type*} [MetricSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
-  [SecondCountableTopology X] [ProperSpace X] [GeodesicSpace X] [BorelSpace X] (G : IIKernel X)
+  [SecondCountableTopology X] [ProperSpace X] [GeodesicSpace X] [BorelSpace X] {scope : PoissonScope} (G : IIKernel X scope)
 
 /-- Local-to-global for a.e. statements (second countability). -/
 theorem ae_of_local {U : Set X} {P : X → Prop}
@@ -90,7 +90,8 @@ theorem PE_extend {r0 C k : ℝ} (hC : 0 ≤ C) (hk : 2 ≤ k) (hPE : G.S.PE r0 
 end IIKernel
 
 /-- `IIKernel` with the two facts of Step 6 of Proposition `local-poisson` on a compact space. -/
-structure IICKernel (X : Type*) [MetricSpace X] [MeasurableSpace X] extends IIKernel X where
+structure IICKernel (X : Type*) [MetricSpace X] [MeasurableSpace X]
+    (scope : PoissonScope := .unrestricted) extends IIKernel X scope where
   /-- On a compact space, a bounded weak solution of `Lf = g` on `X` lies in `Dom(L)`
   (`1 ∈ 𝓕`, `𝓕_loc(X) = 𝓕`, and the weak equation holds against all of `𝓕`). -/
   poisson_dom : IsCompact (univ : Set X) → ∀ (f g : X → ℝ) (M M' : ℝ), S.Poisson univ f g →
@@ -99,7 +100,7 @@ structure IICKernel (X : Type*) [MetricSpace X] [MeasurableSpace X] extends IIKe
 namespace IICKernel
 
 variable {X : Type*} [MetricSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
-  [SecondCountableTopology X] [ProperSpace X] [GeodesicSpace X] [BorelSpace X] (G : IICKernel X)
+  [SecondCountableTopology X] [ProperSpace X] [GeodesicSpace X] [BorelSpace X] {scope : PoissonScope} (G : IICKernel X scope)
 
 /-- On a compact space, `‖P_Tf - f‖_∞ ≤ T‖g‖_∞` for a bounded weak solution of `Lf = g` on `X`
 (`poisson_dom`, `ftc`, and `|P_sg| ≤ ‖g‖_∞`). -/

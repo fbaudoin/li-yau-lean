@@ -213,6 +213,9 @@ import LiYau.IntervalGreenWeak
 import LiYau.IntervalGreenModes
 import LiYau.IntervalGreenPatch
 import LiYau.IntervalGreenOperator
+import LiYau.IntervalNearDiagonal
+import LiYau.IntervalBorelRules
+import LiYau.IntervalII
 import LiYau.Redundancy
 import LiYau.MainForms
 import LiYau.ThmCvF

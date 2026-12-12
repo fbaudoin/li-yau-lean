@@ -23,7 +23,7 @@ set_option linter.unusedSectionVars false
 namespace IICKernel
 
 variable {X : Type*} [MetricSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
-  [SecondCountableTopology X] [ProperSpace X] [GeodesicSpace X] [BorelSpace X] (G : IICKernel X)
+  [SecondCountableTopology X] [ProperSpace X] [GeodesicSpace X] [BorelSpace X] {scope : PoissonScope} (G : IICKernel X scope)
 
 set_option maxHeartbeats 4000000 in
 /-- **Theorem C, (ii) ⇒ (i)**, constants depending only on `c`, `C_P`, `C` (any nontrivial `X`). -/
@@ -133,7 +133,9 @@ theorem ii_to_i_unif_gen [Nontrivial X] {c CP C : ℝ} (hc : 1 ≤ c) (hC : 0 �
     have hff' : ∀ᵐ y ∂G.μ, y ∈ univ → f y = f' y := by
       filter_upwards [hm] with y hy _
       simp only [hf']; rw [min_eq_right hy.2, max_eq_right hy.1]
-    have hP' := G.Poisson_ae univ f f' g isOpen_univ hPf hff'
+    have hm' : Measurable f' :=
+      measurable_const.max (measurable_const.min (G.Poisson_meas _ _ _ hPf).1)
+    have hP' := PoissonScope.apply (G.Poisson_ae univ f f' g isOpen_univ hPf hff') hm'
     have hPu := G.Poisson_lin univ f' g (fun _ => m) (fun _ => 0) 1 (-1) hP'
       (G.Poisson_const univ isOpen_univ m)
     set u : X → ℝ := fun x => 1 * f' x + -1 * m with hu
@@ -156,7 +158,7 @@ theorem ii_to_i_unif_gen [Nontrivial X] {c CP C : ℝ} (hc : 1 ≤ c) (hC : 0 �
       have h := (G.lipschitz isOpen_univ (LipschitzWith.const (α := X) m).lipschitzOnWith).2
       rw [Measure.restrict_univ] at h
       filter_upwards [h] with y hy; simpa using hy
-    have hFu : G.Floc univ u := G.Poisson_Floc _ _ _ hPu
+    have hFu : G.Floc univ u := PoissonScope.apply (G.Poisson_Floc _ _ _ hPu) isOpen_univ
     have hFm : G.Floc univ (fun _ : X => m) :=
       (G.lipschitz isOpen_univ (LipschitzWith.const (α := X) m).lipschitzOnWith).1
     have hsub := G.tk_add_le isOpen_univ hFu hFm

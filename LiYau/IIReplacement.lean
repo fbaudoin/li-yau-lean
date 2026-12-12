@@ -20,7 +20,7 @@ set_option linter.unusedSectionVars false
 namespace IIKernel
 
 variable {X : Type*} [MetricSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
-  [SecondCountableTopology X] [ProperSpace X] [GeodesicSpace X] (G : IIKernel X)
+  [SecondCountableTopology X] [ProperSpace X] [GeodesicSpace X] {scope : PoissonScope} (G : IIKernel X scope)
 
 set_option maxHeartbeats 4000000 in
 /-- **Step 3 of Proposition `local-poisson`** (harmonic replacement). -/
@@ -65,8 +65,15 @@ theorem replacement {R0 c C cn : ℝ} (hc : 1 ≤ c)
     obtain ⟨h0, hP0, hb0⟩ := G.green x (s i) (s i ^ 2) (1 - cn / c ^ 3) (pow_pos (hs0 i) 2)
       hθ hkm f g M (G.Poisson_mono _ _ _ _ hP isOpen_ball hsub) (fun y hy => hM y (hsub hy))
     obtain ⟨h', hc', hae⟩ := hcont _ h0 isOpen_ball hP0
-    refine ⟨h', G.Poisson_ae _ _ _ _ isOpen_ball hP0 hae, hc', ?_⟩
-    filter_upwards [hb0, hae] with y hy hy' hyB
+    classical
+    let B := ball x (s i)
+    let v := B.piecewise h' (fun _ => 0)
+    have ev : EqOn v h' B := fun _ hz => piecewise_eq_of_mem _ _ _ hz
+    have mv : Measurable v := hc'.measurable_piecewise continuousOn_const measurableSet_ball
+    have av : ∀ᵐ y ∂G.μ, y ∈ B → h0 y = v y :=
+      hae.mono fun y e hy => (e hy).trans (ev hy).symm
+    refine ⟨v, PoissonScope.apply (G.Poisson_ae _ _ _ _ isOpen_ball hP0 av) mv, hc'.congr ev, ?_⟩
+    filter_upwards [hb0, av] with y hy hy' hyB
     rw [← hy' hyB]
     refine (hy hyB).trans (le_of_eq ?_)
     rw [show 1 - (1 - cn / c ^ 3) = cn / c ^ 3 by ring, hK1, div_div_eq_mul_div]; ring
@@ -137,9 +144,9 @@ theorem replacement {R0 c C cn : ℝ} (hc : 1 ≤ c)
       have hsub1 : ball x (s (j + 1)) ⊆ ball x (s j) :=
         ball_subset_ball (by rw [hss]; linarith [hs0 j])
       have hFH : G.Floc (ball x (s (j + 1))) (H j) :=
-        G.Floc_mono hsub1 (G.Poisson_Floc _ _ _ (hHP j))
+        G.Floc_mono hsub1 (PoissonScope.apply (G.Poisson_Floc _ _ _ (hHP j)) isOpen_ball)
       have hFv : G.Floc (ball x (s (j + 1))) (v j) := by
-        have h := G.tk_lin 1 (-1) (G.Poisson_Floc _ _ _ (hHP (j + 1))) hFH
+        have h := G.tk_lin 1 (-1) (PoissonScope.apply (G.Poisson_Floc _ _ _ (hHP (j + 1))) isOpen_ball) hFH
         have e : (fun z => (1 : ℝ) * H (j + 1) z + -1 * H j z) = v j := by
           funext z; rw [hv]; ring
         rwa [e] at h
@@ -159,7 +166,7 @@ theorem replacement {R0 c C cn : ℝ} (hc : 1 ≤ c)
   refine ⟨H j, hHc j, hHb j, fun y hy => ?_⟩
   -- Lipschitz bound on `U_{j+1}`
   have hFl : G.Floc (ball x (s j / 2)) (H j) :=
-    G.Floc_mono (ball_subset_ball (by linarith [hs0 j])) (G.Poisson_Floc _ _ _ (hHP j))
+    G.Floc_mono (ball_subset_ball (by linarith [hs0 j])) (PoissonScope.apply (G.Poisson_Floc _ _ _ (hHP j)) isOpen_ball)
   have hgj : ∀ᵐ y ∂G.μ.restrict (ball x (s j / 2)), G.Γ (H j) y ≤ (fun _ => K2 ^ 2) y := by
     rw [ae_restrict_iff' measurableSet_ball]
     filter_upwards [hgrad j] with z hz hzB

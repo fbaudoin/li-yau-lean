@@ -192,6 +192,9 @@ import LiYau.IntervalGreenWeak
 import LiYau.IntervalGreenModes
 import LiYau.IntervalGreenPatch
 import LiYau.IntervalGreenOperator
+import LiYau.IntervalNearDiagonal
+import LiYau.IntervalBorelRules
+import LiYau.IntervalII
 import LiYau.Redundancy
 import LiYau.MainForms
 import LiYau.ThmCvF
@@ -1352,3 +1355,14 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Interval.Tested.patch
 #print axioms LiYau.Interval.green_spatial
 #print axioms LiYau.Interval.green_op
+#print axioms LiYau.Interval.near_diagonal
+#print axioms LiYau.Interval.kernel_large_lower
+#print axioms LiYau.Interval.Spatial.lin
+#print axioms LiYau.Interval.Spatial.const
+#print axioms LiYau.Interval.Spatial.congr
+#print axioms LiYau.Interval.Spatial.global
+#print axioms LiYau.Interval.localForm.continuous_rep
+#print axioms LiYau.Interval.iiKernel
+#print axioms LiYau.Interval.iicKernel
+#print axioms LiYau.Interval.ly_of_geometry
+#print axioms LiYau.PoissonScope.apply

@@ -145,14 +145,34 @@ theorem lipschitz_along {X : Type*} [MetricSpace X] [GeodesicSpace X] {f : X →
   have h2 := lipschitz_along_aux hK hneg x y hxy
   rw [abs_le]; constructor <;> linarith
 
+/-- The legacy convention quantifies over all representatives and sets.
+For a globally Borel solution class, changes of representative must remain
+measurable, and spatial regularity is local on open sets. -/
+inductive PoissonScope
+  | unrestricted
+  | borel
+
+/-- Only the Borel version needs the stated side condition. -/
+def PoissonScope.require (scope : PoissonScope) (condition conclusion : Prop) : Prop :=
+  match scope with
+  | .unrestricted => conclusion
+  | .borel => condition → conclusion
+
+lemma PoissonScope.apply {scope : PoissonScope} {P Q : Prop}
+    (h : scope.require P Q) (p : P) : Q := by
+  cases scope
+  · exact h
+  · exact h p
+
 /-- `CYKernel` with the facts used in Section 6.5, `sec:rev-ii`. -/
-structure IIKernel (X : Type*) [MetricSpace X] [MeasurableSpace X] extends CYKernel X where
-  Poisson_Floc : ∀ U f g, S.Poisson U f g → Floc U f
+structure IIKernel (X : Type*) [MetricSpace X] [MeasurableSpace X]
+    (scope : PoissonScope := .unrestricted) extends CYKernel X where
+  Poisson_Floc : ∀ U f g, S.Poisson U f g → scope.require (IsOpen U) (Floc U f)
   Poisson_lin : ∀ U f g f' g', ∀ a b : ℝ, S.Poisson U f g → S.Poisson U f' g' →
     S.Poisson U (fun x => a * f x + b * f' x) (fun x => a * g x + b * g' x)
   Poisson_const : ∀ U : Set X, IsOpen U → ∀ c : ℝ, S.Poisson U (fun _ => c) (fun _ => 0)
   Poisson_ae : ∀ U f f' g, IsOpen U → S.Poisson U f g → (∀ᵐ x ∂μ, x ∈ U → f x = f' x) →
-    S.Poisson U f' g
+    scope.require (Measurable f') (S.Poisson U f' g)
   /-- Lemma `local-PHI`(b) [HSC01]: the constant `c_n` depends only on the doubling and
   Poincaré constants, not on the scale `R₀`. -/
   local_ndl : ∀ c CP : ℝ, 1 ≤ c → ∃ cn : ℝ, 0 < cn ∧ ∀ R0 : ℝ, 0 < R0 →
@@ -189,7 +209,7 @@ structure IIKernel (X : Type*) [MetricSpace X] [MeasurableSpace X] extends CYKer
 namespace IIKernel
 
 variable {X : Type*} [MetricSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
-  [SecondCountableTopology X] [ProperSpace X] [GeodesicSpace X] (G : IIKernel X)
+  [SecondCountableTopology X] [ProperSpace X] [GeodesicSpace X] {scope : PoissonScope} (G : IIKernel X scope)
 
 omit [SecondCountableTopology X] [ProperSpace X] [GeodesicSpace X] in
 /-- `Γ` depends only on the a.e. class of `f` on an open set `U` (from `Γ_local`, `Γ_congr`). -/

@@ -580,6 +580,18 @@ representative and Neumann flux. [IntervalGreenOperator](LiYau/IntervalGreenOper
 proves `green_op`, the full Borel Poisson assertion in Step 1 of
 Proposition `local-poisson`.
 
+[IntervalBorelRules](LiYau/IntervalBorelRules.lean) proves local Poisson
+linearity, invariance under changes almost everywhere, continuous
+representatives and the global generator equation. [IntervalNearDiagonal](LiYau/IntervalNearDiagonal.lean)
+gives the all-scale lower bound with constant $e^{-4}/(2\sqrt\pi)$.
+[IntervalII](LiYau/IntervalII.lean) constructs `iiKernel` and `iicKernel`
+with `PoissonScope.borel`. This option requires local form membership on
+open sets and a measurable replacement in the extension law. The default
+remains unrestricted. Theorem C and the time change proofs handle both
+conventions. `ly_of_geometry` applies the compact reverse implication
+of `thm:elliptic-LY` to the interval. The geometric inputs here use the
+independently proved kernel estimate via weak Bakry–Émery.
+
 ## Resuming on another computer
 
 For a first checkout with GitHub access and Elan installed, run
@@ -600,7 +612,7 @@ computer, check for local edits before running `git pull --ff-only` on a clean t
 ## Verified status
 
 On the cloud Linux checkout, `lake build LiYau LiYau.Axioms` succeeded with Lean
-`v4.37.0-rc2`. All 1085 entries in [the audit](LiYau/Axioms.lean) reported only
+`v4.37.0-rc2`. All 1096 entries in [the audit](LiYau/Axioms.lean) reported only
 `propext`, `Classical.choice` and `Quot.sound`. The audit checks logical dependencies.
 Analytic hypotheses passed as arguments or structure fields remain assumptions.
 
@@ -617,12 +629,10 @@ compatibility of the interfaces. It does not instantiate the nontrivial-space re
 
 - The original `IIKernel` cannot be instantiated on the interval. Its
   `Poisson_ae` field conflicts with global Borel measurability on the empty
-  open set. Any revised formulation needs to handle Borel representatives.
-  The existing `LinkKernel` uses Borel extensions without `AcceptsRegular`.
+  open set. The Borel option resolves this for the interval.
+  The identification of the survival kernel with the part semigroup remains open.
 
 ## Possible next proof
 
-Give the Poisson extension law a Borel-compatible variant and require
-local form membership on open sets. Verify the remaining interval inputs
-to the reverse direction of Theorem C. Identification of the killed
-kernel with the part semigroup remains open.
+Prove a sharp form gradient estimate via the sine kernel, then determine
+the optimal exponential decay rate on the interval.

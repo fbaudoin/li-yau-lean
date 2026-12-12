@@ -23,7 +23,7 @@ set_option linter.unusedSectionVars false
 namespace IIKernel
 
 variable {X : Type*} [MetricSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
-  [SecondCountableTopology X] [ProperSpace X] [GeodesicSpace X] [BorelSpace X] (G : IIKernel X)
+  [SecondCountableTopology X] [ProperSpace X] [GeodesicSpace X] [BorelSpace X] {scope : PoissonScope} (G : IIKernel X scope)
 
 set_option maxHeartbeats 4000000 in
 /-- **Proposition `local-poisson`** (small radii): (PE) up to `r_*`. -/
