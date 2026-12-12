@@ -1129,3 +1129,17 @@ of GlobalEnergy, which imposes a global form-norm bound in L² on
 each compact time window. Next derive Poincaré and the weighted
 gradient interfaces. Full lake build LiYau LiYau.Axioms passed with
 1,578 checks (1,577 standard, one axiom-free).
+
+## Poincaré, weighted tests and closedness
+
+FormTruncation proves the gradient bound for truncations on the entire
+local domain. FormBoundedLift and FormTestFunction give compactly
+supported tests without assuming continuity of the input.
+FormPoincareKernel constructs PoincareKernel from the intrinsic form
+kernel, and BKernel and WKernel with bounded positive-time rows
+(automatic under LY with δ > 0). FormClosedLevel, FormDominated,
+FormPatchEnergy, FormPatchLimit and FormPatchClosed prove local
+closedness by localization and closed convex sublevels. The result
+patch_closed even allows unbounded open sets. Full lake build LiYau
+LiYau.Axioms passed with 1,594 checks, standard axioms only.
+Next supply the joint gradient version and assemble TKernel.

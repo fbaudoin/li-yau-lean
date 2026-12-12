@@ -1,3 +1,12 @@
+import LiYau.FormDominated
+import LiYau.FormPatchClosed
+import LiYau.FormPatchLimit
+import LiYau.FormPatchEnergy
+import LiYau.FormClosedLevel
+import LiYau.FormPoincareKernel
+import LiYau.FormTestFunction
+import LiYau.FormBoundedLift
+import LiYau.FormTruncation
 import LiYau.VagueTrace
 import LiYau.VagueBound
 import LiYau.VagueHeat

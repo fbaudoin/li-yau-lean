@@ -1,3 +1,12 @@
+import LiYau.FormDominated
+import LiYau.FormPatchClosed
+import LiYau.FormPatchLimit
+import LiYau.FormPatchEnergy
+import LiYau.FormClosedLevel
+import LiYau.FormPoincareKernel
+import LiYau.FormTestFunction
+import LiYau.FormBoundedLift
+import LiYau.FormTruncation
 import LiYau.VagueTrace
 import LiYau.VagueBound
 import LiYau.VagueHeat
@@ -2110,3 +2119,28 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 
 #print axioms LiYau.GradientKernel.vague_trace
 #print axioms LiYau.GradientKernel.initial_unique
+
+#print axioms LiYau.FormData.IsDirichlet.formGamma_trunc
+#print axioms LiYau.FormData.IsDirichlet.localGamma_trunc
+
+#print axioms LiYau.FormData.IsDirichlet.bounded_extension
+#print axioms LiYau.FormData.IsDirichlet.bounded_support_lift
+
+#print axioms LiYau.FormData.IsDirichlet.gradient_test
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.ae_conv
+#print axioms LiYau.FormData.IsDirichlet.Kernel.intrinsicPoincare
+#print axioms LiYau.FormData.IsDirichlet.Kernel.intrinsicB
+#print axioms LiYau.FormData.IsDirichlet.Kernel.intrinsicW
+
+#print axioms LiYau.FormData.IsDirichlet.energyLevel_closed
+#print axioms LiYau.FormData.IsDirichlet.energyLevel_convex
+
+#print axioms LiYau.FormData.IsDirichlet.patch_cutoff
+
+#print axioms LiYau.FormData.IsDirichlet.patch_limit
+
+#print axioms LiYau.FormData.IsDirichlet.patch_lower
+#print axioms LiYau.FormData.IsDirichlet.patch_closed
+
+#print axioms LiYau.FormData.dominated_L2
