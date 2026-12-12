@@ -1180,3 +1180,17 @@ without LY or bounded rows. Kernel.intrinsicC adds this proof to
 the reverse interface under its row bound. Full lake build LiYau
 LiYau.Axioms passed with 1,627 checks, standard axioms only.
 Next express Theorem A directly for the intrinsic form.
+
+## Theorem A from the intrinsic form
+
+FormIntrinsicA proves pointwise conservativity, volume growth with
+exponent 2A/δ, volume entropy and both heat kernel bounds. PoincareScale
+absorbs the polynomial scale factor into an exponential independent of
+the integrability exponent. FormIntrinsicAP proves the normalized same-ball
+inequality for every real exponent ≥ 1 and every local representative on
+the closure. Integrability of the function follows from local lifts and
+compactness. Infinite right sides are allowed. The explicit constants
+for the different parts can be enlarged to a common maximum.
+Full lake build LiYau LiYau.Axioms passed with 1,638 checks,
+standard axioms only. Next construct the Borel form-domain interface
+for the sharp compact result.

@@ -1,3 +1,6 @@
+import LiYau.FormIntrinsicAP
+import LiYau.PoincareScale
+import LiYau.FormIntrinsicA
 import LiYau.FormSturm
 import LiYau.FormMassWindow
 import LiYau.FormFluxWindow
@@ -2215,3 +2218,17 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.FormData.IsDirichlet.Kernel.sturm_ball
 #print axioms LiYau.FormData.IsDirichlet.Kernel.sturm
 #print axioms LiYau.FormData.IsDirichlet.Kernel.intrinsicC
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.conservative
+#print axioms LiYau.FormData.IsDirichlet.Kernel.volume_growth
+#print axioms LiYau.FormData.IsDirichlet.Kernel.volume_entropy
+#print axioms LiYau.FormData.IsDirichlet.Kernel.gaussian_bounds
+
+#print axioms LiYau.vg_power
+#print axioms LiYau.ballConstant_pos
+#print axioms LiYau.poincare_factor
+
+#print axioms LiYau.FormData.LocalDomain.locallyIntegrableOn
+#print axioms LiYau.FormData.LocalDomain.congr_open
+#print axioms LiYau.FormData.IsDirichlet.Kernel.poincare_integral
+#print axioms LiYau.FormData.IsDirichlet.Kernel.poincare

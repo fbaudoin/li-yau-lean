@@ -1,3 +1,6 @@
+import LiYau.FormIntrinsicAP
+import LiYau.PoincareScale
+import LiYau.FormIntrinsicA
 import LiYau.FormSturm
 import LiYau.FormMassWindow
 import LiYau.FormFluxWindow
