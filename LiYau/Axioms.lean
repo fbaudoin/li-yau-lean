@@ -1,3 +1,6 @@
+import LiYau.FormGlobal
+import LiYau.FormOrbit
+import LiYau.FormTimeSubsequence
 import LiYau.FormKernelMass
 import LiYau.FormKernelTime
 import LiYau.FormKernelJet
@@ -1705,3 +1708,17 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.FormData.IsDirichlet.Kernel.integrable
 #print axioms LiYau.FormData.IsDirichlet.Kernel.mass_le_one
 #print axioms LiYau.FormData.IsDirichlet.Kernel.toHeatKernelSpace
+#print axioms LiYau.FormData.smooth_subsequence
+
+#print axioms LiYau.FormData.IsDirichlet.operator_of_slice
+#print axioms LiYau.FormData.IsDirichlet.operator_sub
+#print axioms LiYau.FormData.IsDirichlet.strong_orbit
+#print axioms LiYau.FormData.IsDirichlet.smooth_orbit
+#print axioms LiYau.FormData.IsDirichlet.equation_orbit
+#print axioms LiYau.FormData.Weak.globalEnergy
+
+#print axioms LiYau.FormData.IsDirichlet.global_equation
+#print axioms LiYau.FormData.IsDirichlet.weak_window
+#print axioms LiYau.FormData.IsDirichlet.Orbit.eq
+#print axioms LiYau.FormData.IsDirichlet.global_orbit
+#print axioms LiYau.FormData.IsDirichlet.compact_orbit

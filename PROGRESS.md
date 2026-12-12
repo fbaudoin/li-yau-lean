@@ -872,3 +872,14 @@ The kernel is zero at nonpositive times to meet the all-time symmetry
 convention. This constructor does not identify the abstract Γ with the form.
 The full audit passed (1,350 entries). Next prove uniqueness of global
 finite-energy weak evolutions and separate it from the local theory.
+
+## Global finite-energy weak solutions
+
+`FormOrbit` first proves uniqueness for strong solutions by norm dissipation,
+then uses time mollification, form-core density and subsequence convergence
+to obtain a continuous semigroup version of the integrated equation.
+`FormGlobal` glues these versions on any open time interval. The only extra
+condition on the local weak solution is `GlobalEnergy`, a global F-valued
+L² lift on every compact time interval. On compact spaces this follows from
+the definition itself. The subsequence lemma is shared with the interval proof.
+The main build and audit passed for 1,362 declarations.
