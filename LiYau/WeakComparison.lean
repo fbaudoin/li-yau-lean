@@ -29,10 +29,31 @@ def LocalVersion (T : ℝ) (u : ℝ → X → ℝ) : Prop :=
 
 variable [ProperSpace X] {W} {r0 C T : ℝ} {u : ℝ → X → ℝ}
 
+/-- The comparison argument uses only uniform approximation by regular
+solutions on smaller cylinders, independently of any energy densities. -/
+def Approx (S : SolClass X) (T : ℝ) (u : ℝ → X → ℝ) : Prop :=
+  ContinuousOn (fun q : ℝ × X => u q.1 q.2) (Ioo 0 T ×ˢ univ) ∧
+  ∀ s z R, 0 < R → 0 < s-R^2 → s < T →
+    ∃ f ft : ℕ → ℝ → X → ℝ,
+      (∀ t y r, 0 < r → cyl t y r ⊆ ocyl s z R →
+        ∀ᶠ n in atTop, S.Sol (cyl t y r) (f n) (ft n)) ∧
+      TendstoLocallyUniformlyOn (fun n (q : ℝ × X) => f n q.1 q.2)
+        (fun q => u q.1 q.2) atTop (ocyl s z R)
+
+omit [ProperSpace X] in
+lemma LocalVersion.approx (hu : W.LocalVersion T u) : Approx S T u := by
+  refine ⟨hu.1,?_⟩
+  intro s z R hR hs ht
+  obtain ⟨w,hw,heq⟩ := hu.2 s z R hR hs ht
+  have hsub : ocyl s z R ⊆ Ioo 0 T ×ˢ univ :=
+    prod_mono (Ioo_subset_Ioo hs.le ht.le) (subset_univ _)
+  obtain ⟨f,ft,hreg,hconv,-⟩ := W.mollify hw heq (hu.1.mono hsub)
+  exact ⟨f,ft,hreg,hconv⟩
+
 set_option maxHeartbeats 500000 in
 /-- Spatial comparison from an earlier time to the top center of the box,
 for an affine combination with a regular solution. -/
-lemma compare (hu : W.LocalVersion T u) (hphi : S.PHI r0 C)
+lemma compare_of_approx (hu : Approx S T u) (hphi : S.PHI r0 C)
     {s r : ℝ} (z : X) (hr : 0 < r) (hr0 : r ≤ r0) (hs : 9*r^2 < s) (hT : s < T)
     {v vt : ℝ → X → ℝ} (hv : S.Sol (cyl s z (2*r)) v vt)
     (a b : ℝ) (hn : ∀ q ∈ cyl s z (2*r), 0 ≤ a*u q.1 q.2 + b + v q.1 q.2)
@@ -43,10 +64,7 @@ lemma compare (hu : W.LocalVersion T u) (hphi : S.PHI r0 C)
   have hd1 : d ≤ r^2 := min_le_left _ _
   have hd2 : d ≤ (T-s)/2 := min_le_right _ _
   have hbot : 0 < s+d-(3*r)^2 := by nlinarith
-  obtain ⟨w,hw,heq⟩ := hu.2 (s+d) z (3*r) (by positivity) hbot (by linarith)
-  have hsub : ocyl (s+d) z (3*r) ⊆ Ioo 0 T ×ˢ univ :=
-    prod_mono (Ioo_subset_Ioo hbot.le (by linarith)) (subset_univ _)
-  obtain ⟨f,ft,hreg,hconv,-⟩ := W.mollify hw heq (hu.1.mono hsub)
+  obtain ⟨f,ft,hreg,hconv⟩ := hu.2 (s+d) z (3*r) (by positivity) hbot (by linarith)
   have hK : cyl s z (2*r) ⊆ ocyl (s+d) z (3*r) := by
     rintro ⟨t,y⟩ ⟨⟨ht,ht'⟩,hy⟩
     rw [mem_closedBall] at hy
@@ -91,7 +109,7 @@ lemma compare (hu : W.LocalVersion T u) (hphi : S.PHI r0 C)
 
 set_option maxHeartbeats 800000 in
 /-- Minimum principle with a uniform lower limit at the initial time. -/
-lemma minimum (hu : W.LocalVersion T u) (hphi : S.PHI r0 C) (hr0 : 0 < r0)
+lemma minimum_of_approx (hu : Approx S T u) (hphi : S.PHI r0 C) (hr0 : 0 < r0)
     {t R : ℝ} (ht : 0 < t) (htT : t < T) (o : X) (hR : 0 < R)
     {v vt : ℝ → X → ℝ} (hv : S.Sol (Ioi 0 ×ˢ univ) v vt)
     (a b : ℝ) (hi : ∀ ε > 0, ∀ᶠ s in 𝓝[>] (0:ℝ), ∀ z ∈ closedBall o R,
@@ -147,7 +165,7 @@ lemma minimum (hu : W.LocalVersion T u) (hphi : S.PHI r0 C) (hr0 : 0 < r0)
     exact ⟨⟨by dsimp; nlinarith,le_trans h2 hst⟩,
       mem_closedBall.mpr (by dsimp only at h3 ⊢; linarith [dist_triangle y z o])⟩
   have hreg := S.sol_mono hv (hbox.trans (hsub.trans (prod_mono Ioo_subset_Ioi_self Subset.rfl)))
-  have hh := compare hu hphi z hr hr1 (by linarith) (hst.trans_lt htT) hreg a
+  have hh := compare_of_approx hu hphi z hr hr1 (by linarith) (hst.trans_lt htT) hreg a
     (b-w (s,z)) (x := z) (by
       intro q hq
       have h1 := hle q (hbox hq)
@@ -163,5 +181,23 @@ lemma minimum (hu : W.LocalVersion T u) (hphi : S.PHI r0 C) (hr0 : 0 < r0)
   unfold w at h1 hh
   dsimp only at h1 hh
   linarith [mul_pos he (sq_pos_of_pos hr)]
+
+
+lemma compare (hu : W.LocalVersion T u) (hphi : S.PHI r0 C)
+    {s r : ℝ} (z : X) (hr : 0 < r) (hr0 : r ≤ r0) (hs : 9*r^2 < s) (hT : s < T)
+    {v vt : ℝ → X → ℝ} (hv : S.Sol (cyl s z (2*r)) v vt)
+    (a b : ℝ) (hn : ∀ q ∈ cyl s z (2*r), 0 ≤ a*u q.1 q.2 + b + v q.1 q.2)
+    {x : X} (hx : dist x z < r) :
+    a*u (s-2*r^2) x + b + v (s-2*r^2) x ≤ C * (a*u s z + b + v s z) := by
+  exact compare_of_approx hu.approx hphi z hr hr0 hs hT hv a b hn hx
+
+lemma minimum (hu : W.LocalVersion T u) (hphi : S.PHI r0 C) (hr0 : 0 < r0)
+    {t R : ℝ} (ht : 0 < t) (htT : t < T) (o : X) (hR : 0 < R)
+    {v vt : ℝ → X → ℝ} (hv : S.Sol (Ioi 0 ×ˢ univ) v vt)
+    (a b : ℝ) (hi : ∀ ε > 0, ∀ᶠ s in 𝓝[>] (0:ℝ), ∀ z ∈ closedBall o R,
+      -ε ≤ a*u s z + b + v s z)
+    (hb : ∀ s ∈ Ioc 0 t, ∀ z, dist z o = R → 0 ≤ a*u s z + b + v s z) :
+    0 ≤ a*u t o + b + v t o := by
+  exact minimum_of_approx hu.approx hphi hr0 ht htT o hR hv a b hi hb
 
 end LiYau.SolClass.WeakSolData

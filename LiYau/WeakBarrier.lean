@@ -81,7 +81,7 @@ variable {W : SolClass.WeakSolData G.S} {u : ℝ → X → ℝ} {T r0 C : ℝ}
 
 include hA hΛ hδ hLY in
 set_option maxHeartbeats 800000 in
-lemma barrier (hu : W.LocalVersion T u) (hphi : G.S.PHI r0 C) (hr0 : 0 < r0)
+lemma barrier_of_approx (hu : SolClass.WeakSolData.Approx G.S T u) (hphi : G.S.PHI r0 C) (hr0 : 0 < r0)
     {t R M : ℝ} (ht : 0 < t) (htT : t < T) (o : X) (hR : 0 < R) (hM : 0 < M)
     (hbig : 2*(Real.sqrt Λ*t + 2*Real.sqrt (A*t)) ≤ R)
     (a : ℝ) (hw : ContinuousOn (fun q : ℝ × X => M+a*u q.1 q.2) (Icc 0 t ×ˢ univ))
@@ -115,7 +115,7 @@ lemma barrier (hu : W.LocalVersion T u) (hphi : G.S.PHI r0 C) (hr0 : 0 < r0)
     ((hasFiniteIntegral_iff_ofReal (Eventually.of_forall fun y => sq_nonneg (f y))).mp h2.2)
     (Ioi 0 ×ˢ univ) (fun _ h => h.1)
   simp only [abs_of_nonneg (hn _)] at hv
-  have h := minimum hu hphi hr0 ht htT o (show 0 < 4*R by positivity)
+  have h := minimum_of_approx hu hphi hr0 ht htT o (show 0 < 4*R by positivity)
     (G.S.sol_affine hv (-1) 0) a M
   simp only [neg_one_mul, add_zero] at h
   suffices hh : 0 ≤ a*u t o + M + -(∫ y, G.p t o y * f y ∂G.μ) by
@@ -148,3 +148,12 @@ lemma barrier (hu : W.LocalVersion T u) (hphi : G.S.PHI r0 C) (hr0 : 0 < r0)
       (by positivity : 0 ≤ M/R)
     rw [show M/R*(R/2) = M/2 by field_simp] at hh'
     linarith
+
+include hA hΛ hδ hLY in
+lemma barrier (hu : W.LocalVersion T u) (hphi : G.S.PHI r0 C) (hr0 : 0 < r0)
+    {t R M : ℝ} (ht : 0 < t) (htT : t < T) (o : X) (hR : 0 < R) (hM : 0 < M)
+    (hbig : 2*(Real.sqrt Λ*t + 2*Real.sqrt (A*t)) ≤ R)
+    (a : ℝ) (hw : ContinuousOn (fun q : ℝ × X => M+a*u q.1 q.2) (Icc 0 t ×ˢ univ))
+    (hb : ∀ s ∈ Icc 0 t, ∀ z ∈ closedBall o (4*R), |a*u s z| ≤ M/2) :
+    (∫ y, G.p t o y * (cutoff o R R y * (M+a*u 0 y)) ∂G.μ) ≤ M+a*u t o := by
+  exact G.barrier_of_approx hA hΛ hδ hLY hu.approx hphi hr0 ht htT o hR hM hbig a hw hb

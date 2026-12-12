@@ -112,3 +112,15 @@ import LiYau.FormInterior
 import LiYau.FormDirichlet
 import LiYau.FormIdentity
 import LiYau.FormStrip
+import LiYau.FormProduct
+import LiYau.FormMultiplier
+import LiYau.FormTranslation
+import LiYau.FormStrong
+import LiYau.FormDensity
+import LiYau.FormWeightedLimit
+import LiYau.FormLogChain
+import LiYau.FormLogLimit
+import LiYau.FormLogCompact
+import LiYau.FormCaloric
+import LiYau.FormEvolution
+import LiYau.FormPositive

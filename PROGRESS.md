@@ -75,10 +75,26 @@ abstract solution predicates.
   solutions admitting a continuous version. One sequence works on all
   interior boxes. Each time derivative has a smooth local form-domain lift.
 
-[FormStrip](LiYau/FormStrip.lean) proves the translated cylinder property
-directly. The bridge to the previous representation and Li–Yau results
-still takes `W : SolClass.WeakSolData G.S` and `W.Weak = D.Cylinder`.
-No instance of that interface is constructed from a bare Dirichlet form.
+- [FormMultiplier](LiYau/FormMultiplier.lean) extends the bounded Lipschitz
+  product estimate from the core to the complete form domain. Under the
+  identification of the form with the energy structure in `Compatible`,
+  [FormCaloric](LiYau/FormCaloric.lean) proves `Weak.regular_approx`.
+- [FormStrong](LiYau/FormStrong.lean) proves strong L² convergence in the
+  form norm by time translation. [FormLogCompact](LiYau/FormLogCompact.lean)
+  proves local L¹ convergence of logarithmic energy densities for continuous
+  strictly positive solutions, assuming jointly measurable versions of the
+  solution and log densities, including those of the mollifications.
+
+[FormStrip](LiYau/FormStrip.lean) gives the translated cylinder property.
+The original bridge uses `W.Weak = D.Cylinder`. The new proof in
+[FormEvolution](LiYau/FormEvolution.lean) uses just regular approximation
+for the comparison and evolution arguments. It assumes `D.AcceptsRegular G.S`
+to apply the kernel's regular-solution comparison on interior boxes.
+[FormPositive](LiYau/FormPositive.lean) derives strict positivity of a
+continuous representative from a.e. positivity under the kernel LY hypotheses.
+On a finite strip, `positive_form_representation` and `positive_form_LY`
+now start from `D.PositiveWeak` and such a continuous representative,
+without `WeakSolData` or any log-density measurability hypothesis.
 
 ## Resuming on another computer
 
@@ -100,7 +116,7 @@ computer, check for local edits before running `git pull --ff-only` on a clean t
 ## Verified status
 
 On the cloud Linux checkout, `lake build LiYau LiYau.Axioms` succeeded with Lean
-`v4.37.0-rc2`. All 396 entries in [the audit](LiYau/Axioms.lean) reported only
+`v4.37.0-rc2`. All 430 entries in [the audit](LiYau/Axioms.lean) reported only
 `propext`, `Classical.choice` and `Quot.sound`. The audit checks logical dependencies.
 Analytic hypotheses passed as arguments or structure fields remain assumptions.
 
@@ -117,10 +133,14 @@ compatibility of the interfaces. It does not instantiate the nontrivial-space re
 
 ## Possible next proof
 
-Prove bounded multiplication by compactly supported Lipschitz cutoffs
-in the graph norm from the energy product estimate. Apply
-`FormData.SmoothLift.cutoff` to `Weak.approximants` to obtain the cutoff
-clause of `def:regular-solution` for those functions. To build the full
-`WeakSolData` instance, also establish continuous positive versions under
-PHI, identify the regular solution predicate and prove the joint
-measurability and local L¹ convergence required for Γ(log u).
+Construct a continuous representative of `D.PositiveWeak`. First glue
+local continuous versions on a countable cover using a.e. uniqueness.
+The main analytic step is local regularity under PHI (Sturm 1996,
+Proposition 3.1). The direct proof also needs the form and regular-solution
+identifications verified in a concrete kernel model.
+
+For the separate `WeakSolData.mollify` interface, localize the measurability
+requirement in [WeakRegularity](LiYau/WeakRegularity.lean). Global
+measurability of Γ(log v) depends on arbitrary values outside the open
+cylinder. Construct jointly measurable interior versions or specify a
+measurable extension before using `Weak.log_energy_compact`.

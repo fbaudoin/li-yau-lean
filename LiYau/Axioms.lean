@@ -91,6 +91,18 @@ import LiYau.FormInterior
 import LiYau.FormDirichlet
 import LiYau.FormIdentity
 import LiYau.FormStrip
+import LiYau.FormProduct
+import LiYau.FormMultiplier
+import LiYau.FormTranslation
+import LiYau.FormStrong
+import LiYau.FormDensity
+import LiYau.FormWeightedLimit
+import LiYau.FormLogChain
+import LiYau.FormLogLimit
+import LiYau.FormLogCompact
+import LiYau.FormCaloric
+import LiYau.FormEvolution
+import LiYau.FormPositive
 /-! Axiom audit: only the standard axioms `propext`, `Classical.choice`, `Quot.sound`
 should appear; all paper-specific inputs are hypotheses (fields of `EnergyStructure`,
 `GeodesicSpace`). -/
@@ -494,3 +506,39 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.LinkKernel.form_positive_LY
 #print axioms LiYau.LinkKernel.form_representation_forever
 #print axioms LiYau.FormData.SmoothLift.cutoff
+
+-- Multiplication, strong convergence and evolution from form solutions
+#print axioms LiYau.SolClass.WeakSolData.LocalVersion.approx
+#print axioms LiYau.SolClass.WeakSolData.compare_of_approx
+#print axioms LiYau.SolClass.WeakSolData.minimum_of_approx
+#print axioms LiYau.LinkKernel.weak_evolution_of_approx
+#print axioms LiYau.FormData.sq_L2
+#print axioms LiYau.FormData.product_L2
+#print axioms LiYau.FormData.graph_product_bound
+#print axioms LiYau.FormData.Compatible.core_energy
+#print axioms LiYau.FormData.Compatible.core_product
+#print axioms LiYau.FormData.Compatible.product
+#print axioms LiYau.FormData.Compatible.multiplier
+#print axioms LiYau.FormData.SmoothLift.lipschitz_cutoff
+#print axioms LiYau.FormData.norm_integral_sq
+#print axioms LiYau.FormData.translation_continuous
+#print axioms LiYau.FormData.weighted_square
+#print axioms LiYau.FormData.square_int
+#print axioms LiYau.FormData.smoothTime_error
+#print axioms LiYau.FormData.smoothTime_L2
+#print axioms LiYau.FormData.Compatible.sqrt_diff
+#print axioms LiYau.FormData.Compatible.weighted_L1
+#print axioms LiYau.FormData.Compatible.weighted_limit
+#print axioms LiYau.FormData.Compatible.local_log
+#print axioms LiYau.FormData.Weak.log_energy
+#print axioms LiYau.FormData.Weak.log_integrable
+#print axioms LiYau.FormData.Weak.log_energy_compact
+#print axioms LiYau.FormData.Weak.regular_approx
+#print axioms LiYau.FormData.Weak.approx
+#print axioms LiYau.LinkKernel.form_evolution
+#print axioms LiYau.LinkKernel.representation_from_form
+#print axioms LiYau.LinkKernel.positive_LY_from_form
+#print axioms LiYau.LinkKernel.representation_from_form_forever
+#print axioms LiYau.LinkKernel.form_strict_pos
+#print axioms LiYau.LinkKernel.positive_form_representation
+#print axioms LiYau.LinkKernel.positive_form_LY

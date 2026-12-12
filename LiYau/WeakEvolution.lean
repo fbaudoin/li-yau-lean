@@ -30,14 +30,17 @@ variable {X : Type*} [MetricSpace X] [MeasurableSpace X] [BorelSpace X]
   [ProperSpace X] [SecondCountableTopology X] [GeodesicSpace X] (G : LinkKernel X)
   {A Λ δ : ℝ} (hA : 0 < A) (hΛ : 0 ≤ Λ) (hδ : 0 < δ) (hLY : G.LY A Λ δ)
   {W : SolClass.WeakSolData G.S} {u : ℝ → X → ℝ} {T r0 C : ℝ}
-  (hu : W.LocalVersion T u) (hp : ∀ t ∈ Ioo 0 T, ∀ z, 0 < u t z)
-  (hshift : ∀ s, 0 < s → s < T → W.LocalVersion (T-s) (fun τ => u (s+τ)))
+
+section
+variable
+  (hu : SolClass.WeakSolData.Approx G.S T u) (hp : ∀ t ∈ Ioo 0 T, ∀ z, 0 < u t z)
+  (hshift : ∀ s, 0 < s → s < T → SolClass.WeakSolData.Approx G.S (T-s) (fun τ => u (s+τ)))
   (hphi : G.S.PHI r0 C) (hC : 1 ≤ C) (hr0 : 0 < r0)
 
 include hA hΛ hδ hLY hu hp hshift hphi hC hr0
 
 set_option maxHeartbeats 800000 in
-lemma short_evolution {a b ρ : ℝ} (hρ : 0 < ρ) (hr : ρ ≤ r0)
+lemma short_evolution_of_approx {a b ρ : ℝ} (hρ : 0 < ρ) (hr : ρ ≤ r0)
     (ha : 9*ρ^2 < a) (hb : b + 2*ρ^2 < T)
     {s t : ℝ} (hs : a ≤ s) (ht : 0 < t) (hst : s+t ≤ b)
     (hsmall : t*(1024*δ*(Real.log C+1)) ≤ ρ^2) (o : X) :
@@ -46,7 +49,7 @@ lemma short_evolution {a b ρ : ℝ} (hρ : 0 < ρ) (hr : ρ ≤ r0)
   have hs' : s ∈ Ioo 0 T := ⟨by nlinarith,by nlinarith⟩
   have hc : Continuous (u s) := hu.1.comp_continuous (continuous_const.prodMk continuous_id)
     (fun z => ⟨hs',mem_univ z⟩)
-  obtain ⟨B,hB,hg⟩ := G.strip_growth hu hp hphi hC hρ hr ha hb o
+  obtain ⟨B,hB,hg⟩ := G.strip_growth_of_approx hu hp hphi hC hρ hr ha hb o
   let R := fun n : ℕ => ((n+1:ℕ):ℝ)*ρ/8
   have hr' (n) : 0 < R n := by unfold R; positivity
   have hn : Tendsto (fun n : ℕ => ((n+1:ℕ):ℝ)) atTop atTop :=
@@ -68,7 +71,7 @@ lemma short_evolution {a b ρ : ℝ} (hρ : 0 < ρ) (hr : ρ ≤ r0)
   have hw : ContinuousOn (fun q : ℝ × X => u (s+q.1) q.2) (Icc 0 t ×ˢ univ) :=
     hu.1.comp (f := fun q : ℝ × X => (s+q.1,q.2)) (by fun_prop)
       (fun q hq => ⟨⟨by dsimp; linarith [hs'.1,hq.1.1],by dsimp; nlinarith [hq.1.2]⟩,mem_univ _⟩)
-  have hh := G.trunc_error hA hΛ hδ hLY (hshift s hs'.1 hs'.2) hphi hr0 ht (by nlinarith)
+  have hh := G.trunc_error_of_approx hA hΛ hδ hLY (hshift s hs'.1 hs'.2) hphi hr0 ht (by nlinarith)
     o (hr' n) (show 0 < 2*(C^((n+1)^2)*B) by positivity) hn' hw (by
       intro τ hτ z hz'
       have hsτ : s+τ ∈ Icc a b := ⟨by linarith [hτ.1],by linarith [hτ.2]⟩
@@ -79,7 +82,7 @@ lemma short_evolution {a b ρ : ℝ} (hρ : 0 < ρ) (hr : ρ ≤ r0)
 
 set_option maxHeartbeats 800000 in
 /-- No boundedness or global integrability of the solution is required. -/
-theorem weak_evolution (a d : ℝ) (ha : 0 < a) (hd : 0 < d) (hb : a+d < T) (x : X) :
+theorem weak_evolution_of_approx (a d : ℝ) (ha : 0 < a) (hd : 0 < d) (hb : a+d < T) (x : X) :
     u (a+d) x = ∫ y, G.p d x y * u a y ∂G.μ := by
   let ρ := min r0 (min (Real.sqrt a/4) (Real.sqrt (T-(a+d))/2))
   have hρ : 0 < ρ := by unfold ρ; have := sub_pos.mpr hb; positivity
@@ -100,7 +103,7 @@ theorem weak_evolution (a d : ℝ) (ha : 0 < a) (hd : 0 < d) (hb : a+d < T) (x :
     induction n generalizing s t o with
     | zero =>
       rw [pow_zero,one_mul] at hn
-      exact G.short_evolution hA hΛ hδ hLY hu hp hshift hphi hC hr0 hρ
+      exact G.short_evolution_of_approx hA hΛ hδ hLY hu hp hshift hphi hC hr0 hρ
         (min_le_left _ _) ha' hb' hs ht hst hn o
     | succ n ih =>
       rw [pow_succ] at hn
@@ -121,3 +124,24 @@ theorem weak_evolution (a d : ℝ) (ha : 0 < a) (hd : 0 < d) (hb : a+d < T) (x :
     ((G.p_cont hd x).mul (hc a le_rfl (by linarith))).aestronglyMeasurable]
   simp_rw [ENNReal.ofReal_mul (G.pos _ hd x _).le]
   rw [h,ENNReal.toReal_ofReal (hp _ ⟨by linarith,hb⟩ x).le]
+
+end
+
+variable
+  (hu : W.LocalVersion T u) (hp : ∀ t ∈ Ioo 0 T, ∀ z, 0 < u t z)
+  (hshift : ∀ s, 0 < s → s < T → W.LocalVersion (T-s) (fun τ => u (s+τ)))
+  (hphi : G.S.PHI r0 C) (hC : 1 ≤ C) (hr0 : 0 < r0)
+
+include hA hΛ hδ hLY hu hp hshift hphi hC hr0
+
+lemma short_evolution {a b ρ : ℝ} (hρ : 0 < ρ) (hr : ρ ≤ r0)
+    (ha : 9*ρ^2 < a) (hb : b + 2*ρ^2 < T)
+    {s t : ℝ} (hs : a ≤ s) (ht : 0 < t) (hst : s+t ≤ b)
+    (hsmall : t*(1024*δ*(Real.log C+1)) ≤ ρ^2) (o : X) :
+    (∫⁻ y, ENNReal.ofReal (G.p t o y) * ENNReal.ofReal (u s y) ∂G.μ) =
+      ENNReal.ofReal (u (s+t) o) := by
+  exact G.short_evolution_of_approx hA hΛ hδ hLY hu.approx hp (fun s h h' => (hshift s h h').approx) hphi hC hr0 hρ hr ha hb hs ht hst hsmall o
+
+theorem weak_evolution (a d : ℝ) (ha : 0 < a) (hd : 0 < d) (hb : a+d < T) (x : X) :
+    u (a+d) x = ∫ y, G.p d x y * u a y ∂G.μ := by
+  exact G.weak_evolution_of_approx hA hΛ hδ hLY hu.approx hp (fun s h h' => (hshift s h h').approx) hphi hC hr0 a d ha hd hb x

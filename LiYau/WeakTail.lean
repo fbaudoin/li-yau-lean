@@ -73,7 +73,7 @@ lemma cutoff_limit {f : X → ℝ} (hf : Continuous f) (hn : ∀ y, 0 ≤ f y)
 variable {W : SolClass.WeakSolData G.S} {u : ℝ → X → ℝ} {T r0 C : ℝ}
 
 include hA hΛ hδ hLY in
-lemma trunc_error (hu : W.LocalVersion T u) (hphi : G.S.PHI r0 C) (hr0 : 0 < r0)
+lemma trunc_error_of_approx (hu : SolClass.WeakSolData.Approx G.S T u) (hphi : G.S.PHI r0 C) (hr0 : 0 < r0)
     {t R M : ℝ} (ht : 0 < t) (htT : t < T) (o : X) (hR : 0 < R) (hM : 0 < M)
     (hbig : 2*(Real.sqrt Λ*t + 2*Real.sqrt (A*t)) ≤ R)
     (hw : ContinuousOn (fun q : ℝ × X => u q.1 q.2) (Icc 0 t ×ˢ univ))
@@ -88,7 +88,7 @@ lemma trunc_error (hu : W.LocalVersion T u) (hphi : G.S.PHI r0 C) (hr0 : 0 < r0)
   have hh (a : ℝ) (ha : |a| = 1) :
       M * (∫ y, G.p t o y * χ y ∂G.μ) +
       a * (∫ y, G.p t o y * (χ y * u 0 y) ∂G.μ) ≤ M+a*u t o := by
-    have h := G.barrier hA hΛ hδ hLY hu hphi hr0 ht htT o hR hM hbig a
+    have h := G.barrier_of_approx hA hΛ hδ hLY hu hphi hr0 ht htT o hR hM hbig a
       (continuousOn_const.add (continuousOn_const.mul hw))
       (fun s h z hz => by rw [abs_mul,ha,one_mul]; exact hb s h z hz)
     rw [← integral_const_mul,← integral_const_mul,← integral_add
@@ -101,3 +101,13 @@ lemma trunc_error (hu : W.LocalVersion T u) (hphi : G.S.PHI r0 C) (hr0 : 0 < r0)
   unfold χ at hh
   rw [abs_le]
   constructor <;> linarith [hh 1 (by simp),hh (-1) (by simp)]
+
+include hA hΛ hδ hLY in
+lemma trunc_error (hu : W.LocalVersion T u) (hphi : G.S.PHI r0 C) (hr0 : 0 < r0)
+    {t R M : ℝ} (ht : 0 < t) (htT : t < T) (o : X) (hR : 0 < R) (hM : 0 < M)
+    (hbig : 2*(Real.sqrt Λ*t + 2*Real.sqrt (A*t)) ≤ R)
+    (hw : ContinuousOn (fun q : ℝ × X => u q.1 q.2) (Icc 0 t ×ˢ univ))
+    (hb : ∀ s ∈ Icc 0 t, ∀ z ∈ closedBall o (4*R), |u s z| ≤ M/2) :
+    |(∫ y, G.p t o y * (cutoff o R R y * u 0 y) ∂G.μ) - u t o| ≤
+    M * Real.exp (5*A/δ*(Real.log (2*t)-Real.log t)+Λ*(2*t-t)/δ - R^2/(16*δ*t)) := by
+  exact G.trunc_error_of_approx hA hΛ hδ hLY hu.approx hphi hr0 ht htT o hR hM hbig hw hb
