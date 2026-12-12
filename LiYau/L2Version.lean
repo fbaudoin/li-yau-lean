@@ -32,21 +32,22 @@ private theorem fast_L2_limit {u : ℕ → Lp ℝ 2 μ} {f : Lp ℝ 2 μ}
   obtain ⟨l,hl⟩ := hx
   rwa [← tendsto_nhds_unique (hl.comp hns.tendsto_atTop) hxs]
 
-/-- Every time slice has the correct L² class. The spatial null set can depend on time. -/
-theorem continuous_L2_version {v : ℝ → Lp ℝ 2 μ} (hv : Continuous v) :
-    ∃ u : ℝ → X → ℝ, Measurable (fun p : ℝ × X => u p.1 p.2) ∧
+/-- Every parameter slice has the correct L² class. The spatial null set can depend on time. -/
+theorem parametric_L2_version {Y : Type*} [TopologicalSpace Y] [SecondCountableTopology Y]
+    [MeasurableSpace Y] [OpensMeasurableSpace Y] [Nonempty Y] {v : Y → Lp ℝ 2 μ} (hv : Continuous v) :
+    ∃ u : Y → X → ℝ, Measurable (fun p : Y × X => u p.1 p.2) ∧
       ∀ t, ⇑(v t) =ᵐ[μ] u t := by
   classical
-  let d := denseSeq ℝ
-  have e (k : ℕ) (t : ℝ) : ∃ n, dist (v t) (v (d n)) < (1/2 : ℝ)^k := by
-    exact (denseRange_denseSeq ℝ).exists_mem_open
+  let d := denseSeq Y
+  have e (k : ℕ) (t : Y) : ∃ n, dist (v t) (v (d n)) < (1/2 : ℝ)^k := by
+    exact (denseRange_denseSeq Y).exists_mem_open
       (s := {s | dist (v t) (v s) < (1/2 : ℝ)^k})
       (isOpen_lt (continuous_const.dist hv) continuous_const)
       ⟨t, by change dist (v t) (v t) < (1/2 : ℝ)^k; rw [dist_self]; positivity⟩
-  let w (k : ℕ) (t : ℝ) := v (d (Nat.find (e k t)))
-  have a (k : ℕ) : Measurable (fun p : ℝ × X => w k p.1 p.2) := by
-    exact Measurable.find (f := fun n (p : ℝ × X) => v (d n) p.2)
-      (p := fun n (p : ℝ × X) => dist (v p.1) (v (d n)) < (1/2 : ℝ)^k)
+  let w (k : ℕ) (t : Y) := v (d (Nat.find (e k t)))
+  have a (k : ℕ) : Measurable (fun p : Y × X => w k p.1 p.2) := by
+    exact Measurable.find (f := fun n (p : Y × X) => v (d n) p.2)
+      (p := fun n (p : Y × X) => dist (v p.1) (v (d n)) < (1/2 : ℝ)^k)
       (fun n => (Lp.stronglyMeasurable (v (d n))).measurable.comp measurable_snd)
       (fun n => measurableSet_lt ((hv.dist (continuous_const (y := v (d n)))).measurable.comp
         measurable_fst) measurable_const) (fun p => e k p.1)
@@ -54,5 +55,11 @@ theorem continuous_L2_version {v : ℝ → Lp ℝ 2 μ} (hv : Continuous v) :
   have b : ∀ n, dist (v t) (w n t) < (1/2 : ℝ)^n := fun n => Nat.find_spec (e n t)
   filter_upwards [fast_L2_limit b] with x hx
   exact hx.limsup_eq.symm
+
+/-- Every time slice has the correct L² class. The spatial null set can depend on time. -/
+theorem continuous_L2_version {v : ℝ → Lp ℝ 2 μ} (hv : Continuous v) :
+    ∃ u : ℝ → X → ℝ, Measurable (fun p : ℝ × X => u p.1 p.2) ∧
+      ∀ t, ⇑(v t) =ᵐ[μ] u t :=
+  parametric_L2_version hv
 
 end LiYau

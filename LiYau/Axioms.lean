@@ -1,3 +1,8 @@
+import LiYau.FormIntrinsicBF
+import LiYau.FormSlopeHeat
+import LiYau.FormIntrinsicB
+import LiYau.FormTKernel
+import LiYau.FormKernelSlope
 import LiYau.FormDominated
 import LiYau.FormPatchClosed
 import LiYau.FormPatchLimit
@@ -2144,3 +2149,21 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.FormData.IsDirichlet.patch_closed
 
 #print axioms LiYau.FormData.dominated_L2
+
+#print axioms LiYau.FormData.IsDirichlet.gamma_integral
+#print axioms LiYau.FormData.IsDirichlet.gamma_distance
+#print axioms LiYau.FormData.IsDirichlet.Kernel.slope_version
+#print axioms LiYau.FormData.IsDirichlet.Kernel.kernel_ucont
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.intrinsicScore
+#print axioms LiYau.FormData.IsDirichlet.Kernel.intrinsicT
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.gradient_gaussian
+#print axioms LiYau.FormData.IsDirichlet.Kernel.gradient_bounded
+
+#print axioms LiYau.FormData.IsDirichlet.formSlope_rep
+#print axioms LiYau.FormData.IsDirichlet.heatLift_continuous
+#print axioms LiYau.FormData.IsDirichlet.Kernel.slope_heat
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.gradient_domain
+#print axioms LiYau.parametric_L2_version

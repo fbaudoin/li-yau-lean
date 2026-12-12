@@ -1,3 +1,8 @@
+import LiYau.FormIntrinsicBF
+import LiYau.FormSlopeHeat
+import LiYau.FormIntrinsicB
+import LiYau.FormTKernel
+import LiYau.FormKernelSlope
 import LiYau.FormDominated
 import LiYau.FormPatchClosed
 import LiYau.FormPatchLimit

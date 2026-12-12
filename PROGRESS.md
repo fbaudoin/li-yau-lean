@@ -1143,3 +1143,16 @@ closedness by localization and closed convex sublevels. The result
 patch_closed even allows unbounded open sets. Full lake build LiYau
 LiYau.Axioms passed with 1,594 checks, standard axioms only.
 Next supply the joint gradient version and assemble TKernel.
+
+## Theorem B from the intrinsic form
+
+L2Version now works with general second-countable parameter spaces.
+FormKernelSlope gives jointly measurable kernel slopes for every
+column and uniform continuity in energy. FormTKernel supplies TKernel
+and ScoreKernel. FormIntrinsicB proves Theorem B(a) and the bounded
+Borel local-domain case of (b) under the form assumptions and kernel
+LY. FormSlopeHeat and FormIntrinsicBF extend (b) directly to every
+domain element by continuity of the square-root density in L², for
+arbitrary a.e. representatives. All three use CBmain A δ (thetaA A).
+Full lake build LiYau LiYau.Axioms passed with 1,607 checks,
+standard axioms only. Next construct the variance interface.
