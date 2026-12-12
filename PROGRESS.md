@@ -746,7 +746,29 @@ compatibility of the interfaces. It does not instantiate the nontrivial-space re
   open set. The Borel option resolves this for the interval.
   The grid kernel fails zero trace on a punctured interval. The exhausted kernel passes that check.
 
+## Optional DirichletForms integration
+
+The [Yukaeru experiment](experiments/yukaeru/README.md) builds upstream
+commit `1af15f2` against LiYau's Mathlib pin. The adapter proves a
+linear isometry of energy spaces, transfers regularity and obtains
+positive variational resolvents and normal contractions in our notation.
+The normal-contraction result requires local compactness, second countability,
+Borel measurability and a regular measure. Strong locality remains available
+through `IsDirichlet`. The library does not establish `FormData.Compatible`.
+
+The main build and its 1,245-entry audit remain independent of this
+experiment. Run `bash experiments/yukaeru/check.sh` for the six additional
+checks. All six passed with only the three standard axioms. The upstream
+build emits linter warnings.
+
 ## Possible next proof
+
+For the general theory, use the transported sub-Markov resolvents and
+prove the correspondence with the heat evolution under the project's
+generator assumptions. Keep the operator construction separate from
+the existence of an integral kernel.
+
+### Optional interval follow-up
 
 Prove the Green row identity for a point source. For each x in a proper
 open U, show that the row at x belongs to the zero-trace form domain
