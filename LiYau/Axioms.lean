@@ -1,3 +1,5 @@
+import LiYau.FormOrbitLY
+import LiYau.FormOrbitRegular
 import LiYau.FormMeasureHeat
 import LiYau.FormCompactTrace
 import LiYau.FormPointOrbit
@@ -1746,3 +1748,12 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.FormData.IsDirichlet.Kernel.measure_solution
 #print axioms LiYau.FormData.IsDirichlet.Kernel.compact_positive_iff
 #print axioms LiYau.FormData.IsDirichlet.Kernel.compact_positive_forever_iff
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.version_formula
+#print axioms LiYau.FormData.IsDirichlet.Kernel.version_joint
+#print axioms LiYau.FormData.IsDirichlet.Kernel.version_deriv
+
+#print axioms LiYau.HeatKernelSpace.orbit_harnack
+#print axioms LiYau.HeatKernelSpace.orbit_LY
+#print axioms LiYau.HeatKernelSpace.global_form_LY
+#print axioms LiYau.HeatKernelSpace.compact_form_LY

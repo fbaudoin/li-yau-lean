@@ -8,7 +8,7 @@ namespace LiYau.FormData.IsDirichlet
 noncomputable section
 
 variable {X F : Type*} [MetricSpace X] [MeasurableSpace X] [BorelSpace X]
-  [CompactSpace X]  {μ : Measure X} 
+  [CompactSpace X] {μ : Measure X}
   [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
   {D : FormData μ F} {h : D.IsDirichlet}
 namespace Kernel

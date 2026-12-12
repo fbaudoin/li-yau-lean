@@ -905,3 +905,20 @@ solving the local weak equation. `compact_positive_iff` and
 measurability and a.e. agreement with a finite regular nonzero measure's
 potential. These are existence statements for the measure. They do not
 assert uniqueness of the representing measure. Audit passed (1,380 entries).
+
+## Direct Li–Yau transfer
+
+`HeatKernelSpace.global_form_LY` and `compact_form_LY` use the actual
+form kernel representation and the kernel Li–Yau inequality with δ > 0.
+The proof integrates kernel Harnack against positive slices, passes to the
+limit in the two kernel pairings, and applies the Harnack characterization.
+`FormOrbitRegular` gives joint continuity of every time derivative.
+The conclusion uses the original constants and the canonical continuous
+version. Spatial assumptions include geodesicity, second countability,
+Borel measurability and s-finiteness. No initial measure, PHI or separate
+regular-solution comparison input enters. The full audit passed (1,387 entries).
+
+The [EID library](https://github.com/HubHubHubHubHub/energy-image-density-lean/tree/6dec50153fe32d3691611dbe8b9e2825e51225c5)
+targets Lean 4.32.1. Its carré-du-champ structures take the density,
+nonnegativity and product identity as inputs. They do not construct the
+density from energy dominance, which is what is needed here.

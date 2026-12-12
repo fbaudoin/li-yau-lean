@@ -1,3 +1,5 @@
+import LiYau.FormOrbitLY
+import LiYau.FormOrbitRegular
 import LiYau.FormMeasureHeat
 import LiYau.FormCompactTrace
 import LiYau.FormPointOrbit

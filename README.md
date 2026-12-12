@@ -21,6 +21,10 @@ and its kernel. The assumptions include full support and a nonempty compact Bore
 metric space with an s-finite reference measure. No kernel Li–Yau estimate is needed
 for this representation.
 
+[FormOrbitLY](LiYau/FormOrbitLY.lean) transfers kernel Li–Yau to positive weak
+solutions on compact spaces and to globally finite-energy solutions on locally compact
+spaces. It uses the actual form heat kernel and preserves the kernel constants.
+
 ## Summary
 
 The abstract part of the paper (Sections 2–6) is formalized: Theorems A, B, C, D, Corollary
@@ -31,7 +35,7 @@ hypotheses (fields of interface structures) that state
 * **(A)** the results the paper quotes from the literature, and
 * **(B)** standard Dirichlet-form, Γ-calculus and semigroup facts ([FOT] and Lemma `kernel-L2`).
 
-[The axiom audit](LiYau/Axioms.lean) checks 1,380 declarations.
+[The axiom audit](LiYau/Axioms.lean) checks 1,387 declarations.
 One uses no axioms. The others depend only on `propext`, `Classical.choice`
 and `Quot.sound`. The hypotheses supplied through structures remain explicit.
 
