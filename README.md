@@ -17,6 +17,8 @@ Lean 4 (`leanprover/lean4:v4.37.0-rc2`) and Mathlib (master, pinned in `lake-man
 
 ## Bounded time changes
 
+[WeightCorollary](LiYau/WeightCorollary.lean) proves `cor:bounded-time-change` directly from the original form and its Li–Yau estimate. `Weight.bounded_time_change` constructs the weighted kernel, proves the estimate at the rescaled radius and gives the scale-invariant equivalence. `Weight.bounded_time_change_global` gives the zero-defect result. The output constants `speedA` and `speedDelta` depend only on the distortion and the original constants.
+
 [WeightMeasure](LiYau/WeightMeasure.lean) starts with almost everywhere bounds on a Borel function. [WeightGraph](LiYau/WeightGraph.lean) renorms the domain and [WeightForm](LiYau/WeightForm.lean) proves regularity, strong locality and equality of local domains. [WeightEnergy](LiYau/WeightEnergy.lean) proves invariance of the core energy measures. [WeightLocalGamma](LiYau/WeightLocalGamma.lean) proves the density identity for every function on its maximal region of local membership, with both densities zero outside.
 
 [WeightDistance](LiYau/WeightDistance.lean) proves both distance comparisons. [WeightMetric](LiYau/WeightMetric.lean) gives a complete proper metric with the original topology. [WeightIntrinsic](LiYau/WeightIntrinsic.lean) verifies the intrinsic identity for the form in this new metric.
@@ -172,7 +174,7 @@ hypotheses (fields of interface structures) that state
 
 [FormWBEReps](LiYau/FormWBEReps.lean) proves the same-ball (2,2)-Poincaré inequality directly from the intrinsic form, kernel, doubling and weak Bakry–Émery at a positive scale. [FormRowBound](LiYau/FormRowBound.lean) supplies the required row bounds without LY or PHI.
 
-[The axiom audit](LiYau/Axioms.lean) checks 2,611 declarations.
+[The axiom audit](LiYau/Axioms.lean) checks 2,622 declarations.
 One uses no axioms. The others depend only on `propext`, `Classical.choice`
 and `Quot.sound`. The hypotheses supplied through structures remain explicit.
 
@@ -197,7 +199,7 @@ The Neumann interval realizes `CKernel`, `ScoreKernel` and the Borel
 `IICKernel` with the zero-trace semigroup. On relative open sets the
 [weak equation with zero trace](LiYau/IntervalPartIntegrated.lean)
 is equivalent to semigroup evolution. The full interval heat kernel
-satisfies `LY(A, Λ, δ)` exactly when A ≥ δ/2 for Λ ≥ 0 and δ ≥ 1. The group results above cover part of the applications in Sections 7–8. Further work includes Theorem E, the remaining geometric inputs, nonsmooth examples, Appendix A and the final time-change transfer.
+satisfies `LY(A, Λ, δ)` exactly when A ≥ δ/2 for Λ ≥ 0 and δ ≥ 1. The group results above cover part of the applications in Sections 7–8. Further work includes Theorem E, the remaining geometric inputs, nonsmooth examples and Appendix A.
 
 ## Main theorems: Lean against the paper
 
@@ -988,7 +990,7 @@ formalized.
 | Lemma `lem:Lipschitz-calculus` | (b) `FormData.Compatible.multiplier`; (a), (c) fields `EnergyStructure.lipschitz`, `slope` (group A); (gradient-test) field `PoincareKernel.test_fn` (B) |
 | Lemma `lem:kernel-L2` | Proved for the constructed flow from Assumption (c) in `FormKernelRows`, `FormKernelJet`, `FormKernelTime`. Abstract interfaces still expose fields. |
 | Lemma `lem:Davies-Gaffney` | `davies_L2`, `intrinsic_dg`, `Kernel.dg_avg`, `Kernel.dg_short` |
-| Lemma `lem:kernel-from-VD-PI` | fields of `IIKernel` for the time-changed form (group A) |
+| Lemma `lem:kernel-from-VD-PI` | General statement still open. `Weight.analytic` constructs the time-changed kernel directly using the original Li–Yau bound. |
 | Lemma `lem:kernel-gradient` | (a) fields `TKernel.{Gk, Gk_meas, Gk_version}` (B); (b) `TKernel.grad_rep_cpt` (from field `kernel_ucont`, Lemma `kernel-L2`(a)), `TKernel.floc_P`, `floc_P_all`; (c) `TKernel.grad_rep` |
 | Definition `def:weak-solution` | `FormData.Weak`, `FormData.weak_iff_tests`, `FormData.lift_iff_local`, `FormData.Weak.cutoff_derivative` |
 | Lemma `lem:Harnack-form` | `LiYau.harnack_of_LY`, `LiYau.LY_of_harnack`, `LiYau.LY_iff_harnack`, `HeatKernelSpace.positive_LY` |
@@ -1026,7 +1028,7 @@ formalized.
 | Lemma `lem:rev-resolvent` | `PEKernel.rev_resolvent`, `PEKernel.local_grad`, `PEKernel.resolvent` |
 | Proposition `prop:smoothing-poisson` | `PEKernel.local_grad`, `LinkKernel.poisson_est`, `CYKernel.cheng_yau`, `LiYau.absorption_step`, `absorption` |
 | Proposition `prop:local-poisson` | Steps 1–5 `IIKernel.kill_mass`, `bounded_CY`, `replacement`, `lipschitz_lebesgue`, `PE_ii`; Step 6 `IIKernel.PE_extend`, `IICKernel.osc_bound`, `poisson_sg`, `ii_to_i_unif_gen` |
-| Corollary `cor:bounded-time-change` | `TimeChange.doubling`, `TimeChange.poincare`, `TimeChange.cheng_yau`, `ii_transfer`, `TimeChange.LY_transfer`, `TimeChange.LY_transfer_scale_inv`, `LY_iff_scale_inv`, `TimeChange.LY_transfer_scale_inv_gen` |
+| Corollary `cor:bounded-time-change` | `Weight.bounded_time_change`, `Weight.bounded_time_change_global`, `Weight.scale_invariant_iff` |
 | Proposition `prop:intrinsic-id` | not formalized |
 | Corollary `cor:BG-LY` | abstract step: `HeatKernelSpace.LY_of_variable_coeff`, `LY_of_variable_coeff_rho` |
 | Corollary `cor:BG-Poincare` | not formalized |
@@ -1088,8 +1090,7 @@ formalized.
   root of the energy density excludes any larger gradient rate.
 * Proposition `compact-abstract`, Step 2: the time derivative by differentiating the semigroup
   identity under the integral.
-* Corollary `bounded-time-change`: the two forms live on types `X`, `Y` linked by a measurable
-  equivalence; the mean-value step uses the average (factor `2²`) instead of an infimum.
+* The direct bounded time change uses the same underlying set with two compatible metrics. The older `TimeChange` interface uses a measurable equivalence.
 
 ## Repository
 

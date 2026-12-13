@@ -1,3 +1,8 @@
+import LiYau.WeightCorollary
+import LiYau.WeightTransfer
+import LiYau.WeightTarget
+import LiYau.FormSpeedLink
+import LiYau.SpeedInverse
 import LiYau.FormSpeedCost
 import LiYau.FormSpeedPI
 import LiYau.SpeedTransfer
@@ -4044,3 +4049,19 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.FormData.IsDirichlet.Kernel.output_pos
 #print axioms LiYau.FormData.IsDirichlet.Kernel.output_ge
 #print axioms LiYau.FormData.IsDirichlet.Kernel.LY_of_speed
+
+#print axioms LiYau.SpeedChange.inverse_measure
+#print axioms LiYau.SpeedChange.inverse
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.speed_LY
+#print axioms LiYau.FormData.IsDirichlet.Kernel.speed_global
+#print axioms LiYau.FormData.IsDirichlet.Kernel.speed_iff
+
+#print axioms LiYau.Weight.speed
+
+#print axioms LiYau.Weight.transfer
+#print axioms LiYau.Weight.transfer_global
+#print axioms LiYau.Weight.scale_invariant_iff
+
+#print axioms LiYau.Weight.bounded_time_change
+#print axioms LiYau.Weight.bounded_time_change_global

@@ -1748,3 +1748,9 @@ Next prove that `Horizontal.infinitesimal` in LieAdSmooth agrees with the Mathli
 * The ContinuousKernel, ContinuousDiagonal and ContinuousPositive modules now separate the general EvaluationRows arguments from the homogeneous ContinuousRows specialization. EvaluationPositive rules out zero rows by a generator-domain barrier. WeightKernel.analytic (declaration Weight.analytic) proves the kernel part of the analytic assumptions directly from the original Li–Yau bound.
 * SpeedChange extracts geometric transfer from TimeChange without assuming the IIKernel interface. SpeedChengYau works for almost everywhere positive weakly harmonic functions. SpeedTransfer and FormSpeedCost track constants through the elliptic estimates.
 * lake build LiYau LiYau.Axioms passed with 2,611 checks and only standard axioms. Next match the two intrinsic heat spaces to SpeedChange and finish cor:bounded-time-change.
+
+### Corollary cor:bounded-time-change
+
+* SpeedInverse proves the reciprocal comparison. FormSpeedLink gives the finite and scale-invariant estimates with explicit dependence on the two original constants and the distortion. WeightTarget clips the Borel representative only on a null set and matches the intrinsic heat spaces.
+* WeightTransfer proves the scale-invariant equivalence for any weighted kernel. Weight.bounded_time_change and Weight.bounded_time_change_global in WeightCorollary construct that kernel from the original assumptions. No IIKernel assumptions are required on either side. The general kernel-from-VD-PI lemma is separate.
+* lake build LiYau LiYau.Axioms passed with 2,622 checks, standard axioms only. Next address the tree theorem, beginning with necessity of linear growth.
