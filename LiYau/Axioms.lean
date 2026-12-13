@@ -1,3 +1,19 @@
+import LiYau.VectorWeightedAll
+import LiYau.VectorGradedMaps
+import LiYau.VectorGradedRank
+import LiYau.VectorGradedNatural
+import LiYau.VectorGradedFormula
+import LiYau.VectorGradedDifferential
+import LiYau.VectorGradedChain
+import LiYau.VectorGradedMixed
+import LiYau.VectorGradedModel
+import LiYau.VectorGradedInverse
+import LiYau.VectorGradedRemainder
+import LiYau.VectorGradedVelocity
+import LiYau.VectorGradedTwist
+import LiYau.VectorGradedSolve
+import LiYau.VectorGradedFlow
+import LiYau.VectorGradedDegree
 import LiYau.VectorGradedEvaluation
 import LiYau.VectorGradedBasis
 import LiYau.VectorGradedTriangular
@@ -6722,3 +6738,59 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.VectorForm.Graded.BasisWords.injective
 #print axioms LiYau.VectorForm.Graded.BasisWords.repr
 #print axioms LiYau.VectorForm.Graded.BasisWords.recover
+#print axioms LiYau.VectorForm.Graded.iter_smooth
+#print axioms LiYau.VectorForm.Graded.solve_smooth
+#print axioms LiYau.VectorForm.Graded.solve_step
+#print axioms LiYau.VectorForm.Graded.solve_zero
+#print axioms LiYau.VectorForm.Graded.solve_deriv
+#print axioms LiYau.VectorForm.Graded.triangular_agree
+#print axioms LiYau.VectorForm.Graded.triangular_unique
+#print axioms LiYau.VectorForm.Graded.mixed
+#print axioms LiYau.VectorForm.Graded.field_total
+#print axioms LiYau.VectorForm.Graded.field_chain
+#print axioms LiYau.VectorForm.Graded.field_time
+#print axioms LiYau.VectorForm.Graded.triangular_derivative
+#print axioms LiYau.VectorForm.Graded.endpoint_smooth
+#print axioms LiYau.VectorForm.Graded.endpoint_deriv
+#print axioms LiYau.VectorForm.Graded.variation
+#print axioms LiYau.VectorForm.Graded.related_derivative
+#print axioms LiYau.VectorForm.Graded.related_word
+#print axioms LiYau.VectorForm.Graded.BasisWords.scale_coeff
+#print axioms LiYau.VectorForm.Graded.BasisWords.support
+#print axioms LiYau.VectorForm.Graded.BasisWords.twist_smooth
+#print axioms LiYau.VectorForm.Graded.BasisWords.twist_triangular
+#print axioms LiYau.VectorForm.Graded.BasisWords.twist_scale
+#print axioms LiYau.VectorForm.Graded.BasisWords.twist_zero
+#print axioms LiYau.VectorForm.Graded.BasisWords.field_deriv
+#print axioms LiYau.VectorForm.Graded.BasisWords.twist_eval
+#print axioms LiYau.VectorForm.Graded.BasisWords.velocity_smooth
+#print axioms LiYau.VectorForm.Graded.BasisWords.change_smooth
+#print axioms LiYau.VectorForm.Graded.BasisWords.velocity_triangular
+#print axioms LiYau.VectorForm.Graded.BasisWords.change_zero
+#print axioms LiYau.VectorForm.Graded.BasisWords.change_deriv
+#print axioms LiYau.VectorForm.Graded.BasisWords.change_scale
+#print axioms LiYau.VectorForm.Graded.BasisWords.change_step
+#print axioms LiYau.VectorForm.Graded.BasisWords.change_agree
+#print axioms LiYau.VectorForm.Graded.BasisWords.rest_smooth
+#print axioms LiYau.VectorForm.Graded.BasisWords.rest_apply
+#print axioms LiYau.VectorForm.Graded.BasisWords.rest_triangular
+#print axioms LiYau.VectorForm.Graded.BasisWords.approx_smooth
+#print axioms LiYau.VectorForm.Graded.BasisWords.inverse_smooth
+#print axioms LiYau.VectorForm.Graded.BasisWords.approx_stable
+#print axioms LiYau.VectorForm.Graded.BasisWords.right
+#print axioms LiYau.VectorForm.Graded.BasisWords.unique
+#print axioms LiYau.VectorForm.Graded.BasisWords.twist_smul
+#print axioms LiYau.VectorForm.Graded.BasisWords.change_smul
+#print axioms LiYau.VectorForm.Graded.BasisWords.scales
+#print axioms LiYau.VectorForm.Graded.BasisWords.degree
+#print axioms LiYau.VectorForm.Graded.BasisWords.candidate
+#print axioms LiYau.VectorForm.Graded.BasisWords.formula
+#print axioms LiYau.VectorForm.Graded.BasisWords.projection
+#print axioms LiYau.VectorForm.Graded.BasisWords.origin
+#print axioms LiYau.VectorForm.Graded.BasisWords.identity
+#print axioms LiYau.VectorForm.Graded.BasisWords.model_word
+#print axioms LiYau.VectorForm.Graded.BasisWords.model_basis
+#print axioms LiYau.VectorForm.Graded.BasisWords.rank
+#print axioms LiYau.VectorForm.Graded.BasisWords.maps
+#print axioms LiYau.VectorForm.Graded.BasisWords.nonempty
+#print axioms LiYau.VectorForm.weighted_all
