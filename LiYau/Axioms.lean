@@ -1,3 +1,8 @@
+import LiYau.VaryingSmoothDrift
+import LiYau.VaryingDriftCompare
+import LiYau.VaryingPadding
+import LiYau.VaryingDriftRank
+import LiYau.VaryingDrift
 import LiYau.VaryingCriterion
 import LiYau.VaryingTransport
 import LiYau.VaryingBall
@@ -6989,3 +6994,15 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Varying.Zoom.estimate
 #print axioms LiYau.Varying.criterion
 #print axioms LiYau.Varying.comparison
+#print axioms LiYau.Varying.vertical_smooth
+#print axioms LiYau.Varying.drift_correction
+#print axioms LiYau.Varying.drift_word
+#print axioms LiYau.Varying.drift_rank
+#print axioms LiYau.Varying.pad_agrees
+#print axioms LiYau.Varying.pad_rank
+#print axioms LiYau.Varying.pad_accessible
+#print axioms LiYau.Varying.drift_zoom
+#print axioms LiYau.Varying.drift_extra
+#print axioms LiYau.Varying.Compare.descend
+#print axioms LiYau.Varying.smooth_comparison
+#print axioms LiYau.Varying.interior_at

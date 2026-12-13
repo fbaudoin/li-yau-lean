@@ -2357,3 +2357,8 @@ Next target prop:intrinsic-id for variable smooth vector fields. Start by closin
 
 * [VaryingCriterion](LiYau/VaryingCriterion.lean) proves `Varying.criterion` and `Varying.comparison`. A fixed-domain comparison transfers to `InteriorAt` through local scaled maps over a compact parameter set. Paths of the cutoff system project with controlled speed, so no additional ball inclusion assumption is required. The maps need no inverse.
 * Both Lake targets passed (21,785 jobs), with 16,093 constants including 10,310 theorems in 1,667 modules. Next allow arbitrary smooth drift in the family comparison, and construct such maps for step two.
+
+### Smooth drift
+
+* [VaryingSmoothDrift](LiYau/VaryingSmoothDrift.lean) proves `Varying.smooth_comparison` and `Varying.interior_at` for smooth families with arbitrary smooth horizontal drift. Adding a real coordinate and a vertical field gives the required divergence without changing the operator on functions pulled back by projection. Bracket rank is preserved on the zero section.
+* Both Lake targets passed (21,795 jobs). The check covered 16,143 constants including 10,335 theorems in 1,672 modules. Next specialize to a single limiting operator and construct the step-two family.
