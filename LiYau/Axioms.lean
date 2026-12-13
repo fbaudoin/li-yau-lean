@@ -1,3 +1,7 @@
+import LiYau.BookTime
+import LiYau.BookLimit
+import LiYau.BookRate
+import LiYau.BookGaussian
 import LiYau.BookRows
 import LiYau.BookSplit
 import LiYau.BookMass
@@ -4465,3 +4469,18 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Book.row_mem
 #print axioms LiYau.Book.row_int
 #print axioms LiYau.Book.row_mass
+
+#print axioms LiYau.Book.heat_upper
+#print axioms LiYau.Book.heat_lower
+#print axioms LiYau.Book.displacement
+
+#print axioms LiYau.Book.gauss_deriv
+#print axioms LiYau.Book.rate_bound
+#print axioms LiYau.Book.window
+
+#print axioms LiYau.Book.dominated
+#print axioms LiYau.Book.dominated_deriv
+
+#print axioms LiYau.Book.dt_bound
+#print axioms LiYau.Book.dt_mem
+#print axioms LiYau.Book.row_derivative

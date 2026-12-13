@@ -1830,3 +1830,9 @@ Next prove that `Horizontal.infinitesimal` in LieAdSmooth agrees with the Mathli
 * BookMass normalizes the full Euclidean heat profile. BookSplit uses the row sums of the reflection matrix to integrate full-space expressions on pairs of pages.
 * BookRows proves that each reflected row is continuous, integrable, square integrable and has mass one at positive time.
 * `lake build LiYau LiYau.Axioms` passed with 2,816 checks and only the standard axioms.
+
+### Euclidean books · time regularity
+
+* BookGaussian bounds the two images by the radial Gaussian and gives a displacement estimate. BookRate compares the time derivative on a window with a wider Gaussian.
+* BookLimit proves dominated convergence and strong differentiation in L² with almost-everywhere representatives. BookTime obtains the strong row derivative for every positive time.
+* `lake build LiYau LiYau.Axioms` passed with 2,827 checks and only the standard axioms.
