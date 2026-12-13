@@ -1,3 +1,11 @@
+import LiYau.VectorSmoothDensity
+import LiYau.VectorPartsGlue
+import LiYau.VectorAdjointLocal
+import LiYau.VectorDensityMeasure
+import LiYau.VectorChartParts
+import LiYau.VectorChartDiff
+import LiYau.VectorDensityChart
+import LiYau.VectorEuclidean
 import LiYau.VectorACIntrinsic
 import LiYau.VectorACShort
 import LiYau.VectorACUpper
@@ -5080,3 +5088,32 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.VectorForm.SubunitDistance.admissible
 #print axioms LiYau.VectorForm.SubunitDistance.admissible_iff
 #print axioms LiYau.VectorForm.SubunitDistance.intrinsic
+
+#print axioms LiYau.VectorForm.coeff_smooth
+#print axioms LiYau.VectorForm.divE_smooth
+#print axioms LiYau.VectorForm.divE_pair
+#print axioms LiYau.VectorForm.divE_integral
+
+#print axioms LiYau.VectorForm.chart_support
+#print axioms LiYau.VectorForm.DensityChart.test_smooth
+
+#print axioms LiYau.VectorForm.DensityChart.flux_smooth
+#print axioms LiYau.VectorForm.DensityChart.negativeDiv_smooth
+#print axioms LiYau.VectorForm.DensityChart.test_diff
+
+#print axioms LiYau.VectorForm.DensityChart.parts
+
+#print axioms LiYau.VectorForm.DensityChart.pos
+#print axioms LiYau.VectorForm.SmoothDensity.locallyFinite
+#print axioms LiYau.VectorForm.SmoothDensity.full
+
+#print axioms LiYau.VectorForm.AdjointOn.overlap
+
+#print axioms LiYau.VectorForm.parts_cover
+#print axioms LiYau.VectorForm.glue_adjoint
+
+#print axioms LiYau.VectorForm.SmoothDensity.adjoint
+#print axioms LiYau.VectorForm.SmoothDensity.adjoints
+#print axioms LiYau.VectorForm.SmoothDensity.regular_form
+#print axioms LiYau.VectorForm.SmoothDensity.operator
+#print axioms LiYau.VectorForm.SmoothDensity.intrinsic

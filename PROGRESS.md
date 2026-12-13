@@ -1979,3 +1979,9 @@ Next target prop:intrinsic-id for variable smooth vector fields. Start by closin
 * VectorEnvelopeAC bounds the coordinate maximum by a Lipschitz function of the coordinates on compact sets. VectorACIntegral identifies its derivative along a path a.e. via a touching branch. VectorACChart and VectorACUpper prove comparison with integrated speed. VectorACShort gives rescaled short controls for the other inequality.
 * VectorACIntrinsic.SubunitDistance.intrinsic (namespace LiYau.VectorForm) handles the smooth global field case with the dual norm constraint in prop:intrinsic-id. The formulation optimizes over integrable speed bounds. It assumes neither equality with the differentiable-arc metric nor a heat kernel. Local Lipschitz square roots of general symbols still need separate work.
 * lake build LiYau LiYau.Axioms passed with 3,123 checks, standard axioms only. Next construct the divergence from smooth density charts.
+
+### Smooth measure charts remove the divergence hypothesis
+
+* VectorDensityChart.SmoothDensity describes local integration against a smooth positive density times any additive Haar measure on the model space. VectorDensityMeasure derives local finiteness and full support. VectorEuclidean and VectorChartParts compute the coefficient by differentiating the coordinate flux using compact integration by parts.
+* VectorAdjointLocal proves uniqueness on overlaps and VectorPartsGlue combines the identities by splitting each compactly supported test finitely many times. In LiYau.VectorForm, SmoothDensity.operator produces smooth coefficients and the weak generator on smooth compact tests. SmoothDensity.intrinsic now starts with the density and subunit distance alone in the boundaryless smooth global-field case.
+* lake build LiYau LiYau.Axioms passed with 3,144 checks, standard axioms only. Next develop local smooth-solution estimates without assuming completeness.

@@ -1,3 +1,11 @@
+import LiYau.VectorSmoothDensity
+import LiYau.VectorPartsGlue
+import LiYau.VectorAdjointLocal
+import LiYau.VectorDensityMeasure
+import LiYau.VectorChartParts
+import LiYau.VectorChartDiff
+import LiYau.VectorDensityChart
+import LiYau.VectorEuclidean
 import LiYau.VectorACIntrinsic
 import LiYau.VectorACShort
 import LiYau.VectorACUpper
