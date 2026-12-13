@@ -1,3 +1,8 @@
+import LiYau.SymbolCDSmooth
+import LiYau.SymbolWeak
+import LiYau.SymbolFormEquation
+import LiYau.SymbolFormPath
+import LiYau.SymbolOpJoint
 import LiYau.SymbolCDWeak
 import LiYau.SymbolWeakTwo
 import LiYau.SymbolJetBound
@@ -6132,3 +6137,20 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 
 #print axioms LiYau.DiffusionSymbol.cd_weak
 #print axioms LiYau.DiffusionSymbol.cd_weak_nonnegative
+
+#print axioms LiYau.DiffusionSymbol.op_mixed_near
+
+#print axioms LiYau.DiffusionSymbol.op_joint
+#print axioms LiYau.DiffusionSymbol.op_vanish
+
+#print axioms LiYau.DiffusionSymbol.form_path
+#print axioms LiYau.DiffusionSymbol.form_path_deriv
+
+#print axioms LiYau.DiffusionSymbol.by_parts
+#print axioms LiYau.DiffusionSymbol.form_equation
+
+#print axioms LiYau.DiffusionSymbol.weak_of_smooth
+#print axioms LiYau.DiffusionSymbol.positive_of_smooth
+
+#print axioms LiYau.DiffusionSymbol.cd_smooth
+#print axioms LiYau.DiffusionSymbol.cd_smooth_nonnegative

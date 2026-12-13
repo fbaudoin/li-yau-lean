@@ -2160,3 +2160,9 @@ Next target prop:intrinsic-id for variable smooth vector fields. Start by closin
 * SymbolAlong, SymbolPotentialTwo and SymbolJetBound differentiate arbitrary finite-valued heat potentials in these directions and prove the pointwise dual inequality. The initial measure need not have finite total mass.
 * SymbolWeakTwo and SymbolCDWeak combine this with the positive trace theorem. `cd_weak` and `cd_weak_nonnegative` give the unique initial measure, the form inequality and the pointwise dual estimate on the heat-potential representative. No global space-time norm bound is imposed on the solution. Full spatial smoothness is not asserted.
 * `lake build LiYau LiYau.Axioms` passed (21,247 jobs, 3,689 checks, standard axioms only).
+
+### Classical solutions of the symbol equation
+
+* SymbolDivergence gives the mixed expression on a neighborhood. SymbolOpJoint proves joint smoothness on smooth families. SymbolFormPath lifts compactly supported paths into the form domain using the unit resolvent applied to the path minus its divergence operator.
+* SymbolFormEquation and SymbolWeak prove the weak equation from the smooth pointwise heat equation by localization on compact space-time sets. SymbolCDSmooth proves `cd_smooth` and `cd_smooth_nonnegative` for all positive classical solutions on strips under the same hypotheses as SymbolCDWeak, with no bound at spatial infinity on the solution.
+* `lake build LiYau LiYau.Axioms` passed (21,257 jobs, 3,700 checks, standard axioms only).
