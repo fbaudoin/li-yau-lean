@@ -1,3 +1,4 @@
+import LiYau.FormEllipticExistence
 import LiYau.RegularBarrier
 import LiYau.RegularEvaluation
 import LiYau.RegularRows
@@ -4621,3 +4622,9 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 
 #print axioms LiYau.FormData.IsDirichlet.Regularity.barrier
 #print axioms LiYau.FormData.IsDirichlet.Regularity.row_nonzero
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.unique_positive_time
+#print axioms LiYau.FormData.IsDirichlet.Kernel.uniform_weak_iff
+#print axioms LiYau.FormData.IsDirichlet.elliptic_kernel_iff
+#print axioms LiYau.FormData.IsDirichlet.elliptic_representation
+#print axioms LiYau.FormData.IsDirichlet.weak_equivalences

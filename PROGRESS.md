@@ -1875,3 +1875,9 @@ Next prove that `Horizontal.infinitesimal` in LieAdSmooth agrees with the Mathli
 * FormKernelExistence.kernel_from_VD_PI (namespace FormData.IsDirichlet) constructs the kernel from the standing complete intrinsic assumptions, VolumeBound and HasPoincare at any positive radius. The constants for the two hypotheses may differ. The all-scale case follows by restricting to radius one.
 * RegularLog through RegularDecay prove the logarithmic energy bound, lower bound from half the ball and geometric oscillation decay. RegularRows and RegularEvaluation pass from normalized heat averages to continuous L² rows by duality. RegularBarrier applies the small-sublevel lemma to resolvents to rule out zero rows everywhere. ContinuousPositive and FormKernelTime then supply positivity and joint continuity.
 * lake build LiYau LiYau.Axioms passed with 2,896 checks using standard axioms only. Next connect existence to the kernel-free elliptic and weak formulations of Theorems C and D.
+
+### FormEllipticExistence
+
+* Proved uniqueness of the kernel on positive times. On a nonempty complete intrinsic space, elliptic condition (ii) on any family containing a positive radius now gives heat kernel existence, uniform Li–Yau for all positive weak solutions and the characterization by finite potentials with unique initial measure, including infinite time intervals.
+* weak_equivalences assumes doubling and Poincaré at just one scale. For every family of radii, uniform weak Li–Yau is equivalent to each of the elliptic, hub, harmonic-gradient and local Li–Yau conditions. No kernel argument is needed.
+* lake build LiYau LiYau.Axioms passed with 2,901 checks using standard axioms only. Next address global doubling on nilpotent Lie groups.
