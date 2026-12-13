@@ -1,4 +1,5 @@
 import LiYau.SymbolCDWindow
+import LiYau.SymbolEnergyWindow
 
 /-! # The two-gradient estimate for controlled positive heat flow -/
 open Set Filter Topology MeasureTheory Metric Real
@@ -36,7 +37,7 @@ include j cd n v l k
 variable [CompleteSpace X] {P : ℝ → X → X → ℝ} (m : A.SubunitDistance)
   (q : SmoothKernel I P)
   (K : letI := s.locallyFinite; (A.dirichlet s).Kernel P)
-  (mass : ∀ t > 0, ∀ x, (∫ y, P t x y ∂μ) = 1)
+  (mass : (∀ t > 0, ∀ x, (∫ y, P t x y ∂μ) = 1) ∨ A.HeatEnergy Z μ u)
   (w : A.Controlled Z u)
 include m q K mass w
 open FormData.IsDirichlet.Kernel.BG
@@ -47,7 +48,9 @@ theorem cd_estimate (i : 0 < t) (x : X) :
       FormData.IsDirichlet.Kernel.BG.coeff b R t * timeD (g₀) t x + errorTerm b N R t := by
   have z : ∀ᶠ a in 𝓝[>] (0:ℝ), quantity 𝒟 (g₀) a b R c t x ≤ loss b N R (t-a) := by
     filter_upwards [self_mem_nhdsWithin,mem_nhdsWithin_of_mem_nhds (gt_mem_nhds i)] with a ha y
-    exact cd_window A s h p e j cd n v l k m q K mass w ha y x
+    rcases mass with b|b
+    · exact cd_window A s h p e j cd n v l k m q K b w ha y x
+    exact energy_window A s h p e j cd n v l k m w b ha y x
   have V : Continuous (fun a => quantity 𝒟 (g₀) a b R c t x) := by
     simp only [quantity,Pi.add_apply,Pi.smul_apply,smul_eq_mul,timeWeight]
     fun_prop

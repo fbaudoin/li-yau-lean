@@ -39,9 +39,10 @@ def GradientBounds (A Z : DiffusionSymbol I X) (μ : Measure X) (p : ℝ → X �
       A.pair (evolve μ p f t) (evolve μ p f t) x ≤ M ∧
       Z.pair (evolve μ p f t) (evolve μ p f t) x ≤ M
 
-include mass j cd n y
+include j cd n y
 
-theorem bg_two (w : A.GradientBounds Z μ p)
+theorem bg_two_of (alt : (∀ t > 0, ∀ x, (∫ y, p t x y ∂μ) = 1) ∨
+    A.HeatEnergy Z μ (evolve μ p f)) (w : A.GradientBounds Z μ p)
     (c : CMDiff ∞ f) (l : HasCompactSupport f) (b : ∀ x, 0 ≤ f x)
     (m : (∫ x, f x ∂μ) = 1) {t : ℝ} (i : 0 < t) (x : X) :
     let u := evolve μ p f
@@ -57,7 +58,19 @@ theorem bg_two (w : A.GradientBounds Z μ p)
   obtain ⟨B,h⟩ := data_bound s K c l
   have L : dimensionFactor κ ρ = 1+κ/(2*ρ/3) := by unfold dimensionFactor; field_simp
   exact cd_positive A s e v u j cd n (by positivity : 0 < 2*ρ/3) L (by ring)
-    d q K mass h (w f c l) i x
+    d q K alt h (w f c l) i x
+
+include mass
+
+theorem bg_two (w : A.GradientBounds Z μ p)
+    (c : CMDiff ∞ f) (l : HasCompactSupport f) (b : ∀ x, 0 ≤ f x)
+    (m : (∫ x, f x ∂μ) = 1) {t : ℝ} (i : 0 < t) (x : X) :
+    let u := evolve μ p f
+    let g := log ∘ u t
+    let r := dimensionFactor κ ρ
+    A.pair g g x + (2*ρ/3)*t * Z.pair g g x ≤
+      BG.coeff r R t * deriv (fun s => log (u s x)) t + BG.errorTerm r N R t :=
+  bg_two_of s d q K j cd n y (Or.inl mass) w c l b m i x
 
 theorem classical_bg (w : A.GradientBounds Z μ p) :
     A.ClassicalBG μ p (dimensionFactor κ ρ) N (max 0 R) := by

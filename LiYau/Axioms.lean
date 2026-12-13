@@ -1,3 +1,10 @@
+import LiYau.SymbolBEClassical
+import LiYau.SymbolBE
+import LiYau.SymbolConservative
+import LiYau.SymbolFiniteHeat
+import LiYau.SymbolEnergyWindow
+import LiYau.SymbolWindowSquare
+import LiYau.SymbolHeatEnergy
 import LiYau.SymbolCDSmooth
 import LiYau.SymbolWeak
 import LiYau.SymbolFormEquation
@@ -6154,3 +6161,32 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 
 #print axioms LiYau.DiffusionSymbol.cd_smooth
 #print axioms LiYau.DiffusionSymbol.cd_smooth_nonnegative
+
+#print axioms LiYau.DiffusionSymbol.bg_two_of
+
+#print axioms LiYau.DiffusionSymbol.FiniteSize.add
+#print axioms LiYau.DiffusionSymbol.loss_nonneg
+#print axioms LiYau.DiffusionSymbol.square_bound
+#print axioms LiYau.DiffusionSymbol.log_square
+#print axioms LiYau.DiffusionSymbol.window_coefficients
+
+#print axioms LiYau.DiffusionSymbol.window_square
+
+#print axioms LiYau.DiffusionSymbol.energy_window
+
+#print axioms LiYau.DiffusionSymbol.finite_time
+#print axioms LiYau.DiffusionSymbol.finite_horizontal
+
+#print axioms LiYau.DiffusionSymbol.classical_of_energy
+#print axioms LiYau.DiffusionSymbol.conservative_of_energy
+
+#print axioms LiYau.DiffusionSymbol.trivial_pair
+#print axioms LiYau.DiffusionSymbol.trivial_energy
+#print axioms LiYau.DiffusionSymbol.trivial_commutes
+#print axioms LiYau.DiffusionSymbol.ordinary_cd
+
+#print axioms LiYau.DiffusionSymbol.trivial_bounds
+#print axioms LiYau.DiffusionSymbol.be_conservative
+#print axioms LiYau.DiffusionSymbol.be_kernel
+#print axioms LiYau.DiffusionSymbol.be_smooth
+#print axioms LiYau.DiffusionSymbol.be_weak

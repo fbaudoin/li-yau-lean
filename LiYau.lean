@@ -1,3 +1,10 @@
+import LiYau.SymbolBEClassical
+import LiYau.SymbolBE
+import LiYau.SymbolConservative
+import LiYau.SymbolFiniteHeat
+import LiYau.SymbolEnergyWindow
+import LiYau.SymbolWindowSquare
+import LiYau.SymbolHeatEnergy
 import LiYau.SymbolCDSmooth
 import LiYau.SymbolWeak
 import LiYau.SymbolFormEquation

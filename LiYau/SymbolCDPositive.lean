@@ -36,7 +36,7 @@ include j cd n v l k
 variable [CompleteSpace X] {P : ℝ → X → X → ℝ} (m : A.SubunitDistance)
   (q : SmoothKernel I P)
   (K : letI := s.locallyFinite; (A.dirichlet s).Kernel P)
-  (mass : ∀ t > 0, ∀ x, (∫ y, P t x y ∂μ) = 1)
+  (mass : (∀ t > 0, ∀ x, (∫ y, P t x y ∂μ) = 1) ∨ A.HeatEnergy Z μ u)
   {B : ℝ} (y : ∀ t > 0, ∀ x, |u t x| ≤ B ∧ |timeD u t x| ≤ B)
   (w : ∀ T > 0, ∃ M : ℝ, ∀ t ∈ Ioc 0 T, ∀ x,
     A.pair (u t) (u t) x ≤ M ∧ Z.pair (u t) (u t) x ≤ M)
@@ -49,7 +49,7 @@ theorem cd_positive (i : 0 < t) (x : X) :
   let T := 𝓝[>] (0:ℝ)
   let F := fun (D : DiffusionSymbol I X) ε =>
     D.pair (u t) (u t) x / (u t x + ε)^2
-  have P (D : DiffusionSymbol I X) : Tendsto (F D) T
+  have conv (D : DiffusionSymbol I X) : Tendsto (F D) T
       (𝓝 (D.pair (log ∘ u t) (log ∘ u t) x)) := by
     rw [D.log_energy (h.slice i) (p t i)]
     have z : ContinuousAt (F D) 0 :=
@@ -61,7 +61,7 @@ theorem cd_positive (i : 0 < t) (x : X) :
     have z : ContinuousAt (fun ε => timeD u t x / (u t x + ε)) 0 :=
       continuousAt_const.div (continuousAt_const.add continuousAt_id) (show u t x + 0 ≠ 0 by simpa using (p _ i x).ne')
     simpa [timeD,r] using z.continuousWithinAt (s:=Ioi 0) |>.tendsto
-  apply le_of_tendsto_of_tendsto ((P A).add ((P Z).const_mul (c*t)))
+  apply le_of_tendsto_of_tendsto ((conv A).add ((conv Z).const_mul (c*t)))
     ((G.const_mul _).add_const _)
   filter_upwards [self_mem_nhdsWithin] with ε hε
   have a : 0 < ε := hε
@@ -71,7 +71,20 @@ theorem cd_positive (i : 0 < t) (x : X) :
     exact (A.op_translate s (h.slice i) ε).symm
   have C := shift_controlled A h (fun r i y => (p r i y).le) y w a
   have U := shift_smooth h ε
-  have L := cd_estimate A s U z E j cd n v l k m q K mass C i x
+  have H' : (∀ t > 0, ∀ x, (∫ y, P t x y ∂μ) = 1) ∨ A.HeatEnergy Z μ (shift u ε) := by
+    refine mass.imp_right fun H => ?_
+    have transport {f g : ℝ → X → ℝ} (b : FiniteSize μ f) (j : ∀ t > 0, g t = f t) :
+        FiniteSize μ g := by
+      intro r t hr i
+      obtain ⟨B,h⟩ := b r t hr i
+      refine ⟨B,fun s hs => ?_⟩
+      rw [j s (hr.trans_le hs.1)]
+      exact h s hs
+    refine ⟨transport H.1 (fun t ht => funext (A.shift_energy (h.slice ht) ε)),
+      transport H.2.1 (fun t ht => funext (Z.shift_energy (h.slice ht) ε)),
+      transport H.2.2 (fun t ht => ?_)⟩
+    rw [shift_time h ε ht]
+  have L := cd_estimate A s U z E j cd n v l k m q K H' C i x
   have R' (D : DiffusionSymbol I X) :
       D.pair (log ∘ shift u ε t) (log ∘ shift u ε t) x = F D ε := by
     rw [D.log_energy (U.slice i) (z _ i),show shift u ε t = (fun y => u t y + ε) from rfl,

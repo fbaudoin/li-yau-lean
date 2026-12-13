@@ -2166,3 +2166,10 @@ Next target prop:intrinsic-id for variable smooth vector fields. Start by closin
 * SymbolDivergence gives the mixed expression on a neighborhood. SymbolOpJoint proves joint smoothness on smooth families. SymbolFormPath lifts compactly supported paths into the form domain using the unit resolvent applied to the path minus its divergence operator.
 * SymbolFormEquation and SymbolWeak prove the weak equation from the smooth pointwise heat equation by localization on compact space-time sets. SymbolCDSmooth proves `cd_smooth` and `cd_smooth_nonnegative` for all positive classical solutions on strips under the same hypotheses as SymbolCDWeak, with no bound at spatial infinity on the solution.
 * `lake build LiYau LiYau.Axioms` passed (21,257 jobs, 3,700 checks, standard axioms only).
+
+### Conservation from curvature and integrated vertical energy
+
+* SymbolHeatEnergy, SymbolWindowSquare and SymbolEnergyWindow control the squared positive part of the weighted subsolution by the two energy densities and the squared time derivative. This gives another route through comparison without assuming conservation.
+* SymbolFiniteHeat proves the horizontal and time bounds directly from the form. SymbolConservative derives conservation from finite vertical energy on compact positive-time intervals in place of mass one. Bounded heat gradients are still assumed.
+* SymbolBE and SymbolBEClassical specialize to ordinary Bakry–Émery CD using a zero auxiliary symbol. The vertical energy condition is automatic. For nonnegative curvature this recovers the classical N/(2t) estimate for the kernel, unrestricted positive weak solutions and positive classical solutions.
+* `lake build LiYau LiYau.Axioms` passed (21,271 jobs, 3,721 checks, standard axioms only).
