@@ -1,3 +1,15 @@
+import LiYau.VectorSumAccess
+import LiYau.VectorWeightedUniform
+import LiYau.VectorWeightedCorrection
+import LiYau.VectorDGReduction
+import LiYau.VectorPatchInterior
+import LiYau.VectorPatchBalls
+import LiYau.VectorPatchTravel
+import LiYau.VectorPatchOperator
+import LiYau.VectorDGExtension
+import LiYau.VectorFrameExtension
+import LiYau.VectorCutoffRank
+import LiYau.VectorUniformRank
 import LiYau.VectorWeightedEuclidean
 import LiYau.VectorWeightedFlow
 import LiYau.VectorWeightedField
@@ -5492,3 +5504,51 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 
 #print axioms LiYau.VectorForm.realCoordinates
 #print axioms LiYau.VectorForm.weighted_euclidean
+
+#print axioms LiYau.VectorForm.coordinateWord_continuous
+#print axioms LiYau.VectorForm.BracketRank.detect
+#print axioms LiYau.VectorForm.compact_frame_bound
+#print axioms LiYau.VectorForm.compact_bracket_bound
+#print axioms LiYau.VectorForm.exterior_bracket_bound
+
+#print axioms LiYau.VectorForm.Word.locality
+#print axioms LiYau.VectorForm.BracketRank.locality
+#print axioms LiYau.VectorForm.rank_of_scaled_frame
+#print axioms LiYau.VectorForm.cutoff_bracket_bound
+
+#print axioms LiYau.VectorForm.extend_rank
+
+#print axioms LiYau.VectorForm.bounded_derivatives_of_constant_off
+#print axioms LiYau.VectorForm.dg_extension
+
+#print axioms LiYau.VectorForm.Agrees.first
+#print axioms LiYau.VectorForm.Agrees.speed
+#print axioms LiYau.VectorForm.Agrees.operator
+#print axioms LiYau.VectorForm.Agrees.caloric
+
+#print axioms LiYau.VectorForm.Travel.transfer
+#print axioms LiYau.VectorForm.Agrees.extend
+#print axioms LiYau.VectorForm.Agrees.restrict
+
+#print axioms LiYau.VectorForm.Accessible.compare
+#print axioms LiYau.VectorForm.Accessible.window
+#print axioms LiYau.VectorForm.Agrees.balls
+
+#print axioms LiYau.VectorForm.ControlDistance.localInterior
+#print axioms LiYau.VectorForm.Agrees.interior
+
+#print axioms LiYau.VectorForm.Agrees.correction
+#print axioms LiYau.VectorForm.UniformRank.rank
+#print axioms LiYau.VectorForm.dg_reduce_at
+#print axioms LiYau.VectorForm.dg_reduce
+
+#print axioms LiYau.VectorForm.euclideanCorrection_smooth
+#print axioms LiYau.VectorForm.euclideanCorrection_adjoint
+#print axioms LiYau.VectorForm.weighted_correction
+
+#print axioms LiYau.VectorForm.Accessible.interior
+#print axioms LiYau.VectorForm.weighted_uniform
+
+#print axioms LiYau.VectorForm.constantFrame_flows
+#print axioms LiYau.VectorForm.constantFrame_accessible
+#print axioms LiYau.VectorForm.accessible_sum

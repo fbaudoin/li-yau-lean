@@ -1,3 +1,15 @@
+import LiYau.VectorSumAccess
+import LiYau.VectorWeightedUniform
+import LiYau.VectorWeightedCorrection
+import LiYau.VectorDGReduction
+import LiYau.VectorPatchInterior
+import LiYau.VectorPatchBalls
+import LiYau.VectorPatchTravel
+import LiYau.VectorPatchOperator
+import LiYau.VectorDGExtension
+import LiYau.VectorFrameExtension
+import LiYau.VectorCutoffRank
+import LiYau.VectorUniformRank
 import LiYau.VectorWeightedEuclidean
 import LiYau.VectorWeightedFlow
 import LiYau.VectorWeightedField

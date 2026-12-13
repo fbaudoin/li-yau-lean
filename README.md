@@ -212,7 +212,7 @@ hypotheses (fields of interface structures) that state
 
 [FormWBEReps](LiYau/FormWBEReps.lean) proves the same-ball (2,2)-Poincaré inequality directly from the intrinsic form, kernel, doubling and weak Bakry–Émery at a positive scale. [FormRowBound](LiYau/FormRowBound.lean) supplies the required row bounds without LY or PHI.
 
-[The axiom audit](LiYau/Axioms.lean) checks 3,343 declarations.
+[The axiom audit](LiYau/Axioms.lean) checks 3,379 declarations.
 One uses no axioms. The others depend only on `propext`, `Classical.choice`
 and `Quot.sound`. The hypotheses supplied through structures remain explicit.
 
@@ -1073,7 +1073,7 @@ formalized.
 | Lemma `lem:DG-local` | [VectorForm.LocalInterior.dg_local](LiYau/VectorLocalLY.lean) from the patchwise DG interior estimates of orders zero and one |
 | Proposition `prop:Hormander-local-LY` | `VectorForm.LocalInterior.local_ly` for smooth positive classical solutions, conditional on that same local input |
 | Theorem `thm:compact-LY` | [VectorForm.LocalFlows.compact](LiYau/VectorBracketCompact.lean) constructs the metric and kernel for a smooth global system of full bracket rank with smooth density, smooth local flows, distributional hypoellipticity and DG interior estimates. The compact Lie group case also has `Hormander.compact_estimates` and `Hormander.compact_spectrum` from left-invariant bracket generation. |
-| Proposition `prop:homogeneous-LY` | [VectorForm.weighted_euclidean](LiYau/VectorWeightedEuclidean.lean) and [DegreeOne.estimates](LiYau/VectorWeightedFlow.lean) construct the metric and kernel and prove all-scale, classical and positive weak estimates. They assume positive integer weights, degree one, full bracket rank at zero, distributional hypoellipticity and DG interior estimates. Smooth flow dependence and zero divergence are proved. |
+| Proposition `prop:homogeneous-LY` | [VectorForm.weighted_uniform](LiYau/VectorWeightedUniform.lean) and [DegreeOne.estimates](LiYau/VectorWeightedFlow.lean) construct the metric and kernel and prove all-scale, classical and positive weak estimates. They assume positive integer weights, degree one, full bracket rank at zero, distributional hypoellipticity and DG interior estimates. The weighted_uniform version only needs the DG estimate for bounded systems with a uniform bracket bound. Smooth flow dependence and zero divergence are proved. |
 | Theorem `thm:Lie-groups` | `Hormander.estimates` (a), `Hormander.entropy` (c). For (b), equivalence with doubling, polynomial necessity and sufficiency given two-sided power growth at infinity in [LieGroupGrowth](LiYau/LieGroupGrowth.lean). |
 | Proposition `prop:Carnot-LY` | `Stratification.local_cylinder` and `Stratification.estimates` directly from algebraic stratification |
 | Corollary `cor:poly-gradient` | `Hormander.gradient` (a), `Hormander.gradient_global` under doubling, `Stratification.gradient` (c) for the full form domain and pointwise on smooth compact data |
