@@ -1,3 +1,10 @@
+import LiYau.LieEndpoint
+import LiYau.GroupConstruction
+import LiYau.ContinuousPositive
+import LiYau.FormHeatTaylor
+import LiYau.FormJetBound
+import LiYau.ContinuousDiagonal
+import LiYau.ContinuousKernel
 import LiYau.GroupRows
 import LiYau.GroupEvaluation
 import LiYau.HilbertUltra
@@ -3254,3 +3261,41 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.FormData.IsDirichlet.Kernel.form_convolution_gradient_map
 #print axioms LiYau.FormData.IsDirichlet.Kernel.form_correlation_control
 #print axioms LiYau.FormData.IsDirichlet.Kernel.form_group_mean_control
+
+#print axioms LiYau.FormData.IsDirichlet.ContinuousRows.evolution
+#print axioms LiYau.FormData.IsDirichlet.ContinuousRows.row_nonneg
+#print axioms LiYau.FormData.IsDirichlet.ContinuousRows.spatial
+#print axioms LiYau.FormData.IsDirichlet.ContinuousRows.symm
+#print axioms LiYau.FormData.IsDirichlet.ContinuousRows.nonneg
+#print axioms LiYau.FormData.IsDirichlet.ContinuousRows.row_rep
+#print axioms LiYau.FormData.IsDirichlet.ContinuousRows.add
+#print axioms LiYau.FormData.IsDirichlet.ContinuousRows.ck
+#print axioms LiYau.FormData.IsDirichlet.ContinuousRows.represents
+
+#print axioms LiYau.FormData.IsDirichlet.ContinuousRows.zero_half
+#print axioms LiYau.FormData.IsDirichlet.ContinuousRows.row_ne
+#print axioms LiYau.FormData.IsDirichlet.ContinuousRows.diagonal
+#print axioms LiYau.FormData.IsDirichlet.ContinuousRows.propagate
+
+#print axioms LiYau.FormData.IsDirichlet.jet_iteration
+#print axioms LiYau.FormData.IsDirichlet.jet_factorial
+#print axioms LiYau.FormData.IsDirichlet.jet_pair_eq
+
+#print axioms LiYau.FormData.IsDirichlet.heat_pair_remainder
+#print axioms LiYau.FormData.IsDirichlet.heat_pair_zero
+
+#print axioms LiYau.FormData.IsDirichlet.ContinuousRows.zero_earlier
+#print axioms LiYau.FormData.IsDirichlet.ContinuousRows.zero_later
+#print axioms LiYau.FormData.IsDirichlet.ContinuousRows.zero_all
+#print axioms LiYau.FormData.IsDirichlet.ContinuousRows.positive
+#print axioms LiYau.FormData.IsDirichlet.ContinuousRows.isKernel
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.unique_pos
+#print axioms LiYau.FormData.IsDirichlet.LeftForm.kernel_exists
+#print axioms LiYau.FormData.IsDirichlet.LeftForm.isKernel
+#print axioms LiYau.FormData.IsDirichlet.LeftForm.kernel_LY
+#print axioms LiYau.FormData.IsDirichlet.LeftForm.weak_LY
+
+#print axioms LiYau.FormData.IsDirichlet.HorizontalForm.heat_endpoint
+#print axioms LiYau.FormData.IsDirichlet.HorizontalForm.kernel_dimension
+#print axioms LiYau.FormData.IsDirichlet.HorizontalForm.dimension_local

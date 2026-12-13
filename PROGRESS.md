@@ -1599,3 +1599,18 @@ passed with 1,972 checks, standard axioms only. Next target (ii) ⇒
   of small-ball averages and Lebesgue differentiation.
 * lake build LiYau LiYau.Axioms passed with 2,136 checks, standard axioms
   only. Next construct a strictly positive kernel from the rows.
+
+### Strict positivity and kernel construction
+
+* ContinuousKernel proves symmetry, continuity, nonnegativity, representation
+  and Chapman–Kolmogorov. ContinuousDiagonal proves positivity on the
+  diagonal by time halving. FormJetBound and FormHeatTaylor give factorial
+  estimates and continuation of a zero pairing. ContinuousPositive combines
+  these facts with geodesic connectedness to prove strict positivity.
+* GroupConstruction proves LeftForm.kernel_exists, uniqueness for positive
+  times, kernel_LY and weak_LY under local doubling. LieEndpoint proves the
+  pointwise horizontal inequality directly on the form heat flow and the
+  dimension-only kernel and cylinder estimates under a dilation.
+* lake build LiYau LiYau.Axioms passed with 2,167 checks, standard axioms
+  only. Next derive energy dominance for invariant forms. Existence of the
+  closed form and its intrinsic metric identification remain separate.
