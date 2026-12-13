@@ -1,3 +1,10 @@
+import LiYau.VectorWeakConverse
+import LiYau.VectorWeakSlice
+import LiYau.VectorVersion
+import LiYau.VectorWeak
+import LiYau.VectorWeakEquation
+import LiYau.VectorSpaceTimeBump
+import LiYau.VectorFormPath
 import LiYau.VectorCompact
 import LiYau.VectorSmoothRate
 import LiYau.VectorKernelSmooth
@@ -5239,3 +5246,23 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 
 #print axioms LiYau.VectorForm.kernel_pointwise
 #print axioms LiYau.VectorForm.compact_estimates
+
+#print axioms LiYau.VectorForm.form_path
+#print axioms LiYau.VectorForm.form_path_deriv
+
+#print axioms LiYau.VectorForm.extend_smooth
+#print axioms LiYau.VectorForm.Caloric.extend
+
+#print axioms LiYau.VectorForm.form_equation
+
+#print axioms LiYau.VectorForm.Caloric.lift
+#print axioms LiYau.VectorForm.Caloric.weak
+#print axioms LiYau.VectorForm.Caloric.positive
+
+#print axioms LiYau.VectorForm.agree
+#print axioms LiYau.VectorForm.Caloric.of_version
+
+#print axioms LiYau.VectorForm.slice_generator
+
+#print axioms LiYau.VectorForm.weak_equation
+#print axioms LiYau.VectorForm.caloric_iff

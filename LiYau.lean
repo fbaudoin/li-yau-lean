@@ -1,3 +1,10 @@
+import LiYau.VectorWeakConverse
+import LiYau.VectorWeakSlice
+import LiYau.VectorVersion
+import LiYau.VectorWeak
+import LiYau.VectorWeakEquation
+import LiYau.VectorSpaceTimeBump
+import LiYau.VectorFormPath
 import LiYau.VectorCompact
 import LiYau.VectorSmoothRate
 import LiYau.VectorKernelSmooth
