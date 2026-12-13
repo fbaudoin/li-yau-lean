@@ -2642,3 +2642,9 @@ The run started from `cbc1db4` on `codex/compact-spectral-gap`. The top of this 
 * [BookShiftDerivative](LiYau/BookShiftDerivative.lean) proves strong differentiability of translations in L² for the closed Sobolev graph. [BookShiftGraph](LiYau/BookShiftGraph.lean) estimates translated gradient differences by testing the energy equation against a second difference.
 * [BookWeakPairing](LiYau/BookWeakPairing.lean) proves `Book.Sobolev.EnergyEquation.second` by weak compactness. Every directional derivative has a weak L² gradient bounded by the norm of the right-hand side times the direction length.
 * Both Lake targets and CheckAxioms passed (11,762 theorems). Independent trust-zero and incremental replay passed through `c7f3132`. Next unfold the operator equation on a book and apply the estimate.
+
+### Kirchhoff operator on Euclidean books
+
+* [BookBoundaryDense](LiYau/BookBoundaryDense.lean) extends Green's identity to two Sobolev functions. [BookBoundaryUnfold](LiYau/BookBoundaryUnfold.lean) obtains Euclidean energy equations by reflecting the other pages with the matrix R. In particular `page_regular` supplies L² weak gradients and traces for each directional derivative.
+* [BookBoundaryAxes](LiYau/BookBoundaryAxes.lean) identifies `outgoing` with the trace of the derivative in the direction of increasing page height. [BookBoundaryBalance](LiYau/BookBoundaryBalance.lean) tests first in the page interior and then against common boundary values. [BookKirchhoff](LiYau/BookKirchhoff.lean) proves `Book.Boundary.kirchhoff_iff` and `domain_iff`. The form operator is minus the page Laplacian, with the sum of outgoing traces zero in L². No second-derivative hypothesis is used in the necessity proof.
+* Both Lake targets and CheckAxioms passed (11,846 theorems). Next prove that the open-page weak derivative definition `PageSobolev` alone yields an L² trace.

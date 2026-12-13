@@ -1,3 +1,11 @@
+import LiYau.BookKirchhoff
+import LiYau.BookBoundaryBalance
+import LiYau.BookBoundaryAxes
+import LiYau.BookBoundaryUnfold
+import LiYau.BookBoundarySplit
+import LiYau.BookBoundaryLift
+import LiYau.BookBoundaryDense
+import LiYau.BookBoundaryPair
 import LiYau.BookWeakPairing
 import LiYau.BookWeakCluster
 import LiYau.BookShiftGraph
@@ -7579,3 +7587,10 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Book.Sobolev.shift_bound
 #print axioms LiYau.Book.Sobolev.EnergyEquation.bound
 #print axioms LiYau.Book.Sobolev.EnergyEquation.second
+#print axioms LiYau.Book.Boundary.green
+#print axioms LiYau.Book.Boundary.unfold_solution
+#print axioms LiYau.Book.Boundary.page_regular
+#print axioms LiYau.Book.Boundary.Hessian.normal_trace
+#print axioms LiYau.Book.Boundary.transmission
+#print axioms LiYau.Book.Boundary.kirchhoff_iff
+#print axioms LiYau.Book.Boundary.domain_iff
