@@ -1,3 +1,6 @@
+import LiYau.VaryingJetCriterion
+import LiYau.VaryingTaylor
+import LiYau.VaryingDivision
 import LiYau.VaryingOrders
 import LiYau.VaryingApproximate
 import LiYau.VaryingExact

@@ -1,3 +1,6 @@
+import LiYau.VaryingJetCriterion
+import LiYau.VaryingTaylor
+import LiYau.VaryingDivision
 import LiYau.VaryingOrders
 import LiYau.VaryingApproximate
 import LiYau.VaryingExact
@@ -7075,3 +7078,10 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Varying.all_orders
 #print axioms LiYau.Varying.orders_of_approximation
 #print axioms LiYau.Varying.dg_of_approximation
+#print axioms LiYau.Varying.radial_derivative
+#print axioms LiYau.Varying.radial_integral
+#print axioms LiYau.Varying.division
+#print axioms LiYau.Varying.error_smooth
+#print axioms LiYau.Varying.remainder_of_jets
+#print axioms LiYau.Varying.finite_jets
+#print axioms LiYau.Varying.dg_of_jets
