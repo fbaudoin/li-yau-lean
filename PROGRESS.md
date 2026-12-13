@@ -1760,3 +1760,8 @@ Next prove that `Horizontal.infinitesimal` in LieAdSmooth agrees with the Mathli
 * TreeProjection uses the four-point definition of a real tree. TreeLength proves segment and ball estimates for Hausdorff measure. The projection coordinate is locally constant off the segment and has energy bounded by its length for any intrinsic form.
 * TreeVariance, TreeDoubling and TreeConverse prove thm:tree-linear (b), with an explicit constant and all radii up to twice the scale. TreeVolume gives the lower half of the Ahlfors estimate and the forward doubling implication.
 * lake build LiYau LiYau.Axioms passed with 2,638 checks, standard axioms only. Next construct the heat kernel from the resistance bound and develop sufficiency.
+
+### Local resistance and thm:tree-linear (a)
+
+* Resistance.kernel constructs the positive continuous heat kernel from the graph energy estimate. Tree.Radial.li_yau and Tree.Radial.global then give the forward estimates under intrinsicity, Radial and the linear ball bound. The proof derives same-ball Poincaré and log Lipschitz bounds for positive harmonic functions by an arctangent test at the scale of the log oscillation.
+* lake build LiYau LiYau.Axioms passed with 2,662 checks, standard axioms only. Next construct the arclength form and prove Radial directly.

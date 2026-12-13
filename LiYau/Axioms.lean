@@ -1,3 +1,18 @@
+import LiYau.TreeSufficiency
+import LiYau.TreeChengYau
+import LiYau.TreeLogLip
+import LiYau.TreeHarmonic
+import LiYau.TreeLog
+import LiYau.TreeTest
+import LiYau.TreeCut
+import LiYau.TreeBandBound
+import LiYau.TreeBand
+import LiYau.TreePoincare
+import LiYau.TreePatch
+import LiYau.TreeRadial
+import LiYau.ResistanceKernel
+import LiYau.ResistanceRows
+import LiYau.Resistance
 import LiYau.TreeVolume
 import LiYau.TreeConverse
 import LiYau.TreeDoubling
@@ -4095,3 +4110,42 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 
 #print axioms LiYau.Tree.volume_doubling
 #print axioms LiYau.Tree.lower
+
+#print axioms LiYau.FormData.Resistance.eval_continuous
+#print axioms LiYau.FormData.Resistance.bound
+
+#print axioms LiYau.FormData.Resistance.evaluation_continuous
+#print axioms LiYau.FormData.Resistance.row_eval
+#print axioms LiYau.FormData.Resistance.rows
+
+#print axioms LiYau.FormData.Resistance.row_ne
+#print axioms LiYau.FormData.Resistance.kernel
+
+#print axioms LiYau.Tree.Radial.resistance
+#print axioms LiYau.Tree.Radial.on_ball
+#print axioms LiYau.Tree.Radial.local_bound
+
+#print axioms LiYau.Tree.Radial.patch
+
+#print axioms LiYau.Tree.Radial.poincare
+
+#print axioms LiYau.Tree.Band.angle_deriv
+#print axioms LiYau.Tree.Band.test_deriv
+
+#print axioms LiYau.Tree.Band.estimate
+
+#print axioms LiYau.Tree.cutoff
+
+#print axioms LiYau.Tree.test_energy
+
+#print axioms LiYau.Tree.Radial.log_bound
+
+#print axioms LiYau.Tree.Radial.harmonic
+
+#print axioms LiYau.Tree.Radial.log_lip
+
+#print axioms LiYau.Tree.Radial.cheng_yau
+
+#print axioms LiYau.Tree.Radial.condition
+#print axioms LiYau.Tree.Radial.li_yau
+#print axioms LiYau.Tree.Radial.global
