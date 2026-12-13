@@ -1489,3 +1489,16 @@ passed with 1,972 checks, standard axioms only. Next target (ii) ⇒
   NashExponential integrates the distance weight by annuli.
 * Full build passed with 1,996 audited declarations. The reverse implication
   from (ii) still requires the harmonic gradient argument.
+
+### From doubling and PI to local Poisson corrections
+
+* Exponential off-diagonal decay follows by pairing two weighted rows.
+  A second derivative estimate, positivity, recentering and annular integration
+  give the uniform derivative bound nash_pair for bounded L² data.
+* green_inverse constructs the inverse of a coercive generator by a fixed
+  point of its resolvent. green_gap uses a second ball to establish coercivity.
+  Killed heat domination and the diagonal bound control the correction.
+* For balls without room for an exterior ball, subtract the mean on the
+  whole space. green_local combines the two arguments with one constant.
+  Full build and audit passed for 2,011 declarations. Next, apply Cheng–Yau
+  to differences of corrections and pass to the small-scale limit.

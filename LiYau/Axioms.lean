@@ -1,3 +1,14 @@
+import LiYau.FormGreenLocal
+import LiYau.FormGreenWhole
+import LiYau.FormGreenTest
+import LiYau.FormGreenPart
+import LiYau.FormGreenBound
+import LiYau.FormGreenGap
+import LiYau.FormGreenInverse
+import LiYau.FormNashPair
+import LiYau.NashCenter
+import LiYau.FormNashTime
+import LiYau.FormNashOff
 import LiYau.NashExponential
 import LiYau.FormNashRow
 import LiYau.FormNashLimit
@@ -2968,3 +2979,29 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 
 #print axioms LiYau.ShortTimeKernel.radial_integral
 #print axioms LiYau.FormData.IsDirichlet.heat_energy_step
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.nash_off
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.nash_quarter
+#print axioms LiYau.FormData.IsDirichlet.Kernel.nash_time
+
+#print axioms LiYau.ShortTimeKernel.radial_center
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.nash_pair
+
+#print axioms LiYau.FormData.IsDirichlet.green_norm
+#print axioms LiYau.FormData.IsDirichlet.green_inverse
+#print axioms LiYau.FormData.IsDirichlet.green_ceiling
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.green_gap
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.green_bound
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.green_part
+
+#print axioms LiYau.FormData.IsDirichlet.test_part_ball
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.green_center
+#print axioms LiYau.FormData.IsDirichlet.Kernel.green_whole
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.green_local
