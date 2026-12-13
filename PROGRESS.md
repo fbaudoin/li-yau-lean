@@ -12,8 +12,8 @@ The current manuscript is `tex version/Li_Yau_formalized.tex`.
 * [VectorWeightedAll](LiYau/VectorWeightedAll.lean) proves `VectorForm.weighted_all`, both parts of `prop:homogeneous-LY` for positive integer weights and arbitrary bracket length. Explicit examples include `grushin_all` and `martinet_all`.
 * [VectorStepAll](LiYau/VectorStepAll.lean) proves `SmoothDensity.local_step_two` and `SmoothDensity.compact_step_two_all` for systems whose fields and first brackets span. Both parts of `thm:compact-LY` hold for all positive times in this case, with no supplied DG estimates or transverse symmetries.
 * Under general bracket generation, [VectorBracketTail](LiYau/VectorBracketTail.lean) gives compact Li–Yau with time coefficient 1 and sharp gradient decay at the first positive eigenvalue after every positive waiting time. Constants may depend on the waiting time. [VectorGlobalL1](LiYau/VectorGlobalL1.lean) gives global L¹ Poincaré under the same geometric hypotheses.
-* [VaryingCubic](LiYau/VaryingCubic.lean) proves `Varying.step_three` for Euclidean systems at points where words of length at most three span. The manifold transfer currently covers step two.
-* The remaining small-radius problem is `DG08` in [VectorDGOrders](LiYau/VectorDGOrders.lean) at orders zero and one for general bounded uniform systems. [VaryingJetCriterion](LiYau/VaryingJetCriterion.lean) reduces it to constructing a finite-order approximation. A separate outstanding step for Theorem E is to deduce global doubling from a polynomial volume upper bound on a connected Lie group.
+* [SignatureInterior](LiYau/SignatureInterior.lean) proves `Signature.dg08` at arbitrary bracket length. [VectorHormanderAll](LiYau/VectorHormanderAll.lean) gives `SmoothDensity.local_hormander` and `SmoothDensity.compact_hormander` with no extra analytic input, completing both parts of the compact theorem.
+* The outstanding step for Theorem E is to deduce global doubling from a polynomial volume upper bound on a connected Lie group.
 
 ## Compact spaces
 
