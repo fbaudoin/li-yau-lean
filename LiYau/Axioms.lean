@@ -1,3 +1,17 @@
+import LiYau.SymbolCompact
+import LiYau.SymbolEquation
+import LiYau.SymbolLaplacian
+import LiYau.SymbolCalculus
+import LiYau.SymbolMaximum
+import LiYau.SymbolNoCap
+import LiYau.SymbolOpTime
+import LiYau.SymbolTime
+import LiYau.SymbolLogRule
+import LiYau.SymbolLinear
+import LiYau.SymbolDivergence
+import LiYau.SymbolOperator
+import LiYau.SymbolMixed
+import LiYau.SymbolFrame
 import LiYau.SymbolCurvature
 import LiYau.SymbolBG
 import LiYau.SymbolNear
@@ -5913,3 +5927,44 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.DiffusionSymbol.dimensionFactor_ge
 #print axioms LiYau.DiffusionSymbol.bg_curvature
 #print axioms LiYau.DiffusionSymbol.bg_uniform
+
+#print axioms LiYau.DiffusionSymbol.chart_field
+#print axioms LiYau.DiffusionSymbol.chart_probe
+
+#print axioms LiYau.DiffusionSymbol.mixed
+
+#print axioms LiYau.DiffusionSymbol.op_smooth
+#print axioms LiYau.DiffusionSymbol.op_adjoint
+#print axioms LiYau.DiffusionSymbol.op_parts
+#print axioms LiYau.DiffusionSymbol.op_local
+
+#print axioms LiYau.DiffusionSymbol.weighted_parts
+#print axioms LiYau.DiffusionSymbol.op_mixed
+
+#print axioms LiYau.DiffusionSymbol.field_add
+#print axioms LiYau.DiffusionSymbol.field_scale
+#print axioms LiYau.DiffusionSymbol.op_add
+#print axioms LiYau.DiffusionSymbol.op_scale
+
+#print axioms LiYau.DiffusionSymbol.op_log
+
+#print axioms LiYau.DiffusionSymbol.joint
+#print axioms LiYau.DiffusionSymbol.pair_smooth
+#print axioms LiYau.DiffusionSymbol.pair_time
+
+#print axioms LiYau.DiffusionSymbol.op_time
+
+#print axioms LiYau.DiffusionSymbol.no_cap
+
+#print axioms LiYau.DiffusionSymbol.maximum
+
+#print axioms LiYau.DiffusionSymbol.calculus
+
+#print axioms LiYau.DiffusionSymbol.generator
+#print axioms LiYau.DiffusionSymbol.op_congr
+
+#print axioms LiYau.DiffusionSymbol.pointwise_operator
+#print axioms LiYau.DiffusionSymbol.kernel_equation
+
+#print axioms LiYau.DiffusionSymbol.compact_cd
+#print axioms LiYau.DiffusionSymbol.compact_poincare
