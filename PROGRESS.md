@@ -1502,3 +1502,20 @@ passed with 1,972 checks, standard axioms only. Next target (ii) ⇒
   whole space. green_local combines the two arguments with one constant.
   Full build and audit passed for 2,011 declarations. Next, apply Cheng–Yau
   to differences of corrections and pass to the small-scale limit.
+
+### The missing elliptic implication and the complete C–D equivalences
+
+* FormBoundedLog, FormBoundedCY and FormCYStep derive a gradient estimate
+  for bounded signed harmonic differences by shifting and clipping on the
+  range. No continuity of the input representative is needed.
+* FormCYIterate, FormCYExcess, FormCYAverage and FormCYLimit bound gradients
+  by dyadic harmonic replacement. Lebesgue differentiation of the squared
+  excess gives cy_generator. FormJetPair identifies the differentiated orbit.
+* FormEllipticWBE proves (ii) ⇒ (iii) at the original radius, with the
+  explicit ellipticCost. FormTheoremCD packages theoremC and theoremD directly
+  from the complete intrinsic form and its kernel. This closes the missing
+  direction in thm:elliptic-LY. The positive weak conclusions are proved
+  separately in FormTraceRegular and FormWeakLocalLY.
+* lake build LiYau LiYau.Axioms passed, 2,028 audited declarations, standard
+  axioms only. Next target is the homogeneous and group applications in
+  Section 7, keeping the geometric and analytic inputs explicit.

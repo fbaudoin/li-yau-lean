@@ -35,7 +35,9 @@ spaces. It uses the actual form heat kernel and preserves the kernel constants.
 
 [FormWBEElliptic](LiYau/FormWBEElliptic.lean) gives continuous versions of local elliptic chains and parabolic Harnack for integrated weak solutions. [FormWeakLocalLY](LiYau/FormWeakLocalLY.lean) proves the weak-solution conclusion of Theorem D from (iii), with the same constants as for regular solutions.
 
-[FormUniformLY](LiYau/FormUniformLY.lean) and [FormUniformC](LiYau/FormUniformC.lean) give **Theorem C (i) ⇔ (iii) ⇔ (iv) ⇔ (v) ⇔ (vi)**. [FormUniformII](LiYau/FormUniformII.lean) proves (i) ⇒ (ii) for arbitrary local representatives. [FormUniformD](LiYau/FormUniformD.lean) and [FormUniformHub](LiYau/FormUniformHub.lean) prove the equivalence of **Theorem D (a), (b), (c)** with kernel Li–Yau, including weak PHI. Use a singleton of radii for a fixed scale or the universal set for the scale-invariant result. The remaining direction in Theorem C is (ii) ⇒ (i).
+[FormTheoremCD](LiYau/FormTheoremCD.lean) proves **all six equivalences of Theorem C and all three local characterizations of Theorem D** directly for the complete intrinsic form with its kernel. The entry points are `FormData.IsDirichlet.Kernel.theoremC` and `theoremD`. Use a singleton of radii for a fixed scale and the universal set with `LY_infinite_iff` for the scale-invariant result. The constants are chosen before the radius.
+
+[FormEllipticWBE](LiYau/FormEllipticWBE.lean) proves (ii) ⇒ (iii) at the original radius. It uses signed harmonic differences of dyadic Poisson corrections, followed by differentiation of the squared excess of the gradient. This route applies to arbitrary form representatives. It requires neither an independent heat kernel lower bound nor a harmonic continuity hypothesis.
 
 [FormNashPair](LiYau/FormNashPair.lean) bounds the time derivative of bounded heat evolution under doubling and PI. [FormGreenLocal](LiYau/FormGreenLocal.lean) constructs local Poisson corrections with uniform size and energy bounds, including on balls that cover the space.
 
@@ -116,7 +118,7 @@ hypotheses (fields of interface structures) that state
 
 [FormWBEReps](LiYau/FormWBEReps.lean) proves the same-ball (2,2)-Poincaré inequality directly from the intrinsic form, kernel, doubling and weak Bakry–Émery at a positive scale. [FormRowBound](LiYau/FormRowBound.lean) supplies the required row bounds without LY or PHI.
 
-[The axiom audit](LiYau/Axioms.lean) checks 2,011 declarations.
+[The axiom audit](LiYau/Axioms.lean) checks 2,028 declarations.
 One uses no axioms. The others depend only on `propext`, `Classical.choice`
 and `Quot.sound`. The hypotheses supplied through structures remain explicit.
 
@@ -142,7 +144,7 @@ The Neumann interval realizes `CKernel`, `ScoreKernel` and the Borel
 [weak equation with zero trace](LiYau/IntervalPartIntegrated.lean)
 is equivalent to semigroup evolution. The full interval heat kernel
 satisfies `LY(A, Λ, δ)` exactly when A ≥ δ/2 for Λ ≥ 0 and δ ≥ 1. Theorem E, the examples of Sections 7–8, Appendix A and
-the general derivation of the analytic interfaces remain open.
+the construction of the time-changed form and kernel remain open.
 
 ## Main theorems: Lean against the paper
 
@@ -167,6 +169,8 @@ the general derivation of the analytic interfaces remain open.
 | Proposition `compact-abstract` (b) | `CDKernel.compact_abstract`, `GradientKernel.compact_spectral_theorem` | On a nontrivial compact space, the first positive eigenvalue of −L is the greatest admissible gradient decay rate. The constant is uniform in time and in the function, with an a.e. conclusion for each pair. The proof allows `δ > 0`, `A, Λ ≥ 0`, `t₀ > 0`. |
 
 ## Hypotheses
+
+The table below also records the older abstract interfaces. The direct proofs of Theorems A–D do not require supplying `LinkKernel`, `IIKernel` or `WeakSolData` instances.
 
 **(A) Results quoted from the literature.**
 

@@ -1,3 +1,13 @@
+import LiYau.FormTheoremCD
+import LiYau.FormEllipticWBE
+import LiYau.FormJetPair
+import LiYau.FormCYLimit
+import LiYau.FormCYAverage
+import LiYau.FormCYExcess
+import LiYau.FormCYIterate
+import LiYau.FormCYStep
+import LiYau.FormBoundedCY
+import LiYau.FormBoundedLog
 import LiYau.FormGreenLocal
 import LiYau.FormGreenWhole
 import LiYau.FormGreenTest
@@ -3005,3 +3015,30 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.FormData.IsDirichlet.Kernel.green_whole
 
 #print axioms LiYau.FormData.IsDirichlet.Kernel.green_local
+
+#print axioms LiYau.FormData.IsDirichlet.bounded_log
+
+#print axioms LiYau.FormData.IsDirichlet.bounded_cy
+
+#print axioms LiYau.FormData.IsDirichlet.cy_difference
+#print axioms LiYau.FormData.IsDirichlet.cy_step
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.cy_iterate
+
+#print axioms LiYau.FormData.IsDirichlet.gradExcess_integrable
+#print axioms LiYau.FormData.IsDirichlet.gradExcess_bound
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.cy_average
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.cy_generator
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.jet_one_version
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.elliptic_pair
+#print axioms LiYau.FormData.IsDirichlet.Kernel.elliptic_to_wbe
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.uniform_elliptic_to_wbe
+#print axioms LiYau.FormData.IsDirichlet.Kernel.LY_iff_elliptic
+#print axioms LiYau.FormData.IsDirichlet.Kernel.theoremC
+#print axioms LiYau.FormData.IsDirichlet.Kernel.theoremD
+#print axioms LiYau.FormData.IsDirichlet.jet_one_symm
