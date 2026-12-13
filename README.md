@@ -27,9 +27,11 @@ spaces. It uses the actual form heat kernel and preserves the kernel constants.
 
 [FormIntrinsicC](LiYau/FormIntrinsicC.lean) and [FormGGBRows](LiYau/FormGGBRows.lean) prove Theorem C (i) ⇒ (iii), (iv), (v), (vi), and (iv), (v), (vi) ⇒ (iii) on the complete intrinsic form. The gradient and quadratic inequalities apply to all form elements. [VarianceData](LiYau/Variance.lean) now isolates the quadratic interpolation proof from the bounded heat row hypothesis.
 
-[FormWBEGaussian](LiYau/FormWBEGaussian.lean) gives conservation, total variation smoothing and two-sided Gaussian bounds under (iii), with constants independent of the scale. The upper bound applies for 0 < t ≤ R². The lower bound extends to all t > 0 with a time penalty proportional to t/R² in the exponent. The direct implication (iii) ⇒ (i) still needs further work.
+[FormWBEGaussian](LiYau/FormWBEGaussian.lean) gives conservation, total variation smoothing and two-sided Gaussian bounds under (iii), with constants independent of the scale. The upper bound applies for 0 < t ≤ R². The lower bound extends to all t > 0 with a time penalty proportional to t/R² in the exponent.
 
 [FormGradientGauss](LiYau/FormGradientGauss.lean) proves (iii) ⇒ (iv) directly. It combines Gaussian control of the time derivative with a local generator estimate. [FormSolClass](LiYau/FormSolClass.lean) constructs the regular solution class from the form. [FormWBEPE](LiYau/FormWBEPE.lean) proves the Poisson estimate under (iii) for local weak solutions, allowing almost-everywhere bounds on the solution and source.
+
+[FormWBEPHI](LiYau/FormWBEPHI.lean) proves parabolic Harnack for nonnegative regular solutions directly from (iii). [FormWBEReverse](LiYau/FormWBEReverse.lean) proves **(iii) ⇒ (i)** and the local Li–Yau estimate of Theorem D(c) at the original radius. All constants are independent of that radius. The proof uses local comparison with a truncated heat orbit and a geodesic chain through the center.
 
 [FormPatchOrder](LiYau/FormPatchOrder.lean) proves heat-semigroup domination for positive weak solutions under kernel LY without any global energy condition. [FormSliceMoment](LiYau/FormSliceMoment.lean) gives finite later heat moments everywhere and reduces equality to the reverse inequality for one later moment.
 
@@ -106,7 +108,7 @@ hypotheses (fields of interface structures) that state
 
 [FormWBEReps](LiYau/FormWBEReps.lean) proves the same-ball (2,2)-Poincaré inequality directly from the intrinsic form, kernel, doubling and weak Bakry–Émery at a positive scale. [FormRowBound](LiYau/FormRowBound.lean) supplies the required row bounds without LY or PHI.
 
-[The axiom audit](LiYau/Axioms.lean) checks 1,916 declarations.
+[The axiom audit](LiYau/Axioms.lean) checks 1,937 declarations.
 One uses no axioms. The others depend only on `propext`, `Classical.choice`
 and `Quot.sound`. The hypotheses supplied through structures remain explicit.
 

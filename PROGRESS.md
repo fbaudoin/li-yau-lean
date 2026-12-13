@@ -1434,3 +1434,19 @@ Kernel.wbe_poisson with constant 4 * interiorCost c C up to radius R.
 FormClassPatch supplies a differentiable extension on compact time windows.
 Full lake build LiYau LiYau.Axioms passed with 1,916 checks, only standard
 axioms. Next derive local comparison and parabolic Harnack from (iii).
+
+### Theorem C, (iii) ⇒ (i) at the original radius
+
+FormClassCompare and FormClassMean use a positive part of an evolved
+indicator to bound local mass by one later value. FormMeanLower and
+FormMeanFar separate the positive level on the interior and exterior.
+FormMeanPair, FormMeanEdge and FormMeanError control the derivative of
+the localized heat pairing. FormMeanLimit, FormMeanStep and FormMeanLocal
+give a single short Harnack step. HarnackRadial and FormWBEPHI give PHI
+for regular solutions up to R. FormWBEReverse proves Kernel.wbe_to_LY
+and Kernel.wbe_local_LY with A = 4 * reverseCost hc hC and δ = reverseDelta
+hc hC for the kernel, and C = reverseCost hc hC for the cylinder. Neither
+PHI nor an elliptic regularity hypothesis is assumed for this implication.
+Full lake build LiYau LiYau.Axioms passed with 1,937 checks, standard
+axioms only. Next prove continuity of local iterates of the Laplacian
+for the weak PHI transfer. The route from (ii) to (i) remains open.

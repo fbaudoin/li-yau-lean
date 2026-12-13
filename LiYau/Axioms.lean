@@ -1,3 +1,16 @@
+import LiYau.HarnackRadial
+import LiYau.FormWBEReverse
+import LiYau.FormWBEPHI
+import LiYau.FormMeanLocal
+import LiYau.FormMeanStep
+import LiYau.FormMeanLimit
+import LiYau.FormMeanError
+import LiYau.FormMeanEdge
+import LiYau.FormMeanPair
+import LiYau.FormMeanFar
+import LiYau.FormMeanLower
+import LiYau.FormClassMean
+import LiYau.FormClassCompare
 import LiYau.FormClassPatch
 import LiYau.FormWBEPE
 import LiYau.FormScaledCut
@@ -2801,3 +2814,36 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.FormData.IsDirichlet.Kernel.wbe_poisson
 
 #print axioms LiYau.FormData.CaloricPath.patch
+
+#print axioms LiYau.FormData.SmoothPatch.mean_bound
+
+#print axioms LiYau.FormData.SmoothPatch.mean_at
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.wbe_mean_lower
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.wbe_far_edge
+#print axioms LiYau.FormData.IsDirichlet.Kernel.wbe_mean_far
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.wbe_mean_bound
+#print axioms LiYau.FormData.IsDirichlet.Kernel.wbe_mean_pair
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.wbe_far_slope
+#print axioms LiYau.FormData.IsDirichlet.Kernel.wbe_mean_start
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.wbe_mean_error
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.wbe_ball_limit
+#print axioms LiYau.FormData.IsDirichlet.Kernel.wbe_lower_trace
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.wbe_mean_step
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.wbe_mean_local
+#print axioms LiYau.FormData.IsDirichlet.Kernel.wbe_harnack_step
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.wbe_phi
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.reverseCost_pos
+#print axioms LiYau.FormData.IsDirichlet.Kernel.wbe_phi_one
+#print axioms LiYau.FormData.IsDirichlet.Kernel.wbe_to_LY
+#print axioms LiYau.FormData.IsDirichlet.Kernel.wbe_local_LY
+#print axioms LiYau.harnack_chain
