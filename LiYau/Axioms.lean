@@ -1,3 +1,13 @@
+import LiYau.LieGrowth
+import LiYau.GroupPower
+import LiYau.LieControlLY
+import LiYau.FormEntropyRate
+import LiYau.FormWeakIffLY
+import LiYau.FormKernelWeak
+import LiYau.LieControlMetric
+import LiYau.LieUnitFlow
+import LiYau.LieSubunit
+import LiYau.LieControl
 import LiYau.LieGradient
 import LiYau.LieStrip
 import LiYau.LieApplication
@@ -3446,3 +3456,43 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Horizontal.local_gradient
 #print axioms LiYau.Horizontal.global_gradient
 #print axioms LiYau.Horizontal.dimension_gradient
+
+#print axioms LiYau.Horizontal.Velocity.apply
+#print axioms LiYau.Horizontal.Velocity.shift
+#print axioms LiYau.Horizontal.Travel.shift
+#print axioms LiYau.Horizontal.ControlDistance.isometric
+
+#print axioms LiYau.Horizontal.Travel.bound
+#print axioms LiYau.Horizontal.ControlDistance.lipschitz
+
+#print axioms LiYau.Horizontal.curve
+#print axioms LiYau.Horizontal.short_arc
+#print axioms LiYau.Horizontal.ControlDistance.direction
+#print axioms LiYau.Horizontal.ControlDistance.unit
+
+#print axioms LiYau.Horizontal.ControlDistance.metric
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.row_cont
+#print axioms LiYau.FormData.IsDirichlet.Kernel.row_orbit
+#print axioms LiYau.FormData.IsDirichlet.Kernel.row_weak
+
+#print axioms LiYau.FormData.IsDirichlet.SolutionLY.agree
+#print axioms LiYau.FormData.IsDirichlet.Kernel.of_weak_LY
+#print axioms LiYau.FormData.IsDirichlet.Kernel.weak_LY_iff
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.entropy_sq
+#print axioms LiYau.FormData.IsDirichlet.Kernel.polynomial
+
+#print axioms LiYau.Horizontal.ControlDistance.weak_iff
+#print axioms LiYau.Horizontal.ControlDistance.entropy
+#print axioms LiYau.Horizontal.ControlDistance.polynomial
+#print axioms LiYau.Horizontal.ControlDistance.doubling_iff
+
+#print axioms LiYau.FormData.IsDirichlet.PowerVolume.small
+#print axioms LiYau.FormData.IsDirichlet.PowerVolume.large
+
+#print axioms LiYau.Horizontal.ControlDistance.estimates
+#print axioms LiYau.Horizontal.ControlDistance.estimates_zero
+#print axioms LiYau.Horizontal.ControlDistance.dimension
+#print axioms LiYau.Horizontal.ControlDistance.small_volume
+#print axioms LiYau.Horizontal.ControlDistance.power_volume
