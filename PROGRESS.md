@@ -1936,3 +1936,9 @@ Next target prop:intrinsic-id for variable smooth vector fields. Start by closin
 * VectorGraph through VectorClosedForm construct the closed L² graph of a finite family of smooth fields on a metrizable second countable locally compact finite-dimensional manifold. The locally finite Borel measure must satisfy the displayed compact-test integral identity with a continuous negative divergence for each field.
 * VectorForm.distribution passes the variable correction through the graph limit using a compact L² test. VectorForm.zero_on proves locality, hence injectivity. VectorForm.dirichlet proves the regular strongly local form properties, using smooth uniform approximation with support control and Markov contraction. No bracket generation is needed.
 * lake build LiYau LiYau.Axioms passed with 3,027 checks, standard axioms only. Next derive the adjoint identities for concrete fields and the smooth generator.
+
+### Adjoint calculus and energy measures
+
+* VectorCombination and VectorWeight derive the correction for smooth linear combinations and changes by arbitrary smooth positive densities. VectorLie.frame_dirichlet applies this to variable coefficients in a left invariant frame with Haar measure. These results do not require uniform ellipticity.
+* VectorGenerator.generator identifies the weak Laplacian on compactly supported smooth tests as the sum of Xᵢ² minus AᵢXᵢ, where Aᵢ represents negative divergence. VectorTest and VectorMeasure prove the energy measure formula on smooth compact tests and absolute continuity on the entire core by graph approximation.
+* lake build LiYau LiYau.Axioms passed with 3,045 checks, standard axioms only. Next recover the explicit carré du champ on the whole closed domain.

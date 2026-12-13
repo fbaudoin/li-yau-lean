@@ -1,3 +1,9 @@
+import LiYau.VectorMeasure
+import LiYau.VectorTest
+import LiYau.VectorGenerator
+import LiYau.VectorWeight
+import LiYau.VectorLie
+import LiYau.VectorCombination
 import LiYau.VectorClosedForm
 import LiYau.VectorDensity
 import LiYau.VectorClosable
@@ -4900,3 +4906,27 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 
 #print axioms LiYau.VectorForm.markov
 #print axioms LiYau.VectorForm.dirichlet
+
+#print axioms LiYau.VectorForm.combine_apply
+#print axioms LiYau.VectorForm.Adjoint.product
+#print axioms LiYau.VectorForm.adjoint_combine
+
+#print axioms LiYau.VectorForm.invariant_adjoint
+#print axioms LiYau.VectorForm.frame_adjoints
+#print axioms LiYau.VectorForm.frame_dirichlet
+
+#print axioms LiYau.VectorForm.Adjoint.weight
+#print axioms LiYau.VectorForm.HasAdjoints.weight
+#print axioms LiYau.VectorForm.weighted_dirichlet
+
+#print axioms LiYau.VectorForm.smooth
+#print axioms LiYau.VectorForm.laplace_mem
+#print axioms LiYau.VectorForm.by_parts
+#print axioms LiYau.VectorForm.generator
+
+#print axioms LiYau.VectorForm.smooth_ext
+#print axioms LiYau.VectorForm.horizontalPair_test
+
+#print axioms LiYau.VectorForm.core_integral
+#print axioms LiYau.VectorForm.measure_eq
+#print axioms LiYau.VectorForm.dominant

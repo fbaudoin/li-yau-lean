@@ -1,3 +1,9 @@
+import LiYau.VectorMeasure
+import LiYau.VectorTest
+import LiYau.VectorGenerator
+import LiYau.VectorWeight
+import LiYau.VectorLie
+import LiYau.VectorCombination
 import LiYau.VectorClosedForm
 import LiYau.VectorDensity
 import LiYau.VectorClosable
