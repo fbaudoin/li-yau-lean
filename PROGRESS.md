@@ -2106,3 +2106,10 @@ Next target prop:intrinsic-id for variable smooth vector fields. Start by closin
 * `FormData.IsDirichlet.no_energy_cap` uses nonnegativity of the energy of a localized positive perturbation. `DiffusionSymbol.IsClosure.touch` uses this comparison to show that smooth upper tests of admissible functions satisfy the unit symbol inequality. This argument needs no regularity of columns of a square root.
 * `DiffusionSymbol.SubunitDistance.contact` gives the same test condition for distance-Lipschitz functions by following the negative symbol gradient for a short time. This uses the polar norm on absolutely continuous paths, also at rank changes.
 * `lake build LiYau LiYau.Axioms` passed (21,077 jobs, 3,513 checks, standard axioms only). A separate compilation into an independent output directory passed for the preceding 1,304 files including the 3,486-check audit. Next derive local bounds for the coordinate square-root seminorm from smoothness and apply the envelope argument to both directions of prop:intrinsic-id.
+
+### Intrinsic metric of a smooth symbol (prop:intrinsic-id)
+
+* SymbolRoot and SymbolRootUniform prove a local Lipschitz bound for the square root of a nonnegative C² function, uniform in a compact parameter. SymbolCoordinates and SymbolCoordinateBound apply it to the coordinate seminorm of the symbol, including at a change of rank.
+* SymbolCost and SymbolEnvelope control the energy of active branches of the local sup convolution. SymbolUpper gives the integral inequality on polar absolutely continuous paths. SymbolContactEnergy proves the unit energy constraint from the same upper tests by local relaxation.
+* In SymbolIntrinsic, `DiffusionSymbol.IsClosure.admissible_iff` and `intrinsic` give both directions for a finite polar metric inducing the manifold topology, on a boundaryless manifold with smooth positive density. No completeness or heat kernel hypothesis is needed. The starting form here is a regular strongly local Dirichlet closure on smooth compact tests. Next construct it directly.
+* `lake build LiYau LiYau.Axioms` passed (21,095 jobs, 3,538 checks, standard axioms only).

@@ -1,3 +1,12 @@
+import LiYau.SymbolIntrinsic
+import LiYau.SymbolContactEnergy
+import LiYau.SymbolUpper
+import LiYau.SymbolEnvelope
+import LiYau.SymbolCost
+import LiYau.SymbolCoordinateBound
+import LiYau.SymbolCoordinates
+import LiYau.SymbolRootUniform
+import LiYau.SymbolRoot
 import LiYau.SymbolGradientPath
 import LiYau.SymbolPath
 import LiYau.SymbolTouch
@@ -5786,3 +5795,37 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.DiffusionSymbol.dual_estimate
 #print axioms LiYau.DiffusionSymbol.short_gradient
 #print axioms LiYau.DiffusionSymbol.SubunitDistance.contact
+
+#print axioms LiYau.DiffusionSymbol.remainder
+#print axioms LiYau.DiffusionSymbol.root_bound
+#print axioms LiYau.DiffusionSymbol.root_local
+
+#print axioms LiYau.DiffusionSymbol.root_uniform
+
+#print axioms LiYau.DiffusionSymbol.probe_eq
+#print axioms LiYau.DiffusionSymbol.coord_nonneg
+#print axioms LiYau.DiffusionSymbol.coord_smooth
+#print axioms LiYau.DiffusionSymbol.coord_expand
+#print axioms LiYau.DiffusionSymbol.coord_joint
+
+#print axioms LiYau.DiffusionSymbol.coord_bound
+#print axioms LiYau.DiffusionSymbol.coord_patch
+
+#print axioms LiYau.DiffusionSymbol.cost_probe
+#print axioms LiYau.DiffusionSymbol.energy_cost
+#print axioms LiYau.DiffusionSymbol.energy_scaled
+#print axioms LiYau.DiffusionSymbol.energy_touch
+
+#print axioms LiYau.DiffusionSymbol.scaled_bound
+#print axioms LiYau.DiffusionSymbol.scaled_continuous
+#print axioms LiYau.DiffusionSymbol.branch_approx
+
+#print axioms LiYau.DiffusionSymbol.ACPath.chart
+#print axioms LiYau.DiffusionSymbol.ACPath.upper
+#print axioms LiYau.DiffusionSymbol.SubunitDistance.upper
+
+#print axioms LiYau.DiffusionSymbol.IsClosure.contact_on
+#print axioms LiYau.DiffusionSymbol.IsClosure.contact_admissible
+
+#print axioms LiYau.DiffusionSymbol.IsClosure.admissible_iff
+#print axioms LiYau.DiffusionSymbol.IsClosure.intrinsic
