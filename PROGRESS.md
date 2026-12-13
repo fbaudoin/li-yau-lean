@@ -1930,3 +1930,9 @@ Next prove that `Horizontal.infinitesimal` in LieAdSmooth agrees with the Mathli
 The main new results are the doubling–Poincaré kernel construction, bounded time changes, trees, finite graphs, Euclidean books, the connected Lie group local theorem, nilpotent and Carnot estimates, compact group sharp decay, and the curvature-dimension routes above. The theorem table in README.md records the scope.
 
 Next target prop:intrinsic-id for variable smooth vector fields. Start by closing the graph of compactly supported smooth functions via integration by parts with smooth density, generalizing the horizontal Lie group construction. The two directions of metric identification will require control-curve estimates and local smoothing with variable coefficients. General manifold interior estimates, homogeneous operators and the polynomial-growth-to-doubling direction on Lie groups remain open. The noncompact BG argument still uses the quoted smooth-data estimate.
+
+### Smooth vector fields with variable divergence
+
+* VectorGraph through VectorClosedForm construct the closed L² graph of a finite family of smooth fields on a metrizable second countable locally compact finite-dimensional manifold. The locally finite Borel measure must satisfy the displayed compact-test integral identity with a continuous negative divergence for each field.
+* VectorForm.distribution passes the variable correction through the graph limit using a compact L² test. VectorForm.zero_on proves locality, hence injectivity. VectorForm.dirichlet proves the regular strongly local form properties, using smooth uniform approximation with support control and Markov contraction. No bracket generation is needed.
+* lake build LiYau LiYau.Axioms passed with 3,027 checks, standard axioms only. Next derive the adjoint identities for concrete fields and the smooth generator.

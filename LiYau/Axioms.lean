@@ -1,3 +1,11 @@
+import LiYau.VectorClosedForm
+import LiYau.VectorDensity
+import LiYau.VectorClosable
+import LiYau.VectorDistribution
+import LiYau.VectorClamp
+import LiYau.VectorLower
+import LiYau.VectorCore
+import LiYau.VectorGraph
 import LiYau.CDFlowWeak
 import LiYau.CDFlowKernel
 import LiYau.CDFlowFlat
@@ -4869,3 +4877,26 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.FormData.IsDirichlet.Kernel.BG.commuting_kernel
 
 #print axioms LiYau.FormData.IsDirichlet.Kernel.BG.commuting_weak
+
+#print axioms LiYau.VectorForm.horizontal_mul
+#print axioms LiYau.VectorForm.horizontal_continuous
+
+#print axioms LiYau.VectorForm.smooth_mem
+#print axioms LiYau.VectorForm.seq
+#print axioms LiYau.VectorForm.graph_norm
+
+#print axioms LiYau.VectorForm.lower
+
+#print axioms LiYau.VectorForm.core_contract
+
+#print axioms LiYau.VectorForm.distribution
+
+#print axioms LiYau.VectorForm.zero_on
+#print axioms LiYau.VectorForm.injective
+#print axioms LiYau.VectorForm.local_energy
+
+#print axioms LiYau.VectorForm.dense
+#print axioms LiYau.VectorForm.smooth_energy
+
+#print axioms LiYau.VectorForm.markov
+#print axioms LiYau.VectorForm.dirichlet

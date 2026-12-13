@@ -1,3 +1,11 @@
+import LiYau.VectorClosedForm
+import LiYau.VectorDensity
+import LiYau.VectorClosable
+import LiYau.VectorDistribution
+import LiYau.VectorClamp
+import LiYau.VectorLower
+import LiYau.VectorCore
+import LiYau.VectorGraph
 import LiYau.CDFlowWeak
 import LiYau.CDFlowKernel
 import LiYau.CDFlowFlat
