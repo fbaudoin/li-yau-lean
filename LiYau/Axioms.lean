@@ -1,3 +1,12 @@
+import LiYau.LieWeightFlow
+import LiYau.LieLocalFlow
+import LiYau.LieAdODE
+import LiYau.OperatorTransport
+import LiYau.LieWeightLimit
+import LiYau.LieWeightBracket
+import LiYau.WeightOperator
+import LiYau.WeightScale
+import LiYau.WeightBasis
 import LiYau.LieHormander
 import LiYau.LieAdBracket
 import LiYau.LieRightChart
@@ -3734,3 +3743,51 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Horizontal.Hormander.generates
 #print axioms LiYau.Horizontal.Generates.hormander
 #print axioms LiYau.Horizontal.hormander_iff_rank
+
+#print axioms LiYau.Horizontal.select_basis
+#print axioms LiYau.Horizontal.weights_exist
+
+#print axioms LiYau.Horizontal.Weights.diag_apply
+#print axioms LiYau.Horizontal.Weights.diag_basis
+#print axioms LiYau.Horizontal.Weights.diag_continuous
+#print axioms LiYau.Horizontal.Weights.scale_basis
+#print axioms LiYau.Horizontal.Weights.scale_continuous
+#print axioms LiYau.Horizontal.Weights.scale_zero
+#print axioms LiYau.Horizontal.Weights.scale_mul
+#print axioms LiYau.Horizontal.Weights.scale_one
+#print axioms LiYau.Horizontal.Weights.cancel
+#print axioms LiYau.Horizontal.Weights.cancel'
+#print axioms LiYau.Horizontal.Weights.normalized_continuous
+#print axioms LiYau.Horizontal.Weights.normalized_eq
+#print axioms LiYau.Horizontal.Weights.normalized_basis
+#print axioms LiYau.Horizontal.Weights.normalized_basic
+#print axioms LiYau.Horizontal.Weights.scale_basic
+
+#print axioms LiYau.Horizontal.Weights.rescale_continuous
+#print axioms LiYau.Horizontal.Weights.rescale_basis
+#print axioms LiYau.Horizontal.Weights.rescale_eq
+#print axioms LiYau.Horizontal.Weights.rescale_apply
+#print axioms LiYau.Horizontal.Weights.rescale_normalized
+
+#print axioms LiYau.Horizontal.bracketOp_eq
+#print axioms LiYau.Horizontal.bracketOp_apply
+#print axioms LiYau.Horizontal.bracket_comm
+#print axioms LiYau.Horizontal.layer_basic
+#print axioms LiYau.Horizontal.layer_bracket
+
+#print axioms LiYau.Horizontal.Weighted.normalized_lower
+#print axioms LiYau.Horizontal.Weighted.raises
+#print axioms LiYau.Horizontal.Weighted.limit_generates
+
+#print axioms LiYau.Horizontal.transport_exp
+
+#print axioms LiYau.Horizontal.Weighted.act_derivative
+#print axioms LiYau.Horizontal.Weighted.derivative_Ad
+
+#print axioms LiYau.Horizontal.Weighted.flow_exists
+#print axioms LiYau.Horizontal.Weighted.Flow.regular
+#print axioms LiYau.Horizontal.Weighted.Flow.travel
+
+#print axioms LiYau.Horizontal.Weighted.intertwines
+#print axioms LiYau.Horizontal.Weighted.Flow.transport
+#print axioms LiYau.Horizontal.Weighted.Flow.transport_inv

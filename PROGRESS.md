@@ -1700,3 +1700,9 @@ Next prove that `Horizontal.infinitesimal` in LieAdSmooth agrees with the Mathli
 * LieMixed, LieProductChart, LieLeftChart, LieRightChart and LieAdBracket prove `Horizontal.Bracket.infinitesimal_eq_bracket` by symmetry of the second derivative of chart multiplication. The formula uses the bracket of left-invariant vector fields in Mathlib.
 * LieHormander proves equivalence of the standard Lie span condition with infinitesimal generation and the finite rank test. This supplies the generation hypothesis in the control metric, graded cylinder and growth results from the manuscript hypothesis in thm:Lie-groups.
 * `lake build LiYau LiYau.Axioms` passed with 2,428 declarations, standard axioms only. Next derive local doubling for arbitrary bracket-generating groups.
+
+### Weighted Lie algebra and normalized adjoint transport
+
+* WeightBasis, WeightScale and WeightOperator select a basis adapted to the horizontal filtration. An operator raising filtration by k admits a continuous extension of its rescaling by r^k down to zero. LieWeightBracket uses the Jacobi identity to establish the required degree estimate.
+* LieWeightLimit proves that the horizontal vectors still generate the limiting model. LieAdODE, LieLocalFlow and LieWeightFlow identify the rescaled adjoint action of local integral curves, including inverse transport, with operator exponentials. No existence of a Lie group exponential map is assumed.
+* `lake build LiYau LiYau.Axioms` passed, 2,467 checks, standard axioms only. Next construct two families of rescaled maps for the ball inclusions.
