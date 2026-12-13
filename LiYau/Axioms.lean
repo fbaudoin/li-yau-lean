@@ -1,3 +1,15 @@
+import LiYau.BookGluedLY
+import LiYau.BookEnergy
+import LiYau.BookGradient
+import LiYau.BookImage
+import LiYau.BookGlued
+import LiYau.BookVolume
+import LiYau.BookMeasure
+import LiYau.BookReflection
+import LiYau.BookGeometry
+import LiYau.BookFold
+import LiYau.BookPoint
+import LiYau.BookFlat
 import LiYau.BookOptimal
 import LiYau.BookPages
 import LiYau.BookUpper
@@ -4332,3 +4344,34 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Book.HasLY.necessary
 #print axioms LiYau.Book.coefficient_iff
 #print axioms LiYau.Book.optimal
+
+#print axioms LiYau.Book.mirror_isometry
+#print axioms LiYau.Book.flat_sq
+
+#print axioms LiYau.Book.distance
+
+#print axioms LiYau.Book.pair_lip
+
+#print axioms LiYau.Book.same_near
+
+#print axioms LiYau.Book.split_volume
+
+#print axioms LiYau.Book.pages_ae
+#print axioms LiYau.Book.off_spine
+
+#print axioms LiYau.Book.ahlfors
+
+#print axioms LiYau.Book.heat_cont
+#print axioms LiYau.Book.heat_pos
+#print axioms LiYau.Book.heat_symm
+#print axioms LiYau.Book.heat_eq
+
+#print axioms LiYau.Book.image_eq
+#print axioms LiYau.Book.image_smooth
+
+#print axioms LiYau.Book.energy_gradient
+
+#print axioms LiYau.Book.grad_log
+
+#print axioms LiYau.Book.glued_iff
+#print axioms LiYau.Book.glued_optimal

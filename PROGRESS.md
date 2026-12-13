@@ -1799,3 +1799,9 @@ Next prove that `Horizontal.infinitesimal` in LieAdSmooth agrees with the Mathli
 
 * Book.kernel is the Gaussian reflection formula on N pages of dimension d+1. Book.criterion computes the two spatial derivatives and the time quotient from the function itself. Book.HasLY uses every source, every positive time and Lebesgue-a.e. target in each open page. Book.sufficient gives A = (d+1)δ/2 + δ + N − 1 whenever δ ≥ (N−1)². Book.optimal and coefficient_iff prove necessity via continuity up to the spine.
 * This conclusion is for the explicit formula and pagewise gradient. The variational identification on the glued space remains separate. lake build LiYau LiYau.Axioms passed with 2,747 checks using only standard axioms. Next derive the Gaussian and gluing identities.
+
+### Metric measure book
+
+* Book.Point identifies all copies of the spine. BookGeometry proves properness and geodesicity, BookMeasure transfers arbitrary a.e. statements into full Euclidean coordinates, and Book.ahlfors bounds ball volumes between one half and N times their Euclidean counterparts.
+* Book.heat is a single continuous, symmetric positive expression in distances. Book.image_eq and Book.heat_eq identify the method of images and product formulas. Book.glued_optimal proves optimality using the gradient in the isometric charts on the full-measure open pages.
+* lake build LiYau LiYau.Axioms passed with 2,766 checks and only standard axioms. The remaining analytic issue is to construct the variational form, identify its density and link the explicit kernel to its semigroup.

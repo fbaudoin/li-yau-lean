@@ -1,3 +1,15 @@
+import LiYau.BookGluedLY
+import LiYau.BookEnergy
+import LiYau.BookGradient
+import LiYau.BookImage
+import LiYau.BookGlued
+import LiYau.BookVolume
+import LiYau.BookMeasure
+import LiYau.BookReflection
+import LiYau.BookGeometry
+import LiYau.BookFold
+import LiYau.BookPoint
+import LiYau.BookFlat
 import LiYau.BookOptimal
 import LiYau.BookPages
 import LiYau.BookUpper
