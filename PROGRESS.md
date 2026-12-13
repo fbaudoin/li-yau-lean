@@ -2547,3 +2547,8 @@ The run started from `cbc1db4` on `codex/compact-spectral-gap`. The top of this 
 
 * `Levi.correct` uses the first Whitehead lemma to split one extension of bounded modules. `bounded_of_flag` inducts up a finite flag. `Levi.Section.bounded` bounds all products of exponentials of lifted compact directions on the whole model.
 * Both Lake targets and the axiom checker passed. Next, separate the centralizing Cartan directions in the kernel of the quotient map, and handle products of compact directions in the metric covering argument.
+
+### An ambient subgroup for the lifted compact directions
+
+* `Levi.invariant_form` obtains a uniformly positive bilinear form preserved by every word. `pull_bound` bounds all transformations preserving the form. `pull_square` and `stabilizer_square` show that sufficiently small square roots stay in the stabilizer.
+* Both Lake targets and the axiom checker passed. The independent trust-zero build and incremental kernel replay passed through `7069cef`. Next, apply the balanced word argument inside this closed subgroup.

@@ -1,3 +1,6 @@
+import LiYau.LeviSubgroup
+import LiYau.LeviStabilizer
+import LiYau.LeviForm
 import LiYau.LeviCorrect
 import LiYau.LeviModule
 import LiYau.LieLevi
@@ -7403,3 +7406,9 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Levi.correct
 #print axioms LiYau.Levi.bounded_of_flag
 #print axioms LiYau.Levi.Section.bounded
+#print axioms LiYau.Levi.invariant_form
+#print axioms LiYau.Levi.pull_bound
+#print axioms LiYau.Levi.pull_square
+#print axioms LiYau.Levi.stabilizer_closed
+#print axioms LiYau.Levi.stabilizer_square
+#print axioms LiYau.Levi.subgroup_cost
