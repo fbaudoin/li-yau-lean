@@ -2220,3 +2220,10 @@ Next target prop:intrinsic-id for variable smooth vector fields. Start by closin
 * VectorBochner and VectorBochnerBound expand Γ₂ and absorb the commutators using the sum of squares of ordered second derivatives. VectorCD obtains ordinary CD with some real curvature lower bound and dimension parameter 4(card ι + 1). VectorCDKernel obtains a finite-defect kernel estimate. VectorFullRank uses the compact abstract theorem to remove the defect and recover sharp spectral decay.
 * `SmoothDensity.compact_full_rank` proves both parts of `thm:compact-LY` for smooth fields spanning the tangent space at every point of a nontrivial compact connected boundaryless manifold with smooth positive density. It uses neither the Hörmander nor the DG08 hypothesis. It does not assert the local interior estimate in `compact_elliptic`. The restrictive hypothesis here is original-field rank, not merely bracket rank.
 * `lake build LiYau LiYau.Axioms` passed (21,361 jobs). `lake env lean tools/CheckAxioms.lean` passed on 13,295 constants including 9,339 theorem declarations in 1,455 imported modules.
+
+### A subelliptic gain for families of compactly supported smooth functions
+
+* SubellipticTest through SubellipticGrowth establish the formal adjoint identity, horizontal energy estimate with divergence sources and scale-dependent L² estimates on a fixed compact support.
+* SubellipticBracket, SubellipticWords and SubellipticFrame obtain the time gain, use the Jacobi identity for arbitrary bracket words, and extract a common strictly positive gain ε from rank on the compact set. SubellipticDifferentiate and SubellipticIterate preserve the divergence source equation under differentiation.
+* `Subelliptic.iterate_gain` bounds derivatives of order n by O(r^(n(1−ε))) in L² for a uniformly bounded family satisfying the differentiated equation and scale closure. The next step is to realize this family by kernels applied to the distributional solution.
+* Both Lake targets passed (21,381 jobs). The whole-library check passed for 13,516 constants including 9,479 theorems.

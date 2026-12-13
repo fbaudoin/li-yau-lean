@@ -1,3 +1,13 @@
+import LiYau.SubellipticIterate
+import LiYau.SubellipticDifferentiate
+import LiYau.SubellipticFrame
+import LiYau.SubellipticWords
+import LiYau.SubellipticBracket
+import LiYau.SubellipticGrowth
+import LiYau.SubellipticRate
+import LiYau.SubellipticHeat
+import LiYau.SubellipticEnergy
+import LiYau.SubellipticTest
 import LiYau.VectorFullRank
 import LiYau.VectorCDKernel
 import LiYau.VectorCD
@@ -6343,3 +6353,21 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.VectorForm.SmoothDensity.full_kernel
 #print axioms LiYau.VectorForm.SmoothDensity.full_estimates
 #print axioms LiYau.VectorForm.SmoothDensity.compact_full_rank
+#print axioms LiYau.Subelliptic.comm
+#print axioms LiYau.Subelliptic.parts
+#print axioms LiYau.Subelliptic.schwarz
+#print axioms LiYau.Subelliptic.size_mul
+#print axioms LiYau.Subelliptic.Equation.energy
+#print axioms LiYau.Subelliptic.Equation.horizontal
+#print axioms LiYau.Subelliptic.horizontal
+#print axioms LiYau.Subelliptic.Gain.commute
+#print axioms LiYau.Subelliptic.temporal
+#print axioms LiYau.Subelliptic.word_action
+#print axioms LiYau.Subelliptic.word_gain
+#print axioms LiYau.Subelliptic.frame_control
+#print axioms LiYau.Subelliptic.Rank.gain
+#print axioms LiYau.Subelliptic.second_comm
+#print axioms LiYau.Subelliptic.Equation.derive
+#print axioms LiYau.Subelliptic.Stable.next
+#print axioms LiYau.Subelliptic.Resolves.next
+#print axioms LiYau.Subelliptic.iterate_gain
