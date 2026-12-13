@@ -1,3 +1,16 @@
+import LiYau.VectorElliptic
+import LiYau.ParabolicRegularity
+import LiYau.ParabolicFourier
+import LiYau.ParabolicDual
+import LiYau.ParabolicNormalize
+import LiYau.ParabolicDecay
+import LiYau.ParabolicPair
+import LiYau.ParabolicFamily
+import LiYau.ParabolicPrincipal
+import LiYau.ParabolicExpansion
+import LiYau.ParabolicPhase
+import LiYau.ParabolicTest
+import LiYau.FourierRegularity
 import LiYau.VectorFrequency
 import LiYau.VectorSobolevGain
 import LiYau.SobolevAbsorb
@@ -6282,3 +6295,28 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.VectorForm.hormander_of_gain
 #print axioms LiYau.VectorForm.FrequencyStep.gain
 #print axioms LiYau.VectorForm.hormander_of_frequency
+#print axioms LiYau.Regularity.Rapid.moment
+#print axioms LiYau.Regularity.smooth_of_rapid
+#print axioms LiYau.VectorForm.Parabolic.adj_comp
+#print axioms LiYau.VectorForm.Parabolic.adj_integral
+#print axioms LiYau.VectorForm.Parabolic.wave_first
+#print axioms LiYau.VectorForm.Parabolic.wave_second
+#print axioms LiYau.VectorForm.Parabolic.expansion
+#print axioms LiYau.VectorForm.Parabolic.nonzero
+#print axioms LiYau.VectorForm.Parabolic.reciprocal
+#print axioms LiYau.VectorForm.Parabolic.Family.adjoint
+#print axioms LiYau.VectorForm.Parabolic.Family.lower
+#print axioms LiYau.VectorForm.Parabolic.Family.identity
+#print axioms LiYau.VectorForm.Parabolic.rapid
+#print axioms LiYau.VectorForm.Parabolic.normalized
+#print axioms LiYau.VectorForm.Parabolic.recover
+#print axioms LiYau.VectorForm.Parabolic.compare_frequency
+#print axioms LiYau.VectorForm.Parabolic.transform
+#print axioms LiYau.VectorForm.Parabolic.fourier_rapid
+#print axioms LiYau.VectorForm.Parabolic.cutoff
+#print axioms LiYau.VectorForm.Parabolic.regularity
+#print axioms LiYau.VectorForm.SmoothDensity.of_charts
+#print axioms LiYau.VectorForm.FullRank.bracket
+#print axioms LiYau.VectorForm.DensityChart.spanning
+#print axioms LiYau.VectorForm.SmoothDensity.elliptic
+#print axioms LiYau.VectorForm.SmoothDensity.compact_elliptic

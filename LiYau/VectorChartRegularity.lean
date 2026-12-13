@@ -64,18 +64,21 @@ theorem smooth_glue [μ.IsOpenPosMeasure]
 
 variable [μ.IsOpenPosMeasure] [Nontrivial E]
 
-theorem SmoothDensity.hypoelliptic (h : SmoothDensity I μ ν)
+theorem SmoothDensity.of_charts (h : SmoothDensity I μ ν)
     (b : ∀ i, CMDiff ∞ (A i) ∧ Adjoint μ (V i) (A i))
-    (r : ∀ x, BracketRank V x) (g : HormanderInput ν ι) : Hypoelliptic μ V A := by
+    (g : ∀ (e : OpenPartialHomeomorph X E) (Y : ι → Field 𝓘(ℝ,E) E),
+      DensityChart I μ ν e (fun _ => 1) → ChartFields V Y e →
+      ∀ T > 0, ∀ w, ChartEquation ν Y T e.target w →
+        ∃ v : ℝ → E → ℝ,
+          (∀ᵐ z ∂Λ, z ∈ Ioo 0 T ×ˢ e.target → v z.1 z.2 = w z.1 z.2) ∧
+          ∀ z ∈ Ioo 0 T ×ˢ e.target, ContMDiffAt Q S ∞ v.uncurry z) :
+    Hypoelliptic μ V A := by
   intro T t u p
   apply smooth_glue
   intro x
   obtain ⟨F,H',l⟩ := h.volume_chart x
   obtain ⟨e,Y,d,i,a⟩ := H'.fields l V
-  have rank (z) (j : z ∈ e.target) : BracketRank Y z := by
-    have k := d.rank a (e.map_target j) (r _)
-    rwa [e.right_inv j] at k
-  obtain ⟨w,m,c⟩ := g Y e.target e.open_target rank T t _ (d.equation a b p)
+  obtain ⟨w,m,c⟩ := g e Y d a T t _ (d.equation a b p)
   refine ⟨e.source,e.open_source,i,fun t y => w t (e y),?_,?_⟩
   · have l := d.chart_fwd.quasiMeasurePreserving.ae (ae_restrict_of_ae m)
     unfold Filter.EventuallyEq
@@ -91,6 +94,16 @@ theorem SmoothDensity.hypoelliptic (h : SmoothDensity I μ ν)
   have f : ContMDiffAt P Q ∞ (fun z : ℝ × X => (z.1,e z.2)) z :=
     contMDiffAt_fst.prodMk ((d.forward _ j.2).comp _ contMDiffAt_snd)
   exact (c _ ⟨j.1,e.map_source j.2⟩).comp _ f
+
+theorem SmoothDensity.hypoelliptic (h : SmoothDensity I μ ν)
+    (b : ∀ i, CMDiff ∞ (A i) ∧ Adjoint μ (V i) (A i))
+    (r : ∀ x, BracketRank V x) (g : HormanderInput ν ι) : Hypoelliptic μ V A := by
+  apply h.of_charts b
+  intro e Y d a
+  have rank (z) (j : z ∈ e.target) : BracketRank Y z := by
+    have k := d.rank a (e.map_target j) (r _)
+    rwa [e.right_inv j] at k
+  exact g Y e.target e.open_target rank
 
 end
 end LiYau.VectorForm
