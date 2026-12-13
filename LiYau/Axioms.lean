@@ -1,3 +1,11 @@
+import LiYau.VectorWeightedInputs
+import LiYau.VectorCompactEuclidean
+import LiYau.VectorChartRegularity
+import LiYau.VectorChartEquation
+import LiYau.VectorChartTest
+import LiYau.VectorChartIntegral
+import LiYau.VectorChartProduct
+import LiYau.VectorChartMeasure
 import LiYau.VectorLocalBracket
 import LiYau.VectorDGOrders
 import LiYau.VectorDGPaste
@@ -5705,3 +5713,29 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.VectorForm.DG08.input
 
 #print axioms LiYau.VectorForm.SmoothDensity.local_bracket
+
+#print axioms LiYau.VectorForm.cutoff_measure_lower
+#print axioms LiYau.VectorForm.cutoff_measure_upper
+#print axioms LiYau.VectorForm.DensityChart.cutoff
+#print axioms LiYau.VectorForm.DensityChart.measure
+
+#print axioms LiYau.VectorForm.chartBack_eq
+#print axioms LiYau.VectorForm.chartFwd_eq
+#print axioms LiYau.VectorForm.DensityChart.chart_back
+#print axioms LiYau.VectorForm.DensityChart.chart_fwd
+
+#print axioms LiYau.VectorForm.DensityChart.chart_square
+#print axioms LiYau.VectorForm.DensityChart.chart_integral
+
+#print axioms LiYau.VectorForm.DensityChart.lift_test
+#print axioms LiYau.VectorForm.DensityChart.pull_adjoint_test
+
+#print axioms LiYau.VectorForm.DensityChart.equation
+
+#print axioms LiYau.VectorForm.smooth_glue
+#print axioms LiYau.VectorForm.SmoothDensity.hypoelliptic
+
+#print axioms LiYau.VectorForm.SmoothDensity.compact_euclidean
+
+#print axioms LiYau.VectorForm.HormanderInput.global
+#print axioms LiYau.VectorForm.weighted_euclidean_inputs

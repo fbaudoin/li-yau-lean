@@ -1,3 +1,11 @@
+import LiYau.VectorWeightedInputs
+import LiYau.VectorCompactEuclidean
+import LiYau.VectorChartRegularity
+import LiYau.VectorChartEquation
+import LiYau.VectorChartTest
+import LiYau.VectorChartIntegral
+import LiYau.VectorChartProduct
+import LiYau.VectorChartMeasure
 import LiYau.VectorLocalBracket
 import LiYau.VectorDGOrders
 import LiYau.VectorDGPaste
