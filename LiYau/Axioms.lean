@@ -1,3 +1,10 @@
+import LiYau.VectorWeightedKernel
+import LiYau.VectorBracketKernel
+import LiYau.VectorBracketRegular
+import LiYau.ParabolicHormander
+import LiYau.ParabolicWeak
+import LiYau.ParabolicBracket
+import LiYau.SubellipticInterior
 import LiYau.SubellipticRapid
 import LiYau.SubellipticPowers
 import LiYau.SubellipticConvolve
@@ -6411,3 +6418,17 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Subelliptic.Localizer.trade
 #print axioms LiYau.Subelliptic.Localizer.rapid
 #print axioms LiYau.Subelliptic.Localizer.smooth
+#print axioms LiYau.Subelliptic.Localizer.smooth_haar
+#print axioms LiYau.Subelliptic.Localizer.cutoff
+#print axioms LiYau.Subelliptic.Localizer.regularity
+#print axioms LiYau.VectorForm.Parabolic.spatial_word
+#print axioms LiYau.VectorForm.Parabolic.rank
+#print axioms LiYau.VectorForm.Parabolic.test_real
+#print axioms LiYau.VectorForm.Parabolic.weak
+#print axioms LiYau.VectorForm.Parabolic.interior
+#print axioms LiYau.VectorForm.hormander
+#print axioms LiYau.VectorForm.SmoothDensity.bracket_hypoelliptic
+#print axioms LiYau.VectorForm.SmoothDensity.compact_dg08
+#print axioms LiYau.VectorForm.weighted_dg08
+#print axioms LiYau.VectorForm.SmoothDensity.compact_kernel
+#print axioms LiYau.VectorForm.weighted_kernel
