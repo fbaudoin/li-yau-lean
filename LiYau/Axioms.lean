@@ -1,3 +1,15 @@
+import LiYau.SymbolCorollaries
+import LiYau.SymbolClassical
+import LiYau.SymbolCDPositive
+import LiYau.SymbolShift
+import LiYau.SymbolData
+import LiYau.SymbolCDEstimate
+import LiYau.SymbolCDWindow
+import LiYau.SymbolControlled
+import LiYau.SymbolSubcaloric
+import LiYau.SymbolQuantity
+import LiYau.SymbolDrift
+import LiYau.SymbolOpProduct
 import LiYau.SymbolComparison
 import LiYau.SymbolDeficit
 import LiYau.SymbolBarrier
@@ -6023,3 +6035,38 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.DiffusionSymbol.Comparison.deficit
 
 #print axioms LiYau.DiffusionSymbol.Comparison.bounded
+
+#print axioms LiYau.DiffusionSymbol.op_product
+
+#print axioms LiYau.DiffusionSymbol.op_translate
+#print axioms LiYau.DiffusionSymbol.pair_translate
+#print axioms LiYau.DiffusionSymbol.remove_drift
+
+#print axioms LiYau.DiffusionSymbol.quantity_smooth
+#print axioms LiYau.DiffusionSymbol.weighted_smooth
+
+#print axioms LiYau.DiffusionSymbol.drift_bound
+#print axioms LiYau.DiffusionSymbol.subcaloric
+
+#print axioms LiYau.DiffusionSymbol.coefficient_bound
+
+#print axioms LiYau.DiffusionSymbol.cd_window
+
+#print axioms LiYau.DiffusionSymbol.cd_estimate
+
+#print axioms LiYau.DiffusionSymbol.op_compact
+#print axioms LiYau.DiffusionSymbol.data_bound
+#print axioms LiYau.DiffusionSymbol.shift_energy
+
+#print axioms LiYau.DiffusionSymbol.shift_smooth
+#print axioms LiYau.DiffusionSymbol.shift_time
+#print axioms LiYau.DiffusionSymbol.shift_controlled
+
+#print axioms LiYau.DiffusionSymbol.cd_positive
+
+#print axioms LiYau.DiffusionSymbol.bg_two
+#print axioms LiYau.DiffusionSymbol.classical_bg
+
+#print axioms LiYau.DiffusionSymbol.cd_li_yau
+#print axioms LiYau.DiffusionSymbol.cd_poincare
+#print axioms LiYau.DiffusionSymbol.cd_uniform

@@ -2140,3 +2140,10 @@ Next target prop:intrinsic-id for variable smooth vector fields. Start by closin
 * `DiffusionSymbol.Comparison.majorized` gives comparison on a complete polar space with an upper majorant uniformly bounded in L² and L∞. SymbolEvolve and SymbolEvolveTime prove joint smoothness, the time derivative formula and the classical heat equation on compact smooth data.
 * `Comparison.bounded` in SymbolComparison uses smooth heat barriers and stochastic completeness to remove the L² majorization assumption for smooth bounded-above subsolutions. This uses a smooth positive heat kernel and no volume growth assumption. Next apply comparison to the BG quantity multiplied by the solution.
 * `lake build LiYau LiYau.Axioms` passed (21,191 jobs, 3,636 checks, standard axioms only). The earlier full kernel replay with leanchecker-paranoid completed successfully for the 1,304-module snapshot through f095a7f.
+
+### Direct noncompact curvature theorem
+
+* SymbolOpProduct through SymbolSubcaloric cancel the logarithmic drift by multiplying the weighted two-gradient quantity by the heat solution. SymbolControlled, SymbolCDWindow and SymbolCDEstimate apply bounded comparison on positive time windows.
+* SymbolData, SymbolShift and SymbolCDPositive bound the evolved time derivative by evolving the generator of the initial datum, apply the estimate after adding a positive constant and pass to zero. SymbolClassical proves `bg_two` at every positive time on compact smooth nonnegative probability data.
+* SymbolCorollaries proves `cd_li_yau`, `cd_poincare` and `cd_uniform` directly, superseding the earlier dependency on a quoted gradient estimate. The inputs are smooth symbols, smooth positive density, complete polar metric, smooth positive form heat kernel, mass one, bounded heat gradients over finite times on compact smooth data, horizontal–vertical commutation and generalized CD. The uniform result assumes nonnegative curvature.
+* `lake build LiYau LiYau.Axioms` passed (21,215 jobs, 3,659 checks, standard axioms only).
