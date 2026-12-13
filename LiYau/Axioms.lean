@@ -1,3 +1,7 @@
+import LiYau.BookRowDomain
+import LiYau.BookThreshold
+import LiYau.BookBellGradient
+import LiYau.BookRadial
 import LiYau.BookTime
 import LiYau.BookLimit
 import LiYau.BookRate
@@ -4484,3 +4488,17 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Book.dt_bound
 #print axioms LiYau.Book.dt_mem
 #print axioms LiYau.Book.row_derivative
+
+#print axioms LiYau.Book.row_lip
+#print axioms LiYau.Book.row_compact
+
+#print axioms LiYau.Book.bell_gradient
+#print axioms LiYau.Book.bell_gradient_mem
+
+#print axioms LiYau.Book.cut_grad
+#print axioms LiYau.Book.cut_mem
+
+#print axioms LiYau.Book.image_grad
+#print axioms LiYau.Book.row_grad
+#print axioms LiYau.Book.row_grad_mem
+#print axioms LiYau.Book.row_domain

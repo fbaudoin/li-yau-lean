@@ -1836,3 +1836,9 @@ Next prove that `Horizontal.infinitesimal` in LieAdSmooth agrees with the Mathli
 * BookGaussian bounds the two images by the radial Gaussian and gives a displacement estimate. BookRate compares the time derivative on a window with a wider Gaussian.
 * BookLimit proves dominated convergence and strong differentiation in L² with almost-everywhere representatives. BookTime obtains the strong row derivative for every positive time.
 * `lake build LiYau LiYau.Axioms` passed with 2,827 checks and only the standard axioms.
+
+### Euclidean books · spatial domain
+
+* BookRadial bounds row Lipschitz constants and proves compactness of positive superlevels. BookBellGradient computes the Euclidean gradient and proves square integrability.
+* BookThreshold closes positive functions by subtracting a threshold and taking the positive part. BookRowDomain identifies both components of the graph limit for each reflected row.
+* `lake build LiYau LiYau.Axioms` passed with 2,837 checks and only the standard axioms.
