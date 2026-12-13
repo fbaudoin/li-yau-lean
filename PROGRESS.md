@@ -14,6 +14,8 @@ The current manuscript is `tex version/Li_Yau_formalized.tex`.
 * Under general bracket generation, [VectorBracketTail](LiYau/VectorBracketTail.lean) gives compact Li–Yau with time coefficient 1 and sharp gradient decay at the first positive eigenvalue after every positive waiting time. Constants may depend on the waiting time. [VectorGlobalL1](LiYau/VectorGlobalL1.lean) gives global L¹ Poincaré under the same geometric hypotheses.
 * [SignatureInterior](LiYau/SignatureInterior.lean) proves `Signature.dg08` at arbitrary bracket length. [VectorHormanderAll](LiYau/VectorHormanderAll.lean) gives `SmoothDensity.local_hormander` and `SmoothDensity.compact_hormander` with no extra analytic input, completing both parts of the compact theorem.
 * [LiePolynomial](LiYau/LiePolynomial.lean) proves global doubling and the first-power gradient inequality on connected Lie groups from the polynomial volume upper bound. [LieCharacterization](LiYau/LieCharacterization.lean) proves Theorem E(b) for the kernel, positive weak and positive smooth solutions.
+* [VectorOpenHormander](LiYau/VectorOpenHormander.lean) proves the pointwise local estimate on the positive smooth representative of an integrated weak solution. It also supplies jointly smooth kernels on complete bracket-generating manifolds.
+* [BookPageExtension](LiYau/BookPageExtension.lean), [BookBoundarySlices](LiYau/BookBoundarySlices.lean) and [BookKirchhoff](LiYau/BookKirchhoff.lean) give the matching trace description of the Euclidean book and its full Kirchhoff generator domain.
 
 ## Compact spaces
 

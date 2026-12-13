@@ -17,7 +17,7 @@ Lean 4 (`leanprover/lean4:v4.37.0-rc2`) and Mathlib (master, pinned in `lake-man
 | Lie groups | [LieGroupTheorem](LiYau/LieGroupTheorem.lean), [LieCharacterization](LiYau/LieCharacterization.lean), [CarnotTheorem](LiYau/CarnotTheorem.lean) | Bracket generation on a connected group gives finite defect. Zero defect is equivalent to polynomial growth. Stratification and simple connectivity give dimension-only constants. |
 | Smooth diffusion symbols | [SymbolMetric](LiYau/SymbolMetric.lean), [SymbolCorollaries](LiYau/SymbolCorollaries.lean), [SymbolCDWeak](LiYau/SymbolCDWeak.lean) | Smooth positive density and finite polar metric inducing the topology for the intrinsic form. The generalized CD results use completeness, a smooth positive heat kernel, commutation and bounds on both gradients of heat evolutions of compact smooth data on closed positive-time windows. They take either conservation or finite integrated vertical energy on those windows. |
 | Ordinary Bakry–Émery CD | [SymbolBakry](LiYau/SymbolBakry.lean) | Smooth positive density, complete polar metric, smooth positive form heat kernel and finite-dimensional CD. Conservation and heat gradient bounds are derived. |
-| Smooth vector fields on manifolds | [VectorSmoothDensity](LiYau/VectorSmoothDensity.lean), [VectorBracketJoint](LiYau/VectorBracketJoint.lean) | Smooth positive density gives the form. Full bracket rank gives the intrinsic metric and, on compact manifolds, the jointly smooth kernel. [ParabolicHormander](LiYau/ParabolicHormander.lean) proves the required distributional regularity. |
+| Smooth vector fields on manifolds | [VectorSmoothDensity](LiYau/VectorSmoothDensity.lean), [VectorBracketJoint](LiYau/VectorBracketJoint.lean) | Smooth positive density gives the form. Full bracket rank gives the intrinsic metric. [VectorOpenHormander](LiYau/VectorOpenHormander.lean) gives a jointly smooth kernel when the control metric is complete. [ParabolicHormander](LiYau/ParabolicHormander.lean) proves the required distributional regularity. |
 | General bracket-generating systems | [VectorHormanderAll](LiYau/VectorHormanderAll.lean) | Smooth positive density and bracket generation give the local theorem and both all-time compact conclusions at arbitrary bracket length. |
 | Weighted homogeneous fields | [VectorWeightedAll](LiYau/VectorWeightedAll.lean), [VectorBracketJoint](LiYau/VectorBracketJoint.lean) | Positive integer weights, degree one and bracket generation at the origin give the control metric, jointly smooth kernel and all-scale Li–Yau estimates at arbitrary bracket length. |
 | Smooth flows and curvature | [CDFlowCalculus](LiYau/CDFlowCalculus.lean), [CDKernel](LiYau/CDKernel.lean), [BGPoincare](LiYau/BGPoincare.lean) | Direct compact maximum principle or bounded comparison via heat barriers on complete conservative spaces. |
@@ -32,6 +32,8 @@ For smooth global fields and a smooth positive density on a nontrivial compact c
 * For the same time range, [TailLY](LiYau/VectorTailLY.lean) gives Γ(log u) − ∂ₜ log u ≤ M(s)/t pointwise for heat kernel rows, positive classical solutions and positive smooth representatives of positive weak solutions. M(s) is independent of the solution and the end of the strip.
 
 [VectorHormanderAll](LiYau/VectorHormanderAll.lean) proves `SmoothDensity.compact_hormander`. It gives the kernel and solution bounds for all positive times with some δ ≥ 1 and zero defect, and the optimal gradient decay exponent λ₁. The same file proves the local result `SmoothDensity.local_hormander` without compactness. Neither theorem requires transverse symmetries or a uniform bound on bracket length as an input.
+
+[VectorOpenHormander](LiYau/VectorOpenHormander.lean) proves `SmoothDensity.local_weak_hormander` on a nontrivial connected manifold without boundary. The integrated weak equation on an open time set times an open spatial set gives a unique continuous representative there. For positive solutions this representative is smooth, strictly positive, regular in the form sense and satisfies pointwise Li–Yau at every admissible cylinder center. The constants and maximum radius can be chosen uniformly on a compact set of centers. Completeness is only needed for the separate global kernel construction `complete_smooth_kernel`.
 
 ### How the small-radius estimate works
 
@@ -57,7 +59,9 @@ For smooth global fields and a smooth positive density on a nontrivial compact c
 
 [BookTheorem](LiYau/BookTheorem.lean) proves `prop:euclidean-books` for every page dimension `d + 1` and `N ≥ 2` pages. For both the kernel and all positive weak solutions the least coefficient at zero defect is `(N − 1)²`.
 
-[BookDirichlet](LiYau/BookDirichlet.lean) closes compact Lipschitz functions in the sum of the pagewise Sobolev norms. This uses a common value along the spine on the core. The project does not separately characterize the domain by a Sobolev trace operator. [BookGamma](LiYau/BookGamma.lean) identifies the energy density and [BookIntrinsic](LiYau/BookIntrinsic.lean) recovers the glued metric.
+[BookDirichlet](LiYau/BookDirichlet.lean) closes compact Lipschitz functions in the sum of the pagewise Sobolev norms. [BookPageExtension](LiYau/BookPageExtension.lean) proves `Book.pagewise_iff`. The domain consists exactly of functions in W¹,² on each open page with matching L² traces. [BookTraceUnique](LiYau/BookTraceUnique.lean) constructs the bounded linear trace on the closed form domain. [BookBoundarySlices](LiYau/BookBoundarySlices.lean) identifies the trace as the value at height zero of the continuous L² version of the sections. [BookGamma](LiYau/BookGamma.lean) identifies the energy density and [BookIntrinsic](LiYau/BookIntrinsic.lean) recovers the glued metric.
+
+[BookKirchhoff](LiYau/BookKirchhoff.lean) proves `Book.Boundary.kirchhoff_iff` and `domain_iff`. The nonnegative form operator acts as minus the pagewise Laplacian. Its domain consists of W²,² pages with common values in the trace sense and zero sum of the outgoing normal traces. [BookBoundaryUnfold](LiYau/BookBoundaryUnfold.lean) and [BookWeakPairing](LiYau/BookWeakPairing.lean) derive second derivatives by reflection and Euclidean difference quotients. The domain results include one page and one-dimensional pages.
 
 [BookResidual](LiYau/BookResidual.lean) tests the two-image formula by unfolding pairs of pages. [BookRepresentation](LiYau/BookRepresentation.lean) proves that the formula gives the kernel of this form. [BookOptimal](LiYau/BookOptimal.lean) obtains sharpness by taking one-sided limits to the spine.
 
@@ -252,8 +256,8 @@ hypotheses (fields of interface structures) that state
 
 [FormWBEReps](LiYau/FormWBEReps.lean) proves the same-ball (2,2)-Poincaré inequality directly from the intrinsic form, kernel, doubling and weak Bakry–Émery at a positive scale. [FormRowBound](LiYau/FormRowBound.lean) supplies the required row bounds without LY or PHI.
 
-[The axiom audit](LiYau/Axioms.lean) checks 4,367 named declarations.
-Three use no axioms. The others depend only on `propext`, `Classical.choice`
+[The axiom audit](LiYau/Axioms.lean) checks 4,644 named declarations.
+Four use no axioms. The others depend only on `propext`, `Classical.choice`
 and `Quot.sound`. The hypotheses supplied through structures remain explicit.
 
 After building, run `lake env lean tools/CheckAxioms.lean` for a second check. It fails on any dependency outside those three axioms across the constants in every LiYau module imported by the library root. The named audit also guards against removal or renaming of a listed result.
@@ -1112,7 +1116,7 @@ Labels of `tex version/Li_Yau_formalized.tex`, in order. The entries for Section
 | Corollary `cor:BG-LY` | [DiffusionSymbol.cd_li_yau](LiYau/SymbolCorollaries.lean) gives the pointwise estimate from generalized CD, commutation and the standing analytic hypotheses above |
 | Corollary `cor:BG-Poincare` | [DiffusionSymbol.cd_poincare](LiYau/SymbolCorollaries.lean) and [cd_uniform](LiYau/SymbolCorollaries.lean) for functions smooth near the closed ball, with the same inputs |
 | Lemma `lem:DG-local` | [VectorForm.LocalInterior.dg_local](LiYau/VectorLocalLY.lean) from the patchwise DG interior estimates of orders zero and one. [DGOrders.uniform](LiYau/VectorDGOrders.lean) and [SmoothDensity.dg](LiYau/VectorChartInterior.lean) reduce these to the two estimates for an individual Euclidean solution in dimension at least three. [Signature.dg08](LiYau/SignatureInterior.lean) supplies them. |
-| Proposition `prop:Hormander-local-LY` | [SmoothDensity.local_hormander](LiYau/VectorHormanderAll.lean) proves the estimate for positive classical solutions under bracket generation. |
+| Proposition `prop:Hormander-local-LY` | [SmoothDensity.local_hormander](LiYau/VectorHormanderAll.lean) proves the estimate for positive classical solutions under bracket generation. [SmoothDensity.local_weak_hormander](LiYau/VectorOpenHormander.lean) covers positive integrated weak solutions on open rectangles. |
 | Theorem `thm:compact-LY` | [SmoothDensity.compact_hormander](LiYau/VectorHormanderAll.lean) proves both parts at arbitrary bracket length, including optimality of the gradient decay rate. |
 | Proposition `prop:homogeneous-LY` | [VectorForm.weighted_smooth_kernel](LiYau/VectorBracketJoint.lean) constructs the jointly smooth kernel. [weighted_all](LiYau/VectorWeightedAll.lean) proves both parts at arbitrary bracket length, including the global estimate for smooth representatives of positive weak solutions. |
 | Theorem `thm:Lie-groups` | `Hormander.estimates` (a), `Hormander.entropy` (c). [Hormander.characterization](LiYau/LieCharacterization.lean) proves (b) for polynomial upper growth, including the smooth and weak converses. |
