@@ -2522,3 +2522,8 @@ The run started from `cbc1db4` on `codex/compact-spectral-gap`. The top of this 
 
 * `Levi.fixed` minimizes the maximum of a Euclidean norm over a compact operator family. `Bounded.reduce` obtains an infinitesimally fixed representative of an invariant coset. `Bounded.hom` passes the bound to spaces of linear maps, hence also bilinear maps.
 * Both Lake targets and the axiom checker passed. Independent trust-zero rebuilding and incremental kernel replay passed through `c9ceb0b`. Next, prove the first and second Whitehead lemmas in this setting to split abelian extensions.
+
+### Vanishing of first and second cohomology
+
+* `Levi.first` proves that every linear cocycle for a bounded representation of a perfect algebra with bounded adjoint action is an orbit map. `Levi.second` obtains an invariant representative of a two-cocycle and applies the first lemma to a trivial-coefficient dual action.
+* Both Lake targets and the axiom checker passed. Apply `Levi.second` successively to the abelian layers in the lowering ideal.

@@ -1,3 +1,6 @@
+import LiYau.LeviSecond
+import LiYau.LeviBoundary
+import LiYau.LeviFirst
 import LiYau.LeviHom
 import LiYau.LeviAction
 import LiYau.LeviFixed
@@ -7363,3 +7366,8 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Levi.Bounded.reduce
 #print axioms LiYau.Levi.hom_word
 #print axioms LiYau.Levi.Bounded.hom
+#print axioms LiYau.Levi.first
+#print axioms LiYau.Levi.delta_equivariant
+#print axioms LiYau.Levi.delta_two
+#print axioms LiYau.Levi.invariant_two
+#print axioms LiYau.Levi.second
