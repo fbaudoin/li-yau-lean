@@ -1,3 +1,13 @@
+import LiYau.VectorStepCompact
+import LiYau.VectorStepKernel
+import LiYau.VectorStepCD
+import LiYau.VectorStepVertical
+import LiYau.VectorStepProduct
+import LiYau.VectorMixedAbsorb
+import LiYau.VectorMixedBound
+import LiYau.VectorMixedControl
+import LiYau.VectorStepControl
+import LiYau.VectorStepTwo
 import LiYau.VectorBracketJoint
 import LiYau.VectorStrongKernel
 import LiYau.VectorStrongRow
@@ -6523,3 +6533,17 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.VectorForm.WeakRegular.smooth_kernel
 #print axioms LiYau.VectorForm.SmoothDensity.compact_smooth_kernel
 #print axioms LiYau.VectorForm.weighted_smooth_kernel
+#print axioms LiYau.VectorForm.Bochner.StepTwo.bracket
+#print axioms LiYau.VectorForm.Bochner.jet_control
+#print axioms LiYau.VectorForm.Bochner.vertical_control
+#print axioms LiYau.VectorForm.Bochner.transverse_control
+#print axioms LiYau.VectorForm.Bochner.mixed_error
+#print axioms LiYau.VectorForm.Bochner.split_error
+#print axioms LiYau.VectorForm.Bochner.mixed_bound
+#print axioms LiYau.VectorForm.Bochner.product
+#print axioms LiYau.VectorForm.Bochner.Symmetries.gamma
+#print axioms LiYau.VectorForm.Bochner.Symmetries.pair
+#print axioms LiYau.VectorForm.Bochner.Symmetries.vertical
+#print axioms LiYau.VectorForm.Bochner.step_cd
+#print axioms LiYau.VectorForm.SmoothDensity.step_kernel
+#print axioms LiYau.VectorForm.SmoothDensity.compact_step_two

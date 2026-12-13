@@ -1,3 +1,13 @@
+import LiYau.VectorStepCompact
+import LiYau.VectorStepKernel
+import LiYau.VectorStepCD
+import LiYau.VectorStepVertical
+import LiYau.VectorStepProduct
+import LiYau.VectorMixedAbsorb
+import LiYau.VectorMixedBound
+import LiYau.VectorMixedControl
+import LiYau.VectorStepControl
+import LiYau.VectorStepTwo
 import LiYau.VectorBracketJoint
 import LiYau.VectorStrongKernel
 import LiYau.VectorStrongRow
