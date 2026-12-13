@@ -1,3 +1,16 @@
+import LiYau.VectorCompactDG
+import LiYau.VectorChartInterior
+import LiYau.VectorChartCaloric
+import LiYau.VectorChartCorrection
+import LiYau.VectorChartAccess
+import LiYau.VectorChartTravel
+import LiYau.VectorCarries
+import LiYau.VectorChartFields
+import LiYau.VectorChartRank
+import LiYau.VectorVolumeChart
+import LiYau.VectorVolumeGerm
+import LiYau.VectorVolumeShear
+import LiYau.VectorShear
 import LiYau.VectorDGDimensions
 import LiYau.VectorLiftInterior
 import LiYau.VectorLiftOperator
@@ -5587,3 +5600,50 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 
 #print axioms LiYau.VectorForm.dg_dimensions
 #print axioms LiYau.VectorForm.weighted_dg
+
+#print axioms LiYau.VectorForm.shear_det
+#print axioms LiYau.VectorForm.shear_jacobian
+
+#print axioms LiYau.VectorForm.displacement_smooth
+#print axioms LiYau.VectorForm.displacement_derivative
+#print axioms LiYau.VectorForm.shear_volume
+
+#print axioms LiYau.VectorForm.smooth_density_germ
+#print axioms LiYau.VectorForm.invertible_derivative
+#print axioms LiYau.VectorForm.volume_germ
+
+#print axioms LiYau.VectorForm.DensityChart.flatten
+#print axioms LiYau.VectorForm.SmoothDensity.volume_chart
+#print axioms LiYau.VectorForm.extend_overlap
+
+#print axioms LiYau.VectorForm.DensityChart.invertible
+#print axioms LiYau.VectorForm.DensityChart.word
+#print axioms LiYau.VectorForm.DensityChart.rank
+
+#print axioms LiYau.VectorForm.extend_germ
+#print axioms LiYau.VectorForm.DensityChart.fields
+
+#print axioms LiYau.VectorForm.Carries.velocity
+#print axioms LiYau.VectorForm.Carries.travel
+#print axioms LiYau.VectorForm.Carries.short
+#print axioms LiYau.VectorForm.Carries.compare
+#print axioms LiYau.VectorForm.Carries.window
+
+#print axioms LiYau.VectorForm.DensityChart.inverse_push
+#print axioms LiYau.VectorForm.DensityChart.carry_in
+#print axioms LiYau.VectorForm.DensityChart.carry_out
+
+#print axioms LiYau.VectorForm.DensityChart.extension_access
+#print axioms LiYau.VectorForm.DensityChart.extension
+
+#print axioms LiYau.VectorForm.DensityChart.correction_eq
+#print axioms LiYau.VectorForm.DensityChart.adjoint_eq
+
+#print axioms LiYau.VectorForm.DensityChart.pull_test
+#print axioms LiYau.VectorForm.DensityChart.pull_laplace
+#print axioms LiYau.VectorForm.DensityChart.pull_caloric
+
+#print axioms LiYau.VectorForm.DensityChart.interior_of_extension
+#print axioms LiYau.VectorForm.SmoothDensity.dg
+
+#print axioms LiYau.VectorForm.LocalFlows.compact_dg

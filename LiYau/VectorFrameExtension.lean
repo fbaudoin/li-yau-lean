@@ -12,12 +12,12 @@ variable {V : ι → Field 𝓘(ℝ,E) E} {K : Set E}
 
 variable {β : Type*}
 
-theorem extend_rank (V : ι → Field J E) (D : β → E)
+theorem extend_overlap (V : ι → Field J E) (D : β → E)
     (d : Submodule.span ℝ (range D) = ⊤) (o : E) {r : ℝ} (p : 0 < r)
     (h : ∀ x ∈ ball o (2*r), BracketRank V x) :
     ∃ W : ι ⊕ β → Field J E,
-      (∀ x, (∀ᶠ z in 𝓝 x, ∀ i, (W (.inl i)).val z = (V i).val z) ∨
-        (∀ᶠ z in 𝓝 x, ∀ j, coordinateWord W (.leaf (.inr j)) z = D j)) ∧
+      (∀ x ∈ ball o (2*r), ∀ i, (W (.inl i)).val x = (V i).val x) ∧
+      (∀ x ∉ closedBall o (3*r/2), ∀ j, coordinateWord W (.leaf (.inr j)) x = D j) ∧
       (∀ x ∈ closedBall o r, (∀ i, (W (.inl i)).val x = (V i).val x) ∧
         ∀ j, (W (.inr j)).val x = 0) ∧
       (∀ x ∉ ball o (3*r), (∀ i, (W (.inl i)).val x = 0) ∧
@@ -39,18 +39,8 @@ theorem extend_rank (V : ι → Field J E) (D : β → E)
   have g (x) (i : x ∉ ball o (2*r)) : z x = 1 := by
     rw [mem_ball,not_lt] at i
     exact sub_eq_self.mpr (η.zero_of_le_dist (show 3*r/2 ≤ dist x o by linarith))
-  refine ⟨W,?_,?_,?_,?_⟩
-  · intro x
-    by_cases i : x ∈ ball o (2*r)
-    · left
-      filter_upwards [isOpen_ball.mem_nhds i] with y j
-      exact f y (ball_subset_closedBall j)
-    right
-    rw [mem_ball,not_lt] at i
-    have m : x ∉ closedBall o (3*r/2) := by rw [mem_closedBall]; linarith
-    filter_upwards [isClosed_closedBall.isOpen_compl.mem_nhds m] with y j
-    intro l
-    change y ∉ closedBall o (3*r/2) at j
+  refine ⟨W,fun x i => f x (ball_subset_closedBall i),?_,?_,?_,?_⟩
+  · intro y j l
     rw [mem_closedBall,not_le] at j
     change (1-η y) • D l = _
     rw [η.zero_of_le_dist j.le,sub_zero,one_smul]
@@ -74,6 +64,30 @@ theorem extend_rank (V : ι → Field J E) (D : β → E)
   intro x i j
   filter_upwards [isOpen_ball.mem_nhds i] with y hy
   exact (f y (ball_subset_closedBall hy) j).symm
+
+theorem extend_rank (V : ι → Field J E) (D : β → E)
+    (d : Submodule.span ℝ (range D) = ⊤) (o : E) {r : ℝ} (p : 0 < r)
+    (h : ∀ x ∈ ball o (2*r), BracketRank V x) :
+    ∃ W : ι ⊕ β → Field J E,
+      (∀ x, (∀ᶠ z in 𝓝 x, ∀ i, (W (.inl i)).val z = (V i).val z) ∨
+        (∀ᶠ z in 𝓝 x, ∀ j, coordinateWord W (.leaf (.inr j)) z = D j)) ∧
+      (∀ x ∈ closedBall o r, (∀ i, (W (.inl i)).val x = (V i).val x) ∧
+        ∀ j, (W (.inr j)).val x = 0) ∧
+      (∀ x ∉ ball o (3*r), (∀ i, (W (.inl i)).val x = 0) ∧
+        ∀ j, coordinateWord W (.leaf (.inr j)) x = D j) ∧
+      ∃ (S : Finset (Word (ι ⊕ β))) (c : ℝ), 0 < c ∧ ∀ x, ∀ l : E →L[ℝ] ℝ,
+        c * ‖l‖^2 ≤ ∑ w ∈ S, (l (coordinateWord W w x))^2 := by
+  obtain ⟨W,c,d,a,b,k⟩ := extend_overlap V D d o p h
+  refine ⟨W,fun x => ?_,a,b,k⟩
+  by_cases i : x ∈ ball o (2*r)
+  · left
+    filter_upwards [isOpen_ball.mem_nhds i] with y j
+    exact c y j
+  right
+  rw [mem_ball,not_lt] at i
+  have m : x ∉ closedBall o (3*r/2) := by rw [mem_closedBall]; linarith
+  filter_upwards [isClosed_closedBall.isOpen_compl.mem_nhds m] with y j
+  exact d y j
 
 end
 end LiYau.VectorForm
