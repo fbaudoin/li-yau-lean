@@ -15,7 +15,7 @@ Lean 4 (`leanprover/lean4:v4.37.0-rc2`) and Mathlib (master, pinned in `lake-man
 | Theorems A and B | [FormIntrinsicA](LiYau/FormIntrinsicA.lean), [FormIntrinsicAP](LiYau/FormIntrinsicAP.lean), [FormIntrinsicBF](LiYau/FormIntrinsicBF.lean) | The intrinsic form, its kernel and the stated Li–Yau estimate. |
 | Theorems C and D | [FormTheoremCD](LiYau/FormTheoremCD.lean) | Standing complete intrinsic form and kernel hypotheses. The equivalences are uniform over the chosen set of radii. |
 | Lie groups | [LieGroupTheorem](LiYau/LieGroupTheorem.lean), [LieNilpotent](LiYau/LieNilpotent.lean), [CarnotTheorem](LiYau/CarnotTheorem.lean) | Bracket generation on a connected group gives finite defect. Nilpotence gives zero defect. Stratification and simple connectivity give dimension-only constants. |
-| Smooth vector fields on manifolds | [VectorBracketCompact](LiYau/VectorBracketCompact.lean), [VectorSmoothDensity](LiYau/VectorSmoothDensity.lean) | The form is constructed from smooth positive density. Full bracket rank and smooth local flows give the intrinsic metric. The compact estimates additionally use distributional hypoellipticity and local interior bounds. |
+| Smooth vector fields on manifolds | [VectorBracketCompact](LiYau/VectorBracketCompact.lean), [VectorSmoothDensity](LiYau/VectorSmoothDensity.lean) | The form is constructed from smooth positive density. Full bracket rank gives the intrinsic metric. Smooth local flows are proved in [VectorSmoothODE](LiYau/VectorSmoothODE.lean) and [VectorChartFlow](LiYau/VectorChartFlow.lean). The compact estimates additionally use distributional hypoellipticity and Euclidean interior bounds. |
 | Weighted homogeneous fields | [VectorWeightedEuclidean](LiYau/VectorWeightedEuclidean.lean) | Positive integer weights, degree one and bracket generation at the origin give the control metric. The all-scale estimates use the same two analytic inputs. |
 | Smooth flows and curvature | [CDFlowCalculus](LiYau/CDFlowCalculus.lean), [CDKernel](LiYau/CDKernel.lean), [BGPoincare](LiYau/BGPoincare.lean) | Direct compact maximum principle or the quoted smooth-data semigroup bound on general complete spaces. |
 
@@ -212,7 +212,7 @@ hypotheses (fields of interface structures) that state
 
 [FormWBEReps](LiYau/FormWBEReps.lean) proves the same-ball (2,2)-Poincaré inequality directly from the intrinsic form, kernel, doubling and weak Bakry–Émery at a positive scale. [FormRowBound](LiYau/FormRowBound.lean) supplies the required row bounds without LY or PHI.
 
-[The axiom audit](LiYau/Axioms.lean) checks 3,434 declarations.
+[The axiom audit](LiYau/Axioms.lean) checks 3,454 declarations.
 One uses no axioms. The others depend only on `propext`, `Classical.choice`
 and `Quot.sound`. The hypotheses supplied through structures remain explicit.
 
@@ -1072,7 +1072,7 @@ formalized.
 | Corollary `cor:BG-Poincare` | `Kernel.BG.poincare` under the same inputs for the local form domain near the closed ball |
 | Lemma `lem:DG-local` | [VectorForm.LocalInterior.dg_local](LiYau/VectorLocalLY.lean) from the patchwise DG interior estimates of orders zero and one. [SmoothDensity.dg](LiYau/VectorChartInterior.lean) reduces these to the Euclidean estimate for bounded uniformly bracket-generating systems in dimension at least three |
 | Proposition `prop:Hormander-local-LY` | `VectorForm.LocalInterior.local_ly` for smooth positive classical solutions, conditional on that same local input |
-| Theorem `thm:compact-LY` | [VectorForm.LocalFlows.compact](LiYau/VectorBracketCompact.lean) constructs the metric and kernel for a smooth global system of full bracket rank with smooth density, smooth local flows, distributional hypoellipticity and DG interior estimates. [LocalFlows.compact_dg](LiYau/VectorCompactDG.lean) uses only the Euclidean DG input in positive model dimension. The compact Lie group case also has `Hormander.compact_estimates` and `Hormander.compact_spectrum` from left-invariant bracket generation. |
+| Theorem `thm:compact-LY` | [VectorForm.SmoothDensity.compact_bracket](LiYau/VectorCompactBracket.lean) constructs the metric and kernel for a smooth global system of full bracket rank with smooth density, distributional hypoellipticity and the Euclidean DG input. The compact Lie group case also has `Hormander.compact_estimates` and `Hormander.compact_spectrum` from left-invariant bracket generation. |
 | Proposition `prop:homogeneous-LY` | [VectorForm.weighted_uniform](LiYau/VectorWeightedUniform.lean) and [DegreeOne.estimates](LiYau/VectorWeightedFlow.lean) construct the metric and kernel and prove all-scale, classical and positive weak estimates. They assume positive integer weights, degree one, full bracket rank at zero, distributional hypoellipticity and DG interior estimates. [weighted_dg](LiYau/VectorDGDimensions.lean) only needs the DG estimate in dimension at least three for bounded systems with a uniform bracket bound. Smooth flow dependence and zero divergence are proved. |
 | Theorem `thm:Lie-groups` | `Hormander.estimates` (a), `Hormander.entropy` (c). For (b), equivalence with doubling, polynomial necessity and sufficiency given two-sided power growth at infinity in [LieGroupGrowth](LiYau/LieGroupGrowth.lean). |
 | Proposition `prop:Carnot-LY` | `Stratification.local_cylinder` and `Stratification.estimates` directly from algebraic stratification |

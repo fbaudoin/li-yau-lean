@@ -1,3 +1,10 @@
+import LiYau.VectorCompactBracket
+import LiYau.VectorChartFlow
+import LiYau.VectorSmoothODE
+import LiYau.VectorCompressTime
+import LiYau.VectorParametricSolve
+import LiYau.VectorVolterra
+import LiYau.VectorSuperposition
 import LiYau.VectorCompactDG
 import LiYau.VectorChartInterior
 import LiYau.VectorChartCaloric
@@ -5647,3 +5654,30 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.VectorForm.SmoothDensity.dg
 
 #print axioms LiYau.VectorForm.LocalFlows.compact_dg
+
+#print axioms LiYau.VectorForm.SmoothODE.hasFDeriv_postcomp
+#print axioms LiYau.VectorForm.SmoothODE.smooth_postcomp
+
+#print axioms LiYau.VectorForm.SmoothODE.primitive
+#print axioms LiYau.VectorForm.SmoothODE.volterra_apply
+#print axioms LiYau.VectorForm.SmoothODE.picard_smooth
+
+#print axioms LiYau.VectorForm.SmoothODE.inverse_smooth
+#print axioms LiYau.VectorForm.SmoothODE.solve
+
+#print axioms LiYau.VectorForm.SmoothODE.compress_dist
+#print axioms LiYau.VectorForm.SmoothODE.compress_integral
+#print axioms LiYau.VectorForm.SmoothODE.Solves.compress_time
+#print axioms LiYau.VectorForm.SmoothODE.Solves.at_zero
+#print axioms LiYau.VectorForm.SmoothODE.Solves.time_deriv
+
+#print axioms LiYau.VectorForm.SmoothODE.family
+#print axioms LiYau.VectorForm.SmoothODE.flow
+
+#print axioms LiYau.VectorForm.DensityChart.flow
+#print axioms LiYau.VectorForm.SmoothDensity.flows
+
+#print axioms LiYau.VectorForm.SmoothDensity.nontrivial_model
+#print axioms LiYau.VectorForm.SmoothDensity.localFlows
+#print axioms LiYau.VectorForm.SmoothDensity.control
+#print axioms LiYau.VectorForm.SmoothDensity.compact_bracket

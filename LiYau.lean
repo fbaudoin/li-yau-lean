@@ -1,3 +1,10 @@
+import LiYau.VectorCompactBracket
+import LiYau.VectorChartFlow
+import LiYau.VectorSmoothODE
+import LiYau.VectorCompressTime
+import LiYau.VectorParametricSolve
+import LiYau.VectorVolterra
+import LiYau.VectorSuperposition
 import LiYau.VectorCompactDG
 import LiYau.VectorChartInterior
 import LiYau.VectorChartCaloric
