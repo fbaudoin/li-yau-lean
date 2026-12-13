@@ -1,3 +1,12 @@
+import LiYau.GraphEstimate
+import LiYau.GraphLocal
+import LiYau.GraphDistance
+import LiYau.GraphArms
+import LiYau.GraphGeodesic
+import LiYau.GraphVolume
+import LiYau.GraphCover
+import LiYau.GraphExit
+import LiYau.MetricEdge
 import LiYau.TreeBounded
 import LiYau.TreeBoundedLog
 import LiYau.TreeHarmonicShift
@@ -4268,3 +4277,24 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Tree.Radial.shift_lip
 
 #print axioms LiYau.Tree.Radial.bounded_harmonic
+
+#print axioms LiYau.MetricGraph.Walk.bound
+#print axioms LiYau.MetricGraph.Edge.tip_cases
+
+#print axioms LiYau.MetricGraph.Network.exit
+
+#print axioms LiYau.MetricGraph.Network.cover_ball
+#print axioms LiYau.MetricGraph.Network.proper
+
+#print axioms LiYau.MetricGraph.Network.volume
+#print axioms LiYau.MetricGraph.Network.locally_finite
+
+#print axioms LiYau.MetricGraph.Network.geodesic
+
+#print axioms LiYau.MetricGraph.Network.small
+
+#print axioms LiYau.MetricGraph.Network.Small.short
+
+#print axioms LiYau.MetricGraph.Network.localTree
+
+#print axioms LiYau.MetricGraph.Network.estimates

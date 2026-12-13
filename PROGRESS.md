@@ -1788,3 +1788,9 @@ Next prove that `Horizontal.infinitesimal` in LieAdSmooth agrees with the Mathli
 
 * Radial.continuous_version glues local representatives on open sets. Radial.bounded_harmonic takes any essential bound M on the ball of radius 4s and gives a continuous version there with Lipschitz constant 4 logCost(K) M / s on the half-s ball for 0 < s ≤ R/2. This uses a positive translate, the logarithmic test and a cutoff centered at the first comparison point.
 * lake build LiYau LiYau.Axioms passed with 2,718 checks and only standard axioms. Next derive the finite metric graph example by analyzing distances along edges.
+
+### ex:finite-graphs
+
+* MetricGraph.Network uses a nonempty metric space covered by finitely many compact intervals or rays, glued only at their endpoints, with the path metric specified as the infimum over walks. Network.exit, cover_ball and volume give the bound 2(N+1)r. Network.proper, geodesic and localTree derive the geometric hypotheses, including loops, by interpolation and the radial metric on small balls.
+* Network.estimates proves scale-invariant Li–Yau for the arclength form, for the kernel and all positive weak solutions. This uses the variational definition of the graph form. A separate differential-operator domain characterization at vertices is not used.
+* lake build LiYau LiYau.Axioms passed with 2,731 checks using only standard axioms. Next derive the optimal coefficient of the explicit Euclidean book kernel.

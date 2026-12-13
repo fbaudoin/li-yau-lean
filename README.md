@@ -21,6 +21,8 @@ Lean 4 (`leanprover/lean4:v4.37.0-rc2`) and Mathlib (master, pinned in `lake-man
 
 [TreeDirichlet](LiYau/TreeDirichlet.lean), [TreeAbsolute](LiYau/TreeAbsolute.lean), [TreeGamma](LiYau/TreeGamma.lean) and [TreeIntrinsic](LiYau/TreeIntrinsic.lean) prove `lem:tree-form`. [TreeSufficiency](LiYau/TreeSufficiency.lean) gives explicit constants from linear volume growth. With the global four-point condition, [TreeAhlfors](LiYau/TreeAhlfors.lean) proves the scale-invariant equivalence using radii up to the extended diameter. [TreeWeak](LiYau/TreeWeak.lean) treats all positive weak solutions.
 
+[GraphEstimate](LiYau/GraphEstimate.lean) gives scale-invariant Li–Yau for the arclength form of a finite metric graph. [MetricEdge](LiYau/MetricEdge.lean) describes intervals or rays glued only at endpoints with distances given by infima over walks. Properness, geodesics, the local four-point property and a uniform linear bound follow in Lean.
+
 ## Bounded time changes
 
 [WeightCorollary](LiYau/WeightCorollary.lean) proves `cor:bounded-time-change` directly from the original form and its Li–Yau estimate. `Weight.bounded_time_change` constructs the weighted kernel, proves the estimate at the rescaled radius and gives the scale-invariant equivalence. `Weight.bounded_time_change_global` gives the zero-defect result. The output constants `speedA` and `speedDelta` depend only on the distortion and the original constants.
@@ -180,7 +182,7 @@ hypotheses (fields of interface structures) that state
 
 [FormWBEReps](LiYau/FormWBEReps.lean) proves the same-ball (2,2)-Poincaré inequality directly from the intrinsic form, kernel, doubling and weak Bakry–Émery at a positive scale. [FormRowBound](LiYau/FormRowBound.lean) supplies the required row bounds without LY or PHI.
 
-[The axiom audit](LiYau/Axioms.lean) checks 2,718 declarations.
+[The axiom audit](LiYau/Axioms.lean) checks 2,731 declarations.
 One uses no axioms. The others depend only on `propext`, `Classical.choice`
 and `Quot.sound`. The hypotheses supplied through structures remain explicit.
 
