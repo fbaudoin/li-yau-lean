@@ -1,3 +1,6 @@
+import LiYau.VectorThreeAll
+import LiYau.VectorThreeInterior
+import LiYau.VectorFiniteStep
 import LiYau.VaryingCubic
 import LiYau.VaryingQuadratic
 import LiYau.VaryingJetCriterion

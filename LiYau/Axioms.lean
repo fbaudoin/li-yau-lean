@@ -1,3 +1,6 @@
+import LiYau.VectorThreeAll
+import LiYau.VectorThreeInterior
+import LiYau.VectorFiniteStep
 import LiYau.VaryingCubic
 import LiYau.VaryingQuadratic
 import LiYau.VaryingJetCriterion
@@ -7092,3 +7095,11 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Varying.third_zero
 #print axioms LiYau.Varying.quad_jets
 #print axioms LiYau.Varying.step_three
+#print axioms LiYau.VectorForm.StepAtMost.bracket
+#print axioms LiYau.VectorForm.DensityChart.finite_step
+#print axioms LiYau.VectorForm.Word.length_relabel
+#print axioms LiYau.VectorForm.Agrees.finite_step
+#print axioms LiYau.VectorForm.StepAtMost.interior_three
+#print axioms LiYau.VectorForm.SmoothDensity.three_interior
+#print axioms LiYau.VectorForm.SmoothDensity.local_step_three
+#print axioms LiYau.VectorForm.SmoothDensity.compact_step_three_all
