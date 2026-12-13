@@ -1,3 +1,7 @@
+import LiYau.LieAdPolynomial
+import LiYau.GroupConjugateGrowth
+import LiYau.GroupCurvePacking
+import LiYau.OperatorExpIntertwine
 import LiYau.LiePolynomialHaar
 import LiYau.GroupPolynomialHaar
 import LiYau.VectorHormanderAll
@@ -7160,3 +7164,8 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.VectorForm.SmoothDensity.compact_hormander
 #print axioms LiYau.FormData.IsDirichlet.PolynomialGrowth.unimodular
 #print axioms LiYau.Horizontal.Hormander.polynomial_haar
+#print axioms LiYau.SmallExp.conjugate_bound
+#print axioms LiYau.FormData.IsDirichlet.PolynomialGrowth.curve
+#print axioms LiYau.FormData.IsDirichlet.PolynomialGrowth.conjugate
+#print axioms LiYau.Horizontal.Large.Line.ad_exp
+#print axioms LiYau.Horizontal.polynomial_bracket

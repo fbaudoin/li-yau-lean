@@ -2432,3 +2432,8 @@ The run started from `cbc1db4` on `codex/compact-spectral-gap`. The top of this 
 
 * [GroupPolynomialHaar](LiYau/GroupPolynomialHaar.lean) proves `PolynomialGrowth.unimodular` for proper left-invariant group metrics. The preimage of a unit ball under right translation grows by a power of the modular character, while its enclosing ball has radius linear in the exponent.
 * [LiePolynomialHaar](LiYau/LiePolynomialHaar.lean) proves `Hormander.polynomial_haar` in the control metric. This supplies the unimodularity step cited in the proof of Theorem E(b), including vanishing of every Haar divergence correction. Global doubling remains open. Both targets built and 16,588 constants passed the axiom audit.
+
+### Conjugation and packing
+
+* [OperatorExpIntertwine](LiYau/OperatorExpIntertwine.lean) gives a uniform bound on a conjugated generator when the original generator is small and the conjugated exponential lies near the identity. Its proof differentiates a curve with equal endpoint values and uses the mean value bound.
+* [GroupConjugateGrowth](LiYau/GroupConjugateGrowth.lean) packs separated points on a conjugated short arc to bound the norm of the conjugate by a polynomial in distance. [LieAdPolynomial](LiYau/LieAdPolynomial.lean) specializes this to `Horizontal.polynomial_bracket`. Both targets built and 16,610 constants passed the axiom audit. The next step is bounding Ad itself, including central components.
