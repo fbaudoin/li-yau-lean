@@ -1,3 +1,6 @@
+import LiYau.BookPageExtension
+import LiYau.BookEdgeLimit
+import LiYau.BookEdgeCut
 import LiYau.BookKirchhoff
 import LiYau.BookBoundaryBalance
 import LiYau.BookBoundaryAxes
@@ -7594,3 +7597,8 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Book.Boundary.transmission
 #print axioms LiYau.Book.Boundary.kirchhoff_iff
 #print axioms LiYau.Book.Boundary.domain_iff
+#print axioms LiYau.Book.PageSobolev.even
+#print axioms LiYau.Book.PageSobolev.unique_trace
+#print axioms LiYau.Book.PageSobolev.grad_unique
+#print axioms LiYau.Book.PageSobolev.boundary_bound
+#print axioms LiYau.Book.pagewise_iff

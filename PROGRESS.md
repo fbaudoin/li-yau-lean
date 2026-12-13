@@ -2648,3 +2648,8 @@ The run started from `cbc1db4` on `codex/compact-spectral-gap`. The top of this 
 * [BookBoundaryDense](LiYau/BookBoundaryDense.lean) extends Green's identity to two Sobolev functions. [BookBoundaryUnfold](LiYau/BookBoundaryUnfold.lean) obtains Euclidean energy equations by reflecting the other pages with the matrix R. In particular `page_regular` supplies L² weak gradients and traces for each directional derivative.
 * [BookBoundaryAxes](LiYau/BookBoundaryAxes.lean) identifies `outgoing` with the trace of the derivative in the direction of increasing page height. [BookBoundaryBalance](LiYau/BookBoundaryBalance.lean) tests first in the page interior and then against common boundary values. [BookKirchhoff](LiYau/BookKirchhoff.lean) proves `Book.Boundary.kirchhoff_iff` and `domain_iff`. The form operator is minus the page Laplacian, with the sum of outgoing traces zero in L². No second-derivative hypothesis is used in the necessity proof.
 * Both Lake targets and CheckAxioms passed (11,846 theorems). Next prove that the open-page weak derivative definition `PageSobolev` alone yields an L² trace.
+
+### Traces without prior boundary data
+
+* [BookEdgeLimit](LiYau/BookEdgeLimit.lean) pairs a test with its reflection to control the derivative of a cutoff in a shrinking boundary layer. [BookPageExtension](LiYau/BookPageExtension.lean) proves even extension, uniqueness of the weak gradient and existence, uniqueness and the norm bound of the L² trace from `PageSobolev` alone. `Book.pagewise_iff` now states the graph criterion directly with the derived traces.
+* Both Lake targets and CheckAxioms passed (11,874 theorems). Independent trust-zero and incremental replay passed through `d843078`. Next identify the trace as the L² limit of the slices.
