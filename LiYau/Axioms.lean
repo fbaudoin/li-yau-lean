@@ -1,3 +1,6 @@
+import LiYau.BlowLeafNet
+import LiYau.BlowUnit
+import LiYau.BlowLeafCompare
 import LiYau.BlowLeafLift
 import LiYau.BlowExtension
 import LiYau.BlowShort
@@ -7460,3 +7463,7 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Horizontal.Blow.Leaf.extend
 #print axioms LiYau.Horizontal.Blow.lift_tangent
 #print axioms LiYau.Horizontal.Blow.Leaf.path
+#print axioms LiYau.Horizontal.Blow.Leaves.compare
+#print axioms LiYau.Horizontal.Blow.Leaves.unit
+#print axioms LiYau.Horizontal.Blow.Leaves.word
+#print axioms LiYau.Horizontal.Blow.Leaves.net
