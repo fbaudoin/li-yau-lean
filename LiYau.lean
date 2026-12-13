@@ -1,3 +1,9 @@
+import LiYau.VectorTravelMetric
+import LiYau.VectorReachable
+import LiYau.VectorBracketPropagation
+import LiYau.VectorBracketSpan
+import LiYau.VectorBracketRank
+import LiYau.VectorBracketWord
 import LiYau.VectorWeightedCoordinates
 import LiYau.VectorLinearHomogeneous
 import LiYau.VectorDilationTests

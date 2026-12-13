@@ -1,3 +1,9 @@
+import LiYau.VectorTravelMetric
+import LiYau.VectorReachable
+import LiYau.VectorBracketPropagation
+import LiYau.VectorBracketSpan
+import LiYau.VectorBracketRank
+import LiYau.VectorBracketWord
 import LiYau.VectorWeightedCoordinates
 import LiYau.VectorLinearHomogeneous
 import LiYau.VectorDilationTests
@@ -5372,3 +5378,30 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 
 #print axioms LiYau.VectorForm.anisotropic_apply
 #print axioms LiYau.VectorForm.weighted_homogeneous
+
+#print axioms LiYau.VectorForm.Scales.pull
+#print axioms LiYau.VectorForm.Scales.word
+
+#print axioms LiYau.VectorForm.BracketRank.open_at
+#print axioms LiYau.VectorForm.BracketRank.transfer
+
+#print axioms LiYau.VectorForm.bracketRank_iff
+
+#print axioms LiYau.VectorForm.coordinate_tendsto
+#print axioms LiYau.VectorForm.DegreeOne.global_rank
+#print axioms LiYau.VectorForm.DegreeOne.global_span
+
+#print axioms LiYau.VectorForm.Velocity.reverse
+#print axioms LiYau.VectorForm.Travel.reverse
+#print axioms LiYau.VectorForm.Travel.refl
+#print axioms LiYau.VectorForm.Travel.nonneg
+#print axioms LiYau.VectorForm.Travel.lower
+#print axioms LiYau.VectorForm.Accessible.reachable
+#print axioms LiYau.VectorForm.Accessible.infimum
+#print axioms LiYau.VectorForm.Accessible.duration_zero
+#print axioms LiYau.VectorForm.Accessible.duration_symm
+#print axioms LiYau.VectorForm.Accessible.duration_triangle
+
+#print axioms LiYau.VectorForm.normalize_test
+#print axioms LiYau.VectorForm.Accessible.separate
+#print axioms LiYau.VectorForm.Accessible.control

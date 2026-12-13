@@ -2027,3 +2027,9 @@ Next target prop:intrinsic-id for variable smooth vector fields. Start by closin
 * VectorDilationAdjoint and VectorDilationFamily prove covariance of the negative divergence for constant-Jacobian maps, and its vanishing by contraction to the fixed point. The proof uses the scalar derivative identity, with no polynomiality assumption on coefficients.
 * VectorLinearChart and VectorDilationTests identify the density and volume factor in global coordinates and recover the vector identity from scalar tests. VectorLinearHomogeneous and VectorWeightedCoordinates prove the conclusions of prop:homogeneous-LY for the specified anisotropic dilations given SubunitDistance, Hypoelliptic and LocalInterior. No divergence or kernel assumption remains.
 * lake build LiYau LiYau.Axioms passed with 3,275 checks, standard axioms only. Next propagate bracket generation from the origin.
+
+### Bracket generation and the travel metric
+
+* In VectorBracketWord through VectorBracketPropagation, iterated manifold brackets scale under the inverse dilation pullback. Full rank is open, so full bracket span at zero propagates to all points under positive weighted dilations.
+* VectorReachable and VectorTravelMetric construct a compatible metric on a preconnected manifold assuming arbitrarily short travel to a neighborhood at each point. Smooth test functions separate points for this metric. Deriving this accessibility from bracket generation remains open.
+* `lake build LiYau LiYau.Axioms` passed with 3,296 checks, standard axioms only.
