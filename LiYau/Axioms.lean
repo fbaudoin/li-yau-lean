@@ -1,3 +1,16 @@
+import LiYau.VaryingHarnack
+import LiYau.VaryingExtension
+import LiYau.VaryingNeighborhood
+import LiYau.VaryingBounded
+import LiYau.VaryingGradient
+import LiYau.VaryingDelay
+import LiYau.VaryingEdge
+import LiYau.VaryingCore
+import LiYau.VaryingFlat
+import LiYau.VaryingPole
+import LiYau.VaryingBump
+import LiYau.VaryingEvolution
+import LiYau.VaryingDiagonal
 import LiYau.VaryingParabolic
 import LiYau.VaryingHaar
 import LiYau.VaryingCompact
@@ -6924,3 +6937,24 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Varying.compact_estimate
 #print axioms LiYau.Varying.correction_smooth
 #print axioms LiYau.Varying.parabolic
+#print axioms LiYau.Varying.heat_error
+#print axioms LiYau.Varying.diagonal_lower
+#print axioms LiYau.Varying.evolution
+#print axioms LiYau.Varying.horizontal_smooth
+#print axioms LiYau.Varying.uniform_laplace
+#print axioms LiYau.Varying.uniform_diagonal
+#print axioms LiYau.Varying.pole_estimate
+#print axioms LiYau.Varying.off_bound
+#print axioms LiYau.Varying.flat
+#print axioms LiYau.Varying.core
+#print axioms LiYau.Varying.core_lower
+#print axioms LiYau.Varying.bounds
+#print axioms LiYau.Varying.short
+#print axioms LiYau.Varying.delay
+#print axioms LiYau.Varying.gradient
+#print axioms LiYau.Varying.bounded
+#print axioms LiYau.Varying.smooth_word
+#print axioms LiYau.Varying.open_rank
+#print axioms LiYau.Varying.neighborhood
+#print axioms LiYau.Varying.extension
+#print axioms LiYau.Varying.harnack
