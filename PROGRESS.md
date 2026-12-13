@@ -1894,3 +1894,9 @@ Next prove that `Horizontal.infinitesimal` in LieAdSmooth agrees with the Mathli
 * LocalHomTrack, LocalHomPaths and LocalHomExtend extend a local multiplication law by products of increments along paths, using homotopy invariance and simple connectivity.
 * LiePairedFrame through LieLocalLaw construct simultaneous exponential coordinates, compare maps by the derivative of their quotient, and deduce the local group law. LieIntegrate and LieIntegrateEquiv give smooth global endomorphisms and automorphisms with prescribed bracket-preserving differential on a simply connected finite-dimensional real Lie group.
 * lake build LiYau LiYau.Axioms passed with 2,944 declarations checked, standard axioms only. Next apply integration to algebraically stratified groups.
+
+### Carnot groups directly from the layers of the algebra
+
+* CarnotLayers and CarnotDilation start from a direct sum of layers, horizontal spanning, successive bracket spans and vanishing final bracket. They prove generation, the homogeneous dimension formula and bracket preservation. CarnotGroup constructs smooth group automorphisms for every positive scale on a simply connected group. CarnotVolume gives exact ball volume.
+* CarnotTheorem proves prop:Carnot-LY (local_cylinder and estimates), cor:poly-gradient (c) and the Carnot case of thm:intro-Li (gradient), with constants depending only on the sum of the weighted layer dimensions. Any spanning horizontal family is allowed, including an orthonormal basis for any chosen first-layer inner product.
+* lake build LiYau LiYau.Axioms passed with 2,956 checks, standard axioms only. General polynomial upper growth implying doubling remains open. Next specialize sharp compact decay to Lie groups.

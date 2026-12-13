@@ -52,6 +52,8 @@ Lean 4 (`leanprover/lean4:v4.37.0-rc2`) and Mathlib (master, pinned in `lake-man
 
 ## From Lie group geometry to heat estimates
 
+[CarnotTheorem](LiYau/CarnotTheorem.lean) proves the dimension-only cylinder, kernel, weak-solution and first-power gradient estimates from stratification of the Lie algebra on a simply connected group. [CarnotLayers](LiYau/CarnotLayers.lean) indexes the first layer by zero with weight one. [LieIntegrateEquiv](LiYau/LieIntegrateEquiv.lean) integrates bracket-preserving linear equivalences to smooth group automorphisms. [CarnotVolume](LiYau/CarnotVolume.lean) gives exact Haar ball volume at every radius.
+
 [LieNilpotent](LiYau/LieNilpotent.lean) proves global volume doubling, scale-invariant Li–Yau and the first-power H.-Q. Li gradient estimate for connected groups with nilpotent Lie algebra and any bracket-generating family. No grading, simple connectivity or volume hypothesis is required. [LieLargeLimit](LiYau/LieLargeLimit.lean) uses weights from the descending central series. [PathContinue](LiYau/PathContinue.lean) continues local inverses along paths by compactness, allowing the charts to be many-to-one. [LieLargeCover](LiYau/LieLargeCover.lean) gives a fixed covering number at all sufficiently large radii.
 
 [LieAdBracket](LiYau/LieAdBracket.lean) identifies the infinitesimal adjoint action with Mathlib’s Lie bracket. [LieHormander](LiYau/LieHormander.lean) proves that the standard Lie span condition is equivalent to `Horizontal.Generates`. Apply `Hormander.generates` to use the metric and heat results below.
@@ -60,7 +62,7 @@ Lean 4 (`leanprover/lean4:v4.37.0-rc2`) and Mathlib (master, pinned in `lake-man
 
 [LieWeakGrowth](LiYau/LieWeakGrowth.lean) and [LieWeakEntropy](LiYau/LieWeakEntropy.lean) give weak-solution converses. With local doubling, scale-invariant weak Li–Yau is equivalent to global doubling. A kernel and a weak estimate force the squared volume entropy to be at most the defect. [LieGeneratedLY](LiYau/LieGeneratedLY.lean) works directly with travel times for its pointwise cylinder conclusion.
 
-[LieBallBox](LiYau/LieBallBox.lean) and [LieLocalPower](LiYau/LieLocalPower.lean) prove the local ball-box theorem and two-sided small-ball power growth directly from bracket generation. [LieGroupTheorem](LiYau/LieGroupTheorem.lean) gives kernel, weak and smooth estimates on connected Lie groups. The remaining global growth step is to deduce doubling from a polynomial upper bound alone. The graded results take a smooth graded automorphism as input.
+[LieBallBox](LiYau/LieBallBox.lean) and [LieLocalPower](LiYau/LieLocalPower.lean) prove the local ball-box theorem and two-sided small-ball power growth directly from bracket generation. [LieGroupTheorem](LiYau/LieGroupTheorem.lean) gives kernel, weak and smooth estimates on connected Lie groups. The remaining global growth step is to deduce doubling from a polynomial upper bound alone.
 
 [LieFrame](LiYau/LieFrame.lean) derives local accessibility when the fields span the tangent space at the identity. [LieAdSpan](LiYau/LieAdSpan.lean) handles the span of conjugates by arbitrarily short paths, or a single bounded budget for a graded group.
 
@@ -199,7 +201,7 @@ hypotheses (fields of interface structures) that state
 
 [FormWBEReps](LiYau/FormWBEReps.lean) proves the same-ball (2,2)-Poincaré inequality directly from the intrinsic form, kernel, doubling and weak Bakry–Émery at a positive scale. [FormRowBound](LiYau/FormRowBound.lean) supplies the required row bounds without LY or PHI.
 
-[The axiom audit](LiYau/Axioms.lean) checks 2,944 declarations.
+[The axiom audit](LiYau/Axioms.lean) checks 2,956 declarations.
 One uses no axioms. The others depend only on `propext`, `Classical.choice`
 and `Quot.sound`. The hypotheses supplied through structures remain explicit.
 
@@ -1011,7 +1013,7 @@ formalized.
 | Theorem `thm:elliptic-LY` | `theoremC_i_iff_ii` (`IIKernel`), `theoremC_i_iff_iii`, `theoremC_i_iff_iv`, `theoremC_i_iff_v`, `theoremC_i_iff_vi` (`LinkKernel`), `LinkDKernel.theoremC_i_iff_vF`, `theoremC_i_iff_viF` (every `f ∈ 𝓕`); `*_unif`, `*_scale_invariant` |
 | Definition `def:hub` | `FormData.WeakPHI` (integrated equation), `SolClass.PHI` (regular solutions), `SolClass.WeakSolData.PHIwn` (nonnegative weak solutions), `PHIw` (positive weak solutions), `SolClass.PE` |
 | Theorem `thm:local-characterizations` | `LinkKernel.localChar_a_scale_invariant`, `LinkKernel.localChar_b_scale_invariant`, `LinkKernel.localChar_i_iff_a`, `localChar_i_iff_a_weak`, `localChar_a_scale_invariant_weak`, `LinkKernel.localChar_i_iff_b`, `LinkKernel.localChar_i_iff_c`, `LinkKernel.localChar_i_iff_c_form`, `LinkKernel.locLY_of_form`, `SolClass.HG_locLY`, `locLY_kernel`, `LinkKernel.locLY_to_i` |
-| Theorem `thm:intro-Li` | `Hormander.nilpotent_gradient` for connected nilpotent groups, `Hormander.gradient_global` under global doubling. General polynomial upper growth still open. |
+| Theorem `thm:intro-Li` | `Stratification.gradient` with dimension-only constant for Carnot groups, `Hormander.nilpotent_gradient` for connected nilpotent groups, `Hormander.gradient_global` under global doubling. General polynomial upper growth still open. |
 | Lemma `lem:Lipschitz-calculus` | (b) `FormData.Compatible.multiplier`; (a), (c) fields `EnergyStructure.lipschitz`, `slope` (group A); (gradient-test) field `PoincareKernel.test_fn` (B) |
 | Lemma `lem:kernel-L2` | Proved for the constructed flow from Assumption (c) in `FormKernelRows`, `FormKernelJet`, `FormKernelTime`. Abstract interfaces still expose fields. |
 | Lemma `lem:Davies-Gaffney` | `davies_L2`, `intrinsic_dg`, `Kernel.dg_avg`, `Kernel.dg_short` |
@@ -1062,8 +1064,8 @@ formalized.
 | Theorem `thm:compact-LY` | not formalized |
 | Proposition `prop:homogeneous-LY` | not formalized |
 | Theorem `thm:Lie-groups` | `Hormander.estimates` (a), `Hormander.entropy` (c). For (b), equivalence with doubling, polynomial necessity and sufficiency given two-sided power growth at infinity in [LieGroupGrowth](LiYau/LieGroupGrowth.lean). |
-| Proposition `prop:Carnot-LY` | `Grading.generated_local` and `generated_kernel` under infinitesimal generation and a graded dilation |
-| Corollary `cor:poly-gradient` | `Hormander.gradient` (a), `Hormander.gradient_global` under doubling, `Grading.generated_gradient` for smooth compact data |
+| Proposition `prop:Carnot-LY` | `Stratification.local_cylinder` and `Stratification.estimates` directly from algebraic stratification |
+| Corollary `cor:poly-gradient` | `Hormander.gradient` (a), `Hormander.gradient_global` under doubling, `Stratification.gradient` (c) for the full form domain and pointwise on smooth compact data |
 | Lemma `lem:tree-form` | [TreeDirichlet](LiYau/TreeDirichlet.lean), [TreeAbsolute](LiYau/TreeAbsolute.lean), [TreeGamma](LiYau/TreeGamma.lean), [TreeIntrinsic](LiYau/TreeIntrinsic.lean) |
 | Theorem `thm:tree-linear` | [TreeLinear](LiYau/TreeLinear.lean), [TreeAhlfors](LiYau/TreeAhlfors.lean), [TreeWeak](LiYau/TreeWeak.lean) |
 | Lemma `lem:tree-CY` | `Radial.cheng_yau`, `Radial.bounded_harmonic` |

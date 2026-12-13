@@ -1,3 +1,8 @@
+import LiYau.CarnotVolume
+import LiYau.CarnotTheorem
+import LiYau.CarnotGroup
+import LiYau.CarnotDilation
+import LiYau.CarnotLayers
 import LiYau.LieIntegrateEquiv
 import LiYau.LieIntegrate
 import LiYau.LieLocalLaw
@@ -4725,3 +4730,20 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Horizontal.Integration.integrate
 
 #print axioms LiYau.Horizontal.Integration.integrate_equiv
+
+#print axioms LiYau.Horizontal.Stratification.generate
+#print axioms LiYau.Horizontal.Stratification.weight_sum
+#print axioms LiYau.Horizontal.Stratification.dil_layer
+
+#print axioms LiYau.Horizontal.Stratification.basic
+#print axioms LiYau.Horizontal.Stratification.preserves
+
+#print axioms LiYau.Horizontal.Stratification.hormander
+#print axioms LiYau.Horizontal.Stratification.dilation
+#print axioms LiYau.Horizontal.Stratification.grading
+
+#print axioms LiYau.Horizontal.Stratification.local_cylinder
+#print axioms LiYau.Horizontal.Stratification.estimates
+#print axioms LiYau.Horizontal.Stratification.gradient
+
+#print axioms LiYau.Horizontal.Stratification.volume
