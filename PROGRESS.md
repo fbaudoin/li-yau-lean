@@ -1539,3 +1539,15 @@ passed with 1,972 checks, standard axioms only. Next target (ii) ⇒
   growth data to these hypotheses is still open.
 * lake build LiYau LiYau.Axioms passed. 2,067 checks, standard axioms only.
   Next handle the local-scale argument without unimodularity.
+
+### Finite-scale group estimates
+
+* GroupHaarSwap, GroupRightControl and GroupDistortion control right
+  translations on a small ball and inversion on the whole group via
+  exponential volume growth. GroupNash now works with left Haar measure.
+* GroupWeightedL1 and GroupLocalWBE absorb the loss from inversion using the
+  weighted row gradient estimate. GroupLocalLY gives group_local_LY with
+  defect A/R² and group_local_gradient with factor C exp(C A t/R²).
+  A, C and delta depend only on the local doubling constant.
+* lake build LiYau LiYau.Axioms passed with 2,079 standard or axiom-free
+  checks. Next derive kernel invariance from form invariance.

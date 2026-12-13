@@ -1,3 +1,9 @@
+import LiYau.GroupLocalLY
+import LiYau.GroupLocalWBE
+import LiYau.GroupWeightedL1
+import LiYau.GroupDistortion
+import LiYau.GroupRightControl
+import LiYau.GroupHaarSwap
 import LiYau.GroupEndpoint
 import LiYau.GroupLY
 import LiYau.GroupWBE

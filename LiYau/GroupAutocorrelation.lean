@@ -1,5 +1,6 @@
 import LiYau.GroupConvolution
 import LiYau.FormRowLip
+import LiYau.IIKernel
 
 /-! # Lipschitz bound for local autocorrelation on a unimodular group -/
 open Set Filter Topology MeasureTheory Metric Real
@@ -16,16 +17,19 @@ variable [LocallyCompactSpace X] [μ.Regular] [SigmaFinite μ] (d : h.EnergyDomi
 namespace Kernel
 variable (K : h.Kernel p) (L : LeftKernel p)
 include K L
-variable [μ.IsMulRightInvariant] {w : Lp ℝ 2 μ} {U : Set X}
+variable {w : Lp ℝ 2 μ} {U : Set X}
 
-omit K L [μ.IsMulLeftInvariant] in
-theorem correlation_slope (e : ⇑(D.j a) =ᵐ[μ] f) (hr : 0 < r)
-    (x : X) (U : Set X) :
+omit K L [IsTopologicalGroup X] [μ.IsMulLeftInvariant] in
+theorem correlation_slope_control (e : ⇑(D.j a) =ᵐ[μ] f) (hr : 0 < r)
+    (x : X) (U : Set X)
+    (H : ∀ g : X → ℝ, Integrable g μ → (∀ᵐ z ∂μ, 0 ≤ g z) →
+      Integrable (fun z => g (z*x)) μ ∧ (∫ z, g (z*x) ∂μ) ≤ c * ∫ z, g z ∂μ) :
     (∫ z in U, |f z| * √(h.localGamma d f (z*x)) ∂μ) ≤
-      ((∫ z in U, f z ^ 2 ∂μ) / r + r * D.energy a a) / 2 := by
+      ((∫ z in U, f z ^ 2 ∂μ) / r + r * (c * D.energy a a)) / 2 := by
   obtain ⟨i,t⟩ := h.localGamma_energy d e
   have j := ((sq_L2 (D.j a) e).1).integrableOn (s:=U)
-  have k := (i.comp_mul_right x).integrableOn (s:=U)
+  obtain ⟨J,J'⟩ := H _ i (Eventually.of_forall (h.localGamma_nonneg d f))
+  have k := J.integrableOn (s:=U)
   have B := ((j.div_const r).add (k.const_mul r)).div_const 2
   have z (y : X) : |f y| * √(h.localGamma d f (y*x)) ≤
       (f y ^ 2/r + r*h.localGamma d f (y*x))/2 := by
@@ -43,23 +47,27 @@ theorem correlation_slope (e : ⇑(D.j a) =ᵐ[μ] f) (hr : 0 < r)
   refine (integral_mono g B z).trans ?_
   erw [integral_div,integral_add (j.div_const _) (k.const_mul _),integral_div,
     integral_const_mul]
-  have u := setIntegral_le_integral (s:=U) (i.comp_mul_right x)
+  have u := setIntegral_le_integral (s:=U) J
     (Eventually.of_forall fun y => h.localGamma_nonneg d f (y*x))
-  rw [integral_mul_right_eq_self (μ:=μ),← t] at u
+  rw [t]
   gcongr
+  exact u.trans J'
 
 variable (m : h.Intrinsic d) [CompleteSpace X]
 include m
-theorem correlation_lip (l : D.HasOperator (D.j a) w)
+theorem correlation_control (l : D.HasOperator (D.j a) w)
     (e : ⇑(D.j a) =ᵐ[μ] f) (b : ∀ x, |f x| ≤ M) (i : Continuous f)
     (u : Continuous (fun z : X => K.translate L z a))
-    (p : μ U ≠ 0) (v : μ U < ⊤) (hr : 0 < r) (x : X) :
+    (p : μ U ≠ 0) (v : μ U < ⊤) (hr : 0 < r) (x : X)
+    (hc : 0 ≤ c) {V : Set X} (oV : IsOpen V) (hV : closedBall 1 (dist x 1) ⊆ V)
+    (H : ∀ y ∈ V, ∀ g : X → ℝ, Integrable g μ → (∀ᵐ z ∂μ, 0 ≤ g z) →
+      Integrable (fun z => g (z*y)) μ ∧ (∫ z, g (z*y) ∂μ) ≤ c * ∫ z, g z ∂μ) :
     |(∫ z in U, f z ^ 2 ∂μ) - ∫ z in U, f z * f (z*x) ∂μ| ≤
-      (((∫ z in U, f z ^ 2 ∂μ) / r + r * D.energy a a) / 2) * dist 1 x := by
+      (((∫ z in U, f z ^ 2 ∂μ) / r + r * (c * D.energy a a)) / 2) * dist 1 x := by
   let : GeodesicSpace X := h.intrinsic_geodesic d m
   let : IsFiniteMeasure (μ.restrict U) := isFiniteMeasure_restrict.mpr v.ne
   let g := fun x => ∫ z in U, f z * f (z*x) ∂μ
-  let A := ((∫ z in U, f z ^ 2 ∂μ) / r + r * D.energy a a) / 2
+  let A := ((∫ z in U, f z ^ 2 ∂μ) / r + r * (c * D.energy a a)) / 2
   have pA : 0 ≤ A := by
     have := h.nonneg a
     have := integral_nonneg (μ:=μ.restrict U) (fun z => sq_nonneg (f z))
@@ -77,18 +85,38 @@ theorem correlation_lip (l : D.HasOperator (D.j a) w)
     filter_upwards with z
     fun_prop
   obtain ⟨y,q,j⟩ := K.convolution_gradient d L l e b i.measurable u i.measurable b p v
-  have z : ∀ᵐ y ∂μ.restrict univ, h.localGamma d g y ≤ A^2 := by
-    rw [Measure.restrict_univ]
-    filter_upwards [j,h.localGamma_global d q] with y hy he
-    have t := pow_le_pow_left₀ (sqrt_nonneg _) (hy.trans (correlation_slope d e hr y U)) 2
+  have z : ∀ᵐ y ∂μ.restrict V, h.localGamma d g y ≤ A^2 := by
+    filter_upwards [ae_restrict_of_ae j,ae_restrict_of_ae (h.localGamma_global d q),
+      ae_restrict_mem oV.measurableSet] with y hy he hV'
+    have t := pow_le_pow_left₀ (sqrt_nonneg _) (hy.trans (correlation_slope_control d e hr y U (H y hV'))) 2
     rw [sq_sqrt (h.formGamma_nonneg d _ _)] at t
     exact he.trans_le t
   nth_rw 1 [show (∫ z in U, f z ^ 2 ∂μ) = g 1 by simp [g,sq]]
-  apply lipschitz_of_local (f:=g) pA _ 1 x
-  intro w l r
-  exact h.intrinsic_slope d m (q := fun _ => A^2) isOpen_univ
-    c.continuousOn (LocalDomain.of_global q) continuousOn_const z (mem_univ w)
+  rw [abs_sub_comm,dist_comm 1 x]
+  refine lipschitz_along (f:=g) pA ?_ x 1 hV
+  intro w hw l r
+  exact h.intrinsic_slope d m (q := fun _ => A^2) oV
+    c.continuousOn (LocalDomain.of_global q) continuousOn_const z hw
     (by rw [sqrt_sq pA];exact r)
+
+variable [μ.IsMulRightInvariant]
+omit K L m [CompleteSpace X] [μ.IsMulLeftInvariant] in
+theorem correlation_slope (e : ⇑(D.j a) =ᵐ[μ] f) (hr : 0 < r)
+    (x : X) (U : Set X) :
+    (∫ z in U, |f z| * √(h.localGamma d f (z*x)) ∂μ) ≤
+      ((∫ z in U, f z ^ 2 ∂μ) / r + r * D.energy a a) / 2 := by
+  simpa only [one_mul] using correlation_slope_control d e hr x U (c:=1) (fun f i _ =>
+    ⟨i.comp_mul_right x,by rw [integral_mul_right_eq_self,one_mul]⟩)
+
+theorem correlation_lip (l : D.HasOperator (D.j a) w)
+    (e : ⇑(D.j a) =ᵐ[μ] f) (b : ∀ x, |f x| ≤ M) (i : Continuous f)
+    (u : Continuous (fun z : X => K.translate L z a))
+    (p : μ U ≠ 0) (v : μ U < ⊤) (hr : 0 < r) (x : X) :
+    |(∫ z in U, f z ^ 2 ∂μ) - ∫ z in U, f z * f (z*x) ∂μ| ≤
+      (((∫ z in U, f z ^ 2 ∂μ) / r + r * D.energy a a) / 2) * dist 1 x := by
+  simpa only [one_mul] using K.correlation_control d L m l e b i u p v hr x
+    (c:=1) zero_le_one isOpen_univ (subset_univ _) (fun y _ f j _ =>
+      ⟨j.comp_mul_right y,by rw [integral_mul_right_eq_self,one_mul]⟩)
 
 end Kernel
 end

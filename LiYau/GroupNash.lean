@@ -42,7 +42,8 @@ theorem row_norm_one (ht : 0 < t) (x : X) : ‖K.row t x‖ = ‖K.row t 1‖ :=
   simpa using L _ (add_pos ht ht) x 1 1
 
 set_option maxHeartbeats 600000 in
-theorem group_nash : HeatNash h R c 1 := by
+omit [μ.IsMulRightInvariant] in
+theorem group_local_nash : HeatNash h R c 1 := by
   intro ε r M pε u hr j n o v i b
   let G := K.intrinsicShort h d m
   have ht := pow_pos hr 2
@@ -59,8 +60,12 @@ theorem group_nash : HeatNash h R c 1 := by
   have E : ⇑(h.heat (r^2) v) =ᵐ[μ] f := K.heat_version ht v
   have B : (∫ x, |f x| ∂μ) ≤ M :=
     (integral_congr_ae (E.mono fun _ hx => congrArg abs hx.symm)).trans_le b
-  have J := K.group_mean d L m l e w g (K.translate_heat_continuous L v ht)
+  have J := K.group_mean_control d L m l e w g (K.translate_heat_continuous L v ht)
     (U:=ball o (n*r)) (G.measure_ball_lt_top _ _) (mul_pos pε hr) (i.congr E) B
+    (zero_le_one.trans hc) (by
+      let : μ.IsHaarMeasure := ⟨⟩
+      exact right_control (h.intrinsic_ball_finite d m 1 _) Dbl (mul_pos pε hr)
+        ((mul_le_of_le_one_left hr.le u).trans j) hc)
   have z : (∫ y in ball o (n*r), (h.heat (r^2) v y)^2 ∂μ) =
       ∫ y in ball o (n*r), f y ^2 ∂μ :=
     integral_congr_ae (ae_restrict_of_ae (E.mono fun _ hx => congrArg (· ^2) hx))
@@ -68,10 +73,10 @@ theorem group_nash : HeatNash h R c 1 := by
   refine J.trans (add_le_add ?_ ?_)
   · change _ ≤ _ * (c^3 * D.energy a a)
     have h₀ := h.nonneg a
-    have H := one_le_pow₀ hc (n:=3)
+    have H : c ≤ c^3 := by simpa using pow_le_pow_right₀ hc (by norm_num : 1 ≤ (3:ℕ))
     rw [one_mul]
     exact mul_le_mul (by linarith [sq_nonneg (ε*r)])
-      (le_mul_of_one_le_left h₀ H) h₀ (by positivity)
+      (mul_le_mul_of_nonneg_right H h₀) (by positivity) (by positivity)
   have q := K.net_volume h d m hc Dbl pε u hr j (n:=n) (x:=o) (o:=o)
     (by rw [dist_self];positivity)
   rw [← group_ball μ o (ε*r)]
@@ -84,6 +89,9 @@ theorem group_nash : HeatNash h R c 1 := by
   convert le_mul_of_one_le_left (show 0 ≤ 2*M^2*(netCost c ε n*(μ (ball o (ε*r))).toReal)
     by positivity) H using 1
   ring
+
+omit [μ.IsMulRightInvariant] in
+theorem group_nash : HeatNash h R c 1 := K.group_local_nash d L m hc Dbl
 
 end Kernel
 end

@@ -1,3 +1,9 @@
+import LiYau.GroupLocalLY
+import LiYau.GroupLocalWBE
+import LiYau.GroupWeightedL1
+import LiYau.GroupDistortion
+import LiYau.GroupRightControl
+import LiYau.GroupHaarSwap
 import LiYau.GroupEndpoint
 import LiYau.GroupLY
 import LiYau.GroupWBE
@@ -3121,3 +3127,21 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.FormData.IsDirichlet.Kernel.nash_iterate_from_heat
 #print axioms LiYau.FormData.IsDirichlet.Kernel.nash_weighted_from_heat
 #print axioms LiYau.FormData.IsDirichlet.Kernel.nash_row_from_heat
+
+#print axioms LiYau.haar_swap
+
+#print axioms LiYau.right_control
+
+#print axioms LiYau.right_ball_growth
+#print axioms LiYau.inversion_integral
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.group_row_inv
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.group_local_wbe
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.group_local_LY
+#print axioms LiYau.FormData.IsDirichlet.Kernel.group_local_gradient
+#print axioms LiYau.FormData.IsDirichlet.Kernel.convolution_gradient_map
+#print axioms LiYau.FormData.IsDirichlet.Kernel.correlation_control
+#print axioms LiYau.FormData.IsDirichlet.Kernel.group_mean_control
+#print axioms LiYau.FormData.IsDirichlet.Kernel.group_local_nash
