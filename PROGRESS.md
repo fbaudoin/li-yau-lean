@@ -2562,3 +2562,8 @@ The run started from `cbc1db4` on `codex/compact-spectral-gap`. The top of this 
 
 * `Balanced.separate_product` separates short steps into normal factors and balanced factors. `transfer` controls distortion under right multiplication by a bounded-adjoint subgroup. `product_volume` combines the two nets into large-radius Haar volume doubling.
 * Both Lake targets and the axiom checker passed. To apply this reduction, construct a nilpotent model for the kernel of the perfect quotient and charts that cover its words.
+
+### Nilpotent model beyond solvable groups
+
+* `Levi.central_cartan` finds a Cartan supplement inside the centralizer of the lifted perfect part. `Levi.model` uses the radical bracket and sets the compact directions central. `Levi.normal_shadow` produces commuting bounded rotations and a nilpotent model, with the rotations zero on lifted compact directions.
+* Both Lake targets and the axiom checker passed after strengthening the result to kill the full complement. Next, adapt the word construction to brackets agreeing only on the radical and centralizing directions.
