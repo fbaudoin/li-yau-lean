@@ -1614,3 +1614,19 @@ passed with 1,972 checks, standard axioms only. Next target (ii) ⇒
 * lake build LiYau LiYau.Axioms passed with 2,167 checks, standard axioms
   only. Next derive energy dominance for invariant forms. Existence of the
   closed form and its intrinsic metric identification remain separate.
+
+### Energy dominance and the Lie metric
+
+* FormMeasureQuad, GroupCoreMeasure and GroupDominance prove energy
+  dominance from left invariance, independently of Lie theory and without a
+  kernel or volume doubling. The key inputs are the measure parallelogram
+  identity, strong continuity in form norm, covariance and Fubini.
+* GroupUnitShift and GroupUnitAverage preserve local unit energy bounds.
+  LieProbability, LieSmoothMetric and LieIntrinsic prove intrinsic_iff for
+  the horizontal energy. HorizontalMetric uses smooth test functions with
+  pointwise bounds on the sum of squares of the Lie derivatives. These
+  arguments no longer require properness.
+* lake build LiYau LiYau.Axioms passed with 2,187 checks, standard axioms
+  only. Next construct the closed horizontal form from smooth data.
+  Equivalence with the horizontal curve metric and the Lie growth inputs
+  are still separate.

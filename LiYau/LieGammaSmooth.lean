@@ -21,27 +21,31 @@ namespace HorizontalForm
 variable (B : HorizontalForm D V)
 include B
 
-theorem gamma_smooth [ProperSpace X] (c : CMDiff ∞ f) :
+omit B [Group X] [MeasurableSpace X] [BorelSpace X] [LieGroup I ∞ X] in
+theorem smooth_bump (I : ModelWithCorners ℝ E H) [IsManifold I ∞ X] {K : Set X} (k : IsCompact K) :
+    ∃ (g : X → ℝ) (U : Set X), ContMDiff I 𝓘(ℝ,ℝ) ∞ g ∧ HasCompactSupport g ∧
+      IsOpen U ∧ K ⊆ U ∧ EqOn g 1 U := by
+  obtain ⟨U,o,i,_,s⟩ := exists_open_between_and_isCompact_closure k isOpen_univ (subset_univ _)
+  obtain ⟨W,p,j,_,w⟩ := exists_open_between_and_isCompact_closure s isOpen_univ (subset_univ _)
+  obtain ⟨g,c,_,l,e⟩ := exists_contMDiff_support_eq_eq_one_iff I p isClosed_closure j
+  exact ⟨g,U,c,by rw [HasCompactSupport,tsupport,l];exact w,o,i,fun x hx => (e x).mp (subset_closure hx)⟩
+
+theorem gamma_smooth (c : CMDiff ∞ f) :
     h.localGamma d f =ᵐ[μ] horizontalPair V f f := by
-  have q (n : ℕ) : ∀ᵐ x ∂μ, x ∈ ball (1:X) n → h.localGamma d f x = horizontalPair V f f x := by
-    obtain ⟨g,i,_,s,j⟩ := exists_contMDiff_support_eq_eq_one_iff I
-      (isOpen_ball (x:=(1:X)) (ε:=(n:ℝ)+1)) (isClosed_closedBall (x:=(1:X)) (ε:=(n:ℝ)))
-      (closedBall_subset_ball (by linarith))
-    have k : HasCompactSupport g := HasCompactSupport.of_support_subset_isCompact
-      (isCompact_closedBall (1:X) ((n:ℝ)+1)) (s.subset.trans ball_subset_closedBall)
-    have e : EqOn f (g*f) (ball (1:X) n) := by
+  have q (n : ℕ) : ∀ᵐ x ∂μ, x ∈ compactCovering X n → h.localGamma d f x = horizontalPair V f f x := by
+    obtain ⟨g,U,i,k,o,p,j⟩ := smooth_bump I (isCompact_compactCovering X n)
+    have e : EqOn f (g*f) U := by
       intro x hx
-      rw [Pi.mul_apply,(j x).mp (ball_subset_closedBall hx),one_mul]
-    rw [← ae_restrict_iff' measurableSet_ball]
-    have l := h.localGamma_local d isOpen_ball (f:=f) (g:=g*f) (c:=0)
+      rw [Pi.mul_apply,show g x = 1 from j hx,one_mul]
+    have l := h.localGamma_local d o (f:=f) (g:=g*f) (c:=0)
       (Eventually.of_forall fun x hx => by rw [e hx,add_zero])
-    filter_upwards [l,ae_restrict_of_ae (B.gamma_core d (i.mul c) k.mul_right),
-      ae_restrict_mem measurableSet_ball] with x hx hy hz
-    rw [hx,hy]
-    have a : f =ᶠ[𝓝 x] g*f := Filter.mem_of_superset (isOpen_ball.mem_nhds hz) (fun _ hw => e hw)
+    filter_upwards [(ae_restrict_iff' o.measurableSet).mp l,B.gamma_core d (i.mul c) k.mul_right]
+      with x hx hy hz
+    rw [hx (p hz),hy]
+    have a : f =ᶠ[𝓝 x] g*f := Filter.mem_of_superset (o.mem_nhds (p hz)) (fun _ hw => e hw)
     simp only [horizontalPair,horizontal_congr _ a]
   filter_upwards [ae_all_iff.mpr q] with x hx
-  obtain ⟨n,hn⟩ := exists_nat_gt (dist x (1:X))
+  obtain ⟨n,hn⟩ := mem_iUnion.mp (show x ∈ ⋃ n, compactCovering X n by rw [iUnion_compactCovering];trivial)
   exact hx n hn
 
 end HorizontalForm

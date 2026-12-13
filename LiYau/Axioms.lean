@@ -1,3 +1,11 @@
+import LiYau.LieIntrinsic
+import LiYau.LieSmoothMetric
+import LiYau.LieProbability
+import LiYau.GroupUnitAverage
+import LiYau.GroupUnitShift
+import LiYau.GroupDominance
+import LiYau.GroupCoreMeasure
+import LiYau.FormMeasureQuad
 import LiYau.LieEndpoint
 import LiYau.GroupConstruction
 import LiYau.ContinuousPositive
@@ -3299,3 +3307,31 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.FormData.IsDirichlet.HorizontalForm.heat_endpoint
 #print axioms LiYau.FormData.IsDirichlet.HorizontalForm.kernel_dimension
 #print axioms LiYau.FormData.IsDirichlet.HorizontalForm.dimension_local
+
+#print axioms LiYau.FormData.IsDirichlet.coreMeasure_test
+#print axioms LiYau.FormData.IsDirichlet.coreMeasure_para
+#print axioms LiYau.FormData.IsDirichlet.coreMeasure_small
+
+#print axioms LiYau.FormData.IsDirichlet.LeftForm.shift_continuous
+#print axioms LiYau.FormData.IsDirichlet.LeftForm.lift_shift
+#print axioms LiYau.FormData.IsDirichlet.LeftForm.shift_energy
+#print axioms LiYau.FormData.IsDirichlet.LeftForm.measure_shift
+
+#print axioms LiYau.FormData.IsDirichlet.LeftForm.energyDominant
+
+#print axioms LiYau.FormData.IsDirichlet.LeftForm.gamma_core_shift
+#print axioms LiYau.FormData.IsDirichlet.LeftForm.unit_shift
+
+#print axioms LiYau.FormData.IsDirichlet.LeftForm.core_average
+#print axioms LiYau.FormData.IsDirichlet.LeftForm.unit_average
+
+#print axioms LiYau.smooth_probability
+
+#print axioms LiYau.FormData.IsDirichlet.HorizontalForm.smooth_bump
+#print axioms LiYau.FormData.IsDirichlet.HorizontalForm.smooth_admissible
+#print axioms LiYau.FormData.IsDirichlet.HorizontalForm.smooth_approx
+
+#print axioms LiYau.FormData.IsDirichlet.HorizontalForm.smooth_upper
+#print axioms LiYau.FormData.IsDirichlet.HorizontalForm.intrinsic_iff
+#print axioms LiYau.FormData.IsDirichlet.HorizontalForm.dominant
+#print axioms LiYau.FormData.IsDirichlet.HorizontalForm.intrinsic

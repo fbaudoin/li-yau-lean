@@ -5,6 +5,8 @@ F. Baudoin and G. Yang, arXiv:2612.09973. The formalization follows `tex version
 
 Lean 4 (`leanprover/lean4:v4.37.0-rc2`) and Mathlib (master, pinned in `lake-manifest.json`).
 
+[GroupDominance](LiYau/GroupDominance.lean) proves energy dominance from form invariance alone for left Haar measure. [LieIntrinsic](LiYau/LieIntrinsic.lean) identifies the intrinsic distance with the smooth dual horizontal metric via smoothing by left translates.
+
 [GroupLY](LiYau/GroupLY.lean) proves scale-invariant Li–Yau and the first-power gradient inequality on globally doubling groups under the standing intrinsic form assumptions, a left-invariant metric, left Haar measure and left-invariant heat kernel. [GroupEndpoint](LiYau/GroupEndpoint.lean) gives the pointwise estimate for continuous gradient representatives. A dilation scaling distance by two and measure by 2^Q gives a constant depending only on Q. [LieForm](LiYau/LieForm.lean) proves kernel invariance for the closure of the horizontal energy of a Lie algebra family. [LieGammaSmooth](LiYau/LieGammaSmooth.lean) identifies the energy density with the squared horizontal gradient on smooth functions. [GroupConstruction](LiYau/GroupConstruction.lean) constructs the strictly positive kernel under local doubling at one radius. [LieEndpoint](LiYau/LieEndpoint.lean) works directly with the closed form and intrinsic metric.
 [LieHeat](LiYau/LieHeat.lean) proves the pointwise first-power inequality with actual Lie derivatives on smooth compact data, including the dimension-only constant under dilation. Heat regularity here follows from smooth convolution.
 [GroupLocalLY](LiYau/GroupLocalLY.lean) proves the finite-scale estimates under local doubling without unimodularity, with an exponential time factor for the gradient.
@@ -122,7 +124,7 @@ hypotheses (fields of interface structures) that state
 
 [FormWBEReps](LiYau/FormWBEReps.lean) proves the same-ball (2,2)-Poincaré inequality directly from the intrinsic form, kernel, doubling and weak Bakry–Émery at a positive scale. [FormRowBound](LiYau/FormRowBound.lean) supplies the required row bounds without LY or PHI.
 
-[The axiom audit](LiYau/Axioms.lean) checks 2,167 declarations.
+[The axiom audit](LiYau/Axioms.lean) checks 2,187 declarations.
 One uses no axioms. The others depend only on `propext`, `Classical.choice`
 and `Quot.sound`. The hypotheses supplied through structures remain explicit.
 

@@ -22,21 +22,22 @@ variable (B : HorizontalForm D V)
 include B
 
 set_option maxHeartbeats 600000 in
-theorem pointwise [μ.IsOpenPosMeasure] [ProperSpace X] {U : Set X}
+theorem pointwise [μ.IsOpenPosMeasure] {U : Set X}
     (j : U ∈ 𝓝 x) (a : ∀ᶠ y in 𝓝 x, ContMDiffAt I 𝓘(ℝ,ℝ) ∞ f y)
     (b : ContinuousAt g x) (q : ∀ᵐ y ∂μ.restrict U, h.localGamma d f y ≤ g y) :
     horizontalPair V f f x ≤ g x := by
-  obtain ⟨r,hr,k⟩ := nhds_basis_closedBall.mem_iff.mp (Filter.inter_mem j a)
+  obtain ⟨K,hK,kK⟩ := exists_compact_mem_nhds x
+  obtain ⟨r,hr,k⟩ := nhds_basis_closedBall.mem_iff.mp (Filter.inter_mem (Filter.inter_mem j a) kK)
   obtain ⟨φ,c,_,s,l⟩ := exists_contMDiff_support_eq_eq_one_iff I
     (isOpen_ball (x:=x) (ε:=r)) (isClosed_closedBall (x:=x) (ε:=r/2))
     (closedBall_subset_ball (half_lt_self hr))
   have p : tsupport φ ⊆ closedBall x r := by rw [tsupport,s]; exact closure_ball_subset_closedBall
   have m : HasCompactSupport φ :=
-    (isCompact_closedBall _ _).of_isClosed_subset (isClosed_tsupport _) p
+    hK.of_isClosed_subset (isClosed_tsupport _) (fun _ hz => (k (p hz)).2)
   have i : CMDiff ∞ (φ*f) := by
     intro y
     by_cases u : y ∈ tsupport φ
-    · exact (c y).mul (k (p u)).2
+    · exact (c y).mul (k (p u)).1.2
     apply (contMDiffAt_const (c:=(0:ℝ))).congr_of_eventuallyEq
     filter_upwards [notMem_tsupport_iff_eventuallyEq.mp u] with z hz
     simp [hz]
@@ -49,7 +50,7 @@ theorem pointwise [μ.IsOpenPosMeasure] [ProperSpace X] {U : Set X}
   have L := h.localGamma_local d o (f:=f) (g:=φ*f) (c:=0)
     (Eventually.of_forall fun y hy => by rw [e hy,add_zero])
   have u : O ⊆ U := fun y hy => (k (ball_subset_closedBall
-    (ball_subset_ball (half_lt_self hr).le hy))).1
+    (ball_subset_ball (half_lt_self hr).le hy))).1.1
   have t : ∀ᵐ y ∂μ.restrict O, horizontalPair V (φ*f) (φ*f) y ≤ g y := by
     filter_upwards [L,ae_restrict_of_ae (B.gamma_core d i m.mul_right),
       ae_restrict_of_ae_restrict_of_subset u q] with y hy hz hw
