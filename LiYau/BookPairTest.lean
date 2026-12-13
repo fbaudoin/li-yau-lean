@@ -38,7 +38,7 @@ theorem pair_gradient (f : Point N d → ℝ) (i j : Fin N) (a : v ∈ upper d) 
     gradient (f ∘ pair i j) v = grad f (fold i v) := by
   rw [(pair_germ f i j a).gradient_eq,grad_fold f i a]
 
-private theorem isometry_grad {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+theorem isometry_grad {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [CompleteSpace E] {F : E → ℝ} (L : E ≃ₗᵢ[ℝ] E) {v : E}
     (c : DifferentiableAt ℝ F (L v)) :
     L (gradient (F ∘ L) v) = gradient F (L v) := by

@@ -17,7 +17,7 @@ open FormData.IsDirichlet
 variable [NeZero N]
 
 omit [NeZero N] in
-theorem lip_mul (l : LipschitzWith K f) (k : HasCompactSupport f)
+theorem lip_mul_any {X : Type*} [MetricSpace X] {f g : X → ℝ} (l : LipschitzWith K f) (k : HasCompactSupport f)
     (m : LipschitzWith L g) (p : HasCompactSupport g) : ∃ C, LipschitzWith C (f*g) := by
   obtain ⟨A,a⟩ := k.exists_bound_of_continuous l.continuous
   obtain ⟨B,b⟩ := p.exists_bound_of_continuous m.continuous
@@ -31,6 +31,11 @@ theorem lip_mul (l : LipschitzWith K f) (k : HasCompactSupport f)
   exact add_le_add (mul_le_mul ((a x).trans (le_abs_self _)) (m.dist_le_mul x y)
       dist_nonneg (abs_nonneg _))
     (mul_le_mul ((b y).trans (le_abs_self _)) (l.dist_le_mul x y) dist_nonneg (abs_nonneg _))
+
+omit [NeZero N] in
+theorem lip_mul (l : LipschitzWith K f) (k : HasCompactSupport f)
+    (m : LipschitzWith L g) (p : HasCompactSupport g) : ∃ C, LipschitzWith C (f*g) :=
+  lip_mul_any l k m p
 
 omit [NeZero N] in
 theorem grad_mul (l : LipschitzWith K f) (k : LipschitzWith L g) :

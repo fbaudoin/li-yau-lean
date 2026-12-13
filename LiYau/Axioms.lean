@@ -1,3 +1,19 @@
+import LiYau.BookTraceUnique
+import LiYau.BookTraceDomain
+import LiYau.BookTraceClosed
+import LiYau.BookTraceEstimate
+import LiYau.BookTraceCore
+import LiYau.BookTraceFlux
+import LiYau.BookTraceSlice
+import LiYau.BookMatchingDomain
+import LiYau.BookViewLift
+import LiYau.BookViewMap
+import LiYau.BookPageLimit
+import LiYau.BookTraceJoin
+import LiYau.BookWeakTrace
+import LiYau.BookWeakCut
+import LiYau.BookWeakGradient
+import LiYau.BookMollify
 import LiYau.VectorOpenHormander
 import LiYau.VectorOpenWeak
 import LiYau.VectorRegularCut
@@ -7543,3 +7559,14 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.VectorForm.SmoothDensity.local_weak
 #print axioms LiYau.VectorForm.SmoothDensity.local_weak_hormander
 #print axioms LiYau.VectorForm.SmoothDensity.complete_smooth_kernel
+#print axioms LiYau.Book.Sobolev.WeakGradient.approx
+#print axioms LiYau.Book.HasTrace.join
+#print axioms LiYau.Book.Matching.domain
+#print axioms LiYau.Book.trace_bound
+#print axioms LiYau.Book.trace_exists
+#print axioms LiYau.Book.matching_iff
+#print axioms LiYau.Book.form_domain_iff
+#print axioms LiYau.Book.HasTrace.unique
+#print axioms LiYau.Book.traceL_spec
+#print axioms LiYau.Book.traceL_norm
+#print axioms LiYau.Book.traceL_core
