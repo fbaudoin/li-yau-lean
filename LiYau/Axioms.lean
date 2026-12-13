@@ -1,3 +1,16 @@
+import LiYau.SignatureInterior
+import LiYau.SignatureInduction
+import LiYau.SignatureDefect
+import LiYau.SignatureAlgebra
+import LiYau.SignatureRaise
+import LiYau.SignatureFactor
+import LiYau.SignatureConst
+import LiYau.SignaturePolynomial
+import LiYau.SignatureTerm
+import LiYau.SignatureIterate
+import LiYau.SignatureModel
+import LiYau.SignatureScale
+import LiYau.SignatureAxis
 import LiYau.VectorThreeAll
 import LiYau.VectorThreeInterior
 import LiYau.VectorFiniteStep
@@ -7103,3 +7116,40 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.VectorForm.SmoothDensity.three_interior
 #print axioms LiYau.VectorForm.SmoothDensity.local_step_three
 #print axioms LiYau.VectorForm.SmoothDensity.compact_step_three_all
+#print axioms LiYau.Signature.smooth_read
+#print axioms LiYau.Signature.smooth_generator
+#print axioms LiYau.Signature.level_pos
+#print axioms LiYau.Signature.read_scale
+#print axioms LiYau.Signature.homogeneous
+#print axioms LiYau.Signature.model
+#print axioms LiYau.Signature.read_zero
+#print axioms LiYau.Signature.read_derivative
+#print axioms LiYau.Signature.smooth_along
+#print axioms LiYau.Signature.smooth_iterate
+#print axioms LiYau.Signature.term_zero
+#print axioms LiYau.Signature.term_origin
+#print axioms LiYau.Signature.smooth_term
+#print axioms LiYau.Signature.term_derivative
+#print axioms LiYau.Signature.smooth_series
+#print axioms LiYau.Signature.series_origin
+#print axioms LiYau.Signature.series_zero
+#print axioms LiYau.Signature.series_derivative
+#print axioms LiYau.Signature.horizontal_const
+#print axioms LiYau.Signature.factor_one
+#print axioms LiYau.Signature.cancel_radius
+#print axioms LiYau.Signature.smooth_horizontal
+#print axioms LiYau.Signature.raise_order
+#print axioms LiYau.Signature.Factor.zero
+#print axioms LiYau.Signature.Factor.sub
+#print axioms LiYau.Signature.Factor.add
+#print axioms LiYau.Signature.Factor.radius
+#print axioms LiYau.Signature.Factor.apply
+#print axioms LiYau.Signature.Factor.lower
+#print axioms LiYau.Signature.smooth_defect
+#print axioms LiYau.Signature.truncation
+#print axioms LiYau.Signature.differentiated
+#print axioms LiYau.Signature.field_error
+#print axioms LiYau.Signature.expansion
+#print axioms LiYau.Signature.interior
+#print axioms LiYau.Signature.orders
+#print axioms LiYau.Signature.dg08

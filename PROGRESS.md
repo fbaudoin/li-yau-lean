@@ -2415,3 +2415,10 @@ The run started from `cbc1db4` on `codex/compact-spectral-gap`. The top of this 
 
 * [VectorFiniteStep](LiYau/VectorFiniteStep.lean) defines `StepAtMost` and transports the length bound under volume coordinates and local extensions. [VectorThreeInterior](LiYau/VectorThreeInterior.lean) transfers the cubic estimate. [VectorThreeAll](LiYau/VectorThreeAll.lean) proves `SmoothDensity.local_step_three` and `SmoothDensity.compact_step_three_all` with no auxiliary symmetries or supplied DG input.
 * Both Lake targets passed (21,853 jobs). The whole-library check covered 16,436 constants including 10,451 theorems in 1,701 modules. Next construct the general approximation using a graded model of iterated integrals.
+
+### General bracket length
+
+* [SignatureAxis](LiYau/SignatureAxis.lean) encodes words through length N by triangular fields. [SignatureModel](LiYau/SignatureModel.lean) applies the homogeneous graded construction to obtain a model of full bracket rank projecting to these fields. No full rank assumption is needed on the entire tensor space.
+* [SignaturePolynomial](LiYau/SignaturePolynomial.lean) differentiates the word expansion. [SignatureRaise](LiYau/SignatureRaise.lean) gains one order in the radius when horizontal derivatives vanish to the next order. The proof divides smoothly, proves the leading term constant by full bracket rank, and uses the identity at the center.
+* [SignatureInduction](LiYau/SignatureInduction.lean) proves by simultaneous induction over smooth functions that substitution in the projected coordinates agrees to the truncation order with the word expansion. [SignatureInterior](LiYau/SignatureInterior.lean) proves `Signature.interior` at each bracket-generating point for arbitrary smooth horizontal drift, `Signature.orders` for global bracket generation and the exact `Signature.dg08` theorem. This discharges the Euclidean input at arbitrary bracket length.
+* Both Lake targets passed (21,879 jobs). The whole-library check covered 16,582 constants including 10,527 theorems in 1,714 modules.
