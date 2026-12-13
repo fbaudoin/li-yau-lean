@@ -1824,3 +1824,9 @@ Next prove that `Horizontal.infinitesimal` in LieAdSmooth agrees with the Mathli
 * BookSmooth derives the unit Lipschitz bound on open convex sets by translating normalized smooth tests and differentiating the convolution.
 * BookUnit applies weak integration by parts on each page. BookIntrinsic extends to the spine by continuity and splits the reflected segment at a zero of its normal coordinate. Distance functions supply the reverse inequality.
 * `lake build LiYau LiYau.Axioms` passed with 2,807 checks and only the standard axioms.
+
+### Euclidean books · mass
+
+* BookMass normalizes the full Euclidean heat profile. BookSplit uses the row sums of the reflection matrix to integrate full-space expressions on pairs of pages.
+* BookRows proves that each reflected row is continuous, integrable, square integrable and has mass one at positive time.
+* `lake build LiYau LiYau.Axioms` passed with 2,816 checks and only the standard axioms.

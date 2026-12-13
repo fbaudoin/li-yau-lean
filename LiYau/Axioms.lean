@@ -1,3 +1,6 @@
+import LiYau.BookRows
+import LiYau.BookSplit
+import LiYau.BookMass
 import LiYau.BookIntrinsic
 import LiYau.BookUnit
 import LiYau.BookSmooth
@@ -4450,3 +4453,15 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Book.page_lip
 #print axioms LiYau.Book.admissible_dist
 #print axioms LiYau.Book.intrinsic
+
+#print axioms LiYau.Book.bell_mass
+#print axioms LiYau.Book.bell_int
+#print axioms LiYau.Book.bell_mem
+
+#print axioms LiYau.Book.row_sum
+#print axioms LiYau.Book.pages_integral
+#print axioms LiYau.Book.unfold_integral
+
+#print axioms LiYau.Book.row_mem
+#print axioms LiYau.Book.row_int
+#print axioms LiYau.Book.row_mass
