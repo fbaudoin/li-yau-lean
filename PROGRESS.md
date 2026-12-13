@@ -2582,3 +2582,8 @@ The run started from `cbc1db4` on `codex/compact-spectral-gap`. The top of this 
 
 * `rotated_operator` separates the linear estimate from the map realizing it. `leaves` supplies chart bounds after adding a transverse linear operator. The original word derivative maps into the radical, and the added term takes values in the lifted complement.
 * Both Lake targets and the axiom checker passed. Use this completion for local inversion along the radical.
+
+### Local inversion and path continuation on the normal slice
+
+* `Blow.short` constructs short coordinate words with prescribed differential. `Leaf.extend` completes each local radical map with transverse coordinates. `Horizontal.continue_slice` and `Blow.Leaf.path` show that the transverse coordinate stays fixed along a path tangent to the radical, and give a quantitative endpoint bound.
+* Both Lake targets and the axiom checker passed. Next, compare two scales on this fixed slice and bound coverings of normal words.

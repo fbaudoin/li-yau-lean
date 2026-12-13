@@ -42,18 +42,18 @@ variable {D₀ : Type*} [NormedAddCommGroup D₀] [NormedSpace ℝ D₀]
 open LiYau.Levi
 
 structure Leaf (I : ModelWithCorners ℝ E H) {X : Type*} [MetricSpace X] [ChartedSpace H X]
-    [Group X] (q : E →L[ℝ] D₀) (j : D₀ →L[ℝ] E) (P : E → X) (L : Op) (ρ D : ℝ) : Prop where
+    [Group X] (q : E →L[ℝ] D₀) (j : D₀ →L[ℝ] E) (P : E → X) (L : Op) (C : E →L[ℝ] D₀) (ρ D : ℝ) : Prop where
   nonneg : 0 ≤ D
   center : P 0 = 1
   smooth : ∀ u, ContMDiffAt 𝓘(ℝ,E) I 1 P u
-  bounds : ∀ u, ‖u‖ < ρ → ∃ (B A : Op) (C : E →L[ℝ] D₀), Body I P u B ∧
+  bounds : ∀ u, ‖u‖ < ρ → ∃ B A : Op, Body I P u B ∧
     (∀ v, q (B v) = 0) ∧ Good D A ∧ B + j.comp C = L * A
 
 structure Leaves (V : ι → GroupLieAlgebra I X) (W : Weights (layers L N))
-    (q : E →L[ℝ] D₀) (j : D₀ →L[ℝ] E) (F : ℝ → E → X) (ρ D : ℝ) : Prop where
+    (q : E →L[ℝ] D₀) (j : D₀ →L[ℝ] E) (H₀ : E →L[ℝ] D₀) (F : ℝ → E → X) (ρ D : ℝ) : Prop where
   pos : 0 < ρ
   large : 1 ≤ D
-  chart : ∀ r : ℝ, 0 < r → r < ρ → Leaf I q j (F r) (scale W r) ρ D
+  chart : ∀ r : ℝ, 0 < r → r < ρ → Leaf I q j (F r) (scale W r) (r⁻¹ • H₀) ρ D
   cost : ∀ r : ℝ, 0 < r → r < ρ → ∀ u, ‖u‖ < ρ → ∃ t ≤ D*r⁻¹, Travel V 1 (F r u) t
   bound : ∀ r : ℝ, 0 < r → r < ρ → ‖W.normalized N r‖ ≤ D
 
@@ -70,7 +70,7 @@ theorem leaves (a : ∀ v, Rotation.Derivation L (R v))
     (k : ∀ᶠ z : ℝ × E in 𝓝 (0,0), 0 < z.1 →
         ∃ w, Body I (F z.1) z.2 (frame W R z.1 w * J z) ∧
           ∀ v, q ((frame W R z.1 w * J z) v) = 0) :
-    ∃ ρ D, Leaves V W q j F ρ D := by
+    ∃ ρ D, Leaves V W q j C₀ F ρ D := by
   obtain ⟨B,_,l⟩ := b
   obtain ⟨D,m,r⟩ := uniform W B
   obtain ⟨C,p,g⟩ := d
@@ -99,7 +99,7 @@ theorem leaves (a : ∀ v, Rotation.Derivation L (R v))
     obtain ⟨v₀,h₀,n⟩ := v ht
     obtain ⟨A,b₀,j₀⟩ := rotated_operator W v₀ ht.ne' i₀ a m
       (fun z => r t ⟨ht.le,H.2.2.le⟩ _ (l z))
-    refine ⟨_,A,t⁻¹ • C₀,h₀,n,fun v => ⟨(b₀ v).1.trans (mul_le_mul_of_nonneg_right y (norm_nonneg _)),
+    refine ⟨_,A,h₀,n,fun v => ⟨(b₀ v).1.trans (mul_le_mul_of_nonneg_right y (norm_nonneg _)),
       (b₀ v).2.trans (mul_le_mul_of_nonneg_right y (norm_nonneg _))⟩,?_⟩
     rw [← j₀,← mul_assoc]
     change frame W R t v₀ * J (t,x) + _ = frame W R t v₀ * (J (t,x) + _)
