@@ -2636,3 +2636,9 @@ The run started from `cbc1db4` on `codex/compact-spectral-gap`. The top of this 
 * [BookWeakCut](LiYau/BookWeakCut.lean) proves approximation of Euclidean weak gradients by compact smooth pairs. [BookTraceJoin](LiYau/BookTraceJoin.lean) unfolds matching pages and cancels their boundary terms. [BookMatchingDomain](LiYau/BookMatchingDomain.lean) reconstructs the closed graph element by lifting the unfolded functions through page views.
 * [BookTraceCore](LiYau/BookTraceCore.lean) proves the half-space Green identity and a trace bound on Lipschitz functions by slicing. [BookTraceDomain](LiYau/BookTraceDomain.lean) proves `Book.matching_iff` and `form_domain_iff` for every nonzero page count, including one-dimensional pages. [BookTraceUnique](LiYau/BookTraceUnique.lean) constructs the bounded linear operator `traceL` of norm at most one with common, unique L² trace in the integration-by-parts sense.
 * Both Lake targets and CheckAxioms passed (11,729 theorems). Independent trust-zero compilation and incremental replay passed through `3f6f2ec`. Next derive the Kirchhoff operator description in the paragraph preceding `prop:euclidean-books`.
+
+### Euclidean L² regularity for the book operator
+
+* [BookShiftDerivative](LiYau/BookShiftDerivative.lean) proves strong differentiability of translations in L² for the closed Sobolev graph. [BookShiftGraph](LiYau/BookShiftGraph.lean) estimates translated gradient differences by testing the energy equation against a second difference.
+* [BookWeakPairing](LiYau/BookWeakPairing.lean) proves `Book.Sobolev.EnergyEquation.second` by weak compactness. Every directional derivative has a weak L² gradient bounded by the norm of the right-hand side times the direction length.
+* Both Lake targets and CheckAxioms passed (11,762 theorems). Independent trust-zero and incremental replay passed through `c7f3132`. Next unfold the operator equation on a book and apply the estimate.

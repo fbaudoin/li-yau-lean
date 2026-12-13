@@ -1,3 +1,8 @@
+import LiYau.BookWeakPairing
+import LiYau.BookWeakCluster
+import LiYau.BookShiftGraph
+import LiYau.BookShiftDerivative
+import LiYau.BookTranslations
 import LiYau.BookTraceUnique
 import LiYau.BookTraceDomain
 import LiYau.BookTraceClosed
@@ -7570,3 +7575,7 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Book.traceL_spec
 #print axioms LiYau.Book.traceL_norm
 #print axioms LiYau.Book.traceL_core
+#print axioms LiYau.Book.Sobolev.shift_deriv
+#print axioms LiYau.Book.Sobolev.shift_bound
+#print axioms LiYau.Book.Sobolev.EnergyEquation.bound
+#print axioms LiYau.Book.Sobolev.EnergyEquation.second
