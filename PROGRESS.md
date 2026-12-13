@@ -2572,3 +2572,8 @@ The run started from `cbc1db4` on `codex/compact-spectral-gap`. The top of this 
 
 * `Rotation.Compatible` allows an auxiliary bracket agreeing with the actual adjoint derivative on the Cartan directions and on pairs of ideal vectors. Both exponential transport proofs now use only those agreements. The full solvable chart specializes via `Compatible.plain`.
 * Both Lake targets and the axiom checker passed, including the previous solvable results. Next, realize a frame modulo the lifted compact directions.
+
+### Rank in the normal directions
+
+* `projected` and `projected_scale` identify the scaling on the quotient. `central_frame` proves generation modulo the central complement. `normal_family` realizes the corresponding derivatives by real words of linear cost, with values in the radical after left translation.
+* Both Lake targets and the axiom checker passed. The next step is a quantitative local inversion for paths with velocity in the radical.

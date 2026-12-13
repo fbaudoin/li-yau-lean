@@ -1,3 +1,6 @@
+import LiYau.BlowNormal
+import LiYau.BlowPartial
+import LiYau.BlowProjection
 import LiYau.RotationCompatible
 import LiYau.LeviShadow
 import LiYau.LeviNormal
@@ -7439,3 +7442,8 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Levi.normal_shadow
 #print axioms LiYau.Rotation.Compatible.ideal_exp
 #print axioms LiYau.Rotation.Compatible.cartan_exp
+#print axioms LiYau.Horizontal.Blow.projected
+#print axioms LiYau.Horizontal.Blow.projected_scale
+#print axioms LiYau.Horizontal.Blow.central_frame
+#print axioms LiYau.Horizontal.Blow.normal_reach
+#print axioms LiYau.Horizontal.Blow.normal_family
