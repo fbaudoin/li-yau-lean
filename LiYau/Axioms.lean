@@ -1,3 +1,6 @@
+import LiYau.BlowGeneral
+import LiYau.LeviKernel
+import LiYau.BlowFactor
 import LiYau.BlowLeafNet
 import LiYau.BlowUnit
 import LiYau.BlowLeafCompare
@@ -7467,3 +7470,10 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Horizontal.Blow.Leaves.unit
 #print axioms LiYau.Horizontal.Blow.Leaves.word
 #print axioms LiYau.Horizontal.Blow.Leaves.net
+#print axioms LiYau.Horizontal.Blow.steps_of_chart
+#print axioms LiYau.Horizontal.Blow.small
+#print axioms LiYau.Levi.CompactType.center
+#print axioms LiYau.Levi.Section.ker
+#print axioms LiYau.Horizontal.Blow.radical_stable
+#print axioms LiYau.Horizontal.Blow.radical_net
+#print axioms LiYau.Horizontal.Blow.section_volume
