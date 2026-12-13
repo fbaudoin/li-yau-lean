@@ -1,3 +1,10 @@
+import LiYau.VectorDGDimensions
+import LiYau.VectorLiftInterior
+import LiYau.VectorLiftOperator
+import LiYau.VectorLiftMetric
+import LiYau.VectorLiftTravel
+import LiYau.VectorLiftRank
+import LiYau.VectorLiftDivergence
 import LiYau.VectorSumAccess
 import LiYau.VectorWeightedUniform
 import LiYau.VectorWeightedCorrection

@@ -1,3 +1,10 @@
+import LiYau.VectorDGDimensions
+import LiYau.VectorLiftInterior
+import LiYau.VectorLiftOperator
+import LiYau.VectorLiftMetric
+import LiYau.VectorLiftTravel
+import LiYau.VectorLiftRank
+import LiYau.VectorLiftDivergence
 import LiYau.VectorSumAccess
 import LiYau.VectorWeightedUniform
 import LiYau.VectorWeightedCorrection
@@ -5552,3 +5559,31 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.VectorForm.constantFrame_flows
 #print axioms LiYau.VectorForm.constantFrame_accessible
 #print axioms LiYau.VectorForm.accessible_sum
+
+#print axioms LiYau.VectorForm.divE_trace
+#print axioms LiYau.VectorForm.lift_differential
+#print axioms LiYau.VectorForm.lift_correction
+
+#print axioms LiYau.VectorForm.coordinate_bracket
+#print axioms LiYau.VectorForm.lift_word
+#print axioms LiYau.VectorForm.BracketRank.lift
+
+#print axioms LiYau.VectorForm.velocity_vector
+#print axioms LiYau.VectorForm.velocity_product
+#print axioms LiYau.VectorForm.Travel.project
+#print axioms LiYau.VectorForm.Travel.lift_first
+#print axioms LiYau.VectorForm.Travel.lift_second
+
+#print axioms LiYau.VectorForm.Accessible.lift
+#print axioms LiYau.VectorForm.Accessible.project
+#print axioms LiYau.VectorForm.Accessible.project_cylinder
+
+#print axioms LiYau.VectorForm.lift_horizontal
+#print axioms LiYau.VectorForm.lift_first
+#print axioms LiYau.VectorForm.lift_laplace
+
+#print axioms LiYau.VectorForm.Caloric.lift_product
+#print axioms LiYau.VectorForm.interior_project
+
+#print axioms LiYau.VectorForm.dg_dimensions
+#print axioms LiYau.VectorForm.weighted_dg
