@@ -1736,3 +1736,8 @@ Next prove that `Horizontal.infinitesimal` in LieAdSmooth agrees with the Mathli
 * WeightUnit and WeightDistance give both estimates in eq:time-change-balls using the supremum of the weighted admissible functions. WeightMetric constructs the metric with the old topology and proves properness and completeness.
 * WeightRebase and WeightRebaseGamma establish independence of energy measures and densities from the choice of compatible metric. Weight.intrinsic in WeightIntrinsic verifies the new form in its own metric.
 * lake build LiYau LiYau.Axioms passed with 2,556 checks, standard axioms only. Next identify the generator and weak Poisson equations.
+
+### Generator and harmonic functions
+
+* WeightAdjoint identifies the adjoints of the forward and backward L² maps as multiplication by the weight squared and its reciprocal. WeightOperatorGraph proves equality of domains and eq:time-change-form via the generator graphs and the semigroup derivatives. WeightPoisson proves the local source transformation and invariance of weak harmonicity.
+* lake build LiYau LiYau.Axioms passed with 2,564 checks, standard axioms only. Next construct the new kernel from smoothing of the original kernel and then transfer the estimates.

@@ -1,3 +1,6 @@
+import LiYau.WeightPoisson
+import LiYau.WeightOperatorGraph
+import LiYau.WeightAdjoint
 import LiYau.WeightIntrinsic
 import LiYau.WeightRebaseGamma
 import LiYau.WeightRebase
@@ -3952,3 +3955,14 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Weight.changed_dominant
 #print axioms LiYau.Weight.changed_gamma
 #print axioms LiYau.Weight.intrinsic
+
+#print axioms LiYau.Weight.adjoint_forward
+#print axioms LiYau.Weight.adjoint_backward
+
+#print axioms LiYau.Weight.operator_iff
+#print axioms LiYau.Weight.operator_transfer
+#print axioms LiYau.Weight.domain_iff
+#print axioms LiYau.Weight.generator
+
+#print axioms LiYau.Weight.poisson
+#print axioms LiYau.Weight.harmonic

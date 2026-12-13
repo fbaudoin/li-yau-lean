@@ -1,3 +1,6 @@
+import LiYau.WeightPoisson
+import LiYau.WeightOperatorGraph
+import LiYau.WeightAdjoint
 import LiYau.WeightIntrinsic
 import LiYau.WeightRebaseGamma
 import LiYau.WeightRebase
