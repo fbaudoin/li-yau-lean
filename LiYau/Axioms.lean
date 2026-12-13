@@ -1,3 +1,10 @@
+import LiYau.LieRotation
+import LiYau.RotationLower
+import LiYau.RotationUniform
+import LiYau.RotationBounded
+import LiYau.RotationFlow
+import LiYau.RotationJordan
+import LiYau.RotationAlgebra
 import LiYau.LieBoundedAd
 import LiYau.LieConjugationControl
 import LiYau.LieUniformAd
@@ -7237,3 +7244,13 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Horizontal.Hormander.bounded_ad_doubling
 #print axioms LiYau.Horizontal.Hormander.bounded_ad_estimates
 #print axioms LiYau.Horizontal.Hormander.bounded_ad_gradient
+#print axioms LiYau.Rotation.Preserves.flow
+#print axioms LiYau.Rotation.split
+#print axioms LiYau.Rotation.Split.same
+#print axioms LiYau.Rotation.Split.promote
+#print axioms LiYau.Rotation.Split.uniform
+#print axioms LiYau.Rotation.nil_lower
+#print axioms LiYau.Rotation.Split.lower
+#print axioms LiYau.Horizontal.ad_flow
+#print axioms LiYau.Horizontal.ad_split
+#print axioms LiYau.Horizontal.Hormander.polynomial_rotation
