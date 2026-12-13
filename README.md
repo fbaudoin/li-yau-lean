@@ -15,6 +15,10 @@ Lean 4 (`leanprover/lean4:v4.37.0-rc2`) and Mathlib (master, pinned in `lake-man
 | Theorems C and D | [FormTheoremCD](LiYau/FormTheoremCD.lean) | Standing complete intrinsic form and kernel hypotheses. The equivalences are uniform over the chosen set of radii. |
 | Lie groups | [LieGeneration](LiYau/LieGeneration.lean), [LieDoublingIff](LiYau/LieDoublingIff.lean), [LieGeneratedLY](LiYau/LieGeneratedLY.lean) | Infinitesimal generation on a connected group. Local doubling gives finite defect, global doubling gives zero defect, and one graded dilation gives dimension-only constants. |
 
+## Real trees
+
+[TreeConverse](LiYau/TreeConverse.lean) proves `thm:tree-linear` (b) for any intrinsic form satisfying the standing hypotheses, using the four-point characterization of real trees and Mathlib’s one-dimensional Hausdorff measure. [TreeVolume](LiYau/TreeVolume.lean) gives the lower Ahlfors bound and the doubling implication for (a).
+
 ## Bounded time changes
 
 [WeightCorollary](LiYau/WeightCorollary.lean) proves `cor:bounded-time-change` directly from the original form and its Li–Yau estimate. `Weight.bounded_time_change` constructs the weighted kernel, proves the estimate at the rescaled radius and gives the scale-invariant equivalence. `Weight.bounded_time_change_global` gives the zero-defect result. The output constants `speedA` and `speedDelta` depend only on the distortion and the original constants.
@@ -174,7 +178,7 @@ hypotheses (fields of interface structures) that state
 
 [FormWBEReps](LiYau/FormWBEReps.lean) proves the same-ball (2,2)-Poincaré inequality directly from the intrinsic form, kernel, doubling and weak Bakry–Émery at a positive scale. [FormRowBound](LiYau/FormRowBound.lean) supplies the required row bounds without LY or PHI.
 
-[The axiom audit](LiYau/Axioms.lean) checks 2,622 declarations.
+[The axiom audit](LiYau/Axioms.lean) checks 2,638 declarations.
 One uses no axioms. The others depend only on `propext`, `Classical.choice`
 and `Quot.sound`. The hypotheses supplied through structures remain explicit.
 

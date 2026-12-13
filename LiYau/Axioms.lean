@@ -1,3 +1,10 @@
+import LiYau.TreeVolume
+import LiYau.TreeConverse
+import LiYau.TreeDoubling
+import LiYau.TreeVariance
+import LiYau.TreeEnergy
+import LiYau.TreeLength
+import LiYau.TreeProjection
 import LiYau.WeightCorollary
 import LiYau.WeightTransfer
 import LiYau.WeightTarget
@@ -4065,3 +4072,26 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 
 #print axioms LiYau.Weight.bounded_time_change
 #print axioms LiYau.Weight.bounded_time_change_global
+
+#print axioms LiYau.Tree.on_arc
+#print axioms LiYau.Tree.coord_lip
+#print axioms LiYau.Tree.coord_flat
+
+#print axioms LiYau.Tree.cover_arc
+#print axioms LiYau.Tree.arc_length_le
+#print axioms LiYau.Tree.ball_length_le
+
+#print axioms LiYau.Tree.coord_off
+#print axioms LiYau.Tree.coord_energy
+
+#print axioms LiYau.Tree.endpoint
+#print axioms LiYau.Tree.endpoint_volume
+
+#print axioms LiYau.Tree.select
+#print axioms LiYau.Tree.four_doubles
+
+#print axioms LiYau.Tree.linear_of_poincare
+#print axioms LiYau.Tree.linear_of_LY
+
+#print axioms LiYau.Tree.volume_doubling
+#print axioms LiYau.Tree.lower

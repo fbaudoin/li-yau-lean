@@ -1754,3 +1754,9 @@ Next prove that `Horizontal.infinitesimal` in LieAdSmooth agrees with the Mathli
 * SpeedInverse proves the reciprocal comparison. FormSpeedLink gives the finite and scale-invariant estimates with explicit dependence on the two original constants and the distortion. WeightTarget clips the Borel representative only on a null set and matches the intrinsic heat spaces.
 * WeightTransfer proves the scale-invariant equivalence for any weighted kernel. Weight.bounded_time_change and Weight.bounded_time_change_global in WeightCorollary construct that kernel from the original assumptions. No IIKernel assumptions are required on either side. The general kernel-from-VD-PI lemma is separate.
 * lake build LiYau LiYau.Axioms passed with 2,622 checks, standard axioms only. Next address the tree theorem, beginning with necessity of linear growth.
+
+### Real-tree necessity
+
+* TreeProjection uses the four-point definition of a real tree. TreeLength proves segment and ball estimates for Hausdorff measure. The projection coordinate is locally constant off the segment and has energy bounded by its length for any intrinsic form.
+* TreeVariance, TreeDoubling and TreeConverse prove thm:tree-linear (b), with an explicit constant and all radii up to twice the scale. TreeVolume gives the lower half of the Ahlfors estimate and the forward doubling implication.
+* lake build LiYau LiYau.Axioms passed with 2,638 checks, standard axioms only. Next construct the heat kernel from the resistance bound and develop sufficiency.
