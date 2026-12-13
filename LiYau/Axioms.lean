@@ -1,3 +1,6 @@
+import LiYau.BookIntrinsic
+import LiYau.BookUnit
+import LiYau.BookSmooth
 import LiYau.BookFormLY
 import LiYau.BookPatch
 import LiYau.BookGamma
@@ -4435,3 +4438,15 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Book.log_lip
 #print axioms LiYau.Book.form_iff
 #print axioms LiYau.Book.form_optimal
+
+#print axioms LiYau.Book.Smooth.formula
+#print axioms LiYau.Book.Smooth.Unit.bound
+#print axioms LiYau.Book.Smooth.Unit.lipschitz
+
+#print axioms LiYau.Book.compact_unit
+#print axioms LiYau.Book.page_unit
+
+#print axioms LiYau.Book.crossing
+#print axioms LiYau.Book.page_lip
+#print axioms LiYau.Book.admissible_dist
+#print axioms LiYau.Book.intrinsic

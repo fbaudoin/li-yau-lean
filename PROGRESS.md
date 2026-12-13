@@ -1818,3 +1818,9 @@ Next prove that `Horizontal.infinitesimal` in LieAdSmooth agrees with the Mathli
 * BookGamma passes the squared gradient formula to the whole closed domain. BookPatch localizes it using compact Lipschitz extensions.
 * BookFormLY proves the sharp coefficient for the explicit function in the project's form-level HasLY predicate. Semigroup representation and the intrinsic metric are separate obligations.
 * `lake build LiYau LiYau.Axioms` passed with 2,798 checks and only the standard axioms.
+
+### Euclidean books · intrinsic distance
+
+* BookSmooth derives the unit Lipschitz bound on open convex sets by translating normalized smooth tests and differentiating the convolution.
+* BookUnit applies weak integration by parts on each page. BookIntrinsic extends to the spine by continuity and splits the reflected segment at a zero of its normal coordinate. Distance functions supply the reverse inequality.
+* `lake build LiYau LiYau.Axioms` passed with 2,807 checks and only the standard axioms.

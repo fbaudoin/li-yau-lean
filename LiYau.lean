@@ -1,3 +1,6 @@
+import LiYau.BookIntrinsic
+import LiYau.BookUnit
+import LiYau.BookSmooth
 import LiYau.BookFormLY
 import LiYau.BookPatch
 import LiYau.BookGamma
