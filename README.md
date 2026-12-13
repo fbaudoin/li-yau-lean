@@ -17,11 +17,13 @@ Lean 4 (`leanprover/lean4:v4.37.0-rc2`) and Mathlib (master, pinned in `lake-man
 
 ## From Lie group geometry to heat estimates
 
+[LieAdBracket](LiYau/LieAdBracket.lean) identifies the infinitesimal adjoint action with Mathlib’s Lie bracket. [LieHormander](LiYau/LieHormander.lean) proves that the standard Lie span condition is equivalent to `Horizontal.Generates`. Apply `Hormander.generates` to use the metric and heat results below.
+
 [LieAdRank](LiYau/LieAdRank.lean) gives a finite rank test for `Horizontal.Generates`. Start with the horizontal subspace and add its images under the infinitesimal adjoint operators. It suffices to perform as many steps as the manifold dimension. [LieAdDerivative](LiYau/LieAdDerivative.lean) and [LieAdSmooth](LiYau/LieAdSmooth.lean) prove stability of the span of arbitrarily short conjugates under these operators. This yields the control metric with its original topology and the exact open-ball criterion `Generates.travel_iff`.
 
 [LieWeakGrowth](LiYau/LieWeakGrowth.lean) and [LieWeakEntropy](LiYau/LieWeakEntropy.lean) give weak-solution converses. With local doubling, scale-invariant weak Li–Yau is equivalent to global doubling. A kernel and a weak estimate force the squared volume entropy to be at most the defect. [LieGeneratedLY](LiYau/LieGeneratedLY.lean) works directly with travel times for its pointwise cylinder conclusion.
 
-The remaining geometric steps include identifying the infinitesimal adjoint operators with Mathlib's Lie bracket, deriving small-scale doubling in the general Hörmander setting and deriving global doubling from polynomial upper growth. The graded results take a smooth graded automorphism as input.
+The remaining geometric steps include deriving small-scale doubling in the general Hörmander setting and deriving global doubling from polynomial upper growth. The graded results take a smooth graded automorphism as input.
 
 [LieFrame](LiYau/LieFrame.lean) derives local accessibility when the fields span the tangent space at the identity. [LieAdSpan](LiYau/LieAdSpan.lean) handles the span of conjugates by arbitrarily short paths, or a single bounded budget for a graded group.
 
@@ -160,7 +162,7 @@ hypotheses (fields of interface structures) that state
 
 [FormWBEReps](LiYau/FormWBEReps.lean) proves the same-ball (2,2)-Poincaré inequality directly from the intrinsic form, kernel, doubling and weak Bakry–Émery at a positive scale. [FormRowBound](LiYau/FormRowBound.lean) supplies the required row bounds without LY or PHI.
 
-[The axiom audit](LiYau/Axioms.lean) checks 2,410 declarations.
+[The axiom audit](LiYau/Axioms.lean) checks 2,428 declarations.
 One uses no axioms. The others depend only on `propext`, `Classical.choice`
 and `Quot.sound`. The hypotheses supplied through structures remain explicit.
 

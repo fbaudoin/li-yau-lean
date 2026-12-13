@@ -1,3 +1,9 @@
+import LiYau.LieHormander
+import LiYau.LieAdBracket
+import LiYau.LieRightChart
+import LiYau.LieLeftChart
+import LiYau.LieProductChart
+import LiYau.LieMixed
 import LiYau.LieWeakEntropy
 import LiYau.LieWeakGrowth
 import LiYau.LieDoublingIff
@@ -3704,3 +3710,27 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Horizontal.ControlDistance.weak_scale_iff
 #print axioms LiYau.Horizontal.Generates.entropy
 #print axioms LiYau.Horizontal.Generates.polynomial
+
+#print axioms LiYau.Horizontal.Bracket.mixed
+
+#print axioms LiYau.Horizontal.Bracket.product_smooth
+#print axioms LiYau.Horizontal.Bracket.derivative
+#print axioms LiYau.Horizontal.Bracket.partial_left
+#print axioms LiYau.Horizontal.Bracket.partial_right
+
+#print axioms LiYau.Horizontal.Bracket.field_eq
+#print axioms LiYau.Horizontal.Bracket.field_one
+#print axioms LiYau.Horizontal.Bracket.near_deriv
+#print axioms LiYau.Horizontal.Bracket.field_partial
+
+#print axioms LiYau.Horizontal.Bracket.right_action
+#print axioms LiYau.Horizontal.Bracket.right_left
+#print axioms LiYau.Horizontal.Bracket.right_id
+
+#print axioms LiYau.Horizontal.Bracket.adjoint_difference
+#print axioms LiYau.Horizontal.Bracket.bracket_formula
+#print axioms LiYau.Horizontal.Bracket.infinitesimal_eq_bracket
+
+#print axioms LiYau.Horizontal.Hormander.generates
+#print axioms LiYau.Horizontal.Generates.hormander
+#print axioms LiYau.Horizontal.hormander_iff_rank

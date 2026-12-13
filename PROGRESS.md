@@ -1694,3 +1694,9 @@ Starting revision `052a102`. The pinned Yukaeru adapter now feeds the heat, ener
 Verification with `lake build LiYau LiYau.Axioms` passed (20,101 jobs). Of 2,410 checks, 2,409 depend only on propext, Classical.choice and Quot.sound, one is axiom-free. The project sources have no proof placeholders. The README lists the principal entry points.
 
 Next prove that `Horizontal.infinitesimal` in LieAdSmooth agrees with the Mathlib Lie bracket after the tangent-space identification. Then derive local doubling for bracket-generating groups and global doubling from polynomial growth to finish the general Lie group statement. The graded application still needs the construction of a smooth graded automorphism from the traditional Carnot data. Separate tasks include the time-changed form and kernel, the remaining manifold applications, nonsmooth examples and Appendix A.
+
+### Standard Lie bracket generation, 13 December 2026
+
+* LieMixed, LieProductChart, LieLeftChart, LieRightChart and LieAdBracket prove `Horizontal.Bracket.infinitesimal_eq_bracket` by symmetry of the second derivative of chart multiplication. The formula uses the bracket of left-invariant vector fields in Mathlib.
+* LieHormander proves equivalence of the standard Lie span condition with infinitesimal generation and the finite rank test. This supplies the generation hypothesis in the control metric, graded cylinder and growth results from the manuscript hypothesis in thm:Lie-groups.
+* `lake build LiYau LiYau.Axioms` passed with 2,428 declarations, standard axioms only. Next derive local doubling for arbitrary bracket-generating groups.
