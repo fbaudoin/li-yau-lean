@@ -1730,3 +1730,9 @@ Next prove that `Horizontal.infinitesimal` in LieAdSmooth agrees with the Mathli
 * WeightMeasure through WeightForm construct weighted L² and an equivalent complete graph norm, preserve the energy pairing and prove the Dirichlet axioms and equality of local domains.
 * WeightEnergy proves equality of core energy measures and transfers dominance. WeightGamma uses core approximation and subsequences. WeightLocalGamma proves the full local density formula in eq:time-change-form even for weights with only almost everywhere bounds.
 * lake build LiYau LiYau.Axioms passed with 2,542 checks, standard axioms only. Next construct the intrinsic metric and establish the generator formula. The weighted heat kernel still has to be constructed.
+
+### Intrinsic metric of a bounded time change
+
+* WeightUnit and WeightDistance give both estimates in eq:time-change-balls using the supremum of the weighted admissible functions. WeightMetric constructs the metric with the old topology and proves properness and completeness.
+* WeightRebase and WeightRebaseGamma establish independence of energy measures and densities from the choice of compatible metric. Weight.intrinsic in WeightIntrinsic verifies the new form in its own metric.
+* lake build LiYau LiYau.Axioms passed with 2,556 checks, standard axioms only. Next identify the generator and weak Poisson equations.

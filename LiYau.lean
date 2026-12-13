@@ -1,3 +1,9 @@
+import LiYau.WeightIntrinsic
+import LiYau.WeightRebaseGamma
+import LiYau.WeightRebase
+import LiYau.WeightMetric
+import LiYau.WeightDistance
+import LiYau.WeightUnit
 import LiYau.WeightLocalGamma
 import LiYau.WeightGamma
 import LiYau.WeightEnergy

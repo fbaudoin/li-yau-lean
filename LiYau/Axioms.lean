@@ -1,3 +1,9 @@
+import LiYau.WeightIntrinsic
+import LiYau.WeightRebaseGamma
+import LiYau.WeightRebase
+import LiYau.WeightMetric
+import LiYau.WeightDistance
+import LiYau.WeightUnit
 import LiYau.WeightLocalGamma
 import LiYau.WeightGamma
 import LiYau.WeightEnergy
@@ -3926,3 +3932,23 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 
 #print axioms LiYau.Weight.localGamma_mul
 #print axioms LiYau.Weight.localGamma_div
+
+#print axioms LiYau.Weight.scale_up
+#print axioms LiYau.Weight.scale_down
+
+#print axioms LiYau.Weight.lub
+#print axioms LiYau.Weight.rho_lower
+#print axioms LiYau.Weight.rho_upper
+
+#print axioms LiYau.Weight.proper
+#print axioms LiYau.Weight.complete
+
+#print axioms LiYau.Weight.rebase_measure
+#print axioms LiYau.Weight.rebase_dominant
+
+#print axioms LiYau.Weight.rebase_localGamma
+
+#print axioms LiYau.Weight.changed
+#print axioms LiYau.Weight.changed_dominant
+#print axioms LiYau.Weight.changed_gamma
+#print axioms LiYau.Weight.intrinsic

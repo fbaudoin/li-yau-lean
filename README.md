@@ -19,6 +19,8 @@ Lean 4 (`leanprover/lean4:v4.37.0-rc2`) and Mathlib (master, pinned in `lake-man
 
 [WeightMeasure](LiYau/WeightMeasure.lean) starts with almost everywhere bounds on a Borel function. [WeightGraph](LiYau/WeightGraph.lean) renorms the domain and [WeightForm](LiYau/WeightForm.lean) proves regularity, strong locality and equality of local domains. [WeightEnergy](LiYau/WeightEnergy.lean) proves invariance of the core energy measures. [WeightLocalGamma](LiYau/WeightLocalGamma.lean) proves the density identity for every function on its maximal region of local membership, with both densities zero outside.
 
+[WeightDistance](LiYau/WeightDistance.lean) proves both distance comparisons. [WeightMetric](LiYau/WeightMetric.lean) gives a complete proper metric with the original topology. [WeightIntrinsic](LiYau/WeightIntrinsic.lean) verifies the intrinsic identity for the form in this new metric.
+
 ## From Lie group geometry to heat estimates
 
 [LieAdBracket](LiYau/LieAdBracket.lean) identifies the infinitesimal adjoint action with Mathlib’s Lie bracket. [LieHormander](LiYau/LieHormander.lean) proves that the standard Lie span condition is equivalent to `Horizontal.Generates`. Apply `Hormander.generates` to use the metric and heat results below.
@@ -166,7 +168,7 @@ hypotheses (fields of interface structures) that state
 
 [FormWBEReps](LiYau/FormWBEReps.lean) proves the same-ball (2,2)-Poincaré inequality directly from the intrinsic form, kernel, doubling and weak Bakry–Émery at a positive scale. [FormRowBound](LiYau/FormRowBound.lean) supplies the required row bounds without LY or PHI.
 
-[The axiom audit](LiYau/Axioms.lean) checks 2,542 declarations.
+[The axiom audit](LiYau/Axioms.lean) checks 2,556 declarations.
 One uses no axioms. The others depend only on `propext`, `Classical.choice`
 and `Quot.sound`. The hypotheses supplied through structures remain explicit.
 
