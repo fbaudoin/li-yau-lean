@@ -1,3 +1,19 @@
+import LiYau.LieNilpotent
+import LiYau.GroupGlobalDoubling
+import LiYau.PathContinue
+import LiYau.LieLargeCover
+import LiYau.LieLargeCompare
+import LiYau.LieLargePath
+import LiYau.LieLargeChart
+import LiYau.LieLargeLift
+import LiYau.LieLocalSection
+import LiYau.LieLargeAttain
+import LiYau.LieLargeLine
+import LiYau.LieLargeFamily
+import LiYau.LieLargeLimit
+import LiYau.LieLargeScale
+import LiYau.LieTower
+import LiYau.LieGlobalFlow
 import LiYau.FormEllipticExistence
 import LiYau.RegularBarrier
 import LiYau.RegularEvaluation
@@ -4628,3 +4644,43 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.FormData.IsDirichlet.elliptic_kernel_iff
 #print axioms LiYau.FormData.IsDirichlet.elliptic_representation
 #print axioms LiYau.FormData.IsDirichlet.weak_equivalences
+
+#print axioms LiYau.Horizontal.Large.line_exists
+#print axioms LiYau.Horizontal.Large.Line.travel
+
+#print axioms LiYau.Horizontal.Large.tower_nil
+#print axioms LiYau.Horizontal.Large.weights
+
+#print axioms LiYau.Horizontal.Large.intertwines
+
+#print axioms LiYau.Horizontal.Large.limit_generates
+
+#print axioms LiYau.Horizontal.Large.Family.mul
+#print axioms LiYau.Horizontal.Large.Family.conjugate
+
+#print axioms LiYau.Horizontal.Large.transport
+#print axioms LiYau.Horizontal.Large.line_family
+
+#print axioms LiYau.Horizontal.Large.attainable_identity
+
+#print axioms LiYau.Horizontal.Large.section_at
+
+#print axioms LiYau.Horizontal.Large.cover_path
+
+#print axioms LiYau.Horizontal.Large.atlas
+#print axioms LiYau.Horizontal.Large.Atlas.speed
+
+#print axioms LiYau.Horizontal.Large.Atlas.ball
+
+#print axioms LiYau.Horizontal.Large.Atlas.compare
+
+#print axioms LiYau.Horizontal.Large.Atlas.cover
+#print axioms LiYau.Horizontal.Large.Atlas.volume
+
+#print axioms LiYau.Horizontal.continue_lift
+
+#print axioms LiYau.FormData.IsDirichlet.global_doubling
+
+#print axioms LiYau.Horizontal.Hormander.nilpotent_doubling
+#print axioms LiYau.Horizontal.Hormander.nilpotent_estimates
+#print axioms LiYau.Horizontal.Hormander.nilpotent_gradient

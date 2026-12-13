@@ -1881,3 +1881,10 @@ Next prove that `Horizontal.infinitesimal` in LieAdSmooth agrees with the Mathli
 * Proved uniqueness of the kernel on positive times. On a nonempty complete intrinsic space, elliptic condition (ii) on any family containing a positive radius now gives heat kernel existence, uniform Li–Yau for all positive weak solutions and the characterization by finite potentials with unique initial measure, including infinite time intervals.
 * weak_equivalences assumes doubling and Poincaré at just one scale. For every family of radii, uniform weak Li–Yau is equivalent to each of the elliptic, hub, harmonic-gradient and local Li–Yau conditions. No kernel argument is needed.
 * lake build LiYau LiYau.Axioms passed with 2,901 checks using standard axioms only. Next address global doubling on nilpotent Lie groups.
+
+### Connected groups with nilpotent Lie algebra
+
+* LieGlobalFlow gives complete horizontal flows. LieTower bounds the descending horizontal series by Mathlib's lower central series. LieLargeScale and LieLargeLimit rescale the descending filtration in reciprocal radius, retaining bracket generation at the limit. LieLargeLine through LieLargeChart realize a uniformly invertible frame by horizontal paths of linear cost.
+* PathContinue, LieLocalSection and LieLargeLift continue local inverses without an injectivity assumption. LieLargeCompare compares charts at two comparable scales. LieLargeCover obtains a uniform covering number at infinity. GroupGlobalDoubling joins the doubling ranges.
+* LieNilpotent gives global doubling, kernel, weak and smooth solution estimates with zero defect, and the global first-power gradient estimate. No growth assumption, simple connectivity or dilation is required. This covers the nilpotent case of thm:Lie-groups (b) and thm:intro-Li. The general polynomial-growth converse remains open.
+* lake build LiYau LiYau.Axioms passed with 2,925 checks, standard axioms only. Next construct the Carnot dilation directly from graded Lie algebra data.

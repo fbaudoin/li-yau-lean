@@ -52,6 +52,8 @@ Lean 4 (`leanprover/lean4:v4.37.0-rc2`) and Mathlib (master, pinned in `lake-man
 
 ## From Lie group geometry to heat estimates
 
+[LieNilpotent](LiYau/LieNilpotent.lean) proves global volume doubling, scale-invariant Li–Yau and the first-power H.-Q. Li gradient estimate for connected groups with nilpotent Lie algebra and any bracket-generating family. No grading, simple connectivity or volume hypothesis is required. [LieLargeLimit](LiYau/LieLargeLimit.lean) uses weights from the descending central series. [PathContinue](LiYau/PathContinue.lean) continues local inverses along paths by compactness, allowing the charts to be many-to-one. [LieLargeCover](LiYau/LieLargeCover.lean) gives a fixed covering number at all sufficiently large radii.
+
 [LieAdBracket](LiYau/LieAdBracket.lean) identifies the infinitesimal adjoint action with Mathlib’s Lie bracket. [LieHormander](LiYau/LieHormander.lean) proves that the standard Lie span condition is equivalent to `Horizontal.Generates`. Apply `Hormander.generates` to use the metric and heat results below.
 
 [LieAdRank](LiYau/LieAdRank.lean) gives a finite rank test for `Horizontal.Generates`. Start with the horizontal subspace and add its images under the infinitesimal adjoint operators. It suffices to perform as many steps as the manifold dimension. [LieAdDerivative](LiYau/LieAdDerivative.lean) and [LieAdSmooth](LiYau/LieAdSmooth.lean) prove stability of the span of arbitrarily short conjugates under these operators. This yields the control metric with its original topology and the exact open-ball criterion `Generates.travel_iff`.
@@ -197,7 +199,7 @@ hypotheses (fields of interface structures) that state
 
 [FormWBEReps](LiYau/FormWBEReps.lean) proves the same-ball (2,2)-Poincaré inequality directly from the intrinsic form, kernel, doubling and weak Bakry–Émery at a positive scale. [FormRowBound](LiYau/FormRowBound.lean) supplies the required row bounds without LY or PHI.
 
-[The axiom audit](LiYau/Axioms.lean) checks 2,901 declarations.
+[The axiom audit](LiYau/Axioms.lean) checks 2,925 declarations.
 One uses no axioms. The others depend only on `propext`, `Classical.choice`
 and `Quot.sound`. The hypotheses supplied through structures remain explicit.
 
@@ -1009,7 +1011,7 @@ formalized.
 | Theorem `thm:elliptic-LY` | `theoremC_i_iff_ii` (`IIKernel`), `theoremC_i_iff_iii`, `theoremC_i_iff_iv`, `theoremC_i_iff_v`, `theoremC_i_iff_vi` (`LinkKernel`), `LinkDKernel.theoremC_i_iff_vF`, `theoremC_i_iff_viF` (every `f ∈ 𝓕`); `*_unif`, `*_scale_invariant` |
 | Definition `def:hub` | `FormData.WeakPHI` (integrated equation), `SolClass.PHI` (regular solutions), `SolClass.WeakSolData.PHIwn` (nonnegative weak solutions), `PHIw` (positive weak solutions), `SolClass.PE` |
 | Theorem `thm:local-characterizations` | `LinkKernel.localChar_a_scale_invariant`, `LinkKernel.localChar_b_scale_invariant`, `LinkKernel.localChar_i_iff_a`, `localChar_i_iff_a_weak`, `localChar_a_scale_invariant_weak`, `LinkKernel.localChar_i_iff_b`, `LinkKernel.localChar_i_iff_c`, `LinkKernel.localChar_i_iff_c_form`, `LinkKernel.locLY_of_form`, `SolClass.HG_locLY`, `locLY_kernel`, `LinkKernel.locLY_to_i` |
-| Theorem `thm:intro-Li` | not formalized |
+| Theorem `thm:intro-Li` | `Hormander.nilpotent_gradient` for connected nilpotent groups, `Hormander.gradient_global` under global doubling. General polynomial upper growth still open. |
 | Lemma `lem:Lipschitz-calculus` | (b) `FormData.Compatible.multiplier`; (a), (c) fields `EnergyStructure.lipschitz`, `slope` (group A); (gradient-test) field `PoincareKernel.test_fn` (B) |
 | Lemma `lem:kernel-L2` | Proved for the constructed flow from Assumption (c) in `FormKernelRows`, `FormKernelJet`, `FormKernelTime`. Abstract interfaces still expose fields. |
 | Lemma `lem:Davies-Gaffney` | `davies_L2`, `intrinsic_dg`, `Kernel.dg_avg`, `Kernel.dg_short` |
