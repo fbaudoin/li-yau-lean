@@ -1,3 +1,5 @@
+import LiYau.BookBoundarySlices
+import LiYau.BookBoundaryContinuity
 import LiYau.BookPageExtension
 import LiYau.BookEdgeLimit
 import LiYau.BookEdgeCut
@@ -7602,3 +7604,5 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Book.PageSobolev.grad_unique
 #print axioms LiYau.Book.PageSobolev.boundary_bound
 #print axioms LiYau.Book.pagewise_iff
+#print axioms LiYau.Book.Boundary.trace_tendsto
+#print axioms LiYau.Book.PageSobolev.slices

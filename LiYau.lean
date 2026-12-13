@@ -1,3 +1,5 @@
+import LiYau.BookBoundarySlices
+import LiYau.BookBoundaryContinuity
 import LiYau.BookPageExtension
 import LiYau.BookEdgeLimit
 import LiYau.BookEdgeCut

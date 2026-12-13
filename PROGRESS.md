@@ -2653,3 +2653,8 @@ The run started from `cbc1db4` on `codex/compact-spectral-gap`. The top of this 
 
 * [BookEdgeLimit](LiYau/BookEdgeLimit.lean) pairs a test with its reflection to control the derivative of a cutoff in a shrinking boundary layer. [BookPageExtension](LiYau/BookPageExtension.lean) proves even extension, uniqueness of the weak gradient and existence, uniqueness and the norm bound of the L² trace from `PageSobolev` alone. `Book.pagewise_iff` now states the graph criterion directly with the derived traces.
 * Both Lake targets and CheckAxioms passed (11,874 theorems). Independent trust-zero and incremental replay passed through `d843078`. Next identify the trace as the L² limit of the slices.
+
+### Height sections of a Sobolev page
+
+* [BookBoundaryContinuity](LiYau/BookBoundaryContinuity.lean) gives continuous dependence on the pair of value and gradient. [BookBoundarySlices](LiYau/BookBoundarySlices.lean) proves `Book.PageSobolev.slices`. The sections have a continuous L² version in the height variable, agreeing almost everywhere at almost every positive height. At height zero it equals the unique weak trace.
+* Both Lake targets and CheckAxioms passed (11,883 theorems). Next audit the cumulative changes, in particular the precise quantifiers in the manifold and Lie group applications.
