@@ -30,6 +30,8 @@ For smooth global fields and a smooth positive density on a nontrivial compact c
 * [VectorBracketTail](LiYau/VectorBracketTail.lean) proves `SmoothDensity.compact_positive_time`. Fix any s > 0. For every t ≥ s the horizontal gradient of the heat evolution is bounded by C(s) exp(−λ₁t) times the heat evolution of the horizontal gradient norm. This holds pointwise for smooth data and almost everywhere for each form-domain function and time. No larger exponent works even if the constant depends on s.
 * For the same time range, [TailLY](LiYau/VectorTailLY.lean) gives Γ(log u) − ∂ₜ log u ≤ M(s)/t pointwise for heat kernel rows, positive classical solutions and positive smooth representatives of positive weak solutions. M(s) is independent of the solution and the end of the strip.
 
+[VectorStepCompact](LiYau/VectorStepCompact.lean) proves both all-time compact conclusions when the original fields and their first brackets span and a finite family of smooth fields commuting with the corrected Laplacian completes the original fields to a spanning system. [VectorStepRotation](LiYau/VectorStepRotation.lean) derives commutation from zero divergence and pointwise skew action on the horizontal frame. [VectorBracketRotation](LiYau/VectorBracketRotation.lean) specializes to first brackets of divergence-free fields.
+
 Uniform estimates as s tends to zero remain open for general bracket rank. [VectorDGOrders](LiYau/VectorDGOrders.lean) states the remaining Euclidean input. [VectorFullRank](LiYau/VectorFullRank.lean) proves the all-time conclusions by a curvature argument when the original fields already span each tangent space.
 
 ## Constructing the heat kernel
@@ -233,7 +235,7 @@ hypotheses (fields of interface structures) that state
 
 [FormWBEReps](LiYau/FormWBEReps.lean) proves the same-ball (2,2)-Poincaré inequality directly from the intrinsic form, kernel, doubling and weak Bakry–Émery at a positive scale. [FormRowBound](LiYau/FormRowBound.lean) supplies the required row bounds without LY or PHI.
 
-[The axiom audit](LiYau/Axioms.lean) checks 3,923 declarations.
+[The axiom audit](LiYau/Axioms.lean) checks 3,944 declarations.
 One uses no axioms. The others depend only on `propext`, `Classical.choice`
 and `Quot.sound`. The hypotheses supplied through structures remain explicit.
 
@@ -1094,7 +1096,7 @@ Labels of `tex version/Li_Yau_formalized.tex`, in order. The entries for Section
 | Corollary `cor:BG-Poincare` | [DiffusionSymbol.cd_poincare](LiYau/SymbolCorollaries.lean) and [cd_uniform](LiYau/SymbolCorollaries.lean) for functions smooth near the closed ball, with the same inputs |
 | Lemma `lem:DG-local` | [VectorForm.LocalInterior.dg_local](LiYau/VectorLocalLY.lean) from the patchwise DG interior estimates of orders zero and one. [DGOrders.uniform](LiYau/VectorDGOrders.lean) and [SmoothDensity.dg](LiYau/VectorChartInterior.lean) reduce these to the two estimates for an individual Euclidean solution in dimension at least three |
 | Proposition `prop:Hormander-local-LY` | [SmoothDensity.local_bracket](LiYau/VectorLocalBracket.lean) for positive classical solutions under full bracket rank, smooth density and the two Euclidean DG08 estimates |
-| Theorem `thm:compact-LY` | [SmoothDensity.compact_full_rank](LiYau/VectorFullRank.lean) proves both parts when the original fields span. At general bracket rank [compact_positive_time](LiYau/VectorBracketTail.lean) proves both pointwise estimates and optimal gradient decay after arbitrary positive waiting time. [compact_dg08](LiYau/VectorBracketRegular.lean) gives the all-time statements assuming the individual DG08 estimates. For compact Lie groups see `Hormander.compact_estimates` and `Hormander.compact_spectrum`. |
+| Theorem `thm:compact-LY` | [SmoothDensity.compact_full_rank](LiYau/VectorFullRank.lean) proves both parts when the original fields span. [compact_step_two](LiYau/VectorStepCompact.lean) also proves both parts with transverse symmetries. At general bracket rank [compact_positive_time](LiYau/VectorBracketTail.lean) proves both pointwise estimates and optimal gradient decay after arbitrary positive waiting time. [compact_dg08](LiYau/VectorBracketRegular.lean) gives the all-time statements assuming the individual DG08 estimates. For compact Lie groups see `Hormander.compact_estimates` and `Hormander.compact_spectrum`. |
 | Proposition `prop:homogeneous-LY` | [VectorForm.weighted_smooth_kernel](LiYau/VectorBracketJoint.lean) constructs the jointly smooth kernel. [weighted_dg08](LiYau/VectorBracketRegular.lean) proves all-scale estimates for the kernel, classical solutions and positive weak solutions under the indicated DG08 instance for bounded uniform systems in dimension at least three. |
 | Theorem `thm:Lie-groups` | `Hormander.estimates` (a), `Hormander.entropy` (c). For (b), equivalence with doubling, polynomial necessity and sufficiency given two-sided power growth at infinity in [LieGroupGrowth](LiYau/LieGroupGrowth.lean). |
 | Proposition `prop:Carnot-LY` | `Stratification.local_cylinder` and `Stratification.estimates` directly from algebraic stratification |

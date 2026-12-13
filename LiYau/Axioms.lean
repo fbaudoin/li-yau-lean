@@ -1,3 +1,8 @@
+import LiYau.VectorBracketRotation
+import LiYau.VectorStepBracket
+import LiYau.VectorStepRotation
+import LiYau.VectorStepParts
+import LiYau.VectorStepSkew
 import LiYau.VectorStepCompact
 import LiYau.VectorStepKernel
 import LiYau.VectorStepCD
@@ -6547,3 +6552,10 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.VectorForm.Bochner.step_cd
 #print axioms LiYau.VectorForm.SmoothDensity.step_kernel
 #print axioms LiYau.VectorForm.SmoothDensity.compact_step_two
+#print axioms LiYau.VectorForm.Bochner.Rotates.pair
+#print axioms LiYau.VectorForm.Bochner.energy_parts
+#print axioms LiYau.VectorForm.Bochner.Rotates.identity
+#print axioms LiYau.VectorForm.Bochner.rotations
+#print axioms LiYau.VectorForm.Bochner.divergence_free_bracket
+#print axioms LiYau.VectorForm.SmoothDensity.compact_rotations
+#print axioms LiYau.VectorForm.SmoothDensity.compact_bracket_rotations
