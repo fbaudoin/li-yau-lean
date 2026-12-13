@@ -1,3 +1,17 @@
+import LiYau.SymbolComparison
+import LiYau.SymbolDeficit
+import LiYau.SymbolBarrier
+import LiYau.SymbolEvolveTime
+import LiYau.SymbolEvolve
+import LiYau.SymbolMajorant
+import LiYau.SymbolCutoff
+import LiYau.SymbolClose
+import LiYau.SymbolWeight
+import LiYau.SymbolWindow
+import LiYau.SymbolIntegral
+import LiYau.SymbolEnergyTest
+import LiYau.SymbolRampTest
+import LiYau.SymbolRamp
 import LiYau.SymbolCompact
 import LiYau.SymbolEquation
 import LiYau.SymbolLaplacian
@@ -5968,3 +5982,44 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 
 #print axioms LiYau.DiffusionSymbol.compact_cd
 #print axioms LiYau.DiffusionSymbol.compact_poincare
+
+#print axioms LiYau.DiffusionSymbol.Comparison.ramp_smooth
+#print axioms LiYau.DiffusionSymbol.Comparison.ramp_zero
+#print axioms LiYau.DiffusionSymbol.Comparison.ramp_nonneg
+#print axioms LiYau.DiffusionSymbol.Comparison.ramp_deriv
+#print axioms LiYau.DiffusionSymbol.Comparison.potential_has
+#print axioms LiYau.DiffusionSymbol.Comparison.potential_cont
+#print axioms LiYau.DiffusionSymbol.Comparison.potential_zero
+#print axioms LiYau.DiffusionSymbol.Comparison.potential_mono
+#print axioms LiYau.DiffusionSymbol.Comparison.potential_nonneg
+#print axioms LiYau.DiffusionSymbol.Comparison.potential_pos
+
+#print axioms LiYau.DiffusionSymbol.Comparison.ramp_test
+
+#print axioms LiYau.DiffusionSymbol.Comparison.energy_test
+
+#print axioms LiYau.DiffusionSymbol.Comparison.potential_time
+
+#print axioms LiYau.DiffusionSymbol.Comparison.window
+
+#print axioms LiYau.DiffusionSymbol.Comparison.weight_mem
+#print axioms LiYau.DiffusionSymbol.Comparison.weight_le
+
+#print axioms LiYau.DiffusionSymbol.IsClosure.close_test
+#print axioms LiYau.DiffusionSymbol.IsClosure.weighted_error
+
+#print axioms LiYau.DiffusionSymbol.IsClosure.cutoff_test
+
+#print axioms LiYau.DiffusionSymbol.Comparison.majorized
+
+#print axioms LiYau.DiffusionSymbol.evolve_smooth
+
+#print axioms LiYau.DiffusionSymbol.evolve_time
+#print axioms LiYau.DiffusionSymbol.evolve_equation
+
+#print axioms LiYau.DiffusionSymbol.Comparison.op_const
+#print axioms LiYau.DiffusionSymbol.Comparison.barrier_square
+
+#print axioms LiYau.DiffusionSymbol.Comparison.deficit
+
+#print axioms LiYau.DiffusionSymbol.Comparison.bounded

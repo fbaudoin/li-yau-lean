@@ -2133,3 +2133,10 @@ Next target prop:intrinsic-id for variable smooth vector fields. Start by closin
 * SymbolNoCap and SymbolMaximum prove the maximum principle by a positive perturbation and a smooth monotone test. SymbolCalculus constructs the two-symbol calculus. SymbolLaplacian and SymbolEquation identify the generator and prove the pointwise heat equation for smooth kernel rows.
 * `DiffusionSymbol.compact_cd` and `compact_poincare` give cor:BG-LY and cor:BG-Poincare on compact manifolds directly from commutation, generalized CD with curvature lower bound −R, the smooth density, finite polar metric and positive heat kernel with smooth rows. No quoted semigroup gradient estimate enters these compact results.
 * `lake build LiYau LiYau.Axioms` passed (21,163 jobs, 3,609 checks, standard axioms only). Next develop bounded subsolution comparison on complete noncompact conservative spaces for the BG argument.
+
+### Noncompact parabolic comparison under conservation of mass
+
+* SymbolRamp through SymbolWindow use a smooth increasing test of the positive part and integrate the energy inequality in time. SymbolWeight, SymbolClose and SymbolCutoff approximate intrinsic Lipschitz cutoffs in the graph norm with a uniform error estimate for bounded families of L² weights.
+* `DiffusionSymbol.Comparison.majorized` gives comparison on a complete polar space with an upper majorant uniformly bounded in L² and L∞. SymbolEvolve and SymbolEvolveTime prove joint smoothness, the time derivative formula and the classical heat equation on compact smooth data.
+* `Comparison.bounded` in SymbolComparison uses smooth heat barriers and stochastic completeness to remove the L² majorization assumption for smooth bounded-above subsolutions. This uses a smooth positive heat kernel and no volume growth assumption. Next apply comparison to the BG quantity multiplied by the solution.
+* `lake build LiYau LiYau.Axioms` passed (21,191 jobs, 3,636 checks, standard axioms only). The earlier full kernel replay with leanchecker-paranoid completed successfully for the 1,304-module snapshot through f095a7f.
