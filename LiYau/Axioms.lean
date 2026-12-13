@@ -1,3 +1,12 @@
+import LiYau.BookDirichlet
+import LiYau.BookLocal
+import LiYau.BookParts
+import LiYau.BookPull
+import LiYau.BookMarkov
+import LiYau.BookLower
+import LiYau.BookCore
+import LiYau.BookGraph
+import LiYau.BookLipschitz
 import LiYau.BookGluedLY
 import LiYau.BookEnergy
 import LiYau.BookGradient
@@ -4375,3 +4384,32 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 
 #print axioms LiYau.Book.glued_iff
 #print axioms LiYau.Book.glued_optimal
+
+#print axioms LiYau.Book.grad_bound
+#print axioms LiYau.Book.grad_measurable
+#print axioms LiYau.Book.grad_add
+#print axioms LiYau.Book.grad_smul
+
+#print axioms LiYau.Book.graph_norm
+#print axioms LiYau.Book.seq
+#print axioms LiYau.Book.pairing
+
+#print axioms LiYau.Book.lip_mem
+#print axioms LiYau.Book.clamp_grad
+
+#print axioms LiYau.Book.lower
+
+#print axioms LiYau.Book.markov
+
+#print axioms LiYau.Book.pull_ae
+#print axioms LiYau.Book.pull_mem
+
+#print axioms LiYau.Book.lip_parts
+#print axioms LiYau.Book.weak_parts
+
+#print axioms LiYau.Book.injective
+#print axioms LiYau.Book.local_energy
+#print axioms LiYau.Book.zero_on
+
+#print axioms LiYau.Book.dirichlet
+#print axioms LiYau.Book.dense

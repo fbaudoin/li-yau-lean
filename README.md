@@ -182,7 +182,7 @@ hypotheses (fields of interface structures) that state
 
 [FormWBEReps](LiYau/FormWBEReps.lean) proves the same-ball (2,2)-Poincaré inequality directly from the intrinsic form, kernel, doubling and weak Bakry–Émery at a positive scale. [FormRowBound](LiYau/FormRowBound.lean) supplies the required row bounds without LY or PHI.
 
-[The axiom audit](LiYau/Axioms.lean) checks 2,766 declarations.
+[The axiom audit](LiYau/Axioms.lean) checks 2,786 declarations.
 One uses no axioms. The others depend only on `propext`, `Classical.choice`
 and `Quot.sound`. The hypotheses supplied through structures remain explicit.
 
@@ -1047,10 +1047,11 @@ formalized.
 | Theorem `thm:Lie-groups` | `Hormander.estimates` (a), `Hormander.entropy` (c). For (b), equivalence with doubling, polynomial necessity and sufficiency given two-sided power growth at infinity in [LieGroupGrowth](LiYau/LieGroupGrowth.lean). |
 | Proposition `prop:Carnot-LY` | `Grading.generated_local` and `generated_kernel` under infinitesimal generation and a graded dilation |
 | Corollary `cor:poly-gradient` | `Hormander.gradient` (a), `Hormander.gradient_global` under doubling, `Grading.generated_gradient` for smooth compact data |
-| Lemma `lem:tree-form` | not formalized |
-| Theorem `thm:tree-linear` | not formalized |
-| Lemma `lem:tree-CY` | not formalized |
-| Proposition `prop:euclidean-books` | not formalized |
+| Lemma `lem:tree-form` | [TreeDirichlet](LiYau/TreeDirichlet.lean), [TreeAbsolute](LiYau/TreeAbsolute.lean), [TreeGamma](LiYau/TreeGamma.lean), [TreeIntrinsic](LiYau/TreeIntrinsic.lean) |
+| Theorem `thm:tree-linear` | [TreeLinear](LiYau/TreeLinear.lean), [TreeAhlfors](LiYau/TreeAhlfors.lean), [TreeWeak](LiYau/TreeWeak.lean) |
+| Lemma `lem:tree-CY` | `Radial.cheng_yau`, `Radial.bounded_harmonic` |
+| Example `ex:finite-graphs` | `Network.estimates` in [GraphEstimate](LiYau/GraphEstimate.lean) |
+| Proposition `prop:euclidean-books` | `Book.glued_optimal` for the explicit density. [BookDirichlet](LiYau/BookDirichlet.lean) constructs the closed form. Kernel identification remains open. |
 ## Proof notes (routes that differ from the text)
 
 * Lemma `Harnack-form` (1) ⇒ (2): instead of differentiating `r ↦ f(r, γ(r))` a.e. (Rademacher),

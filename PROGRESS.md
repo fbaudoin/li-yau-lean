@@ -1805,3 +1805,9 @@ Next prove that `Horizontal.infinitesimal` in LieAdSmooth agrees with the Mathli
 * Book.Point identifies all copies of the spine. BookGeometry proves properness and geodesicity, BookMeasure transfers arbitrary a.e. statements into full Euclidean coordinates, and Book.ahlfors bounds ball volumes between one half and N times their Euclidean counterparts.
 * Book.heat is a single continuous, symmetric positive expression in distances. Book.image_eq and Book.heat_eq identify the method of images and product formulas. Book.glued_optimal proves optimality using the gradient in the isometric charts on the full-measure open pages.
 * lake build LiYau LiYau.Axioms passed with 2,766 checks and only standard axioms. The remaining analytic issue is to construct the variational form, identify its density and link the explicit kernel to its semigroup.
+
+### Euclidean books · closure and locality
+
+* BookGraph closes the joint value and vector gradient in the Hilbert product. BookParts extends pagewise integration by parts by continuity of both L² restrictions.
+* BookLocal proves uniqueness and strong locality by testing inside each open page. BookMarkov passes the normal truncation to the graph closure. BookDirichlet constructs a regular strongly local form for every nonempty finite collection of pages.
+* `lake build LiYau LiYau.Axioms` passed with 2,786 checks and only the standard axioms. The energy density and heat semigroup identification remain to be linked to the formula.

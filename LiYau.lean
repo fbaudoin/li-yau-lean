@@ -1,3 +1,12 @@
+import LiYau.BookDirichlet
+import LiYau.BookLocal
+import LiYau.BookParts
+import LiYau.BookPull
+import LiYau.BookMarkov
+import LiYau.BookLower
+import LiYau.BookCore
+import LiYau.BookGraph
+import LiYau.BookLipschitz
 import LiYau.BookGluedLY
 import LiYau.BookEnergy
 import LiYau.BookGradient
