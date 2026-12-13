@@ -1,8 +1,15 @@
-# Li–Yau formalization | 12 December 2026
+# Li–Yau formalization | 13 December 2026
 
 The sharp compact-space proof builds on local commit `04618ac` in
 [fbaudoin/li-yau-lean](https://github.com/fbaudoin/li-yau-lean).
 The current manuscript is `tex version/Li_Yau_formalized.tex`.
+
+## Current status
+
+* [SymbolBakry](LiYau/SymbolBakry.lean) gives conservation of mass from ordinary finite-dimensional Bakry–Émery CD on a complete polar space with smooth positive density and a smooth strictly positive form heat kernel. No heat-gradient bound is assumed. When the curvature lower bound is nonnegative, the coefficient of the logarithmic time derivative is 1 and the cost is N/(2t). This holds for the kernel, positive classical solutions and the continuous representatives of positive weak solutions, with the form inequality almost everywhere in space.
+* [SymbolMetric](LiYau/SymbolMetric.lean) proves `prop:intrinsic-id`. [SymbolCorollaries](LiYau/SymbolCorollaries.lean) proves `cor:BG-LY` and `cor:BG-Poincare` directly from generalized CD, commutation and the standing analytic hypotheses. [SymbolCDWeak](LiYau/SymbolCDWeak.lean) gives the two-gradient estimate along flows for the unique heat-potential representative. The general two-symbol argument uses gradient bounds for compact smooth data on closed positive-time windows and conservation of mass. [SymbolConservative](LiYau/SymbolConservative.lean) can supply conservation given bounded integrated vertical energy on those windows.
+* The compact bracket-generating and weighted homogeneous theorems use two Euclidean PDE inputs. The chart reduction, extension of the fields, dimension reduction, uniformity across solutions and smooth local flow dependence are proved. See [VectorCompactEuclidean](LiYau/VectorCompactEuclidean.lean) and [VectorWeightedInputs](LiYau/VectorWeightedInputs.lean).
+* The next PDE target is `HormanderInput` in [VectorChartEquation](LiYau/VectorChartEquation.lean). A first step is to prove local interior regularity for the weak distributional equation on Euclidean coordinate boxes. [VectorDGOrders](LiYau/VectorDGOrders.lean) records the other input, `DG08`, at orders zero and one for bounded uniform systems. A separate outstanding step for Theorem E is to deduce global doubling from a polynomial volume upper bound on a connected Lie group.
 
 ## Compact spaces
 
@@ -2185,3 +2192,9 @@ Next target prop:intrinsic-id for variable smooth vector fields. Start by closin
 
 * `lake env lean tools/CheckAxioms.lean` passed over 12,812 constants including 9,102 theorem declarations in 1,424 imported LiYau modules. A separate negative test in a temporary module failed as intended on an unexpected axiom. The named audit still checks for the existence of the individual results.
 * Separate compilation using a distinct build directory passed for 1,425 source files under LiYau, including the 3,756 named checks, through feda3cf.
+
+### Verification of the 13 December proof tree
+
+* `lake build LiYau LiYau.Axioms` passed (21,299 jobs, 3,756 named checks). The full `leanchecker-paranoid -v LiYau` replay passed for 1,426 modules. The normal build retains two unused-section-variable warnings in FormExteriorHeat and ContinuousPositive.
+* Two independent output directories were built using the pinned dependencies. One used `-j1 -DElab.async=false`. Both passed after bringing their import sets up to date. A further build from a Git archive of 309a996 compiled the 176 changed Lean files with warnings treated as errors, reusing compiled unchanged dependencies. All four builds produced byte-identical printed signatures, with universe levels, for all 3,756 named checks.
+* The full dependency scan passed in all four builds. Asynchronous and synchronous elaboration generated different numbers of internal helpers. The difference in declaration names was confined to generated proof, tactic and pattern-matching auxiliaries.
