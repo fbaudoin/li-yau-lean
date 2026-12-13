@@ -1,3 +1,5 @@
+import LiYau.LeviCorrect
+import LiYau.LeviModule
 import LiYau.LieLevi
 import LiYau.LeviSection
 import LiYau.LeviPerfect
@@ -7396,3 +7398,8 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Levi.Flag.section_exists
 #print axioms LiYau.Horizontal.levi_flag
 #print axioms LiYau.Horizontal.levi_section
+#print axioms LiYau.Levi.Rep.off
+#print axioms LiYau.Levi.Rep.slice
+#print axioms LiYau.Levi.correct
+#print axioms LiYau.Levi.bounded_of_flag
+#print axioms LiYau.Levi.Section.bounded

@@ -2542,3 +2542,8 @@ The run started from `cbc1db4` on `codex/compact-spectral-gap`. The top of this 
 
 * `Levi.perfect_quotient` isolates the perfect part of a bounded adjoint quotient by an invariant projection. `Levi.Flag.section_exists` splits it through the filtration of the lowering ideal. `Horizontal.levi_section` applies this result to the flag supplied by `Hormander.polynomial_flag`. The kernel of the quotient map brackets into the lowering ideal.
 * Both Lake targets and the axiom checker passed. The next step is to bound the action of the section on the whole algebra, using the first Whitehead lemma.
+
+### Uniformly bounded Levi action
+
+* `Levi.correct` uses the first Whitehead lemma to split one extension of bounded modules. `bounded_of_flag` inducts up a finite flag. `Levi.Section.bounded` bounds all products of exponentials of lifted compact directions on the whole model.
+* Both Lake targets and the axiom checker passed. Next, separate the centralizing Cartan directions in the kernel of the quotient map, and handle products of compact directions in the metric covering argument.
