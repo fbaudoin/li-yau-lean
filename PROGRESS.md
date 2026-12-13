@@ -2552,3 +2552,8 @@ The run started from `cbc1db4` on `codex/compact-spectral-gap`. The top of this 
 
 * `Levi.invariant_form` obtains a uniformly positive bilinear form preserved by every word. `pull_bound` bounds all transformations preserving the form. `pull_square` and `stabilizer_square` show that sufficiently small square roots stay in the stabilizer.
 * Both Lake targets and the axiom checker passed. The independent trust-zero build and incremental kernel replay passed through `7069cef`. Next, apply the balanced word argument inside this closed subgroup.
+
+### Covering the rotational part
+
+* `Balanced.subgroup_net` proves a covering bound at each fixed fraction of word length in a subgroup with uniform conjugation control and local square roots. `ControlDistance.rotation_net` gives such a subgroup containing every line whose adjoint action is an exponential of the bounded family. No assertion that the subgroup itself is compact is needed.
+* Both Lake targets and the axiom checker passed. Next, combine this net with a covering bound for the normal directions.

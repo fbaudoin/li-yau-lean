@@ -1,3 +1,5 @@
+import LiYau.LieLeviNet
+import LiYau.BalancedNet
 import LiYau.LeviSubgroup
 import LiYau.LeviStabilizer
 import LiYau.LeviForm
@@ -7412,3 +7414,7 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Levi.stabilizer_closed
 #print axioms LiYau.Levi.stabilizer_square
 #print axioms LiYau.Levi.subgroup_cost
+#print axioms LiYau.Balanced.power_net
+#print axioms LiYau.Balanced.subgroup_net
+#print axioms LiYau.Horizontal.ControlDistance.subgroup_uniform
+#print axioms LiYau.Horizontal.ControlDistance.rotation_net
