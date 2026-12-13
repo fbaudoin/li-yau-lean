@@ -1,3 +1,7 @@
+import LiYau.VectorWeightedModel
+import LiYau.VectorScaledInterior
+import LiYau.VectorScaledPath
+import LiYau.VectorScaledMap
 import LiYau.ParabolicPositiveScales
 import LiYau.ParabolicFixedRange
 import LiYau.ParabolicFixedBracket

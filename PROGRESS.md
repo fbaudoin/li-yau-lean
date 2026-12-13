@@ -2306,3 +2306,9 @@ Next target prop:intrinsic-id for variable smooth vector fields. Start by closin
 * VectorHeatCaloric and ParabolicMaximum through ParabolicEdgeSlab use bump data below a positive local solution, the classical comparison principle and off-diagonal flatness to control the mass on earlier slices by a later point value. Chaining gives any fixed positive delay. ParabolicFixedInterior combines this with interior regularity to control the horizontal derivatives. ParabolicFixedBracket removes global boundedness of the fields by extension.
 * `VectorForm.Parabolic.positive_scales` in ParabolicPositiveScales gives one constant for every center and radius in any compact subset of X × (0,∞) for bracket-generating Euclidean systems. The compactness argument excludes radius zero. The open part of DG08 is uniformity as the radii shrink.
 * Both Lake targets passed (21,607 jobs). The whole-library check passed for 14,935 constants including 9,890 theorems in 1,578 modules.
+
+### Transferring a unit estimate between systems
+
+* VectorScaledMap and VectorScaledPath prove that a smooth map sending each model field to a positive multiple of its target field pulls back the heat equation under quadratic time change and sends travel cylinders into the corresponding target cylinders. The dimensions may differ. VectorScaledInterior proves `model_interior` using one center and one radius of the source.
+* VectorWeightedModel gives `weighted_model` and `weighted_transitive`. A weighted system with bracket rank at zero and field-preserving maps moving zero to every point has the full all-scale and heat kernel conclusions, with no DG08 hypothesis. The model theorem also allows higher-dimensional lifts.
+* Both Lake targets passed (21,615 jobs), with the whole-library check covering 14,981 constants and 9,905 theorems in 1,582 modules. The separate serial trust-zero build and check passed through ParabolicPositiveScales.

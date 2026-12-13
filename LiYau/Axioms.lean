@@ -1,3 +1,7 @@
+import LiYau.VectorWeightedModel
+import LiYau.VectorScaledInterior
+import LiYau.VectorScaledPath
+import LiYau.VectorScaledMap
 import LiYau.ParabolicPositiveScales
 import LiYau.ParabolicFixedRange
 import LiYau.ParabolicFixedBracket
@@ -6656,3 +6660,14 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.VectorForm.Parabolic.comparable
 #print axioms LiYau.VectorForm.Parabolic.ScaleBound.mono
 #print axioms LiYau.VectorForm.Parabolic.positive_scales
+#print axioms LiYau.VectorForm.ScaledMap.first
+#print axioms LiYau.VectorForm.ScaledMap.second
+#print axioms LiYau.VectorForm.ScaledMap.caloric
+#print axioms LiYau.VectorForm.ScaledMap.speed
+#print axioms LiYau.VectorForm.ScaledMap.path
+#print axioms LiYau.VectorForm.ScaledMap.duration_le
+#print axioms LiYau.VectorForm.ScaledMap.cylinder
+#print axioms LiYau.VectorForm.ScaledMap.estimate
+#print axioms LiYau.VectorForm.model_interior
+#print axioms LiYau.VectorForm.weighted_model
+#print axioms LiYau.VectorForm.weighted_transitive
