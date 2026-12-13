@@ -1,3 +1,29 @@
+import LiYau.VaryingParabolic
+import LiYau.VaryingHaar
+import LiYau.VaryingCompact
+import LiYau.VaryingEstimate
+import LiYau.VaryingNormalize
+import LiYau.VaryingInterior
+import LiYau.VaryingRecover
+import LiYau.VaryingInversion
+import LiYau.VaryingUniform
+import LiYau.VaryingMass
+import LiYau.VaryingSelect
+import LiYau.VaryingRapid
+import LiYau.VaryingFrequency
+import LiYau.VaryingResolve
+import LiYau.VaryingSpace
+import LiYau.VaryingKernel
+import LiYau.VaryingProfile
+import LiYau.VaryingDifference
+import LiYau.VaryingJet
+import LiYau.VaryingIterate
+import LiYau.VaryingFrame
+import LiYau.VaryingWords
+import LiYau.VaryingBracket
+import LiYau.VaryingGrowth
+import LiYau.VaryingCalculus
+import LiYau.VaryingFamily
 import LiYau.VectorMartinet
 import LiYau.VectorGrushin
 import LiYau.VectorShearScale
@@ -6820,3 +6846,81 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.VectorForm.martinet_vertical
 #print axioms LiYau.VectorForm.martinet_rank
 #print axioms LiYau.VectorForm.martinet_all
+#print axioms LiYau.Varying.Family.const
+#print axioms LiYau.Varying.Family.smooth
+#print axioms LiYau.Varying.Family.bound
+#print axioms LiYau.Varying.Family.pair
+#print axioms LiYau.Varying.Family.post
+#print axioms LiYau.Varying.Family.pre
+#print axioms LiYau.Varying.Family.deriv
+#print axioms LiYau.Varying.Family.add
+#print axioms LiYau.Varying.Family.sub
+#print axioms LiYau.Varying.Family.apply
+#print axioms LiYau.Varying.Family.sum
+#print axioms LiYau.Varying.size_mul_uniform
+#print axioms LiYau.Varying.coeff
+#print axioms LiYau.Varying.horizontal
+#print axioms LiYau.Varying.base
+#print axioms LiYau.Varying.second
+#print axioms LiYau.Varying.move
+#print axioms LiYau.Varying.Gain.commute
+#print axioms LiYau.Varying.temporal
+#print axioms LiYau.Varying.jacobi
+#print axioms LiYau.Varying.word_action
+#print axioms LiYau.Varying.word_gain
+#print axioms LiYau.Varying.frame_control
+#print axioms LiYau.Varying.control_gain
+#print axioms LiYau.Varying.Rank.gain
+#print axioms LiYau.Varying.Scalable.next
+#print axioms LiYau.Varying.Stable.next
+#print axioms LiYau.Varying.Derived.sum
+#print axioms LiYau.Varying.Resolves.next
+#print axioms LiYau.Varying.iterate_gain
+#print axioms LiYau.Varying.Jet.uniform
+#print axioms LiYau.Varying.Jet.down
+#print axioms LiYau.Varying.Jet.add
+#print axioms LiYau.Varying.Jet.mul
+#print axioms LiYau.Varying.Jet.scalar
+#print axioms LiYau.Varying.Jet.smooth
+#print axioms LiYau.Varying.uniform_difference
+#print axioms LiYau.Varying.Jet.delta_test
+#print axioms LiYau.Varying.Jet.sum
+#print axioms LiYau.Varying.Jet.profile_test
+#print axioms LiYau.Varying.Regular.neg
+#print axioms LiYau.Varying.Regular.sub
+#print axioms LiYau.Varying.seed
+#print axioms LiYau.Varying.Controlled.diagonal
+#print axioms LiYau.Varying.Controlled.scale
+#print axioms LiYau.Varying.Controlled.flux
+#print axioms LiYau.Varying.Controlled.error
+#print axioms LiYau.Varying.Controlled.source
+#print axioms LiYau.Varying.stable
+#print axioms LiYau.Varying.scalable
+#print axioms LiYau.Varying.Controlled.bound
+#print axioms LiYau.Varying.order
+#print axioms LiYau.Varying.equation
+#print axioms LiYau.Varying.resolve
+#print axioms LiYau.Varying.gain
+#print axioms LiYau.Varying.repeat_mem
+#print axioms LiYau.Varying.upper
+#print axioms LiYau.Varying.rapid
+#print axioms LiYau.Varying.select_bound
+#print axioms LiYau.Varying.mass_bound
+#print axioms LiYau.Varying.frame_eval
+#print axioms LiYau.Varying.uniform_rapid
+#print axioms LiYau.Varying.Decay.rapid
+#print axioms LiYau.Varying.Decay.moments
+#print axioms LiYau.Varying.Decay.bound
+#print axioms LiYau.Varying.recover
+#print axioms LiYau.Varying.normalized
+#print axioms LiYau.Varying.scale_norm
+#print axioms LiYau.Varying.remove_normalization
+#print axioms LiYau.Varying.estimate
+#print axioms LiYau.Varying.compact_bound
+#print axioms LiYau.Varying.partial_space
+#print axioms LiYau.Varying.joint_word
+#print axioms LiYau.Varying.compact_rank
+#print axioms LiYau.Varying.select_family
+#print axioms LiYau.Varying.compact_estimate
+#print axioms LiYau.Varying.correction_smooth
+#print axioms LiYau.Varying.parabolic

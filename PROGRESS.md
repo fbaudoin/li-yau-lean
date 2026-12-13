@@ -2335,3 +2335,9 @@ Next target prop:intrinsic-id for variable smooth vector fields. Start by closin
 
 * VectorPowerShear, VectorShearRank and VectorShearScale prove exact repeated-bracket and scaling formulas for polynomial shears. [VectorGrushin](LiYau/VectorGrushin.lean) gives `grushin_all` for every k ≥ 0. [VectorMartinet](LiYau/VectorMartinet.lean) gives `martinet_all` for every k ≥ 1, including the flat Martinet system at k = 2.
 * The full build passed (21,683 jobs). The whole-library check covered 15,498 constants including 10,117 theorems in 1,616 modules.
+
+### Uniform regularity for smooth families
+
+* VaryingFamily through VaryingIterate prove uniform gain with parameter choices that may depend arbitrarily on frequency. VaryingJet through VaryingResolve control the differentiated localization kernels, source and flux. VaryingFrequency through VaryingUniform prove uniform rapid Fourier decay for solutions with normalized local mass.
+* VaryingInversion through VaryingHaar pass to every derivative order and remove the mass normalization. Pointwise bracket rank gives a quantitative bound uniform on products of compact parameter sets and compact interior sets. [VaryingParabolic](LiYau/VaryingParabolic.lean) proves `Varying.parabolic`, bounding every space-time derivative by local L¹ mass for smooth families of heat operators with Euclidean correction.
+* Both Lake targets passed (21,735 jobs). The whole-library check covered 15,820 constants including 10,240 theorems in 1,642 modules. Next make the comparison argument uniform in the same parameters.
