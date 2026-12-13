@@ -1,3 +1,8 @@
+import LiYau.VectorWeightedEuclidean
+import LiYau.VectorWeightedFlow
+import LiYau.VectorWeightedField
+import LiYau.VectorTriangularScaling
+import LiYau.VectorTriangular
 import LiYau.VectorBracketHomogeneous
 import LiYau.VectorBracketCompact
 import LiYau.VectorBracketAccessible

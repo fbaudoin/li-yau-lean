@@ -1,3 +1,8 @@
+import LiYau.VectorWeightedEuclidean
+import LiYau.VectorWeightedFlow
+import LiYau.VectorWeightedField
+import LiYau.VectorTriangularScaling
+import LiYau.VectorTriangular
 import LiYau.VectorBracketHomogeneous
 import LiYau.VectorBracketCompact
 import LiYau.VectorBracketAccessible
@@ -5468,3 +5473,22 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.VectorForm.LocalFlows.compact
 
 #print axioms LiYau.VectorForm.LocalFlows.weighted
+
+#print axioms LiYau.VectorForm.iteration_step
+#print axioms LiYau.VectorForm.Triangular.stable
+#print axioms LiYau.VectorForm.Triangular.fixed
+#print axioms LiYau.VectorForm.iteration_smooth
+#print axioms LiYau.VectorForm.Triangular.flow
+
+#print axioms LiYau.VectorForm.triangular_of_scaling
+
+#print axioms LiYau.VectorForm.inCoordinates_smooth
+#print axioms LiYau.VectorForm.DegreeOne.triangular
+
+#print axioms LiYau.VectorForm.inCoordinates_inverse
+#print axioms LiYau.VectorForm.DegreeOne.flows
+#print axioms LiYau.VectorForm.DegreeOne.accessible
+#print axioms LiYau.VectorForm.DegreeOne.estimates
+
+#print axioms LiYau.VectorForm.realCoordinates
+#print axioms LiYau.VectorForm.weighted_euclidean
