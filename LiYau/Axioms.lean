@@ -1,3 +1,16 @@
+import LiYau.LieBoundedAd
+import LiYau.LieConjugationControl
+import LiYau.LieUniformAd
+import LiYau.LieBalancedChart
+import LiYau.BalancedChart
+import LiYau.BalancedSquare
+import LiYau.BalancedReflection
+import LiYau.BalancedMixed
+import LiYau.BalancedNeighborhood
+import LiYau.BalancedImprove
+import LiYau.BalancedCost
+import LiYau.BalancedCover
+import LiYau.BalancedWord
 import LiYau.LieAdStructure
 import LiYau.LieAdCompactQuotient
 import LiYau.LieAdIdeal
@@ -7208,3 +7221,19 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Horizontal.lowering_compact
 #print axioms LiYau.Horizontal.lowering_product
 #print axioms LiYau.Horizontal.Hormander.polynomial_structure
+#print axioms LiYau.Balanced.power
+#print axioms LiYau.Balanced.volume
+#print axioms LiYau.Balanced.budget_compact
+#print axioms LiYau.Balanced.improves
+#print axioms LiYau.Balanced.neighborhood
+#print axioms LiYau.Balanced.mixed
+#print axioms LiYau.Balanced.reflection
+#print axioms LiYau.Balanced.square
+#print axioms LiYau.Balanced.chart
+#print axioms LiYau.Horizontal.local_cost
+#print axioms LiYau.Horizontal.test_bound
+#print axioms LiYau.Horizontal.ControlDistance.uniform_family
+#print axioms LiYau.Horizontal.Hormander.uniform_doubling
+#print axioms LiYau.Horizontal.Hormander.bounded_ad_doubling
+#print axioms LiYau.Horizontal.Hormander.bounded_ad_estimates
+#print axioms LiYau.Horizontal.Hormander.bounded_ad_gradient
