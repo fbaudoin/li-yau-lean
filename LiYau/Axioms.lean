@@ -1,3 +1,9 @@
+import LiYau.VectorBracketDelayed
+import LiYau.VectorDelayedForm
+import LiYau.VectorDelayedLip
+import LiYau.VectorCompactBounds
+import LiYau.VectorCenterDecay
+import LiYau.VectorPositiveTime
 import LiYau.VectorGlobalL1
 import LiYau.TransportOverlap
 import LiYau.VectorLocalOscillation
@@ -6473,3 +6479,15 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.VectorForm.SmoothDensity.local_oscillation
 #print axioms LiYau.VectorForm.Transport.glue_bounds
 #print axioms LiYau.VectorForm.SmoothDensity.global_l1
+#print axioms LiYau.VectorForm.compare_eventual
+#print axioms LiYau.VectorForm.smooth_bound_after
+#print axioms LiYau.VectorForm.WeakRegular.heat_lip
+#print axioms LiYau.VectorForm.slope_bound
+#print axioms LiYau.VectorForm.centered_decay
+#print axioms LiYau.VectorForm.heat_lone
+#print axioms LiYau.VectorForm.heat_positive
+#print axioms LiYau.VectorForm.delayed_lip
+#print axioms LiYau.VectorForm.delayed_gradient
+#print axioms LiYau.VectorForm.extend_gradient
+#print axioms LiYau.VectorForm.delayed
+#print axioms LiYau.VectorForm.SmoothDensity.compact_delayed

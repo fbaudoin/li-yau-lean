@@ -33,17 +33,20 @@ theorem eigen_nonflat (h : 0 < r) (n : f ≠ 0) (j : ∀ x, laplace V A f x = -r
   simp only [laplace,b,g,Pi.zero_apply,mul_zero,sub_zero,Finset.sum_const_zero] at d
   exact (mul_eq_zero.mp d.symm).resolve_left (neg_ne_zero.mpr h.ne')
 
-theorem compare_exponents {r s C : ℝ} (a : ∀ t > 0, exp (-r*t) ≤ C * exp (-(s*t))) :
+theorem compare_eventual {r s C : ℝ} (a : ∀ᶠ t in atTop, exp (-r*t) ≤ C * exp (-(s*t))) :
     s ≤ r := by
   by_contra! h
-  obtain ⟨t,p,q⟩ := ((eventually_gt_atTop (0 : ℝ)).and
+  obtain ⟨t,b,q⟩ := (a.and
     (eventually_gt_atTop (C / (s-r)))).exists
-  have b := a t p
   rw [← div_le_iff₀ (Real.exp_pos _),← Real.exp_sub] at b
   have := Real.add_one_le_exp (-r*t - -(s*t))
   rw [div_lt_iff₀ (by linarith : 0 < s-r)] at q
   nlinarith
 
+
+theorem compare_exponents {r s C : ℝ} (a : ∀ t > 0, exp (-r*t) ≤ C * exp (-(s*t))) :
+    s ≤ r :=
+  compare_eventual ((eventually_gt_atTop (0:ℝ)).mono a)
 
 omit [MeasurableSpace X] [BorelSpace X] [FiniteDimensional ℝ E]
     [LocallyCompactSpace X] [SecondCountableTopology X] [CompactSpace X] in

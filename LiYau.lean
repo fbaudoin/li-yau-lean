@@ -1,3 +1,9 @@
+import LiYau.VectorBracketDelayed
+import LiYau.VectorDelayedForm
+import LiYau.VectorDelayedLip
+import LiYau.VectorCompactBounds
+import LiYau.VectorCenterDecay
+import LiYau.VectorPositiveTime
 import LiYau.VectorGlobalL1
 import LiYau.TransportOverlap
 import LiYau.VectorLocalOscillation

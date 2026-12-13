@@ -19,9 +19,11 @@ variable (B : ∀ i, Adjoint μ (V i) (A i))
   {p : ℝ → X → X → ℝ} (K : (dirichlet μ V (adjointsOf B)).Kernel p)
 include B K
 
-theorem smooth_bound {s : ℝ} (a : s ∈ smoothRates V μ p) (b : r ∈ smoothSpectrum V A) :
+theorem smooth_bound_after {s C : ℝ} (m : 0 ≤ C)
+    (h : ∀ᶠ t in atTop, ∀ f : X → ℝ, CMDiff ∞ f →
+      ∀ x, horizontalNorm V (fun z => ∫ y, p t z y * f y ∂μ) x ≤
+        C * exp (-(s*t)) * ∫ y, p t x y * horizontalNorm V f y ∂μ) (b : r ∈ smoothSpectrum V A) :
     s ≤ r := by
-  obtain ⟨C,m,h⟩ := a
   obtain ⟨l,f,c,n,j⟩ := b
   obtain ⟨y,d⟩ := eigen_nonflat l n j
   have t := horizontalNorm_continuous V c
@@ -33,9 +35,9 @@ theorem smooth_bound {s : ℝ} (a : s ∈ smoothRates V μ p) (b : r ∈ smoothS
   obtain ⟨g,i,v,w⟩ := K.continuous_eigen _ e
   have G := Measure.eq_of_ae_eq (v.symm.trans k.coeFn_toLp) i c.continuous
   subst g
-  apply compare_exponents (C := C)
-  intro t' ht
-  have q := h t' ht f c x
+  apply compare_eventual (C := C)
+  filter_upwards [h,eventually_gt_atTop (0:ℝ)] with t' h' ht
+  have q := h' f c x
   rw [funext (w t' ht),scaled_norm c (exp_pos _).le] at q
   apply le_of_mul_le_mul_right _ z
   refine q.trans ?_
@@ -51,6 +53,11 @@ theorem smooth_bound {s : ℝ} (a : s ∈ smoothRates V μ p) (b : r ∈ smoothS
       rw [integral_mul_const]
       exact mul_le_of_le_one_left z.le (K.mass_le_one ht x)
 
+
+theorem smooth_bound {s : ℝ} (a : s ∈ smoothRates V μ p) (b : r ∈ smoothSpectrum V A) :
+    s ≤ r := by
+  obtain ⟨C,m,h⟩ := a
+  exact smooth_bound_after B K m ((eventually_gt_atTop (0:ℝ)).mono h) b
 
 theorem WeakRegular.gap [I.Boundaryless] [Nontrivial X] (q : WeakRegular μ V) (w : SubunitDistance V) :
     (form μ V).positiveSpectrum = smoothSpectrum V A ∧
