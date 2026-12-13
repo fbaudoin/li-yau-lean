@@ -2475,3 +2475,9 @@ The run started from `cbc1db4` on `codex/compact-spectral-gap`. The top of this 
 
 * [LieSolvableQuotient](LiYau/LieSolvableQuotient.lean) uses bounded quotient orbits to descend the derived series and prove that every bracket belongs to the lowering ideal. [LieCartan](LiYau/LieCartan.lean) proves `solvable_supplement` via an Engel subalgebra and the kernel/range decomposition of one adjoint operator. Both targets built and 16,949 constants passed the axiom audit.
 * Next combine commuting rotations along this supplement and prove nilpotence for the modified bracket. The non-solvable compact quotient case is separate.
+
+### Construction of the solvable nilshadow
+
+* [RotationAssemble](LiYau/RotationAssemble.lean) projects along the lowering ideal and combines the commuting rotations of a Cartan basis. Their exponentials are jointly bounded. [RotationJacobi](LiYau/RotationJacobi.lean) verifies Jacobi and a common nilpotence bound for the modified bracket.
+* [LieNilshadow](LiYau/LieNilshadow.lean) proves `Hormander.polynomial_nilshadow` on solvable groups. The modified bracket is skew, satisfies Jacobi and all products of dim E + 1 adjoint operators vanish. Both targets built and 17,009 constants including 10,818 theorems passed the axiom audit.
+* The next geometric step is a control-ball covering using the descending series of this new bracket. The old nilpotent theorem cannot be applied directly because the original multiplication still carries the rotations.

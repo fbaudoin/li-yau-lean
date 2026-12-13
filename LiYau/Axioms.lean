@@ -1,3 +1,9 @@
+import LiYau.LieNilshadow
+import LiYau.RotationAssemble
+import LiYau.RotationJacobi
+import LiYau.RotationModification
+import LiYau.RotationSpan
+import LiYau.RotationSupplement
 import LiYau.LieCartan
 import LiYau.JordanCartan
 import LiYau.LieSolvableQuotient
@@ -7276,3 +7282,11 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Jordan.engel_cover
 #print axioms LiYau.Jordan.cartan_action
 #print axioms LiYau.Horizontal.solvable_supplement
+#print axioms LiYau.Rotation.supplement
+#print axioms LiYau.Rotation.uniform_sum
+#print axioms LiYau.Rotation.Modification.rotation
+#print axioms LiYau.Rotation.Modification.jacobi
+#print axioms LiYau.Rotation.Modification.nil
+#print axioms LiYau.Rotation.assemble
+#print axioms LiYau.Horizontal.nilshadow
+#print axioms LiYau.Horizontal.Hormander.polynomial_nilshadow
