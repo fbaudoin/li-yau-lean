@@ -1,3 +1,11 @@
+import LiYau.LieAttainFull
+import LiYau.LieAttainExp
+import LiYau.LieFamilyConjugate
+import LiYau.LieAttain
+import LiYau.LieWeightedChart
+import LiYau.LieScaledArc
+import LiYau.LieScaledFamily
+import LiYau.LieFrameProduct
 import LiYau.LieWeightFlow
 import LiYau.LieLocalFlow
 import LiYau.LieAdODE
@@ -3791,3 +3799,34 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Horizontal.Weighted.intertwines
 #print axioms LiYau.Horizontal.Weighted.Flow.transport
 #print axioms LiYau.Horizontal.Weighted.Flow.transport_inv
+
+#print axioms LiYau.Horizontal.Weighted.leftD
+#print axioms LiYau.Horizontal.Weighted.rightD
+#print axioms LiYau.Horizontal.Weighted.frame_left
+#print axioms LiYau.Horizontal.Weighted.frame_right
+#print axioms LiYau.Horizontal.Weighted.Body.mul
+
+#print axioms LiYau.Horizontal.Weighted.Family.one
+#print axioms LiYau.Horizontal.Weighted.Family.mul
+
+#print axioms LiYau.Horizontal.Weighted.Moves.body
+#print axioms LiYau.Horizontal.Weighted.Flow.family
+
+#print axioms LiYau.Horizontal.Weighted.Coord.zero
+#print axioms LiYau.Horizontal.Weighted.Coord.add
+#print axioms LiYau.Horizontal.Weighted.coordinate
+#print axioms LiYau.Horizontal.Weighted.coordinates
+
+#print axioms LiYau.Horizontal.Weighted.Attain.zero
+#print axioms LiYau.Horizontal.Weighted.Attain.add
+#print axioms LiYau.Horizontal.Weighted.Attain.basic
+#print axioms LiYau.Horizontal.Weighted.Attain.full
+
+#print axioms LiYau.Horizontal.Weighted.body_const
+#print axioms LiYau.Horizontal.Weighted.Body.conjugate
+#print axioms LiYau.Horizontal.Weighted.Family.conjugate
+
+#print axioms LiYau.Horizontal.Weighted.Attain.exp
+
+#print axioms LiYau.Horizontal.Weighted.attainable_full
+#print axioms LiYau.Horizontal.Weighted.attainable_identity

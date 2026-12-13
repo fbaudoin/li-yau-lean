@@ -1706,3 +1706,9 @@ Next prove that `Horizontal.infinitesimal` in LieAdSmooth agrees with the Mathli
 * WeightBasis, WeightScale and WeightOperator select a basis adapted to the horizontal filtration. An operator raising filtration by k admits a continuous extension of its rescaling by r^k down to zero. LieWeightBracket uses the Jacobi identity to establish the required degree estimate.
 * LieWeightLimit proves that the horizontal vectors still generate the limiting model. LieAdODE, LieLocalFlow and LieWeightFlow identify the rescaled adjoint action of local integral curves, including inverse transport, with operator exponentials. No existence of a Lie group exponential map is assumed.
 * `lake build LiYau LiYau.Axioms` passed, 2,467 checks, standard axioms only. Next construct two families of rescaled maps for the ball inclusions.
+
+### Two families of coordinate maps
+
+* LieFrameProduct, LieScaledFamily and LieScaledArc prove the left-trivialized product law and transport in anisotropic coordinates. LieWeightedChart produces a fixed C¹ chart candidate with derivative the identity and rescaled differential close to the identity.
+* LieAttain, LieFamilyConjugate, LieAttainExp and LieAttainFull realize the same limiting differential using paths of cost O(r). The subspace of attainable directions is invariant under exponentials of the limiting horizontal adjoint maps. Differentiating gives all directions by LieWeightLimit.
+* `lake build LiYau LiYau.Axioms` passed with 2,490 checks. Next quantify the image of these two maps and their Haar volume.
