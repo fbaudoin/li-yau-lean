@@ -2527,3 +2527,8 @@ The run started from `cbc1db4` on `codex/compact-spectral-gap`. The top of this 
 
 * `Levi.first` proves that every linear cocycle for a bounded representation of a perfect algebra with bounded adjoint action is an orbit map. `Levi.second` obtains an invariant representative of a two-cocycle and applies the first lemma to a trivial-coefficient dual action.
 * Both Lake targets and the axiom checker passed. Apply `Levi.second` successively to the abelian layers in the lowering ideal.
+
+### Invariant subquotients
+
+* `Levi.slice` produces a concrete linear model of a subquotient. `Block.slice` transports boundedness of the quotient orbits to a uniform bound on the model. `Block.restrict` handles intersection with an invariant ideal and `Block.comp` permits reindexing along a lift.
+* Both Lake targets and the axiom checker passed. Use these models for successive corrections of a linear lift.
