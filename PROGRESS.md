@@ -12,6 +12,7 @@ The current manuscript is `tex version/Li_Yau_formalized.tex`.
 * [VectorWeightedAll](LiYau/VectorWeightedAll.lean) proves `VectorForm.weighted_all`, both parts of `prop:homogeneous-LY` for positive integer weights and arbitrary bracket length. Explicit examples include `grushin_all` and `martinet_all`.
 * [VectorStepAll](LiYau/VectorStepAll.lean) proves `SmoothDensity.local_step_two` and `SmoothDensity.compact_step_two_all` for systems whose fields and first brackets span. Both parts of `thm:compact-LY` hold for all positive times in this case, with no supplied DG estimates or transverse symmetries.
 * Under general bracket generation, [VectorBracketTail](LiYau/VectorBracketTail.lean) gives compact Li–Yau with time coefficient 1 and sharp gradient decay at the first positive eigenvalue after every positive waiting time. Constants may depend on the waiting time. [VectorGlobalL1](LiYau/VectorGlobalL1.lean) gives global L¹ Poincaré under the same geometric hypotheses.
+* [VaryingCubic](LiYau/VaryingCubic.lean) proves `Varying.step_three` for Euclidean systems at points where words of length at most three span. The manifold transfer currently covers step two.
 * The remaining small-radius problem is `DG08` in [VectorDGOrders](LiYau/VectorDGOrders.lean) at orders zero and one for general bounded uniform systems. [VaryingJetCriterion](LiYau/VaryingJetCriterion.lean) reduces it to constructing a finite-order approximation. A separate outstanding step for Theorem E is to deduce global doubling from a polynomial volume upper bound on a connected Lie group.
 
 ## Compact spaces
@@ -2397,3 +2398,15 @@ Next target prop:intrinsic-id for variable smooth vector fields. Start by closin
 * [VaryingQuadratic](LiYau/VaryingQuadratic.lean) specializes the quadratic projection of [VectorFreeProjection](LiYau/VectorFreeProjection.lean) using the differential of each field at the center. [VaryingCubic](LiYau/VaryingCubic.lean) verifies that the first three Taylor coefficients of the intertwining error vanish.
 * `Varying.step_three` proves `InteriorAt V A x` for smooth Euclidean fields indexed by a finite linearly ordered type, arbitrary smooth horizontal drift and a finite spanning family of words of length at most three at x. This is a pointwise geometric hypothesis. No constancy of rank is needed.
 * Both Lake targets passed (21,847 jobs), with 16,421 constants including 10,441 theorems in 1,698 modules.
+
+## Handoff for the four-hour run of 13 December 2026
+
+The run started from `cbc1db4` on `codex/compact-spectral-gap`. The top of this file and the manuscript table in README summarize the current results. Earlier entries record intermediate reductions.
+
+**Verification.** `LEAN_NUM_THREADS=1 lake build LiYau LiYau.Axioms` passed all 21,847 jobs. The named audit reported three declarations using no axioms and 4,317 using only `propext`, `Classical.choice` and `Quot.sound`. `lake env lean tools/CheckAxioms.lean` passed for all 16,421 constants, including 10,441 theorems, in the 1,698 modules imported through the library root. The two existing linter warnings are in FormExteriorHeat and ContinuousPositive. A separate serial compilation with `--trust=0` and asynchronous elaboration disabled also passed the whole-library check. A full single-worker `leanchecker-paranoid` replay followed by incremental replays covered every module under LiYau. The earlier parallel replay attempts exceeded the worker memory budget. No build products or logs are included in Git.
+
+**Next steps.**
+
+1. Generalize the chart transfer in [VectorStepChart](LiYau/VectorStepChart.lean) and [VectorStepInterior](LiYau/VectorStepInterior.lean) from first brackets to an arbitrary spanning list with length bound three. Use `DensityChart.word` and `Word.locality` to transport each word. This would connect `Varying.step_three` to the local and compact results in [VectorStepAll](LiYau/VectorStepAll.lean).
+2. For unrestricted step, prove the hypothesis of `Varying.dg_of_jets` in [VaryingJetCriterion](LiYau/VaryingJetCriterion.lean). Construct a finite-dimensional model and a family of projections for each n, with `iteratedDeriv k (errorTerm U V ψ i q) 0 = 0` for every k < n. The quadratic projection supplies a worked example at n = 3. A candidate for the general construction is a truncated free nilpotent model with iterated-integral coordinates. Its construction and the required derivative identities remain unproved.
+3. Independently, Theorem E still needs the passage from polynomial upper volume growth to global doubling on connected Lie groups.
