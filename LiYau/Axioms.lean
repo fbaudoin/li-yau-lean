@@ -1,3 +1,9 @@
+import LiYau.LieAdSpan
+import LiYau.LieConjugate
+import LiYau.LieFrame
+import LiYau.LieWordRank
+import LiYau.LieWord
+import LiYau.LieArc
 import LiYau.LieGradedAccess
 import LiYau.LieContract
 import LiYau.LieScaleTangent
@@ -3621,3 +3627,27 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Horizontal.Grading.accessible
 #print axioms LiYau.Horizontal.Grading.endpoint
 #print axioms LiYau.Horizontal.Grading.closed_cover
+
+#print axioms LiYau.Horizontal.regular_arc
+#print axioms LiYau.Horizontal.arc_budget
+
+#print axioms LiYau.Horizontal.path_product
+#print axioms LiYau.Horizontal.path_word
+
+#print axioms LiYau.Horizontal.word_rank
+#print axioms LiYau.Horizontal.accessible_of_arcs
+
+#print axioms LiYau.Horizontal.initial_eq
+#print axioms LiYau.Horizontal.initial_velocity
+#print axioms LiYau.Horizontal.frame_arc
+#print axioms LiYau.Horizontal.accessible_frame
+
+#print axioms LiYau.Horizontal.conjugate_diff
+#print axioms LiYau.Horizontal.initial_conjugate
+#print axioms LiYau.Horizontal.Travel.inverse
+#print axioms LiYau.Horizontal.Travel.conjugate
+#print axioms LiYau.Horizontal.conjugate_arc
+
+#print axioms LiYau.Horizontal.ad_near
+#print axioms LiYau.Horizontal.accessible_of_ad
+#print axioms LiYau.Horizontal.Grading.accessible_of_ad
