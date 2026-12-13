@@ -1,3 +1,10 @@
+import LiYau.SymbolNonnegative
+import LiYau.SymbolKernelTwo
+import LiYau.SymbolEnergyLimit
+import LiYau.SymbolSpatialLimit
+import LiYau.SymbolTimeLimit
+import LiYau.SymbolPartial
+import LiYau.SymbolShrinking
 import LiYau.SymbolCorollaries
 import LiYau.SymbolClassical
 import LiYau.SymbolCDPositive
@@ -6070,3 +6077,22 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.DiffusionSymbol.cd_li_yau
 #print axioms LiYau.DiffusionSymbol.cd_poincare
 #print axioms LiYau.DiffusionSymbol.cd_uniform
+
+#print axioms LiYau.DiffusionSymbol.shrinking
+#print axioms LiYau.DiffusionSymbol.Shrinking.average
+
+#print axioms LiYau.DiffusionSymbol.Shrinking.partial
+
+#print axioms LiYau.DiffusionSymbol.Shrinking.value
+#print axioms LiYau.DiffusionSymbol.Shrinking.time
+
+#print axioms LiYau.DiffusionSymbol.model_differential
+#print axioms LiYau.DiffusionSymbol.Shrinking.spatial
+
+#print axioms LiYau.DiffusionSymbol.Shrinking.energy
+#print axioms LiYau.DiffusionSymbol.Shrinking.log_time
+
+#print axioms LiYau.DiffusionSymbol.kernel_two
+
+#print axioms LiYau.DiffusionSymbol.nonnegative_two
+#print axioms LiYau.DiffusionSymbol.nonnegative_ly

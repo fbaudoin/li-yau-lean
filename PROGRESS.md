@@ -2147,3 +2147,9 @@ Next target prop:intrinsic-id for variable smooth vector fields. Start by closin
 * SymbolData, SymbolShift and SymbolCDPositive bound the evolved time derivative by evolving the generator of the initial datum, apply the estimate after adding a positive constant and pass to zero. SymbolClassical proves `bg_two` at every positive time on compact smooth nonnegative probability data.
 * SymbolCorollaries proves `cd_li_yau`, `cd_poincare` and `cd_uniform` directly, superseding the earlier dependency on a quoted gradient estimate. The inputs are smooth symbols, smooth positive density, complete polar metric, smooth positive form heat kernel, mass one, bounded heat gradients over finite times on compact smooth data, horizontal–vertical commutation and generalized CD. The uniform result assumes nonnegative curvature.
 * `lake build LiYau LiYau.Axioms` passed (21,215 jobs, 3,659 checks, standard axioms only).
+
+### All-time kernel estimate retaining the vertical term
+
+* SymbolShrinking through SymbolEnergyLimit use smooth probability densities in shrinking balls and compact differentiation under the integral to pass values, time derivatives and full spatial differentials to kernel columns. This works separately for every smooth symbol.
+* `DiffusionSymbol.kernel_two` passes the full BG estimate to every point at every positive time, with the original signed curvature parameter. `nonnegative_two` and `nonnegative_ly` recover the coefficient b = 1 + 3κ/(2ρ₂) and cost Nb²/(2t) for nonnegative curvature.
+* `lake build LiYau LiYau.Axioms` passed (21,229 jobs, 3,671 checks, standard axioms only). Separate compilation passed through 7c2364e (1,383 files, 3,659 checks).
