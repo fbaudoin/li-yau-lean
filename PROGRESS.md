@@ -2502,3 +2502,8 @@ The run started from `cbc1db4` on `codex/compact-spectral-gap`. The top of this 
 
 * `Word.mul` and `Word.conjugate` propagate travel bounds and derivatives in a frame depending on the scale. `word_line` realizes a rank-one derivative starting from any bounded family of directions. `cheap_line` provides long conjugating arcs at linear cost.
 * Both Lake targets and the axiom checker passed. The next step is to realize the full limiting frame by combining ideal and Cartan words.
+
+### Generating derivatives in two parts
+
+* `ideal_first`, `cartan_first`, `ideal_drift`, `cartan_drift` and `cross_drift` give two additive classes of derivatives. The cross action starts the ideal word in a shifted frame so conjugating by a Cartan arc returns to the desired frame.
+* Both Lake targets and the axiom checker passed. It remains to span every limiting layer and assemble a single full-rank chart.

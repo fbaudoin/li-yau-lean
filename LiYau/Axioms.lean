@@ -1,3 +1,5 @@
+import LiYau.BlowReachArc
+import LiYau.BlowReach
 import LiYau.BlowWordLine
 import LiYau.BlowWord
 import LiYau.BlowArc
@@ -7331,3 +7333,10 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Horizontal.Blow.limit_line
 #print axioms LiYau.Horizontal.Blow.cheap_line
 #print axioms LiYau.Horizontal.Blow.word_line
+#print axioms LiYau.Horizontal.Blow.IdealReach.add
+#print axioms LiYau.Horizontal.Blow.CartanReach.add
+#print axioms LiYau.Horizontal.Blow.ideal_first
+#print axioms LiYau.Horizontal.Blow.cartan_first
+#print axioms LiYau.Horizontal.Blow.ideal_drift
+#print axioms LiYau.Horizontal.Blow.cartan_drift
+#print axioms LiYau.Horizontal.Blow.cross_drift
