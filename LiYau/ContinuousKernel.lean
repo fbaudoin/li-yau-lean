@@ -3,12 +3,22 @@ import LiYau.HilbertRowOrder
 
 /-! # A symmetric nonnegative kernel from continuous L² evaluation rows -/
 open Set Filter Topology MeasureTheory Metric Real
-namespace LiYau.FormData.IsDirichlet.ContinuousRows
+namespace LiYau.FormData.IsDirichlet
+
+/-- Continuous evaluation on positive heat times, without spatial homogeneity. -/
+structure EvaluationRows {X F : Type*} [MetricSpace X] [MeasurableSpace X]
+    {μ : Measure X} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
+    {D : FormData μ F} (h : D.IsDirichlet) where
+  row : ℝ → X → Lp ℝ 2 μ
+  continuous : ∀ t > 0, Continuous (row t)
+  rep : ∀ t > 0, ∀ v, ⇑(h.heat t v) =ᵐ[μ] fun x => inner ℝ v (row t x)
+
+namespace EvaluationRows
 noncomputable section
 variable {X F : Type*} [MetricSpace X] [MeasurableSpace X]
   {μ : Measure X} [μ.IsOpenPosMeasure]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
-  {D : FormData μ F} {h : D.IsDirichlet} (P : ContinuousRows h)
+  {D : FormData μ F} {h : D.IsDirichlet} (P : EvaluationRows h)
   {s t r : ℝ} {x y z : X}
 
 theorem evolution (hs : 0 < s) (ht : 0 < t) (x : X) :
@@ -78,6 +88,56 @@ theorem represents (ht : 0 < t) (v : Lp ℝ 2 μ) :
   filter_upwards [P.row_rep ht x] with y hy
   rw [hy]
   simp [RCLike.inner_apply]
+
+end
+end EvaluationRows
+end LiYau.FormData.IsDirichlet
+
+namespace LiYau.FormData.IsDirichlet.ContinuousRows
+noncomputable section
+variable {X F : Type*} [MetricSpace X] [MeasurableSpace X]
+  {μ : Measure X} [μ.IsOpenPosMeasure]
+  [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
+  {D : FormData μ F} {h : D.IsDirichlet} (P : ContinuousRows h)
+  {s t r : ℝ} {x y z : X}
+
+omit [μ.IsOpenPosMeasure] in
+def evaluation : EvaluationRows h := ⟨P.row,P.continuous,P.rep⟩
+
+def kernel (t : ℝ) (x y : X) : ℝ := P.evaluation.kernel t x y
+
+theorem evolution (hs : 0 < s) (ht : 0 < t) (x : X) :
+    P.row (s+t) x = h.heat t (P.row s x) :=
+  P.evaluation.evolution hs ht x
+
+theorem row_nonneg (ht : 0 < t) (x : X) : 0 ≤ P.row t x :=
+  P.evaluation.row_nonneg ht x
+
+omit [μ.IsOpenPosMeasure] in
+theorem spatial (ht : 0 < t) : Continuous (fun q : X × X => P.kernel t q.1 q.2) :=
+  P.evaluation.spatial ht
+
+omit [μ.IsOpenPosMeasure] in
+theorem symm (t : ℝ) (x y : X) : P.kernel t x y = P.kernel t y x :=
+  P.evaluation.symm t x y
+
+theorem nonneg (ht : 0 < t) (x y : X) : 0 ≤ P.kernel t x y :=
+  P.evaluation.nonneg ht x y
+
+theorem row_rep (ht : 0 < t) (x : X) : ⇑(P.row t x) =ᵐ[μ] P.kernel t x :=
+  P.evaluation.row_rep ht x
+
+theorem add (hs : 0 < s) (ht : 0 < t) (x y : X) :
+    P.kernel (s+t) x y = inner ℝ (P.row s x) (P.row t y) :=
+  P.evaluation.add hs ht x y
+
+theorem ck (hs : 0 < s) (ht : 0 < t) (x y : X) :
+    P.kernel (s+t) x y = ∫ z, P.kernel s x z * P.kernel t z y ∂μ :=
+  P.evaluation.ck hs ht x y
+
+theorem represents (ht : 0 < t) (v : Lp ℝ 2 μ) :
+    ⇑(h.heat t v) =ᵐ[μ] fun x => ∫ y, P.kernel t x y * v y ∂μ :=
+  P.evaluation.represents ht v
 
 end
 end LiYau.FormData.IsDirichlet.ContinuousRows

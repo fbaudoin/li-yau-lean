@@ -2,6 +2,39 @@ import LiYau.ContinuousKernel
 
 /-! # Strict positivity on the diagonal and propagation through intermediate points -/
 open Set Filter Topology MeasureTheory Metric Real
+namespace LiYau.FormData.IsDirichlet.EvaluationRows
+noncomputable section
+variable {X F : Type*} [MetricSpace X] [MeasurableSpace X]
+  {μ : Measure X} [μ.IsOpenPosMeasure]
+  [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
+  {D : FormData μ F} {h : D.IsDirichlet} (P : EvaluationRows h)
+  {s t r : ℝ} {x y z : X}
+
+omit [μ.IsOpenPosMeasure] in
+theorem diagonal (nz : ∀ t > 0, ∀ x, P.row t x ≠ 0)
+    (ht : 0 < t) (x : X) : 0 < P.kernel t x x := by
+  rw [kernel,real_inner_self_eq_norm_sq]
+  exact pow_pos (norm_pos_iff.mpr (nz _ (half_pos ht) x)) 2
+
+theorem propagate (hs : 0 < s) (ht : 0 < t) (i : 0 < P.kernel s x z)
+    (j : 0 < P.kernel t z y) : 0 < P.kernel (s+t) x y := by
+  by_contra! k
+  have l := le_antisymm k (P.nonneg (add_pos hs ht) x y)
+  rw [P.ck hs ht] at l
+  have b : Integrable (fun w => P.kernel s x w * P.kernel t w y) μ := by
+    refine ((Lp.memLp (P.row s x)).integrable_mul (Lp.memLp (P.row t y))).congr ?_
+    filter_upwards [P.row_rep hs x,P.row_rep ht y] with w hw he
+    rw [Pi.mul_apply,hw,he,P.symm t y w]
+  have a := (integral_eq_zero_iff_of_nonneg
+    (fun w => mul_nonneg (P.nonneg hs x w) (P.nonneg ht w y)) b).mp l
+  have h := Measure.eq_of_ae_eq a
+    (((P.spatial hs).comp (continuous_const.prodMk continuous_id)).mul
+      ((P.spatial ht).comp (continuous_id.prodMk continuous_const))) continuous_const
+  exact (mul_pos i j).ne' (congrFun h z)
+
+end
+end LiYau.FormData.IsDirichlet.EvaluationRows
+
 namespace LiYau.FormData.IsDirichlet.ContinuousRows
 noncomputable section
 variable {X F : Type*} [MetricSpace X] [MeasurableSpace X]
@@ -64,24 +97,11 @@ theorem row_ne [BorelSpace X] [ProperSpace X] [IsLocallyFiniteMeasure μ]
 
 theorem diagonal [BorelSpace X] [ProperSpace X] [IsLocallyFiniteMeasure μ]
     (ht : 0 < t) (x : X) : 0 < P.kernel t x x := by
-  rw [kernel,real_inner_self_eq_norm_sq]
-  exact pow_pos (norm_pos_iff.mpr (P.row_ne (half_pos ht) x)) 2
+  exact P.evaluation.diagonal (fun _ h => P.row_ne h) ht x
 
 theorem propagate (hs : 0 < s) (ht : 0 < t) (i : 0 < P.kernel s x z)
-    (j : 0 < P.kernel t z y) : 0 < P.kernel (s+t) x y := by
-  by_contra! k
-  have l := le_antisymm k (P.nonneg (add_pos hs ht) x y)
-  rw [P.ck hs ht] at l
-  have b : Integrable (fun w => P.kernel s x w * P.kernel t w y) μ := by
-    refine ((Lp.memLp (P.row s x)).integrable_mul (Lp.memLp (P.row t y))).congr ?_
-    filter_upwards [P.row_rep hs x,P.row_rep ht y] with w hw he
-    rw [Pi.mul_apply,hw,he,P.symm t y w]
-  have a := (integral_eq_zero_iff_of_nonneg
-    (fun w => mul_nonneg (P.nonneg hs x w) (P.nonneg ht w y)) b).mp l
-  have h := Measure.eq_of_ae_eq a
-    (((P.spatial hs).comp (continuous_const.prodMk continuous_id)).mul
-      ((P.spatial ht).comp (continuous_id.prodMk continuous_const))) continuous_const
-  exact (mul_pos i j).ne' (congrFun h z)
+    (j : 0 < P.kernel t z y) : 0 < P.kernel (s+t) x y :=
+  P.evaluation.propagate hs ht i j
 
 end
 end LiYau.FormData.IsDirichlet.ContinuousRows

@@ -1,3 +1,17 @@
+import LiYau.FormSpeedCost
+import LiYau.FormSpeedPI
+import LiYau.SpeedTransfer
+import LiYau.SpeedChengYau
+import LiYau.SpeedChange
+import LiYau.WeightKernel
+import LiYau.WeightRebaseKernel
+import LiYau.EvaluationPositive
+import LiYau.WeightGrowth
+import LiYau.WeightRowRep
+import LiYau.WeightApproxRow
+import LiYau.WeightSmooth
+import LiYau.PowerRowLimit
+import LiYau.PowerControl
 import LiYau.WeightPoisson
 import LiYau.WeightOperatorGraph
 import LiYau.WeightAdjoint
@@ -3966,3 +3980,67 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 
 #print axioms LiYau.Weight.poisson
 #print axioms LiYau.Weight.harmonic
+
+#print axioms LiYau.PowerControl.difference
+#print axioms LiYau.PowerControl.improve
+#print axioms LiYau.PowerControl.descend
+
+#print axioms LiYau.PowerControl.root_bound
+#print axioms LiYau.PowerControl.increment
+#print axioms LiYau.PowerControl.convergence
+
+#print axioms LiYau.Weight.heat_compare
+#print axioms LiYau.Weight.smooth_bound
+
+#print axioms LiYau.Weight.step
+#print axioms LiYau.Weight.uniform
+#print axioms LiYau.Weight.row_continuous
+#print axioms LiYau.Weight.limit
+
+#print axioms LiYau.Weight.pairing
+#print axioms LiYau.Weight.represents
+
+#print axioms LiYau.Weight.growth
+
+#print axioms LiYau.FormData.IsDirichlet.EvaluationRows.evolution
+#print axioms LiYau.FormData.IsDirichlet.EvaluationRows.row_nonneg
+#print axioms LiYau.FormData.IsDirichlet.EvaluationRows.spatial
+#print axioms LiYau.FormData.IsDirichlet.EvaluationRows.symm
+#print axioms LiYau.FormData.IsDirichlet.EvaluationRows.nonneg
+#print axioms LiYau.FormData.IsDirichlet.EvaluationRows.row_rep
+#print axioms LiYau.FormData.IsDirichlet.EvaluationRows.add
+#print axioms LiYau.FormData.IsDirichlet.EvaluationRows.ck
+#print axioms LiYau.FormData.IsDirichlet.EvaluationRows.represents
+
+#print axioms LiYau.FormData.IsDirichlet.EvaluationRows.diagonal
+#print axioms LiYau.FormData.IsDirichlet.EvaluationRows.propagate
+
+#print axioms LiYau.FormData.IsDirichlet.EvaluationRows.zero_earlier
+#print axioms LiYau.FormData.IsDirichlet.EvaluationRows.zero_later
+#print axioms LiYau.FormData.IsDirichlet.EvaluationRows.zero_all
+#print axioms LiYau.FormData.IsDirichlet.EvaluationRows.positive
+#print axioms LiYau.FormData.IsDirichlet.EvaluationRows.isKernel
+
+#print axioms LiYau.FormData.IsDirichlet.heat_eq_zero
+#print axioms LiYau.FormData.IsDirichlet.EvaluationRows.row_ne_of_barrier
+
+#print axioms LiYau.Weight.rebase_heat
+#print axioms LiYau.Weight.rebase_kernel
+
+#print axioms LiYau.Weight.nonzero
+#print axioms LiYau.Weight.isKernel
+#print axioms LiYau.Weight.analytic
+
+#print axioms LiYau.SpeedChange.doubling
+#print axioms LiYau.SpeedChange.poincare
+
+#print axioms LiYau.SpeedChange.weakCY
+
+#print axioms LiYau.SpeedChange.transfer
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.speed_poincare
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.speed_of_LY
+#print axioms LiYau.FormData.IsDirichlet.Kernel.output_pos
+#print axioms LiYau.FormData.IsDirichlet.Kernel.output_ge
+#print axioms LiYau.FormData.IsDirichlet.Kernel.LY_of_speed

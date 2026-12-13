@@ -1741,3 +1741,10 @@ Next prove that `Horizontal.infinitesimal` in LieAdSmooth agrees with the Mathli
 
 * WeightAdjoint identifies the adjoints of the forward and backward L² maps as multiplication by the weight squared and its reciprocal. WeightOperatorGraph proves equality of domains and eq:time-change-form via the generator graphs and the semigroup derivatives. WeightPoisson proves the local source transformation and invariance of weak harmonicity.
 * lake build LiYau LiYau.Axioms passed with 2,564 checks, standard axioms only. Next construct the new kernel from smoothing of the original kernel and then transfer the estimates.
+
+### Construction of the time-changed heat kernel
+
+* WeightSmooth bounds the derivative of a smoothed row by its value in norm at half the weighted time. PowerControl and PowerRowLimit improve a power estimate until it gives a locally uniform Cauchy bound. WeightGrowth obtains the initial power estimate by Harnack. WeightApproxRow and WeightRowRep give continuous L² evaluation.
+* The ContinuousKernel, ContinuousDiagonal and ContinuousPositive modules now separate the general EvaluationRows arguments from the homogeneous ContinuousRows specialization. EvaluationPositive rules out zero rows by a generator-domain barrier. WeightKernel.analytic (declaration Weight.analytic) proves the kernel part of the analytic assumptions directly from the original Li–Yau bound.
+* SpeedChange extracts geometric transfer from TimeChange without assuming the IIKernel interface. SpeedChengYau works for almost everywhere positive weakly harmonic functions. SpeedTransfer and FormSpeedCost track constants through the elliptic estimates.
+* lake build LiYau LiYau.Axioms passed with 2,611 checks and only standard axioms. Next match the two intrinsic heat spaces to SpeedChange and finish cor:bounded-time-change.
