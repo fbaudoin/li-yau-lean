@@ -2532,3 +2532,8 @@ The run started from `cbc1db4` on `codex/compact-spectral-gap`. The top of this 
 
 * `Levi.slice` produces a concrete linear model of a subquotient. `Block.slice` transports boundedness of the quotient orbits to a uniform bound on the model. `Block.restrict` handles intersection with an invariant ideal and `Block.comp` permits reindexing along a lift.
 * Both Lake targets and the axiom checker passed. Use these models for successive corrections of a linear lift.
+
+### Correcting lifts
+
+* `Levi.lift_rep` gives the representation on one abelian layer. `fault_two` proves that the bracket defect is an alternating two-cocycle. `improve` corrects one layer using `second`. `split` iterates the correction to obtain an exact bracket-preserving lift.
+* Both Lake targets and the axiom checker passed. Next, isolate the perfect quotient modulo the center and bound the action of its lift.

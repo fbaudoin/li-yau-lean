@@ -1,3 +1,5 @@
+import LiYau.LeviLift
+import LiYau.LeviFault
 import LiYau.LeviBlock
 import LiYau.LeviSlice
 import LiYau.LeviSecond
@@ -7378,3 +7380,7 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Levi.Block.slice
 #print axioms LiYau.Levi.Block.restrict
 #print axioms LiYau.Levi.Block.comp
+#print axioms LiYau.Levi.lift_rep
+#print axioms LiYau.Levi.fault_two
+#print axioms LiYau.Levi.improve
+#print axioms LiYau.Levi.split
