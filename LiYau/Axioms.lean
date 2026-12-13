@@ -1,3 +1,12 @@
+import LiYau.SymbolCDWeak
+import LiYau.SymbolWeakTwo
+import LiYau.SymbolJetBound
+import LiYau.SymbolPotentialTwo
+import LiYau.SymbolAlong
+import LiYau.SymbolPole
+import LiYau.SymbolDomination
+import LiYau.SymbolRowBound
+import LiYau.SymbolDualTwo
 import LiYau.SymbolNonnegative
 import LiYau.SymbolKernelTwo
 import LiYau.SymbolEnergyLimit
@@ -6096,3 +6105,30 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 
 #print axioms LiYau.DiffusionSymbol.nonnegative_two
 #print axioms LiYau.DiffusionSymbol.nonnegative_ly
+
+#print axioms LiYau.DiffusionSymbol.flow_exists
+#print axioms LiYau.DiffusionSymbol.flow_derivative
+#print axioms LiYau.DiffusionSymbol.smooth_along
+#print axioms LiYau.DiffusionSymbol.young
+#print axioms LiYau.DiffusionSymbol.two_iff
+
+#print axioms LiYau.DiffusionSymbol.young_log
+#print axioms LiYau.DiffusionSymbol.row_bound
+
+#print axioms LiYau.DiffusionSymbol.RowBound.dominated
+
+#print axioms LiYau.DiffusionSymbol.pole_derivative
+
+#print axioms LiYau.DiffusionSymbol.DominatedAt.integrable
+#print axioms LiYau.DiffusionSymbol.DominatedAt.along
+#print axioms LiYau.DiffusionSymbol.DominatedAt.log_along
+
+#print axioms LiYau.DiffusionSymbol.RowBound.potential
+
+#print axioms LiYau.DiffusionSymbol.jet_bound
+#print axioms LiYau.DiffusionSymbol.potential_two
+
+#print axioms LiYau.DiffusionSymbol.weak_two
+
+#print axioms LiYau.DiffusionSymbol.cd_weak
+#print axioms LiYau.DiffusionSymbol.cd_weak_nonnegative

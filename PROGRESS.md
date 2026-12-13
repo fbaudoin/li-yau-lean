@@ -2153,3 +2153,10 @@ Next target prop:intrinsic-id for variable smooth vector fields. Start by closin
 * SymbolShrinking through SymbolEnergyLimit use smooth probability densities in shrinking balls and compact differentiation under the integral to pass values, time derivatives and full spatial differentials to kernel columns. This works separately for every smooth symbol.
 * `DiffusionSymbol.kernel_two` passes the full BG estimate to every point at every positive time, with the original signed curvature parameter. `nonnegative_two` and `nonnegative_ly` recover the coefficient b = 1 + 3κ/(2ρ₂) and cost Nb²/(2t) for nonnegative curvature.
 * `lake build LiYau LiYau.Axioms` passed (21,229 jobs, 3,671 checks, standard axioms only). Separate compilation passed through 7c2364e (1,383 files, 3,659 checks).
+
+### Two gradients for positive weak solutions
+
+* SymbolDualTwo defines the estimate using derivatives along both families of gradient flows. Such flows exist and the dual inequality is equivalent to the usual one for smooth logarithmic slices. SymbolRowBound and SymbolDomination derive local integrable derivative bounds from the kernel inequality and the previously proved time derivative estimates.
+* SymbolAlong, SymbolPotentialTwo and SymbolJetBound differentiate arbitrary finite-valued heat potentials in these directions and prove the pointwise dual inequality. The initial measure need not have finite total mass.
+* SymbolWeakTwo and SymbolCDWeak combine this with the positive trace theorem. `cd_weak` and `cd_weak_nonnegative` give the unique initial measure, the form inequality and the pointwise dual estimate on the heat-potential representative. No global space-time norm bound is imposed on the solution. Full spatial smoothness is not asserted.
+* `lake build LiYau LiYau.Axioms` passed (21,247 jobs, 3,689 checks, standard axioms only).

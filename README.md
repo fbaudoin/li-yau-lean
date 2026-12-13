@@ -15,7 +15,7 @@ Lean 4 (`leanprover/lean4:v4.37.0-rc2`) and Mathlib (master, pinned in `lake-man
 | Theorems A and B | [FormIntrinsicA](LiYau/FormIntrinsicA.lean), [FormIntrinsicAP](LiYau/FormIntrinsicAP.lean), [FormIntrinsicBF](LiYau/FormIntrinsicBF.lean) | The intrinsic form, its kernel and the stated Li–Yau estimate. |
 | Theorems C and D | [FormTheoremCD](LiYau/FormTheoremCD.lean) | Standing complete intrinsic form and kernel hypotheses. The equivalences are uniform over the chosen set of radii. |
 | Lie groups | [LieGroupTheorem](LiYau/LieGroupTheorem.lean), [LieNilpotent](LiYau/LieNilpotent.lean), [CarnotTheorem](LiYau/CarnotTheorem.lean) | Bracket generation on a connected group gives finite defect. Nilpotence gives zero defect. Stratification and simple connectivity give dimension-only constants. |
-| Smooth diffusion symbols | [SymbolMetric](LiYau/SymbolMetric.lean), [SymbolCurvature](LiYau/SymbolCurvature.lean) | Smooth positive density and finite polar metric inducing the topology for the intrinsic form. The BG corollaries also require completeness, a smooth positive heat kernel and stochastic completeness, bounded heat gradients on compact data, commutation and generalized CD. |
+| Smooth diffusion symbols | [SymbolMetric](LiYau/SymbolMetric.lean), [SymbolCorollaries](LiYau/SymbolCorollaries.lean), [SymbolCDWeak](LiYau/SymbolCDWeak.lean) | Smooth positive density and finite polar metric inducing the topology for the intrinsic form. The BG corollaries also require completeness, a smooth positive heat kernel, stochastic completeness, bounded heat gradients on compact data, commutation and generalized CD. |
 | Smooth vector fields on manifolds | [VectorCompactEuclidean](LiYau/VectorCompactEuclidean.lean), [VectorSmoothDensity](LiYau/VectorSmoothDensity.lean) | The form is constructed from smooth positive density. Full bracket rank gives the intrinsic metric. Smooth local flows are proved in [VectorSmoothODE](LiYau/VectorSmoothODE.lean) and [VectorChartFlow](LiYau/VectorChartFlow.lean). The compact estimates additionally use two Euclidean PDE inputs, Hörmander regularity and the DG08 interior bounds. |
 | Weighted homogeneous fields | [VectorWeightedInputs](LiYau/VectorWeightedInputs.lean) | Positive integer weights, degree one and bracket generation at the origin give the control metric. The all-scale estimates use the same two analytic inputs. |
 | Smooth flows and curvature | [CDFlowCalculus](LiYau/CDFlowCalculus.lean), [CDKernel](LiYau/CDKernel.lean), [BGPoincare](LiYau/BGPoincare.lean) | Direct compact maximum principle or bounded comparison via heat barriers on complete conservative spaces. |
@@ -213,7 +213,7 @@ hypotheses (fields of interface structures) that state
 
 [FormWBEReps](LiYau/FormWBEReps.lean) proves the same-ball (2,2)-Poincaré inequality directly from the intrinsic form, kernel, doubling and weak Bakry–Émery at a positive scale. [FormRowBound](LiYau/FormRowBound.lean) supplies the required row bounds without LY or PHI.
 
-[The axiom audit](LiYau/Axioms.lean) checks 3,671 declarations.
+[The axiom audit](LiYau/Axioms.lean) checks 3,689 declarations.
 One uses no axioms. The others depend only on `propext`, `Classical.choice`
 and `Quot.sound`. The hypotheses supplied through structures remain explicit.
 
