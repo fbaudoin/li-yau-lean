@@ -1,3 +1,8 @@
+import LiYau.LieHeat
+import LiYau.LieConvolution
+import LiYau.SmoothIntegralAll
+import LiYau.SmoothIntegral
+import LiYau.SmoothParameter
 import LiYau.LieGammaSmooth
 import LiYau.LieGamma
 import LiYau.LieForm
@@ -3179,3 +3184,17 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.FormData.IsDirichlet.HorizontalForm.gamma_core
 
 #print axioms LiYau.FormData.IsDirichlet.HorizontalForm.gamma_smooth
+
+#print axioms LiYau.smooth_partial
+
+#print axioms LiYau.compact_derivative
+
+#print axioms LiYau.compact_integral_nat
+#print axioms LiYau.compact_integral_smooth
+
+#print axioms LiYau.compact_smooth_translate
+#print axioms LiYau.smooth_translate
+
+#print axioms LiYau.FormData.IsDirichlet.HorizontalForm.heat_smooth
+#print axioms LiYau.FormData.IsDirichlet.HorizontalForm.endpoint
+#print axioms LiYau.FormData.IsDirichlet.HorizontalForm.homogeneous

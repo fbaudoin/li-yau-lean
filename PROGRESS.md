@@ -1568,3 +1568,16 @@ passed with 1,972 checks, standard axioms only. Next target (ii) ⇒
   only. Next prove smoothness of heat convolution on compact smooth data.
   The existence of the closed form, intrinsic metric and kernel for a
   bracket-generating family is separate.
+
+### Lie heat convolution and pointwise endpoint
+
+* SmoothParameter to SmoothIntegralAll prove all orders of smoothness for
+  compact parameter integrals against a continuous weight. LieConvolution
+  uses manifold charts and locally uniform compact supports. LieHeat proves
+  heat_smooth for smooth compact data with no kernel smoothness assumption.
+* HorizontalForm.endpoint and homogeneous give the first-power gradient
+  estimates at every x with actual horizontal derivatives for the closed
+  horizontal energy under the standing intrinsic kernel assumptions and
+  global doubling or a dilation. No gradient representatives are assumed.
+* lake build LiYau LiYau.Axioms passed with 2,106 checks, standard axioms
+  only. Next localize the pointwise comparison to smooth cylinders.
