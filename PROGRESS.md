@@ -2318,3 +2318,9 @@ Next target prop:intrinsic-id for variable smooth vector fields. Start by closin
 * VectorFreeTwo and VectorFreeRank construct a free model with one coordinate per generator and one signed area per unordered pair. The fields and brackets give the coordinate basis at zero. VectorFreeMoment through VectorFreeProjection construct the scaled projection at every target center for affine fields whose linear parts have pairwise zero products.
 * VectorTwoWeights and VectorTwoAffine derive exactly this affine structure from degree one and weights in {1,2}. `VectorForm.weighted_two` (VectorWeightedTwo) proves the all-scale result for nonempty finite systems under these weights and bracket rank at zero. No DG08 or extra symmetry input is used.
 * Both Lake targets passed (21,631 jobs), including the named audit. The check covered 15,095 constants and 9,951 theorems in 1,590 modules. The first successful serial leanchecker-paranoid replay covered the earlier 1,521-module snapshot. Next extend the lift beyond two weights.
+
+### Finite bracket algebra for arbitrary weights
+
+* VectorGradedWord, VectorGradedZero and VectorGradedTriangular prove that every bracket has order equal to its word length, is triangular and vanishes in coordinates below this order. In particular `Graded.vanishing` kills all words longer than the largest weight.
+* VectorGradedBasis extracts an independent finite basis of bracket fields. VectorGradedEvaluation proves joint smoothness, scaling and triangularity for their linear combinations.
+* Lake passed (21,641 jobs). The whole-library check covered 15,159 constants and 9,976 theorems in 1,595 modules. The independent serial trust-zero build and check also passed. Next integrate the finite bracket algebra to construct the lift.

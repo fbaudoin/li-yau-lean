@@ -1,3 +1,8 @@
+import LiYau.VectorGradedEvaluation
+import LiYau.VectorGradedBasis
+import LiYau.VectorGradedTriangular
+import LiYau.VectorGradedZero
+import LiYau.VectorGradedWord
 import LiYau.VectorWeightedTwo
 import LiYau.VectorTwoAffine
 import LiYau.VectorTwoWeights
@@ -6701,3 +6706,19 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.VectorForm.affine_of_ray
 #print axioms LiYau.VectorForm.DegreeOne.affine
 #print axioms LiYau.VectorForm.weighted_two
+#print axioms LiYau.VectorForm.Graded.Order.differential
+#print axioms LiYau.VectorForm.Graded.smooth
+#print axioms LiYau.VectorForm.Graded.order
+#print axioms LiYau.VectorForm.Graded.Order.vanish
+#print axioms LiYau.VectorForm.Graded.length_pos
+#print axioms LiYau.VectorForm.Graded.vanishing
+#print axioms LiYau.VectorForm.Graded.Order.triangular
+#print axioms LiYau.VectorForm.Graded.finite_words
+#print axioms LiYau.VectorForm.Graded.basis
+#print axioms LiYau.VectorForm.Graded.field_apply
+#print axioms LiYau.VectorForm.Graded.field_smooth
+#print axioms LiYau.VectorForm.Graded.field_triangular
+#print axioms LiYau.VectorForm.Graded.field_scale
+#print axioms LiYau.VectorForm.Graded.BasisWords.injective
+#print axioms LiYau.VectorForm.Graded.BasisWords.repr
+#print axioms LiYau.VectorForm.Graded.BasisWords.recover
