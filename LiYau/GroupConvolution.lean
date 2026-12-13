@@ -19,23 +19,28 @@ variable (K : h.Kernel p) (L : LeftKernel p)
 include K L
 variable {w : Lp ℝ 2 μ} {U : Set X}
 
+section
+variable (Z : LeftForm D)
+omit K L
+include Z
+
 set_option maxHeartbeats 800000 in
-theorem convolution_gradient_map {Q : X → X} (hQ : Continuous Q)
+theorem form_convolution_gradient_map {Q : X → X} (hQ : Continuous Q)
     (l : D.HasOperator (D.j a) w)
     (e : ⇑(D.j a) =ᵐ[μ] f) (b : ∀ x, |f x| ≤ M) (i : Measurable f)
-    (u : Continuous (fun z : X => K.translate L (Q z) a))
+    (u : Continuous (fun z : X => Z.shift (Q z) a))
     (j : Measurable g) (k : ∀ z, |g z| ≤ N) (p : μ U ≠ 0) (v : μ U < ⊤) :
     ∃ y : F, (⇑(D.j y) =ᵐ[μ] fun x => ∫ z in U, g z * f (Q z*x) ∂μ) ∧
       ∀ᵐ x ∂μ, √(h.formGamma d y x) ≤
         ∫ z in U, |g z| * √(h.localGamma d f (Q z*x)) ∂μ := by
   let : IsFiniteMeasure (μ.restrict U) := isFiniteMeasure_restrict.mpr v.ne
-  let T := fun z => g z • K.translate L (Q z) a
+  let T := fun z => g z • Z.shift (Q z) a
   let S := fun z => h.formSlope d (T z)
   have m : AEStronglyMeasurable T (μ.restrict U) :=
     j.aestronglyMeasurable.smul u.aestronglyMeasurable
   have n (z) : ‖T z‖ ≤ N*‖a‖ := by
     unfold T
-    rw [norm_smul,Real.norm_eq_abs,K.translate_norm]
+    rw [norm_smul,Real.norm_eq_abs,Z.shift_norm (h:=h)]
     exact mul_le_mul_of_nonneg_right (k z) (norm_nonneg _)
   have it : IntegrableOn T U μ := (integrable_const _).mono' m (Eventually.of_forall n)
   have ns (z) : ‖S z‖ ≤ N*‖a‖ := by
@@ -54,7 +59,7 @@ theorem convolution_gradient_map {Q : X → X} (hQ : Continuous Q)
     · intro z
       unfold T
       rw [map_smul]
-      filter_upwards [Lp.coeFn_smul (g z) (D.j (K.translate L (Q z) a)),K.translate_rep L (Q z) e]
+      filter_upwards [Lp.coeFn_smul (g z) (D.j (Z.shift (Q z) a)),Z.shift_rep (Q z) e]
         with x hx hy
       rw [hx,Pi.smul_apply,smul_eq_mul,hy]
     intro z
@@ -70,16 +75,29 @@ theorem convolution_gradient_map {Q : X → X} (hQ : Continuous Q)
       fun_prop
     intro z
     have q := (measurePreserving_mul_left μ (Q z)).quasiMeasurePreserving.ae (h.localGamma_global d e)
-    have d' := K.translate_gamma d L (Q z) l (e.mono fun x hx => hx.symm ▸ b x)
+    have d' := form_translate_gamma d Z (Q z) l (e.mono fun x hx => hx.symm ▸ b x)
     unfold S T
     rw [h.formSlope_smul]
-    filter_upwards [q,d',Lp.coeFn_smul |g z| (h.formSlope d (K.translate L (Q z) a)),
-      h.formSlope_sqrt d (K.translate L (Q z) a)] with x hx hy hz he
+    filter_upwards [q,d',Lp.coeFn_smul |g z| (h.formSlope d (Z.shift (Q z) a)),
+      h.formSlope_sqrt d (Z.shift (Q z) a)] with x hx hy hz he
     rw [hz,Pi.smul_apply,smul_eq_mul,he,hy,hx]
   filter_upwards [r,h.formSlope_sqrt d (∫ z in U, T z ∂μ),
     (Lp.coeFn_le _ _).mpr (h.formSlope_integral d p v.ne it is')] with x hx hy hz
   rw [← hx,← hy]
   exact hz
+
+end
+
+theorem convolution_gradient_map {Q : X → X} (hQ : Continuous Q)
+    (l : D.HasOperator (D.j a) w)
+    (e : ⇑(D.j a) =ᵐ[μ] f) (b : ∀ x, |f x| ≤ M) (i : Measurable f)
+    (u : Continuous (fun z : X => K.translate L (Q z) a))
+    (j : Measurable g) (k : ∀ z, |g z| ≤ N) (p : μ U ≠ 0) (v : μ U < ⊤) :
+    ∃ y : F, (⇑(D.j y) =ᵐ[μ] fun x => ∫ z in U, g z * f (Q z*x) ∂μ) ∧
+      ∀ᵐ x ∂μ, √(h.formGamma d y x) ≤
+        ∫ z in U, |g z| * √(h.localGamma d f (Q z*x)) ∂μ := by
+  rw [K.translate_eq_shift] at u
+  exact form_convolution_gradient_map d (K.leftForm L) hQ l e b i u j k p v
 
 theorem convolution_gradient (l : D.HasOperator (D.j a) w)
     (e : ⇑(D.j a) =ᵐ[μ] f) (b : ∀ x, |f x| ≤ M) (i : Measurable f)

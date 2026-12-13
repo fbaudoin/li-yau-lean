@@ -20,10 +20,15 @@ variable {w : Lp ℝ 2 μ} {U : Set X}
 variable (m : h.Intrinsic d) [CompleteSpace X] [μ.IsOpenPosMeasure]
 include m
 
+section
+variable (Z : LeftForm D)
+omit K L
+include Z
+
 set_option maxHeartbeats 600000 in
-theorem group_mean_control (l : D.HasOperator (D.j a) w)
+theorem form_group_mean_control (l : D.HasOperator (D.j a) w)
     (e : ⇑(D.j a) =ᵐ[μ] f) (b : ∀ x, |f x| ≤ M) (i : Continuous f)
-    (u : Continuous (fun z : X => K.translate L z a))
+    (u : Continuous (fun z : X => Z.shift z a))
     (v : μ U < ⊤) (hr : 0 < r) (I : Integrable f μ) (B : (∫ x, |f x| ∂μ) ≤ N)
     (hc : 0 ≤ c) (H : RightControl μ r c) :
     (∫ z in U, f z ^ 2 ∂μ) ≤ r^2 * (c * D.energy a a) + 2*N^2/(μ (ball 1 r)).toReal := by
@@ -31,7 +36,7 @@ theorem group_mean_control (l : D.HasOperator (D.j a) w)
   let : IsFiniteMeasure (μ.restrict U) := isFiniteMeasure_restrict.mpr v.ne
   let : IsFiniteMeasure (μ.restrict V) :=
     isFiniteMeasure_restrict.mpr (h.intrinsic_ball_finite d m 1 r).ne
-  have P : 0 < μ.real V := (K.intrinsicShort h d m).V_pos 1 hr
+  have P : 0 < μ.real V := ENNReal.toReal_pos (measure_ball_pos μ _ hr).ne' (h.intrinsic_ball_finite d m _ _).ne
   have hN := (integral_nonneg (μ:=μ) fun x => abs_nonneg (f x)).trans B
   have ha := h.nonneg a
   by_cases p : μ U = 0
@@ -66,7 +71,7 @@ theorem group_mean_control (l : D.HasOperator (D.j a) w)
     apply le_trans _ A
     apply integral_mono_ae (integrable_const _) J.integral_prod_right
     filter_upwards [ae_restrict_mem (show MeasurableSet V from measurableSet_ball)] with x hx
-    have q := (le_abs_self _).trans (K.correlation_control d L m l e b i u p v hr x hc
+    have q := (le_abs_self _).trans (form_correlation_control d m Z l e b i u p v hr x hc
       isOpen_ball (closedBall_subset_ball (mem_ball.mp hx)) (fun y hy => H y (by
         rw [dist_comm]; exact (mem_ball.mp hy).le)))
     have z := q.trans (mul_le_mul_of_nonneg_left (show dist 1 x ≤ r by
@@ -78,6 +83,17 @@ theorem group_mean_control (l : D.HasOperator (D.j a) w)
   change T ≤ _ + _ / μ.real V
   rw [← sub_le_iff_le_add',le_div_iff₀ P]
   linarith
+
+end
+
+theorem group_mean_control (l : D.HasOperator (D.j a) w)
+    (e : ⇑(D.j a) =ᵐ[μ] f) (b : ∀ x, |f x| ≤ M) (i : Continuous f)
+    (u : Continuous (fun z : X => K.translate L z a))
+    (v : μ U < ⊤) (hr : 0 < r) (I : Integrable f μ) (B : (∫ x, |f x| ∂μ) ≤ N)
+    (hc : 0 ≤ c) (H : RightControl μ r c) :
+    (∫ z in U, f z ^ 2 ∂μ) ≤ r^2 * (c * D.energy a a) + 2*N^2/(μ (ball 1 r)).toReal := by
+  rw [K.translate_eq_shift] at u
+  exact form_group_mean_control d m (K.leftForm L) l e b i u v hr I B hc H
 
 variable [μ.IsMulRightInvariant]
 theorem group_mean (l : D.HasOperator (D.j a) w)

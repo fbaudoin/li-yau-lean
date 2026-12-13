@@ -1,3 +1,16 @@
+import LiYau.GroupRows
+import LiYau.GroupEvaluation
+import LiYau.HilbertUltra
+import LiYau.GroupAverage
+import LiYau.GroupTent
+import LiYau.GroupBumpIteration
+import LiYau.GroupBumpNash
+import LiYau.GroupHeatBump
+import LiYau.FormHeatL1
+import LiYau.GroupContinuous
+import LiYau.GroupFormShift
+import LiYau.LieCylinder
+import LiYau.LiePointwise
 import LiYau.LieHeat
 import LiYau.LieConvolution
 import LiYau.SmoothIntegralAll
@@ -3198,3 +3211,46 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.FormData.IsDirichlet.HorizontalForm.heat_smooth
 #print axioms LiYau.FormData.IsDirichlet.HorizontalForm.endpoint
 #print axioms LiYau.FormData.IsDirichlet.HorizontalForm.homogeneous
+
+#print axioms LiYau.FormData.IsDirichlet.HorizontalForm.pointwise
+
+#print axioms LiYau.FormData.IsDirichlet.HorizontalForm.local_LY
+#print axioms LiYau.FormData.IsDirichlet.HorizontalForm.homogeneous_local_LY
+
+#print axioms LiYau.FormData.IsDirichlet.LeftForm.shift_increment
+#print axioms LiYau.FormData.IsDirichlet.LeftForm.shift_rep
+#print axioms LiYau.FormData.IsDirichlet.LeftForm.shift_norm
+#print axioms LiYau.FormData.IsDirichlet.Kernel.leftForm
+#print axioms LiYau.FormData.IsDirichlet.Kernel.translate_eq_shift
+
+#print axioms LiYau.FormData.IsDirichlet.continuous_of_left_bound
+
+#print axioms LiYau.FormData.IsDirichlet.heat_mass
+#print axioms LiYau.FormData.IsDirichlet.heat_sub_ceiling
+
+#print axioms LiYau.FormData.IsDirichlet.continuous_bump
+
+#print axioms LiYau.FormData.IsDirichlet.shift_heat
+#print axioms LiYau.FormData.IsDirichlet.bump_nash
+
+#print axioms LiYau.FormData.IsDirichlet.bump_step
+#print axioms LiYau.FormData.IsDirichlet.bump_bound
+
+#print axioms LiYau.FormData.IsDirichlet.tent_exists
+
+#print axioms LiYau.FormData.IsDirichlet.heat_norm_order
+#print axioms LiYau.FormData.IsDirichlet.average_bound
+
+#print axioms LiYau.weak_ultralimit
+
+#print axioms LiYau.FormData.IsDirichlet.average_pair
+#print axioms LiYau.FormData.IsDirichlet.average_shift
+#print axioms LiYau.FormData.IsDirichlet.evaluate_small
+
+#print axioms LiYau.FormData.IsDirichlet.evaluate_heat
+#print axioms LiYau.FormData.IsDirichlet.continuousRows_exists
+#print axioms LiYau.FormData.IsDirichlet.Kernel.form_translate_gamma_test
+#print axioms LiYau.FormData.IsDirichlet.Kernel.form_translate_gamma
+#print axioms LiYau.FormData.IsDirichlet.Kernel.form_convolution_gradient_map
+#print axioms LiYau.FormData.IsDirichlet.Kernel.form_correlation_control
+#print axioms LiYau.FormData.IsDirichlet.Kernel.form_group_mean_control

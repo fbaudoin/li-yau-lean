@@ -1,4 +1,4 @@
-import LiYau.GroupOperator
+import LiYau.GroupFormShift
 
 /-! # Covariance of the energy density of bounded generator elements -/
 open Set Filter Topology MeasureTheory Metric Real
@@ -17,9 +17,14 @@ variable (K : h.Kernel p) (L : LeftKernel p)
 include K L
 variable {w : Lp ℝ 2 μ}
 
-theorem translate_gamma_test (z : X) (l : D.HasOperator (D.j a) w)
+section
+variable (Z : LeftForm D)
+omit K L
+include Z
+
+theorem form_translate_gamma_test (z : X) (l : D.HasOperator (D.j a) w)
     (i : ∀ᵐ x ∂μ, |D.j a x| ≤ M) {q : Lp ℝ 2 μ} (j : ∀ᵐ x ∂μ, 0 ≤ q x ∧ q x ≤ 1) :
-    (∫ x, h.formGamma d (K.translate L z a) x * leftL2 z q x ∂μ) =
+    (∫ x, h.formGamma d (Z.shift z a) x * leftL2 z q x ∂μ) =
       ∫ x, h.formGamma d a x * q x ∂μ := by
   obtain ⟨b,e⟩ := h.bounded_product a a i i
   simp_rw [← sq] at e
@@ -33,29 +38,29 @@ theorem translate_gamma_test (z : X) (l : D.HasOperator (D.j a) w)
   have g : ⇑v =ᵐ[μ] fun x => D.j a x * q x := y.coeFn_toLp
   have u := h.jump_ambient_limit d i j g e l
   have f := (measurePreserving_mul_left μ z).quasiMeasurePreserving
-  have i' : ∀ᵐ x ∂μ, |D.j (K.translate L z a) x| ≤ M := by
-    filter_upwards [K.translate_rep L z (a:=a) EventuallyEq.rfl,f.ae i] with x hx hy
+  have i' : ∀ᵐ x ∂μ, |D.j (Z.shift z a) x| ≤ M := by
+    filter_upwards [Z.shift_rep z (a:=a) EventuallyEq.rfl,f.ae i] with x hx hy
     rwa [hx]
   have j' : ∀ᵐ x ∂μ, 0 ≤ leftL2 z q x ∧ leftL2 z q x ≤ 1 := by
     filter_upwards [leftL2_rep z q,f.ae j] with x hx hy
     rwa [hx]
-  have g' : ⇑(leftL2 z v) =ᵐ[μ] fun x => D.j (K.translate L z a) x * leftL2 z q x := by
+  have g' : ⇑(leftL2 z v) =ᵐ[μ] fun x => D.j (Z.shift z a) x * leftL2 z q x := by
     filter_upwards [leftL2_rep z v,f.ae g,leftL2_rep z q,
-      K.translate_rep L z (a:=a) EventuallyEq.rfl] with x hx hy hz hi
+      Z.shift_rep z (a:=a) EventuallyEq.rfl] with x hx hy hz hi
     rw [hx,hy,hz,hi]
-  have e' : ∀ᵐ x ∂μ, D.j (K.translate L z b) x = D.j (K.translate L z a) x ^ 2 := by
-    filter_upwards [K.translate_rep L z (a:=a) EventuallyEq.rfl,
-      K.translate_rep L z (a:=b) EventuallyEq.rfl,f.ae e] with x hx hy hz
+  have e' : ∀ᵐ x ∂μ, D.j (Z.shift z b) x = D.j (Z.shift z a) x ^ 2 := by
+    filter_upwards [Z.shift_rep z (a:=a) EventuallyEq.rfl,
+      Z.shift_rep z (a:=b) EventuallyEq.rfl,f.ae e] with x hx hy hz
     rw [hx,hy,hz]
-  have u' := h.jump_ambient_limit d i' j' g' e' (K.translate_operator L z l)
+  have u' := h.jump_ambient_limit d i' j' g' e' (show D.HasOperator (D.j (Z.shift z a)) (leftL2 z w) by rw [Z.j_shift]; exact Z.operator (h:=h) z l)
   apply mul_left_cancel₀ (by norm_num : (2:ℝ) ≠ 0)
   apply tendsto_nhds_unique_of_eventuallyEq u' u
   filter_upwards [self_mem_nhdsWithin] with t ht
-  rw [K.j_translate,K.j_translate,K.translate_increment L z ht]
+  rw [Z.j_shift,Z.j_shift,Z.shift_increment z ht]
 
-theorem translate_gamma (z : X) (l : D.HasOperator (D.j a) w)
+theorem form_translate_gamma (z : X) (l : D.HasOperator (D.j a) w)
     (i : ∀ᵐ x ∂μ, |D.j a x| ≤ M) :
-    h.formGamma d (K.translate L z a) =ᵐ[μ] fun x => h.formGamma d a (z*x) := by
+    h.formGamma d (Z.shift z a) =ᵐ[μ] fun x => h.formGamma d a (z*x) := by
   refine ae_eq_of_forall_setIntegral_eq_of_sigmaFinite
     (fun _ _ _ => (h.formGamma_integrable d _).integrableOn)
     (fun _ _ _ => ((h.formGamma_integrable d a).comp_mul_left z).integrableOn) ?_
@@ -72,7 +77,7 @@ theorem translate_gamma (z : X) (l : D.HasOperator (D.j a) w)
       with x hx hy
     unfold q
     rwa [hx]
-  have t := K.translate_gamma_test d L z l i j
+  have t := form_translate_gamma_test d Z z l i j
   have e : leftL2 z q = u := leftL2_inverse _ _
   rw [e,← integral_mul_left_eq_self (μ:=μ) (fun x => h.formGamma d a x * q x) z] at t
   rw [← integral_indicator s,← integral_indicator s]
@@ -85,6 +90,21 @@ theorem translate_gamma (z : X) (l : D.HasOperator (D.j a) w)
   filter_upwards [g,leftL2_rep z q] with x hx he
   rw [← he,e,hx]
   by_cases h : x ∈ S <;> simp [h]
+
+end
+
+theorem translate_gamma_test (z : X) (l : D.HasOperator (D.j a) w)
+    (i : ∀ᵐ x ∂μ, |D.j a x| ≤ M) {q : Lp ℝ 2 μ} (j : ∀ᵐ x ∂μ, 0 ≤ q x ∧ q x ≤ 1) :
+    (∫ x, h.formGamma d (K.translate L z a) x * leftL2 z q x ∂μ) =
+      ∫ x, h.formGamma d a x * q x ∂μ := by
+  rw [K.translate_eq_shift]
+  exact form_translate_gamma_test d (K.leftForm L) z l i j
+
+theorem translate_gamma (z : X) (l : D.HasOperator (D.j a) w)
+    (i : ∀ᵐ x ∂μ, |D.j a x| ≤ M) :
+    h.formGamma d (K.translate L z a) =ᵐ[μ] fun x => h.formGamma d a (z*x) := by
+  rw [K.translate_eq_shift]
+  exact form_translate_gamma d (K.leftForm L) z l i
 
 end Kernel
 end

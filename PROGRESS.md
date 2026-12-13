@@ -1581,3 +1581,21 @@ passed with 1,972 checks, standard axioms only. Next target (ii) ⇒
   global doubling or a dilation. No gradient representatives are assumed.
 * lake build LiYau LiYau.Axioms passed with 2,106 checks, standard axioms
   only. Next localize the pointwise comparison to smooth cylinders.
+
+### Pointwise cylinders and kernel-free group smoothing
+
+* LiePointwise and LieCylinder prove the horizontal Li–Yau bound at
+  the center of a cylinder for a LocalSol whose top slice is smooth
+  near the center. The dilation version depends only on Q.
+* GroupFormShift through GroupMean now support left-invariant forms
+  before a kernel is available, preserving the existing kernel lemmas.
+  FormHeatL1 gives positive L¹ contraction from the form. GroupContinuous
+  to GroupBumpIteration yield a uniform L² estimate for heat applied to
+  normalized Lipschitz bumps via the Nash inequality.
+* GroupTent, GroupAverage, HilbertUltra, GroupEvaluation, GroupRows prove
+  continuousRows_exists from local doubling at one radius and left
+  invariance of the form under the standing metric and measure hypotheses.
+  No kernel is required. The evaluation functional uses weak ultralimits
+  of small-ball averages and Lebesgue differentiation.
+* lake build LiYau LiYau.Axioms passed with 2,136 checks, standard axioms
+  only. Next construct a strictly positive kernel from the rows.

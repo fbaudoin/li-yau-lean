@@ -55,9 +55,14 @@ theorem correlation_slope_control (e : ⇑(D.j a) =ᵐ[μ] f) (hr : 0 < r)
 
 variable (m : h.Intrinsic d) [CompleteSpace X]
 include m
-theorem correlation_control (l : D.HasOperator (D.j a) w)
+section
+variable (Z : LeftForm D)
+omit K L
+include Z
+
+theorem form_correlation_control (l : D.HasOperator (D.j a) w)
     (e : ⇑(D.j a) =ᵐ[μ] f) (b : ∀ x, |f x| ≤ M) (i : Continuous f)
-    (u : Continuous (fun z : X => K.translate L z a))
+    (u : Continuous (fun z : X => Z.shift z a))
     (p : μ U ≠ 0) (v : μ U < ⊤) (hr : 0 < r) (x : X)
     (hc : 0 ≤ c) {V : Set X} (oV : IsOpen V) (hV : closedBall 1 (dist x 1) ⊆ V)
     (H : ∀ y ∈ V, ∀ g : X → ℝ, Integrable g μ → (∀ᵐ z ∂μ, 0 ≤ g z) →
@@ -84,7 +89,7 @@ theorem correlation_control (l : D.HasOperator (D.j a) w)
     · exact integrable_const _
     filter_upwards with z
     fun_prop
-  obtain ⟨y,q,j⟩ := K.convolution_gradient d L l e b i.measurable u i.measurable b p v
+  obtain ⟨y,q,j⟩ := form_convolution_gradient_map d Z continuous_id l e b i.measurable u i.measurable b p v
   have z : ∀ᵐ y ∂μ.restrict V, h.localGamma d g y ≤ A^2 := by
     filter_upwards [ae_restrict_of_ae j,ae_restrict_of_ae (h.localGamma_global d q),
       ae_restrict_mem oV.measurableSet] with y hy he hV'
@@ -98,6 +103,20 @@ theorem correlation_control (l : D.HasOperator (D.j a) w)
   exact h.intrinsic_slope d m (q := fun _ => A^2) oV
     c.continuousOn (LocalDomain.of_global q) continuousOn_const z hw
     (by rw [sqrt_sq pA];exact r)
+
+end
+
+theorem correlation_control (l : D.HasOperator (D.j a) w)
+    (e : ⇑(D.j a) =ᵐ[μ] f) (b : ∀ x, |f x| ≤ M) (i : Continuous f)
+    (u : Continuous (fun z : X => K.translate L z a))
+    (p : μ U ≠ 0) (v : μ U < ⊤) (hr : 0 < r) (x : X)
+    (hc : 0 ≤ c) {V : Set X} (oV : IsOpen V) (hV : closedBall 1 (dist x 1) ⊆ V)
+    (H : ∀ y ∈ V, ∀ g : X → ℝ, Integrable g μ → (∀ᵐ z ∂μ, 0 ≤ g z) →
+      Integrable (fun z => g (z*y)) μ ∧ (∫ z, g (z*y) ∂μ) ≤ c * ∫ z, g z ∂μ) :
+    |(∫ z in U, f z ^ 2 ∂μ) - ∫ z in U, f z * f (z*x) ∂μ| ≤
+      (((∫ z in U, f z ^ 2 ∂μ) / r + r * (c * D.energy a a)) / 2) * dist 1 x := by
+  rw [K.translate_eq_shift] at u
+  exact form_correlation_control d m (K.leftForm L) l e b i u p v hr x hc oV hV H
 
 variable [μ.IsMulRightInvariant]
 omit K L m [CompleteSpace X] [μ.IsMulLeftInvariant] in
