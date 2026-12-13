@@ -1,3 +1,4 @@
+import LiYau.VectorHormanderAll
 import LiYau.SignatureInterior
 import LiYau.SignatureInduction
 import LiYau.SignatureDefect
@@ -7153,3 +7154,5 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Signature.interior
 #print axioms LiYau.Signature.orders
 #print axioms LiYau.Signature.dg08
+#print axioms LiYau.VectorForm.SmoothDensity.local_hormander
+#print axioms LiYau.VectorForm.SmoothDensity.compact_hormander
