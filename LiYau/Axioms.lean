@@ -1,3 +1,7 @@
+import LiYau.HaarSmooth
+import LiYau.HaarAverage
+import LiYau.HaarTranslation
+import LiYau.HaarJacobian
 import LiYau.LiePolynomial
 import LiYau.BlowGeneral
 import LiYau.LeviKernel
@@ -7482,3 +7486,10 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Horizontal.Hormander.polynomial_estimates
 #print axioms LiYau.Horizontal.Hormander.polynomial_gradient
 #print axioms LiYau.Horizontal.Hormander.polynomial_iff
+#print axioms LiYau.HaarChart.det_smooth
+#print axioms LiYau.HaarChart.Frame.invariant
+#print axioms LiYau.HaarChart.Frame.regular
+#print axioms LiYau.HaarChart.Frame.translate
+#print axioms LiYau.HaarChart.Frame.average
+#print axioms LiYau.HaarChart.Frame.chart
+#print axioms LiYau.HaarChart.smooth

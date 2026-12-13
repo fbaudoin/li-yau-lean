@@ -2603,3 +2603,8 @@ The run started from `cbc1db4` on `codex/compact-spectral-gap`. The top of this 
 
 * [LiePolynomial](LiYau/LiePolynomial.lean) proves `Horizontal.Hormander.polynomial_doubling` from the one-sided polynomial upper bound in the generated subunit metric. This uses the adjoint flag, Levi section and `Blow.section_volume` with local doubling. No solvability, preassigned volume exponent at infinity, or lower power bound is assumed.
 * `polynomial_estimates` gives zero-defect kernel, weak and pointwise smooth inequalities, `polynomial_iff` the kernel and weak equivalences, and `polynomial_gradient` the time-uniform first-power gradient estimate. Both targets and CheckAxioms passed (11,469 theorems). Next check the converse assuming only the pointwise inequality for positive smooth solutions.
+
+### Smooth Haar density for arbitrary real Lie groups
+
+* [HaarJacobian](LiYau/HaarJacobian.lean) constructs the density from the determinant of left translation back to an anchor in the chart. The chain rule proves invariance. [HaarTranslation](LiYau/HaarTranslation.lean) proves local change of variables, and [HaarAverage](LiYau/HaarAverage.lean) uses two orders of integration, including the right translation factor for nonunimodular groups.
+* [HaarSmooth](LiYau/HaarSmooth.lean) proves `HaarChart.smooth` for left Haar measure, supplying `VectorForm.SmoothDensity`. Both Lake targets and CheckAxioms passed. Through `8e96ae9` incremental trust-zero compilation and kernel replay also passed. Next connect the Lie group fields to `VectorForm.WeakRegular`.
