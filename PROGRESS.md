@@ -2347,3 +2347,8 @@ Next target prop:intrinsic-id for variable smooth vector fields. Start by closin
 * [VaryingHarnack](LiYau/VaryingHarnack.lean) proves `Varying.harnack` for smooth families over compact parameter sets with bracket rank only at the given center. On a fixed neighborhood and a closed interval of strictly positive delays the same smaller neighborhood and constant work for every parameter, controlling both the earlier value and its horizontal derivatives by the later value.
 * The proof combines a uniform diagonal lower bound, off-diagonal flatness, the maximum principle, iteration over short delays and the uniform derivative theorem. A simultaneous smooth cutoff and exterior frame remove global rank and boundedness assumptions. Both Lake targets passed (21,761 jobs), with 15,959 constants including 10,274 theorems checked in 1,655 modules.
 * The radius is still fixed in Euclidean coordinates. Next prove uniform short-time accessibility and transport this comparison through scaled maps.
+
+### Uniform short paths
+
+* [VaryingChow](LiYau/VaryingChow.lean) proves `Varying.chow`. For a smooth family over compact parameters in a finite dimensional normed space, bracket rank at the center gives a common neighborhood reachable from the center in any prescribed positive time. The parameter stays fixed along each path. The proof uses the smooth ODE theorem, maximal reachable slices with starting point and parameter variables, and openness of their endpoint map.
+* Both Lake targets passed (21,775 jobs), with 16,031 constants including 10,286 theorems checked in 1,662 modules. Next transport the estimates through local maps that intertwine scaled generators.

@@ -1,3 +1,10 @@
+import LiYau.VaryingChow
+import LiYau.VaryingEndpoint
+import LiYau.VaryingMaximal
+import LiYau.VaryingTransverse
+import LiYau.VaryingPatch
+import LiYau.VaryingTrip
+import LiYau.VaryingFlow
 import LiYau.VaryingHarnack
 import LiYau.VaryingExtension
 import LiYau.VaryingNeighborhood
@@ -6958,3 +6965,13 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Varying.neighborhood
 #print axioms LiYau.Varying.extension
 #print axioms LiYau.Varying.harnack
+#print axioms LiYau.Varying.flow
+#print axioms LiYau.Varying.trip
+#print axioms LiYau.Varying.start
+#print axioms LiYau.Varying.maximal
+#print axioms LiYau.Varying.fiber
+#print axioms LiYau.Varying.enlarge
+#print axioms LiYau.Varying.full_patch
+#print axioms LiYau.Varying.endpoint
+#print axioms LiYau.Varying.reach
+#print axioms LiYau.Varying.chow
