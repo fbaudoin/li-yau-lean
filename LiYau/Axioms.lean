@@ -1,3 +1,10 @@
+import LiYau.VectorACIntrinsic
+import LiYau.VectorACShort
+import LiYau.VectorACUpper
+import LiYau.VectorACChart
+import LiYau.VectorACIntegral
+import LiYau.VectorEnvelopeAC
+import LiYau.VectorSubunit
 import LiYau.VectorIntrinsic
 import LiYau.VectorTouch
 import LiYau.VectorTouchTest
@@ -5049,3 +5056,27 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.VectorForm.admissible_contact
 #print axioms LiYau.VectorForm.ControlDistance.admissible_iff
 #print axioms LiYau.VectorForm.ControlDistance.intrinsic
+
+#print axioms LiYau.VectorForm.SpeedLE.nonneg
+#print axioms LiYau.VectorForm.SpeedLE.control
+#print axioms LiYau.VectorForm.HasSpeed.test
+
+#print axioms LiYau.VectorForm.branch_lip
+#print axioms LiYau.VectorForm.envelope_ac
+
+#print axioms LiYau.VectorForm.ACPath.restrict
+#print axioms LiYau.VectorForm.ACPath.compare
+
+#print axioms LiYau.VectorForm.ACPath.chart
+
+#print axioms LiYau.VectorForm.ACPath.upper
+#print axioms LiYau.VectorForm.SubunitDistance.upper
+
+#print axioms LiYau.VectorForm.smooth_along
+#print axioms LiYau.VectorForm.Velocity.rescale
+#print axioms LiYau.VectorForm.short_path
+
+#print axioms LiYau.VectorForm.SubunitDistance.contact
+#print axioms LiYau.VectorForm.SubunitDistance.admissible
+#print axioms LiYau.VectorForm.SubunitDistance.admissible_iff
+#print axioms LiYau.VectorForm.SubunitDistance.intrinsic

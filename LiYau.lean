@@ -1,3 +1,10 @@
+import LiYau.VectorACIntrinsic
+import LiYau.VectorACShort
+import LiYau.VectorACUpper
+import LiYau.VectorACChart
+import LiYau.VectorACIntegral
+import LiYau.VectorEnvelopeAC
+import LiYau.VectorSubunit
 import LiYau.VectorIntrinsic
 import LiYau.VectorTouch
 import LiYau.VectorTouchTest
