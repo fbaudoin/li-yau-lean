@@ -1,3 +1,7 @@
+import LiYau.FormAdmissibleLimit
+import LiYau.VectorLocal
+import LiYau.VectorGamma
+import LiYau.VectorControl
 import LiYau.VectorMeasure
 import LiYau.VectorTest
 import LiYau.VectorGenerator
@@ -4930,3 +4934,16 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.VectorForm.core_integral
 #print axioms LiYau.VectorForm.measure_eq
 #print axioms LiYau.VectorForm.dominant
+
+#print axioms LiYau.VectorForm.Velocity.apply
+#print axioms LiYau.VectorForm.Travel.bound
+#print axioms LiYau.VectorForm.ControlDistance.lipschitz
+
+#print axioms LiYau.VectorForm.gamma_core
+#print axioms LiYau.VectorForm.gamma
+
+#print axioms LiYau.VectorForm.gamma_compact
+#print axioms LiYau.VectorForm.gamma_smooth
+#print axioms LiYau.VectorForm.smooth_admissible
+
+#print axioms LiYau.FormData.IsDirichlet.admissible_limit

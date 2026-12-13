@@ -1942,3 +1942,9 @@ Next target prop:intrinsic-id for variable smooth vector fields. Start by closin
 * VectorCombination and VectorWeight derive the correction for smooth linear combinations and changes by arbitrary smooth positive densities. VectorLie.frame_dirichlet applies this to variable coefficients in a left invariant frame with Haar measure. These results do not require uniform ellipticity.
 * VectorGenerator.generator identifies the weak Laplacian on compactly supported smooth tests as the sum of Xᵢ² minus AᵢXᵢ, where Aᵢ represents negative divergence. VectorTest and VectorMeasure prove the energy measure formula on smooth compact tests and absolute continuity on the entire core by graph approximation.
 * lake build LiYau LiYau.Axioms passed with 3,045 checks, standard axioms only. Next recover the explicit carré du champ on the whole closed domain.
+
+### Closed-domain energy and control curves
+
+* VectorGamma.gamma identifies the carré du champ on the entire graph, using continuity of localized L² norms. VectorLocal.gamma_smooth removes the support restriction by smooth cutoffs. Smooth functions with horizontal norm at most one are admissible.
+* VectorControl proves the smooth bound for finite concatenations of differentiable subunit arcs. FormAdmissibleLimit proves stability on open sets of finite measure under bounded pointwise convergence to a continuous function.
+* lake build LiYau LiYau.Axioms passed with 3,054 checks, standard axioms only. Next construct local envelopes and prove the viscosity criterion. Arbitrary absolutely continuous paths and locally Lipschitz factorizations in prop:intrinsic-id remain outside these statements.
