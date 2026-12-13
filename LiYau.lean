@@ -1,3 +1,8 @@
+import LiYau.VectorTravelDistance
+import LiYau.VectorTravelAC
+import LiYau.VectorTravelProjection
+import LiYau.VectorFiniteLipschitz
+import LiYau.VectorTravelPath
 import LiYau.VectorTravelMetric
 import LiYau.VectorReachable
 import LiYau.VectorBracketPropagation

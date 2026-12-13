@@ -1,3 +1,8 @@
+import LiYau.VectorTravelDistance
+import LiYau.VectorTravelAC
+import LiYau.VectorTravelProjection
+import LiYau.VectorFiniteLipschitz
+import LiYau.VectorTravelPath
 import LiYau.VectorTravelMetric
 import LiYau.VectorReachable
 import LiYau.VectorBracketPropagation
@@ -5405,3 +5410,18 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.VectorForm.normalize_test
 #print axioms LiYau.VectorForm.Accessible.separate
 #print axioms LiYau.VectorForm.Accessible.control
+
+#print axioms LiYau.VectorForm.Velocity.shift
+#print axioms LiYau.VectorForm.Velocity.congr
+#print axioms LiYau.VectorForm.Travel.path
+
+#print axioms LiYau.VectorForm.finite_gap
+#print axioms LiYau.VectorForm.finite_lipschitz
+
+#print axioms LiYau.VectorForm.Velocity.project
+#print axioms LiYau.VectorForm.projected_lipschitz
+
+#print axioms LiYau.VectorForm.Travel.ac
+
+#print axioms LiYau.VectorForm.ControlDistance.subunit
+#print axioms LiYau.VectorForm.Accessible.subunit

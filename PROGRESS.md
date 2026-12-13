@@ -2033,3 +2033,9 @@ Next target prop:intrinsic-id for variable smooth vector fields. Start by closin
 * In VectorBracketWord through VectorBracketPropagation, iterated manifold brackets scale under the inverse dilation pullback. Full rank is open, so full bracket span at zero propagates to all points under positive weighted dilations.
 * VectorReachable and VectorTravelMetric construct a compatible metric on a preconnected manifold assuming arbitrarily short travel to a neighborhood at each point. Smooth test functions separate points for this metric. Deriving this accessibility from bracket generation remains open.
 * `lake build LiYau LiYau.Axioms` passed with 3,296 checks, standard axioms only.
+
+### From finite travel to the polar speed metric
+
+* `Travel.path` realizes arbitrary finite concatenations, with finitely many exceptional times. `finite_lipschitz` and `projected_lipschitz` give Lipschitz bounds for smooth projections. `Travel.ac` reparametrizes on the unit interval with integrated cost equal to the original duration.
+* `ControlDistance.subunit` combines this realization with the upper gradient estimate for distance functions, proving equality of both infima. `Accessible.subunit` produces the metric required in the smooth manifold theorems from local accessibility.
+* `lake build LiYau LiYau.Axioms` passed with 3,306 checks, standard axioms only. Next derive local accessibility from brackets.
