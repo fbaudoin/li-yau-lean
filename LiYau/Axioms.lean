@@ -1,3 +1,10 @@
+import LiYau.VectorBracketJoint
+import LiYau.VectorStrongKernel
+import LiYau.VectorStrongRow
+import LiYau.OperatorManifold
+import LiYau.OperatorSmooth
+import LiYau.OperatorJet
+import LiYau.OperatorBound
 import LiYau.VectorBracketTail
 import LiYau.VectorTailLY
 import LiYau.VectorOrbitLog
@@ -6506,3 +6513,13 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.VectorForm.orbit_log
 #print axioms LiYau.VectorForm.tail_ly
 #print axioms LiYau.VectorForm.SmoothDensity.compact_positive_time
+#print axioms LiYau.OperatorSmooth.bound
+#print axioms LiYau.OperatorSmooth.jet
+#print axioms LiYau.OperatorSmooth.differentiate
+#print axioms LiYau.OperatorSmooth.smooth
+#print axioms LiYau.OperatorSmooth.hilbert
+#print axioms LiYau.VectorForm.WeakRegular.evaluation
+#print axioms LiYau.VectorForm.WeakRegular.strong_row
+#print axioms LiYau.VectorForm.WeakRegular.smooth_kernel
+#print axioms LiYau.VectorForm.SmoothDensity.compact_smooth_kernel
+#print axioms LiYau.VectorForm.weighted_smooth_kernel

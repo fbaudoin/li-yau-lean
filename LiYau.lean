@@ -1,3 +1,10 @@
+import LiYau.VectorBracketJoint
+import LiYau.VectorStrongKernel
+import LiYau.VectorStrongRow
+import LiYau.OperatorManifold
+import LiYau.OperatorSmooth
+import LiYau.OperatorJet
+import LiYau.OperatorBound
 import LiYau.VectorBracketTail
 import LiYau.VectorTailLY
 import LiYau.VectorOrbitLog
