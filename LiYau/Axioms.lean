@@ -1,3 +1,14 @@
+import LiYau.TreeGraphLocal
+import LiYau.TreeClosable
+import LiYau.TreeAbsolute
+import LiYau.TreeVersion
+import LiYau.TreePrimitive
+import LiYau.TreeIncrement
+import LiYau.TreePull
+import LiYau.TreeMarkov
+import LiYau.TreeLower
+import LiYau.TreeGraphCore
+import LiYau.TreeGraph
 import LiYau.TreeOrientation
 import LiYau.TreeGradient
 import LiYau.TreeSlope
@@ -4176,3 +4187,35 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 
 #print axioms LiYau.Tree.Atlas.oriented
 #print axioms LiYau.Tree.Atlas.abs_independent
+
+#print axioms LiYau.Tree.Atlas.graph_norm
+#print axioms LiYau.Tree.Atlas.seq
+
+#print axioms LiYau.Tree.Atlas.lip_mem
+#print axioms LiYau.Tree.Atlas.contract
+
+#print axioms LiYau.Tree.Atlas.lower
+
+#print axioms LiYau.Tree.Atlas.markov
+
+#print axioms LiYau.Tree.Segment.pull_sq
+#print axioms LiYau.Tree.Segment.pull_le
+
+#print axioms LiYau.Tree.Segment.increment
+#print axioms LiYau.Tree.Segment.test_norm
+
+#print axioms LiYau.Tree.Atlas.primitive_lip
+#print axioms LiYau.Tree.Atlas.Primitive.limit
+
+#print axioms LiYau.Tree.Atlas.full_support
+#print axioms LiYau.Tree.Atlas.version
+#print axioms LiYau.Tree.Atlas.Primitive.resistance
+
+#print axioms LiYau.Tree.Atlas.Primitive.absolute
+#print axioms LiYau.Tree.Atlas.Primitive.derivative
+
+#print axioms LiYau.Tree.Atlas.Primitive.identify
+#print axioms LiYau.Tree.Atlas.injective
+
+#print axioms LiYau.Tree.Atlas.local_energy
+#print axioms LiYau.Tree.Atlas.Primitive.product

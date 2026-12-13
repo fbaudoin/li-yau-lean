@@ -1771,3 +1771,9 @@ Next prove that `Horizontal.infinitesimal` in LieAdSmooth agrees with the Mathli
 * Segment.map_eq and ae_iff transport Hausdorff measure and null sets along unit speed segments. LocalTree uses the four-point inequality on sufficiently small balls. LocalTree.atlas covers the entire skeleton by countably many open segments, using stability of interior points under endpoint perturbation.
 * Segment.overlap recovers absolute derivatives by metric difference quotients on the support of the overlap measure. Atlas.oriented fixes the sign on arbitrary segments by polarization with the distance coordinate. Atlas.abs_independent proves independence of the absolute gradient from this choice.
 * lake build LiYau LiYau.Axioms passed with 2,675 checks, standard axioms only. Next close the Lipschitz graph and prove the interval fundamental theorem for every graph element.
+
+### Closed graph for lem:tree-form (a)–(b)
+
+* TreeGraph through TreeMarkov construct the graph closure of compact Lipschitz pairs and prove the Markov property by weak lower semicontinuity. Segment.pull and Segment.test express endpoint increments as continuous linear tests of the gradient.
+* Atlas.version proves existence of a continuous representative for every graph pair. Primitive.absolute gives absolute continuity along each compact segment and its derivative, Primitive.resistance gives the sharp resistance inequality. Primitive.identify and Atlas.injective prove closability. Atlas.local_energy gives strong locality and Primitive.product identifies product derivatives.
+* This uses the nontrivial geodesic case so arclength has full support. On a singleton Hausdorff length vanishes. No volume upper bound is needed. The full build lake build LiYau LiYau.Axioms passed with 2,695 checks using only standard axioms. Next finish regularity by compact Lipschitz approximation, then identify the energy measure.
