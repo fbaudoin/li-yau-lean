@@ -2391,3 +2391,9 @@ Next target prop:intrinsic-id for variable smooth vector fields. Start by closin
 
 * [VaryingDivision](LiYau/VaryingDivision.lean) proves smooth parameter-dependent division by a power of the radius via integration. [VaryingTaylor](LiYau/VaryingTaylor.lean) constructs the required remainder from vanishing derivatives of orders below n.
 * [VaryingJetCriterion](LiYau/VaryingJetCriterion.lean) proves `Varying.finite_jets` for one spanning family and `Varying.dg_of_jets` for the general Euclidean input. Both Lake targets passed (21,843 jobs). The whole-library check covered 16,398 constants including 10,435 theorems in 1,696 modules.
+
+### Euclidean step three
+
+* [VaryingQuadratic](LiYau/VaryingQuadratic.lean) specializes the quadratic projection of [VectorFreeProjection](LiYau/VectorFreeProjection.lean) using the differential of each field at the center. [VaryingCubic](LiYau/VaryingCubic.lean) verifies that the first three Taylor coefficients of the intertwining error vanish.
+* `Varying.step_three` proves `InteriorAt V A x` for smooth Euclidean fields indexed by a finite linearly ordered type, arbitrary smooth horizontal drift and a finite spanning family of words of length at most three at x. This is a pointwise geometric hypothesis. No constancy of rank is needed.
+* Both Lake targets passed (21,847 jobs), with 16,421 constants including 10,441 theorems in 1,698 modules.

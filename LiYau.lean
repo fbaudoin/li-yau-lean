@@ -1,3 +1,5 @@
+import LiYau.VaryingCubic
+import LiYau.VaryingQuadratic
 import LiYau.VaryingJetCriterion
 import LiYau.VaryingTaylor
 import LiYau.VaryingDivision

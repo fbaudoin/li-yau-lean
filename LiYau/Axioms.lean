@@ -1,3 +1,5 @@
+import LiYau.VaryingCubic
+import LiYau.VaryingQuadratic
 import LiYau.VaryingJetCriterion
 import LiYau.VaryingTaylor
 import LiYau.VaryingDivision
@@ -7085,3 +7087,8 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Varying.remainder_of_jets
 #print axioms LiYau.Varying.finite_jets
 #print axioms LiYau.Varying.dg_of_jets
+#print axioms LiYau.Varying.quad_smooth
+#print axioms LiYau.Varying.quad_error
+#print axioms LiYau.Varying.third_zero
+#print axioms LiYau.Varying.quad_jets
+#print axioms LiYau.Varying.step_three
