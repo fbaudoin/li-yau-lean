@@ -54,24 +54,24 @@ theorem reach_full :
   let l : E →L[ℝ] ℝ := 0
   have p : AdditiveClass (CartanReach V W R U) := by
     refine ⟨?_,fun a b => CartanReach.add a b⟩
-    simpa [l] using cartan_first W ctrl h eq nil sub (U.zero_mem) l
+    simpa [l] using cartan_first W ctrl (Compatible.plain h) eq nil sub (U.zero_mem) l
   have q : AdditiveClass (IdealReach V W R Y) := by
     refine ⟨?_,fun a b => IdealReach.add a b⟩
-    simpa [l] using ideal_first W ctrl h eq nil (Y.zero_mem) l
+    simpa [l] using ideal_first W ctrl (Compatible.plain h) eq nil (Y.zero_mem) l
   apply decompose p q
   have sk : ∀ v w, L v w = - L w v := eq.symm ▸ shadow_skew (adjoint_skew I X) R
   have jac : ∀ i, Rotation.Derivation L (L i) :=
     eq.symm ▸ h.jacobi (adjoint_skew I X) (ad_derivation I X)
   apply mixed_generates W nil sk jac h.cover
-  · exact fun v i l => cartan_first W ctrl h eq nil sub i l
-  · exact fun v i l => ideal_first W ctrl h eq nil i l
-  · exact fun v i => down_closed p W v fun _ a => cartan_drift W ctrl h eq nil sub i a
+  · exact fun v i l => cartan_first W ctrl (Compatible.plain h) eq nil sub i l
+  · exact fun v i l => ideal_first W ctrl (Compatible.plain h) eq nil i l
+  · exact fun v i => down_closed p W v fun _ a => cartan_drift W ctrl (Compatible.plain h) eq nil sub i a
   intro v w j
   obtain ⟨x,i,y,k,rfl⟩ := Submodule.mem_sup.mp (show v ∈ U ⊔ Y by rw [h.cover];trivial)
   rw [down_add]
   exact (directions q).add_mem
-    (down_closed q W x (fun _ a => cross_drift W ctrl h eq nil sub i a) w j)
-    (down_closed q W y (fun _ a => ideal_drift W ctrl h eq nil k a) w j)
+    (down_closed q W x (fun _ a => cross_drift W ctrl (Compatible.plain h) eq nil sub i a) w j)
+    (down_closed q W y (fun _ a => ideal_drift W ctrl (Compatible.plain h) eq nil k a) w j)
 
 theorem atlas : ∃ F ρ C, Atlas V W F ρ C := by
   obtain ⟨A,B,⟨J,M,d,e,j⟩,⟨G,K,D₁,b,f,g,s⟩,l⟩ := reach_full W ctrl h eq nil sub

@@ -1,3 +1,4 @@
+import LiYau.RotationCompatible
 import LiYau.LeviShadow
 import LiYau.LeviNormal
 import LiYau.LeviCentral
@@ -7436,3 +7437,5 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Levi.extended_ideal
 #print axioms LiYau.Levi.extended_step
 #print axioms LiYau.Levi.normal_shadow
+#print axioms LiYau.Rotation.Compatible.ideal_exp
+#print axioms LiYau.Rotation.Compatible.cartan_exp

@@ -29,15 +29,15 @@ variable {P : E → X} {Q : X → E} {u : E} {ρ C D : ℝ}
 
 open NormedSpace
 open Large (Line)
-variable {U Y : Submodule ℝ E}
+variable {U Y : Submodule ℝ E} {O : E →L[ℝ] E →L[ℝ] E}
 local notation "adG" => adjointDerivative I X
 local instance : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
 
 variable {a₁ a₂ a₃ b₁ b₂ : E}
 omit [Fintype ι]
 
-variable (h : Modification (adjointDerivative I X) R U Y)
-  (eq : L = shadow (adjointDerivative I X) R)
+variable (h : Compatible (adjointDerivative I X) O R U Y)
+  (eq : L = shadow O R)
   (nil : tower L (N+1) = ⊥)
   (sub : ∀ v ∈ U, ∀ w ∈ U, adjointDerivative I X v w ∈ U)
 include h eq nil
@@ -72,6 +72,7 @@ theorem cartan_action {v : E} (i : v ∈ U) (p : r ≠ 0)
   have m : Preserves (L v) U := by
     intro w j
     rw [eq,shadow_apply,h.fixed _ _ i,h.fixed _ _ j,sub_zero,add_zero]
+    rw [h.2.1 v i]
     exact sub v i w j
   have z : Preserves (L v) Y := fun w _ => eq.symm ▸ h.range v w
   refine ⟨⟨fun w j => ?_,b⟩,fun a w j => ⟨?_,b a w⟩⟩

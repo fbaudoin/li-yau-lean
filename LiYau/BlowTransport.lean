@@ -1,6 +1,6 @@
 import LiYau.BlowScale
 import LiYau.BlowTravel
-import LiYau.RotationAutomorphism
+import LiYau.RotationCompatible
 import LiYau.LieAdPolynomial
 import LiYau.LieNilshadow
 
@@ -33,7 +33,7 @@ variable {P : E → X} {Q : X → E} {u : E} {ρ C D : ℝ}
 
 open NormedSpace
 open Large (Line)
-variable {U Y : Submodule ℝ E}
+variable {U Y : Submodule ℝ E} {O : E →L[ℝ] E →L[ℝ] E}
 local notation "adG" => adjointDerivative I X
 local instance : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
 
@@ -110,7 +110,7 @@ theorem Shift.mul (h : Shift W I R U r x b₁ A) (k : Shift W I R U r y b₂ B) 
   rfl
 
 omit [I.Boundaryless] in
-theorem Shift.carry (h : Shift W I R U r x b₁ A) (m : Modification (adjointDerivative I X) R U Y)
+theorem Shift.carry (h : Shift W I R U r x b₁ A) (m : Compatible (adjointDerivative I X) O R U Y)
     (a : E) : Carry W I R U r x a a A := by
   intro w j
   have p := h.1 w j

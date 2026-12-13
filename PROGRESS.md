@@ -2567,3 +2567,8 @@ The run started from `cbc1db4` on `codex/compact-spectral-gap`. The top of this 
 
 * `Levi.central_cartan` finds a Cartan supplement inside the centralizer of the lifted perfect part. `Levi.model` uses the radical bracket and sets the compact directions central. `Levi.normal_shadow` produces commuting bounded rotations and a nilpotent model, with the rotations zero on lifted compact directions.
 * Both Lake targets and the axiom checker passed after strengthening the result to kill the full complement. Next, adapt the word construction to brackets agreeing only on the radical and centralizing directions.
+
+### Restricting bracket agreement
+
+* `Rotation.Compatible` allows an auxiliary bracket agreeing with the actual adjoint derivative on the Cartan directions and on pairs of ideal vectors. Both exponential transport proofs now use only those agreements. The full solvable chart specializes via `Compatible.plain`.
+* Both Lake targets and the axiom checker passed, including the previous solvable results. Next, realize a frame modulo the lifted compact directions.

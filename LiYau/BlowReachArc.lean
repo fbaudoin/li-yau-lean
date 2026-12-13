@@ -29,7 +29,7 @@ variable {P : E → X} {Q : X → E} {u : E} {ρ C D : ℝ}
 
 open NormedSpace
 open Large (Line)
-variable {U Y : Submodule ℝ E}
+variable {U Y : Submodule ℝ E} {O : E →L[ℝ] E →L[ℝ] E}
 local notation "adG" => adjointDerivative I X
 local instance : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
 
@@ -39,8 +39,8 @@ variable [LocallyCompactSpace X] [SecondCountableTopology X]
 variable {δ : ℝ → ℝ → X} {ξ : ℝ → E}
 
 variable (ctrl : ControlDistance V)
-  (h : Modification (adjointDerivative I X) R U Y)
-  (eq : L = shadow (adjointDerivative I X) R)
+  (h : Compatible (adjointDerivative I X) O R U Y)
+  (eq : L = shadow O R)
   (nil : tower L (N+1) = ⊥)
   (sub : ∀ v ∈ U, ∀ w ∈ U, adjointDerivative I X v w ∈ U)
 include ctrl h eq nil

@@ -29,7 +29,7 @@ variable {P : E → X} {Q : X → E} {u : E} {ρ C D : ℝ}
 
 open NormedSpace
 open Large (Line)
-variable {U Y : Submodule ℝ E}
+variable {U Y : Submodule ℝ E} {O : E →L[ℝ] E →L[ℝ] E}
 local notation "adG" => adjointDerivative I X
 local instance : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
 
@@ -85,7 +85,7 @@ theorem IdealReach.conjugate (i : IdealReach V W R Y A) (v : E) (t : ℝ)
   exact ⟨_,l.conjugate c v t q⟩
 
 theorem CartanReach.conjugate (i : CartanReach V W R U A) (v : E) (t : ℝ)
-    (m : Modification (adjointDerivative I X) R U Y) (c : Cheap V γ)
+    (m : Compatible (adjointDerivative I X) O R U Y) (c : Cheap V γ)
     (k : ∀ r, 0 < r → ∃ a b, Shift W I R U r (γ r) a (drift W v t r) ∧
       Shift W I R U r (γ r)⁻¹ b (drift W v (-t) r)) :
     CartanReach V W R U (drift W v t 0 * A) := by
