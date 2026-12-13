@@ -1,3 +1,10 @@
+import LiYau.TreeOrientation
+import LiYau.TreeGradient
+import LiYau.TreeSlope
+import LiYau.TreeSkeleton
+import LiYau.TreeLocal
+import LiYau.TreeArcMeasure
+import LiYau.TreeSegment
 import LiYau.TreeSufficiency
 import LiYau.TreeChengYau
 import LiYau.TreeLogLip
@@ -4149,3 +4156,23 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Tree.Radial.condition
 #print axioms LiYau.Tree.Radial.li_yau
 #print axioms LiYau.Tree.Radial.global
+
+#print axioms LiYau.Tree.Segment.unit
+#print axioms LiYau.Tree.Segment.join
+
+#print axioms LiYau.Tree.Segment.map_eq
+#print axioms LiYau.Tree.Segment.ae_iff
+
+#print axioms LiYau.Tree.perturb
+#print axioms LiYau.Tree.FourPoint.localTree
+
+#print axioms LiYau.Tree.LocalTree.atlas
+#print axioms LiYau.Tree.Segment.ae_inside
+
+#print axioms LiYau.Tree.Segment.overlap
+
+#print axioms LiYau.Tree.Atlas.grad_abs
+#print axioms LiYau.Tree.Atlas.measurable_grad
+
+#print axioms LiYau.Tree.Atlas.oriented
+#print axioms LiYau.Tree.Atlas.abs_independent

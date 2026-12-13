@@ -1765,3 +1765,9 @@ Next prove that `Horizontal.infinitesimal` in LieAdSmooth agrees with the Mathli
 
 * Resistance.kernel constructs the positive continuous heat kernel from the graph energy estimate. Tree.Radial.li_yau and Tree.Radial.global then give the forward estimates under intrinsicity, Radial and the linear ball bound. The proof derives same-ball Poincaré and log Lipschitz bounds for positive harmonic functions by an arctangent test at the scale of the log oscillation.
 * lake build LiYau LiYau.Axioms passed with 2,662 checks, standard axioms only. Next construct the arclength form and prove Radial directly.
+
+### Arclength coordinates for lem:tree-form
+
+* Segment.map_eq and ae_iff transport Hausdorff measure and null sets along unit speed segments. LocalTree uses the four-point inequality on sufficiently small balls. LocalTree.atlas covers the entire skeleton by countably many open segments, using stability of interior points under endpoint perturbation.
+* Segment.overlap recovers absolute derivatives by metric difference quotients on the support of the overlap measure. Atlas.oriented fixes the sign on arbitrary segments by polarization with the distance coordinate. Atlas.abs_independent proves independence of the absolute gradient from this choice.
+* lake build LiYau LiYau.Axioms passed with 2,675 checks, standard axioms only. Next close the Lipschitz graph and prove the interval fundamental theorem for every graph element.
