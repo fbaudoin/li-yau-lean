@@ -1718,3 +1718,9 @@ Next prove that `Horizontal.infinitesimal` in LieAdSmooth agrees with the Mathli
 * PathBarrier and PathCover prove speed control and quantitative image coverage when the derivative bound is available only in the target neighborhood. LieWeightInverse through LieWeightBounds construct the inverse coordinate chart and control the rescaled inverse.
 * LieBoxLower places the entire weighted coordinate box in a control ball of radius C r. LieWeightSpeed and LieWeightPath bound every subunit path, including finite concatenations and varying controls. LieBallBox puts the ball of radius c r in the same box. Neither doubling nor a graded automorphism is required.
 * `lake build LiYau LiYau.Axioms` passed, 2,510 checks, standard axioms only. Next compute the Haar volume of these boxes.
+
+### Connected Lie groups and Haar volume
+
+* WeightVolume, LieInverseVolume and LieBallVolume convert both box inclusions to Haar bounds. LieLocalPower derives local two-sided power growth.
+* Hormander.estimates in LieGroupTheorem proves thm:Lie-groups (a) for the kernel, positive weak and smooth solutions. LieGroupGrowth proves (c), the doubling characterization and polynomial necessity. The converse from polynomial upper growth alone still needs a proof. LieGroupGradient gives cor:poly-gradient (a) and a global version under doubling.
+* lake build LiYau LiYau.Axioms passed with 2,530 checks and only standard axioms. Next construct the bounded time change at form level.

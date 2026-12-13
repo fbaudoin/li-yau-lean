@@ -23,7 +23,7 @@ Lean 4 (`leanprover/lean4:v4.37.0-rc2`) and Mathlib (master, pinned in `lake-man
 
 [LieWeakGrowth](LiYau/LieWeakGrowth.lean) and [LieWeakEntropy](LiYau/LieWeakEntropy.lean) give weak-solution converses. With local doubling, scale-invariant weak Li–Yau is equivalent to global doubling. A kernel and a weak estimate force the squared volume entropy to be at most the defect. [LieGeneratedLY](LiYau/LieGeneratedLY.lean) works directly with travel times for its pointwise cylinder conclusion.
 
-The remaining geometric steps include deriving small-scale doubling in the general Hörmander setting and deriving global doubling from polynomial upper growth. The graded results take a smooth graded automorphism as input.
+[LieBallBox](LiYau/LieBallBox.lean) and [LieLocalPower](LiYau/LieLocalPower.lean) prove the local ball-box theorem and two-sided small-ball power growth directly from bracket generation. [LieGroupTheorem](LiYau/LieGroupTheorem.lean) gives kernel, weak and smooth estimates on connected Lie groups. The remaining global growth step is to deduce doubling from a polynomial upper bound alone. The graded results take a smooth graded automorphism as input.
 
 [LieFrame](LiYau/LieFrame.lean) derives local accessibility when the fields span the tangent space at the identity. [LieAdSpan](LiYau/LieAdSpan.lean) handles the span of conjugates by arbitrarily short paths, or a single bounded budget for a graded group.
 
@@ -162,7 +162,7 @@ hypotheses (fields of interface structures) that state
 
 [FormWBEReps](LiYau/FormWBEReps.lean) proves the same-ball (2,2)-Poincaré inequality directly from the intrinsic form, kernel, doubling and weak Bakry–Émery at a positive scale. [FormRowBound](LiYau/FormRowBound.lean) supplies the required row bounds without LY or PHI.
 
-[The axiom audit](LiYau/Axioms.lean) checks 2,510 declarations.
+[The axiom audit](LiYau/Axioms.lean) checks 2,530 declarations.
 One uses no axioms. The others depend only on `propext`, `Classical.choice`
 and `Quot.sound`. The hypotheses supplied through structures remain explicit.
 
@@ -1024,9 +1024,9 @@ formalized.
 | Proposition `prop:Hormander-local-LY` | not formalized |
 | Theorem `thm:compact-LY` | not formalized |
 | Proposition `prop:homogeneous-LY` | not formalized |
-| Theorem `thm:Lie-groups` | (a) from local doubling, (b) doubling equivalence and polynomial necessity, (c) entropy obstruction. See `Generates.doubling`, `Generates.polynomial`, `Generates.entropy`. |
+| Theorem `thm:Lie-groups` | `Hormander.estimates` (a), `Hormander.entropy` (c). For (b), equivalence with doubling, polynomial necessity and sufficiency given two-sided power growth at infinity in [LieGroupGrowth](LiYau/LieGroupGrowth.lean). |
 | Proposition `prop:Carnot-LY` | `Grading.generated_local` and `generated_kernel` under infinitesimal generation and a graded dilation |
-| Corollary `cor:poly-gradient` | `group_local_gradient`, `group_gradient` under doubling, `Grading.generated_gradient` for smooth compact data |
+| Corollary `cor:poly-gradient` | `Hormander.gradient` (a), `Hormander.gradient_global` under doubling, `Grading.generated_gradient` for smooth compact data |
 | Lemma `lem:tree-form` | not formalized |
 | Theorem `thm:tree-linear` | not formalized |
 | Lemma `lem:tree-CY` | not formalized |

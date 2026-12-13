@@ -1,3 +1,10 @@
+import LiYau.LieGroupGradient
+import LiYau.LieGroupGrowth
+import LiYau.LieGroupTheorem
+import LiYau.LieLocalPower
+import LiYau.LieBallVolume
+import LiYau.LieInverseVolume
+import LiYau.WeightVolume
 import LiYau.LieBallBox
 import LiYau.LieWeightPath
 import LiYau.LieWeightSpeed
@@ -3868,3 +3875,30 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 
 #print axioms LiYau.Horizontal.Weighted.Box.upper
 #print axioms LiYau.Horizontal.Weighted.Box.ball_box
+
+#print axioms LiYau.Horizontal.Weights.scale_det
+#print axioms LiYau.Horizontal.Weights.volume
+#print axioms LiYau.Horizontal.Weights.small
+
+#print axioms LiYau.Horizontal.Weighted.InverseChart.compare
+
+#print axioms LiYau.Horizontal.Weighted.Box.comparison
+
+#print axioms LiYau.Horizontal.Weighted.power
+#print axioms LiYau.Horizontal.Weighted.local_doubling
+#print axioms LiYau.Horizontal.Hormander.power
+
+#print axioms LiYau.Horizontal.Hormander.doubling
+#print axioms LiYau.Horizontal.Hormander.estimates
+#print axioms LiYau.Horizontal.Hormander.strip
+#print axioms LiYau.Horizontal.Hormander.local_cylinder
+
+#print axioms LiYau.Horizontal.Hormander.weak_iff
+#print axioms LiYau.Horizontal.Hormander.entropy
+#print axioms LiYau.Horizontal.Hormander.scale_iff
+#print axioms LiYau.Horizontal.Hormander.polynomial
+#print axioms LiYau.Horizontal.Hormander.power_at_infinity
+
+#print axioms LiYau.Horizontal.Hormander.GradientEstimate.mono
+#print axioms LiYau.Horizontal.Hormander.gradient
+#print axioms LiYau.Horizontal.Hormander.gradient_global
