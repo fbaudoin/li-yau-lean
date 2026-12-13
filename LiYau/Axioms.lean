@@ -1,3 +1,4 @@
+import LiYau.LiePolynomial
 import LiYau.BlowGeneral
 import LiYau.LeviKernel
 import LiYau.BlowFactor
@@ -7477,3 +7478,7 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Horizontal.Blow.radical_stable
 #print axioms LiYau.Horizontal.Blow.radical_net
 #print axioms LiYau.Horizontal.Blow.section_volume
+#print axioms LiYau.Horizontal.Hormander.polynomial_doubling
+#print axioms LiYau.Horizontal.Hormander.polynomial_estimates
+#print axioms LiYau.Horizontal.Hormander.polynomial_gradient
+#print axioms LiYau.Horizontal.Hormander.polynomial_iff

@@ -2598,3 +2598,8 @@ The run started from `cbc1db4` on `codex/compact-spectral-gap`. The top of this 
 * `Levi.CompactType.center` and `Levi.Section.ker` characterize the radical by bracketing into the lowering ideal. `Horizontal.Blow.radical_stable` gives invariance under the full adjoint action. `Blow.radical_net` applies the normal charts to this ideal.
 * `Blow.steps_of_chart` and `Blow.small` factor short steps using the local inverse theorem. `Blow.section_volume` combines the covers to bound the ratio of Haar volumes at radii 2R and R for all sufficiently large R, assuming just the adjoint flag, Levi section, control metric and ball intersection.
 * Both Lake targets and CheckAxioms passed (11,463 theorems). Next discharge the flag and section and combine with local doubling in `Horizontal.Hormander.polynomial_doubling`.
+
+### Theorem E(b) and polynomial gradient estimate
+
+* [LiePolynomial](LiYau/LiePolynomial.lean) proves `Horizontal.Hormander.polynomial_doubling` from the one-sided polynomial upper bound in the generated subunit metric. This uses the adjoint flag, Levi section and `Blow.section_volume` with local doubling. No solvability, preassigned volume exponent at infinity, or lower power bound is assumed.
+* `polynomial_estimates` gives zero-defect kernel, weak and pointwise smooth inequalities, `polynomial_iff` the kernel and weak equivalences, and `polynomial_gradient` the time-uniform first-power gradient estimate. Both targets and CheckAxioms passed (11,469 theorems). Next check the converse assuming only the pointwise inequality for positive smooth solutions.
