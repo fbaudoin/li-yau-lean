@@ -182,7 +182,7 @@ hypotheses (fields of interface structures) that state
 
 [FormWBEReps](LiYau/FormWBEReps.lean) proves the same-ball (2,2)-Poincaré inequality directly from the intrinsic form, kernel, doubling and weak Bakry–Émery at a positive scale. [FormRowBound](LiYau/FormRowBound.lean) supplies the required row bounds without LY or PHI.
 
-[The axiom audit](LiYau/Axioms.lean) checks 2,786 declarations.
+[The axiom audit](LiYau/Axioms.lean) checks 2,798 declarations.
 One uses no axioms. The others depend only on `propext`, `Classical.choice`
 and `Quot.sound`. The hypotheses supplied through structures remain explicit.
 
@@ -1051,7 +1051,7 @@ formalized.
 | Theorem `thm:tree-linear` | [TreeLinear](LiYau/TreeLinear.lean), [TreeAhlfors](LiYau/TreeAhlfors.lean), [TreeWeak](LiYau/TreeWeak.lean) |
 | Lemma `lem:tree-CY` | `Radial.cheng_yau`, `Radial.bounded_harmonic` |
 | Example `ex:finite-graphs` | `Network.estimates` in [GraphEstimate](LiYau/GraphEstimate.lean) |
-| Proposition `prop:euclidean-books` | `Book.glued_optimal` for the explicit density. [BookDirichlet](LiYau/BookDirichlet.lean) constructs the closed form. Kernel identification remains open. |
+| Proposition `prop:euclidean-books` | `Book.form_optimal` for the explicit density with the closed form’s local energy. Kernel identification remains open.
 ## Proof notes (routes that differ from the text)
 
 * Lemma `Harnack-form` (1) ⇒ (2): instead of differentiating `r ↦ f(r, γ(r))` a.e. (Rademacher),

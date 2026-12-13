@@ -1811,3 +1811,10 @@ Next prove that `Horizontal.infinitesimal` in LieAdSmooth agrees with the Mathli
 * BookGraph closes the joint value and vector gradient in the Hilbert product. BookParts extends pagewise integration by parts by continuity of both L² restrictions.
 * BookLocal proves uniqueness and strong locality by testing inside each open page. BookMarkov passes the normal truncation to the graph closure. BookDirichlet constructs a regular strongly local form for every nonempty finite collection of pages.
 * `lake build LiYau LiYau.Axioms` passed with 2,786 checks and only the standard axioms. The energy density and heat semigroup identification remain to be linked to the formula.
+
+### Euclidean books · energy measure
+
+* BookProduct and BookDensity identify the energy measure by compact Lipschitz tests. The parallelogram estimate transfers absolute continuity to the continuous form core.
+* BookGamma passes the squared gradient formula to the whole closed domain. BookPatch localizes it using compact Lipschitz extensions.
+* BookFormLY proves the sharp coefficient for the explicit function in the project's form-level HasLY predicate. Semigroup representation and the intrinsic metric are separate obligations.
+* `lake build LiYau LiYau.Axioms` passed with 2,798 checks and only the standard axioms.

@@ -1,3 +1,8 @@
+import LiYau.BookFormLY
+import LiYau.BookPatch
+import LiYau.BookGamma
+import LiYau.BookDensity
+import LiYau.BookProduct
 import LiYau.BookDirichlet
 import LiYau.BookLocal
 import LiYau.BookParts
@@ -4413,3 +4418,20 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 
 #print axioms LiYau.Book.dirichlet
 #print axioms LiYau.Book.dense
+
+#print axioms LiYau.Book.grad_mul
+#print axioms LiYau.Book.core_product
+
+#print axioms LiYau.Book.core_integral
+#print axioms LiYau.Book.measure_eq
+#print axioms LiYau.Book.dominant
+
+#print axioms LiYau.Book.gamma
+#print axioms LiYau.Book.local_gamma
+
+#print axioms LiYau.Book.lip_domain
+#print axioms LiYau.Book.lip_gamma
+
+#print axioms LiYau.Book.log_lip
+#print axioms LiYau.Book.form_iff
+#print axioms LiYau.Book.form_optimal
