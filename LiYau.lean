@@ -1,3 +1,17 @@
+import LiYau.VectorLocalLY
+import LiYau.VectorDGUniform
+import LiYau.VectorDG
+import LiYau.VectorCenter
+import LiYau.VectorBackwardStep
+import LiYau.VectorBackward
+import LiYau.VectorLog
+import LiYau.VectorProjection
+import LiYau.VectorCaloricLinear
+import LiYau.VectorCaloric
+import LiYau.VectorMixed
+import LiYau.VectorJoint
+import LiYau.SquareRootTime
+import LiYau.TemporalCompact
 import LiYau.VectorSmoothDensity
 import LiYau.VectorPartsGlue
 import LiYau.VectorAdjointLocal

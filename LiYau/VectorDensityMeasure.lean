@@ -17,7 +17,7 @@ variable [MeasurableSpace E] [BorelSpace E] [FiniteDimensional ℝ E]
   {ν : Measure E} {e : OpenPartialHomeomorph X E} {ρ : E → ℝ}
 variable [ν.IsAddHaarMeasure] [LocallyCompactSpace X] [SecondCountableTopology X]
 
-omit [BorelSpace X] [LocallyCompactSpace X] [SecondCountableTopology X] in
+omit [IsManifold I ∞ X] [FiniteDimensional ℝ E] [BorelSpace X] [LocallyCompactSpace X] [SecondCountableTopology X] in
 theorem DensityChart.pos (h : DensityChart I μ ν e ρ) (c : CMDiff ∞ f)
     (k : HasCompactSupport f) (s : tsupport f ⊆ e.source) (p : ∀ z, 0 ≤ f z)
     (x : X) (j : 0 < f x) : 0 < ∫ z, f z ∂μ := by

@@ -33,7 +33,7 @@ def SmoothDensity (I : ModelWithCorners ℝ E H) (μ : Measure X) (ν : Measure 
 def chartTest (e : OpenPartialHomeomorph X E) (f : X → ℝ) : E → ℝ :=
   e.target.indicator (f ∘ e.symm)
 
-omit [FiniteDimensional ℝ E] [MeasurableSpace X] [BorelSpace X]
+omit [NormedSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace X] [BorelSpace X]
   [MeasurableSpace E] [BorelSpace E] in
 theorem chart_support (k : HasCompactSupport f) (s : tsupport f ⊆ e.source) :
     HasCompactSupport (chartTest e f) ∧ tsupport (chartTest e f) ⊆ e.target := by

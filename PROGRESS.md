@@ -1985,3 +1985,9 @@ Next target prop:intrinsic-id for variable smooth vector fields. Start by closin
 * VectorDensityChart.SmoothDensity describes local integration against a smooth positive density times any additive Haar measure on the model space. VectorDensityMeasure derives local finiteness and full support. VectorEuclidean and VectorChartParts compute the coefficient by differentiating the coordinate flux using compact integration by parts.
 * VectorAdjointLocal proves uniqueness on overlaps and VectorPartsGlue combines the identities by splitting each compactly supported test finitely many times. In LiYau.VectorForm, SmoothDensity.operator produces smooth coefficients and the weak generator on smooth compact tests. SmoothDensity.intrinsic now starts with the density and subunit distance alone in the boundaryless smooth global-field case.
 * lake build LiYau LiYau.Axioms passed with 3,144 checks, standard axioms only. Next develop local smooth-solution estimates without assuming completeness.
+
+### Local classical estimates on manifolds
+
+* VectorJoint, VectorMixed and VectorCaloric prove mixed differentiation, the equation for the time derivative, and closure under the auxiliary linear combination. VectorDG and VectorDGUniform turn the two patchwise interior estimates in LocalInterior into the compact-uniform backward bounds of lem:DG-local.
+* TemporalCompact uses just a compact enlarged ball. VectorBackwardStep and VectorCenter apply the temporal lower bound and integrate the optimal scalar projection with a square-root time substitution. VectorLocalLY proves prop:Hormander-local-LY for positive classical solutions, including the center point and uniform small radii on compact sets. The DG interior bounds are explicit external inputs. This does not derive hypoellipticity for weak solutions.
+* lake build LiYau LiYau.Axioms passed with 3,177 checks and only standard axioms. Next transport classical estimates by dilation.

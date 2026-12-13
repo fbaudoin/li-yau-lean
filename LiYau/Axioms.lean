@@ -1,3 +1,17 @@
+import LiYau.VectorLocalLY
+import LiYau.VectorDGUniform
+import LiYau.VectorDG
+import LiYau.VectorCenter
+import LiYau.VectorBackwardStep
+import LiYau.VectorBackward
+import LiYau.VectorLog
+import LiYau.VectorProjection
+import LiYau.VectorCaloricLinear
+import LiYau.VectorCaloric
+import LiYau.VectorMixed
+import LiYau.VectorJoint
+import LiYau.SquareRootTime
+import LiYau.TemporalCompact
 import LiYau.VectorSmoothDensity
 import LiYau.VectorPartsGlue
 import LiYau.VectorAdjointLocal
@@ -5117,3 +5131,50 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.VectorForm.SmoothDensity.regular_form
 #print axioms LiYau.VectorForm.SmoothDensity.operator
 #print axioms LiYau.VectorForm.SmoothDensity.intrinsic
+
+#print axioms LiYau.cyl_lift
+#print axioms LiYau.temporal_compact
+
+#print axioms LiYau.square_time
+
+#print axioms LiYau.VectorForm.Joint.space
+#print axioms LiYau.VectorForm.Joint.time
+#print axioms LiYau.VectorForm.Joint.dt
+#print axioms LiYau.VectorForm.Joint.diff
+
+#print axioms LiYau.VectorForm.mixed_at
+#print axioms LiYau.VectorForm.testing_line
+#print axioms LiYau.VectorForm.Joint.exchange
+
+#print axioms LiYau.VectorForm.Caloric.joint
+#print axioms LiYau.VectorForm.Joint.laplace_time
+#print axioms LiYau.VectorForm.Caloric.time
+
+#print axioms LiYau.VectorForm.horizontal_linear
+#print axioms LiYau.VectorForm.laplace_linear
+#print axioms LiYau.VectorForm.Caloric.linear
+#print axioms LiYau.VectorForm.Caloric.auxiliary
+
+#print axioms LiYau.VectorForm.proj_bound
+#print axioms LiYau.VectorForm.proj_max
+#print axioms LiYau.VectorForm.Joint.proj_time
+
+#print axioms LiYau.VectorForm.horizontal_log
+#print axioms LiYau.VectorForm.log_energy
+
+#print axioms LiYau.VectorForm.subscale
+#print axioms LiYau.VectorForm.Backward.positive
+
+#print axioms LiYau.VectorForm.Backward.step
+
+#print axioms LiYau.VectorForm.Backward.center
+
+#print axioms LiYau.VectorForm.dgScale_one
+#print axioms LiYau.VectorForm.norm_le_sum
+#print axioms LiYau.VectorForm.InteriorEstimate.backward
+
+#print axioms LiYau.VectorForm.Backward.weaken
+#print axioms LiYau.VectorForm.LocalInterior.backward
+
+#print axioms LiYau.VectorForm.LocalInterior.dg_local
+#print axioms LiYau.VectorForm.LocalInterior.local_ly
