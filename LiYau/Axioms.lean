@@ -1,3 +1,9 @@
+import LiYau.VectorBracketTail
+import LiYau.VectorTailLY
+import LiYau.VectorOrbitLog
+import LiYau.VectorDelayedLog
+import LiYau.VectorDelayedTime
+import LiYau.VectorOrbitSmooth
 import LiYau.VectorBracketDelayed
 import LiYau.VectorDelayedForm
 import LiYau.VectorDelayedLip
@@ -6491,3 +6497,12 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.VectorForm.extend_gradient
 #print axioms LiYau.VectorForm.delayed
 #print axioms LiYau.VectorForm.SmoothDensity.compact_delayed
+#print axioms LiYau.VectorForm.WeakRegular.orbit_caloric
+#print axioms LiYau.VectorForm.time_test
+#print axioms LiYau.VectorForm.delayed_time
+#print axioms LiYau.VectorForm.delayed_relative
+#print axioms LiYau.VectorForm.log_cost
+#print axioms LiYau.VectorForm.orbit_pair
+#print axioms LiYau.VectorForm.orbit_log
+#print axioms LiYau.VectorForm.tail_ly
+#print axioms LiYau.VectorForm.SmoothDensity.compact_positive_time
