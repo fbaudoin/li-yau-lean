@@ -1,3 +1,13 @@
+import LiYau.SymbolGradientPath
+import LiYau.SymbolPath
+import LiYau.SymbolTouch
+import LiYau.SymbolPerturb
+import LiYau.SymbolLocalCap
+import LiYau.SymbolEnergyCap
+import LiYau.SymbolGenerator
+import LiYau.SymbolGamma
+import LiYau.SymbolClosure
+import LiYau.SymbolBasic
 import LiYau.VectorWeightedInputs
 import LiYau.VectorCompactEuclidean
 import LiYau.VectorChartRegularity
@@ -5739,3 +5749,40 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 
 #print axioms LiYau.VectorForm.HormanderInput.global
 #print axioms LiYau.VectorForm.weighted_euclidean_inputs
+#print axioms LiYau.FormData.IsDirichlet.no_energy_cap
+#print axioms LiYau.FormData.IsDirichlet.no_local_cap
+
+#print axioms LiYau.DiffusionSymbol.pair_nonneg
+#print axioms LiYau.DiffusionSymbol.pair_comm
+#print axioms LiYau.DiffusionSymbol.pair_continuous
+#print axioms LiYau.DiffusionSymbol.pair_congr
+#print axioms LiYau.DiffusionSymbol.pair_support
+#print axioms LiYau.DiffusionSymbol.pair_mul
+
+#print axioms LiYau.DiffusionSymbol.IsClosure.core_integral
+#print axioms LiYau.DiffusionSymbol.IsClosure.measure_eq
+#print axioms LiYau.DiffusionSymbol.IsClosure.dominant
+
+#print axioms LiYau.DiffusionSymbol.IsClosure.gamma_compact
+#print axioms LiYau.DiffusionSymbol.IsClosure.gamma_smooth
+#print axioms LiYau.DiffusionSymbol.IsClosure.smooth_domain
+#print axioms LiYau.DiffusionSymbol.IsClosure.smooth_on
+
+#print axioms LiYau.DiffusionSymbol.IsClosure.generator
+
+
+
+#print axioms LiYau.DiffusionSymbol.lower_smooth
+#print axioms LiYau.DiffusionSymbol.lower_pair
+#print axioms LiYau.DiffusionSymbol.margin
+
+#print axioms LiYau.DiffusionSymbol.IsClosure.compact_touch
+#print axioms LiYau.DiffusionSymbol.IsClosure.touch
+
+#print axioms LiYau.DiffusionSymbol.HasSpeed.test
+#print axioms LiYau.DiffusionSymbol.ACPath.restrict
+#print axioms LiYau.DiffusionSymbol.ACPath.compare
+
+#print axioms LiYau.DiffusionSymbol.dual_estimate
+#print axioms LiYau.DiffusionSymbol.short_gradient
+#print axioms LiYau.DiffusionSymbol.SubunitDistance.contact
