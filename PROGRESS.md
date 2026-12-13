@@ -2465,3 +2465,8 @@ The run started from `cbc1db4` on `codex/compact-spectral-gap`. The top of this 
 * [RotationJordan](LiYau/RotationJordan.lean) transfers the Jordan–Chevalley decomposition to continuous endomorphisms. [RotationBounded](LiYau/RotationBounded.lean) and [RotationUniform](LiYau/RotationUniform.lean) lift boundedness from the quotient actions by semisimple invariant complements. [RotationLower](LiYau/RotationLower.lean) shows that the nilpotent part acts trivially on each successive quotient.
 * [LieRotation](LiYau/LieRotation.lean) gives `Hormander.polynomial_rotation` under the one-sided polynomial growth bound. Both targets built and 16,894 constants including 10,746 theorems passed. The next step is compatibility with brackets.
 * At `2daab77` the separate rebuild of all sources with `--trust=0 -DElab.async=false` and the separate replay of the added modules both finished successfully. The source rebuild used its own output directory and checked 16,741 constants, including 10,618 theorems with asynchronous elaboration disabled.
+
+### Compatibility of the rotations
+
+* [JordanHom](LiYau/JordanHom.lean) and [JordanDerivation](LiYau/JordanDerivation.lean) prove that semisimple components respect intertwiners and derivations. [LieRotationDerivation](LiYau/LieRotationDerivation.lean) gives `rotation_centralizes` on every generalized zero direction of the generator. The next algebraic step is splitting a solvable group into a Cartan subalgebra and the lowering ideal.
+* Both Lake targets built and 16,925 constants including 10,769 theorems passed the axiom audit.

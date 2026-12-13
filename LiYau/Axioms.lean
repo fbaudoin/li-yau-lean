@@ -1,3 +1,8 @@
+import LiYau.LieRotationDerivation
+import LiYau.RotationDerivation
+import LiYau.JordanDerivation
+import LiYau.JordanKernel
+import LiYau.JordanHom
 import LiYau.LieRotation
 import LiYau.RotationLower
 import LiYau.RotationUniform
@@ -7254,3 +7259,12 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Horizontal.ad_flow
 #print axioms LiYau.Horizontal.ad_split
 #print axioms LiYau.Horizontal.Hormander.polynomial_rotation
+#print axioms LiYau.Jordan.semisimple
+#print axioms LiYau.Jordan.nil
+#print axioms LiYau.Jordan.kernel_add
+#print axioms LiYau.Jordan.intertwines
+#print axioms LiYau.Jordan.derivation
+#print axioms LiYau.Rotation.Split.derivation
+#print axioms LiYau.Rotation.Split.kernel
+#print axioms LiYau.Horizontal.ad_derivation
+#print axioms LiYau.Horizontal.rotation_centralizes
