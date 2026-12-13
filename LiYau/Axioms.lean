@@ -1,3 +1,8 @@
+import LiYau.LieAdBound
+import LiYau.LieAdTravel
+import LiYau.LieAdQuotient
+import LiYau.LieAdCentral
+import LiYau.LieAdNaturality
 import LiYau.LieAdPolynomial
 import LiYau.GroupConjugateGrowth
 import LiYau.GroupCurvePacking
@@ -7169,3 +7174,10 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.FormData.IsDirichlet.PolynomialGrowth.conjugate
 #print axioms LiYau.Horizontal.Large.Line.ad_exp
 #print axioms LiYau.Horizontal.polynomial_bracket
+#print axioms LiYau.Horizontal.adjoint_natural
+#print axioms LiYau.Horizontal.adjoint_product
+#print axioms LiYau.Horizontal.polynomial_quotient
+#print axioms LiYau.Horizontal.Travel.ad_norm
+#print axioms LiYau.Horizontal.ad_speed
+#print axioms LiYau.Horizontal.ControlDistance.polynomial_ad
+#print axioms LiYau.Horizontal.Hormander.polynomial_ad

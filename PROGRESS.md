@@ -2437,3 +2437,8 @@ The run started from `cbc1db4` on `codex/compact-spectral-gap`. The top of this 
 
 * [OperatorExpIntertwine](LiYau/OperatorExpIntertwine.lean) gives a uniform bound on a conjugated generator when the original generator is small and the conjugated exponential lies near the identity. Its proof differentiates a curve with equal endpoint values and uses the mean value bound.
 * [GroupConjugateGrowth](LiYau/GroupConjugateGrowth.lean) packs separated points on a conjugated short arc to bound the norm of the conjugate by a polynomial in distance. [LieAdPolynomial](LiYau/LieAdPolynomial.lean) specializes this to `Horizontal.polynomial_bracket`. Both targets built and 16,610 constants passed the axiom audit. The next step is bounding Ad itself, including central components.
+
+### Polynomial growth controls Ad
+
+* [LieAdNaturality](LiYau/LieAdNaturality.lean) proves equivariance of the infinitesimal adjoint map. [LieAdQuotient](LiYau/LieAdQuotient.lean) gives polynomial bounds modulo its kernel. [LieAdCentral](LiYau/LieAdCentral.lean) controls every bracket by the product of the quotient norms using a linear section.
+* [LieAdTravel](LiYau/LieAdTravel.lean) bounds the speed of Ad on subunit arcs and integrates along finite travels. [LieAdBound](LiYau/LieAdBound.lean) proves `Horizontal.Hormander.polynomial_ad` with no assumption on the centre. Both targets built and 16,654 constants including 10,579 theorems passed the axiom audit. Global doubling is still to be deduced.
