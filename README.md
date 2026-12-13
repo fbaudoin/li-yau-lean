@@ -212,7 +212,7 @@ hypotheses (fields of interface structures) that state
 
 [FormWBEReps](LiYau/FormWBEReps.lean) proves the same-ball (2,2)-Poincaré inequality directly from the intrinsic form, kernel, doubling and weak Bakry–Émery at a positive scale. [FormRowBound](LiYau/FormRowBound.lean) supplies the required row bounds without LY or PHI.
 
-[The axiom audit](LiYau/Axioms.lean) checks 3,454 declarations.
+[The axiom audit](LiYau/Axioms.lean) checks 3,468 declarations.
 One uses no axioms. The others depend only on `propext`, `Classical.choice`
 and `Quot.sound`. The hypotheses supplied through structures remain explicit.
 
@@ -1070,8 +1070,8 @@ formalized.
 | Proposition `prop:intrinsic-id` | [VectorForm.SmoothDensity.intrinsic](LiYau/VectorSmoothDensity.lean) for global smooth vector fields with smooth positive density and the polar speed on absolutely continuous paths. [ControlDistance.intrinsic](LiYau/VectorIntrinsic.lean) treats differentiable control arcs separately. Locally Lipschitz factorizations remain open. |
 | Corollary `cor:BG-LY` | `Kernel.BG.li_yau` from the quoted smooth-data semigroup bound under the intrinsic form assumptions |
 | Corollary `cor:BG-Poincare` | `Kernel.BG.poincare` under the same inputs for the local form domain near the closed ball |
-| Lemma `lem:DG-local` | [VectorForm.LocalInterior.dg_local](LiYau/VectorLocalLY.lean) from the patchwise DG interior estimates of orders zero and one. [SmoothDensity.dg](LiYau/VectorChartInterior.lean) reduces these to the Euclidean estimate for bounded uniformly bracket-generating systems in dimension at least three |
-| Proposition `prop:Hormander-local-LY` | `VectorForm.LocalInterior.local_ly` for smooth positive classical solutions, conditional on that same local input |
+| Lemma `lem:DG-local` | [VectorForm.LocalInterior.dg_local](LiYau/VectorLocalLY.lean) from the patchwise DG interior estimates of orders zero and one. [DGOrders.uniform](LiYau/VectorDGOrders.lean) and [SmoothDensity.dg](LiYau/VectorChartInterior.lean) reduce these to the two estimates for an individual Euclidean solution in dimension at least three |
+| Proposition `prop:Hormander-local-LY` | [SmoothDensity.local_bracket](LiYau/VectorLocalBracket.lean) for positive classical solutions under full bracket rank, smooth density and the two Euclidean DG08 estimates |
 | Theorem `thm:compact-LY` | [VectorForm.SmoothDensity.compact_bracket](LiYau/VectorCompactBracket.lean) constructs the metric and kernel for a smooth global system of full bracket rank with smooth density, distributional hypoellipticity and the Euclidean DG input. The compact Lie group case also has `Hormander.compact_estimates` and `Hormander.compact_spectrum` from left-invariant bracket generation. |
 | Proposition `prop:homogeneous-LY` | [VectorForm.weighted_uniform](LiYau/VectorWeightedUniform.lean) and [DegreeOne.estimates](LiYau/VectorWeightedFlow.lean) construct the metric and kernel and prove all-scale, classical and positive weak estimates. They assume positive integer weights, degree one, full bracket rank at zero, distributional hypoellipticity and DG interior estimates. [weighted_dg](LiYau/VectorDGDimensions.lean) only needs the DG estimate in dimension at least three for bounded systems with a uniform bracket bound. Smooth flow dependence and zero divergence are proved. |
 | Theorem `thm:Lie-groups` | `Hormander.estimates` (a), `Hormander.entropy` (c). For (b), equivalence with doubling, polynomial necessity and sufficiency given two-sided power growth at infinity in [LieGroupGrowth](LiYau/LieGroupGrowth.lean). |

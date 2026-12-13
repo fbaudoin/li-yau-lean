@@ -1,3 +1,8 @@
+import LiYau.VectorLocalBracket
+import LiYau.VectorDGOrders
+import LiYau.VectorDGPaste
+import LiYau.VectorDGFailure
+import LiYau.VectorCaloricPatch
 import LiYau.VectorCompactBracket
 import LiYau.VectorChartFlow
 import LiYau.VectorSmoothODE
@@ -5681,3 +5686,22 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.VectorForm.SmoothDensity.localFlows
 #print axioms LiYau.VectorForm.SmoothDensity.control
 #print axioms LiYau.VectorForm.SmoothDensity.compact_bracket
+
+#print axioms LiYau.VectorForm.Caloric.translate
+#print axioms LiYau.VectorForm.Caloric.plus
+#print axioms LiYau.VectorForm.horizontal_plus
+#print axioms LiYau.VectorForm.Caloric.patch
+#print axioms LiYau.VectorForm.Caloric.positive_open
+
+#print axioms LiYau.VectorForm.Packing.disjoint
+#print axioms LiYau.VectorForm.Packing.within_slab
+#print axioms LiYau.VectorForm.Packing.failure
+
+#print axioms LiYau.VectorForm.Packing.failures
+#print axioms LiYau.VectorForm.Packing.paste_eq
+#print axioms LiYau.VectorForm.Packing.paste_solution
+
+#print axioms LiYau.VectorForm.DGOrders.uniform
+#print axioms LiYau.VectorForm.DG08.input
+
+#print axioms LiYau.VectorForm.SmoothDensity.local_bracket

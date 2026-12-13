@@ -1,3 +1,8 @@
+import LiYau.VectorLocalBracket
+import LiYau.VectorDGOrders
+import LiYau.VectorDGPaste
+import LiYau.VectorDGFailure
+import LiYau.VectorCaloricPatch
 import LiYau.VectorCompactBracket
 import LiYau.VectorChartFlow
 import LiYau.VectorSmoothODE
