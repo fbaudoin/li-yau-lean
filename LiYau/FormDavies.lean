@@ -18,7 +18,7 @@ open Real Metric
 
 variable {φ : X → ℝ} {M l R : ℝ} {v : Lp ℝ 2 μ} {A E : Set X}
 omit [CompleteSpace X]
-include K m
+include m
 
 theorem davies_initial (a : LipschitzWith 1 φ) (b : ∀ x, φ x ≤ M) (p : 0 ≤ l)
     (j : ∀ᵐ x ∂μ, v x ≠ 0 → φ x = 0) (ht : 0 < t) :
@@ -33,7 +33,7 @@ theorem davies_initial (a : LipschitzWith 1 φ) (b : ∀ x, φ x ≤ M) (p : 0 �
   apply ge_of_tendsto (r.mono_left (nhdsWithin_le_nhds (s := Ioi 0)))
   filter_upwards [self_mem_nhdsWithin,mem_nhdsWithin_of_mem_nhds (Iio_mem_nhds ht)] with s hs hst
   change 0 < s at hs
-  apply (h.heatWeight_antitone d m K v e a hs ht (le_of_lt hst)).trans
+  apply (h.heatWeight_antitone d m v e a hs ht (le_of_lt hst)).trans
   obtain ⟨i,z⟩ := h.heatWeight_integral v e hs
   dsimp only
   rw [z]
@@ -94,7 +94,7 @@ theorem davies_L2 (j : ∀ᵐ x ∂μ, x ∉ E → v x = 0) (i : MeasurableSet A
     have z : ψ x = R := min_eq_left ((le_infDist e).mpr (sep x hx))
     exact le_of_eq (by rw [daviesWeight,z])
   have H := (mul_le_mul_of_nonneg_left y (exp_pos (-(2*L^2)*t)).le).trans
-    (h.davies_initial d m K a b l g ht)
+    (h.davies_initial d m a b l g ht)
   rw [← mul_assoc,← exp_add,show -(2*L^2)*t + 2*L*R = -(-R^2/(2*t)) by
     unfold L; field_simp; ring,exp_neg] at H
   exact (inv_mul_le_iff₀ (exp_pos _)).mp H

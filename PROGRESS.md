@@ -1856,3 +1856,9 @@ Next prove that `Horizontal.infinitesimal` in LieAdSmooth agrees with the Mathli
 * BookRepresentation uses lower semicontinuity of the L² norm against dense Lipschitz comparisons to recover semigroup representation for arbitrary L² data. No kernel assumptions enter.
 * BookTheorem proves `prop:euclidean-books` and the same optimal coefficient for positive weak solutions. The form is defined by Lipschitz closure. A separate trace-space characterization of its full domain is outside this proof.
 * `lake build LiYau LiYau.Axioms` passed with 2,861 checks and only the standard axioms.
+
+### Kernel-free estimates for lem:kernel-from-VD-PI
+
+* FormDaviesFlow uses core density in the form norm in the weighted-energy argument. FormDavies and FormNashSplit now work without a kernel. FormNashData uses the L¹ contraction for indicator inputs.
+* FormBallData supplies the finite-net volume and integration bounds independently of any heat kernel. FormNash through FormNashIterate now need only intrinsic geometry, local volume doubling and Poincaré. Updated callers, including GroupNash.
+* lake build LiYau LiYau.Axioms passed with 2,866 checks using standard axioms only. Next derive local bounds, oscillation decay and continuous evaluation rows.

@@ -39,7 +39,7 @@ theorem heatWeight_deriv (ht : 0 < t) :
   linarith [h.heatLift_slice v ht (T (h.heatLift v t))]
 
 omit [CompleteSpace X] [μ.IsOpenPosMeasure] in
-include K m e in
+include m e in
 theorem heatWeight_antitone (a : LipschitzWith 1 φ) :
     AntitoneOn (fun r => exp (-(2*l^2)*r) * h.heatWeight T v r) (Ioi 0) := by
   let G := fun r => exp (-(2*l^2)*r) * h.heatWeight T v r
@@ -53,10 +53,14 @@ theorem heatWeight_antitone (a : LipschitzWith 1 φ) :
   rw [interior_Ioi] at hr
   change deriv G r ≤ 0
   rw [(R r hr).deriv]
-  obtain ⟨g,c,k⟩ := K.continuous_version hr v
-  have i : ⇑(D.j (h.heatLift v r)) =ᵐ[μ] g := by rw [h.j_heatLift _ hr]; exact k
-  have j := h.davies_energy d m a e c i
-  change -(l^2 * h.heatWeight T v r) ≤ _ at j
+  have j : -(l^2 * h.heatWeight T v r) ≤ D.energy (h.heatLift v r) (T (h.heatLift v r)) := by
+    obtain ⟨u,t⟩ := h.coreLift_seq (h.heatLift v r)
+    have A : Continuous (fun w => -(l^2 * inner ℝ (D.j (T w)) (D.j w))) :=
+      (continuous_const.mul ((D.j.continuous.comp T.continuous).inner D.j.continuous)).neg
+    have B : Continuous (fun w => D.energy w (T w)) :=
+      D.energy.continuous.clm_apply T.continuous
+    exact (isClosed_le A B).mem_of_tendsto t (Eventually.of_forall fun n =>
+      h.davies_energy d m a e (u n).val.continuous (h.coreLift_ae (u n)))
   nlinarith only [mul_le_mul_of_nonneg_left j (exp_pos (-(2*l^2)*r)).le]
 
 omit [CompleteSpace X] [μ.IsOpenPosMeasure] [BorelSpace X] [LocallyCompactSpace X]

@@ -1,5 +1,6 @@
 import LiYau.FormDaviesKernel
 import LiYau.FormKernelMass
+import LiYau.FormHeatL1
 
 /-! # Heat mass and energy estimates for local Nash iteration -/
 open Set Filter Topology MeasureTheory Real Metric
@@ -15,32 +16,22 @@ variable {r s t : ℝ} {a : F} {o : X}
 namespace Kernel
 variable (K : h.Kernel p)
 
-omit [LocallyCompactSpace X] [μ.Regular] in
-include K in
-theorem indicator_mass [μ.IsOpenPosMeasure] {E : Set X} (i : MeasurableSet E)
+omit [LocallyCompactSpace X] [μ.Regular] [SecondCountableTopology X] [BorelSpace X] in
+theorem indicator_mass {E : Set X} (i : MeasurableSet E)
     (k : μ E < ⊤) (ht : 0 < t) :
     Integrable (h.heat t (indicatorConstLp 2 i k.ne (1:ℝ))) μ ∧
     (∫ y, |h.heat t (indicatorConstLp 2 i k.ne (1:ℝ)) y| ∂μ) ≤ (μ E).toReal := by
-  let : IsFiniteMeasure (μ.restrict E) := isFiniteMeasure_restrict.mpr k.ne
-  let f := fun q : X × X => p t q.1 q.2
-  have c : Continuous f := K.spatial _ ht
-  have j : Integrable f ((μ.restrict E).prod μ) := by
-    refine (integrable_prod_iff c.aestronglyMeasurable).mpr
-      ⟨Eventually.of_forall (K.integrable ht),?_⟩
-    refine (integrable_const (1:ℝ)).mono'
-      (c.aestronglyMeasurable.norm.integral_prod_right') ?_
-    filter_upwards with x
-    rw [Real.norm_of_nonneg (integral_nonneg (fun _ => norm_nonneg _))]
-    simpa only [f,Real.norm_of_nonneg (K.pos _ ht _ _).le] using K.mass_le_one ht x
-  have e := K.heat_indicator h i k ht
-  refine ⟨j.integral_prod_right.congr e.symm,?_⟩
-  have l : (fun y => |h.heat t (indicatorConstLp 2 i k.ne (1:ℝ)) y|) =ᵐ[μ]
-      fun y => ∫ x in E, p t x y ∂μ := by
-    filter_upwards [e] with y hy
-    rw [hy,abs_of_nonneg (integral_nonneg fun x => (K.pos _ ht x y).le)]
-  rw [integral_congr_ae l,← integral_integral_swap j]
-  exact (integral_mono j.integral_prod_left (integrable_const 1)
-    (K.mass_le_one ht)).trans_eq (by simp [Measure.real])
+  let w := indicatorConstLp 2 i k.ne (1:ℝ)
+  have e : ⇑w =ᵐ[μ] E.indicator (fun _ => (1:ℝ)) := indicatorConstLp_coeFn
+  have a : Integrable w μ := ((integrableOn_const k.ne).integrable_indicator i).congr e.symm
+  have b : ∀ᵐ x ∂μ, 0 ≤ w x := e.mono fun x hx => by rw [hx];by_cases h : x ∈ E <;> simp [h]
+  obtain ⟨u,v⟩ := h.heat_mass ht.le a b
+  refine ⟨u,?_⟩
+  have j := h.heat_nonneg ht.le w b
+  refine (integral_congr_ae (j.mono fun _ hx => abs_of_nonneg hx)).trans_le ?_
+  refine v.trans_eq ?_
+  rw [integral_congr_ae e,integral_indicator i]
+  simp [Measure.real]
 
 end Kernel
 

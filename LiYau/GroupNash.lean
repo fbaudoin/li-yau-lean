@@ -77,7 +77,7 @@ theorem group_local_nash : HeatNash h R c 1 := by
     rw [one_mul]
     exact mul_le_mul (by linarith [sq_nonneg (ε*r)])
       (mul_le_mul_of_nonneg_right H h₀) (by positivity) (by positivity)
-  have q := K.net_volume h d m hc Dbl pε u hr j (n:=n) (x:=o) (o:=o)
+  have q := net_volume h d m hc Dbl pε u hr j (n:=n) (x:=o) (o:=o)
     (by rw [dist_self];positivity)
   rw [← group_ball μ o (ε*r)]
   have l' : 0 < (μ (ball o (ε*r))).toReal := G.V_pos o (mul_pos pε hr)

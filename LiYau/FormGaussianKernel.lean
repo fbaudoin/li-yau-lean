@@ -39,7 +39,7 @@ theorem dg_short (E A : Set X) (a : MeasurableSet E) (i : MeasurableSet A)
     apply integral_congr_ae
     filter_upwards with x
     by_cases hx : x ∈ E <;> simp [hx]
-  have z := h.davies_L2 d m K g i r (fun x hx y hy => dist_comm y x ▸ sep y hy x hx) hs
+  have z := h.davies_L2 d m g i r (fun x hx y hy => dist_comm y x ▸ sep y hy x hx) hs
   rw [q] at z
   have w : (∫ _ in A, c^2 ∂μ) ≤ ∫ x in A, (h.heat s v x)^2 ∂μ := by
     apply integral_mono_ae (integrableOn_const j.ne)

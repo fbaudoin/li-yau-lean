@@ -66,7 +66,7 @@ theorem exterior_heat (o : X) (p : 0 < R)
     have q0 : (fun x => (h.heat t v x)^2) =ᵐ[μ.restrict A] fun x => (f x)^2 :=
       ae_restrict_of_ae (e.mono fun x hx => congrArg (fun r : ℝ => r^2) hx)
     rw [← integral_congr_ae q0]
-    apply (h.davies_L2 d m K j measurableSet_ball.compl p.le (by
+    apply (h.davies_L2 d m j measurableSet_ball.compl p.le (by
       intro x hx y hy
       have g : 2*R ≤ dist x o := not_lt.mp hx
       rw [mem_ball] at hy

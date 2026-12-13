@@ -15,19 +15,19 @@ variable (m : h.Intrinsic d) [CompleteSpace X] [μ.IsOpenPosMeasure]
   {l : ℝ} {φ : X → ℝ} {v : Lp ℝ 2 μ}
 namespace Kernel
 variable (K : h.Kernel p)
-include K m
+include m
 
 def weightedMass (h : D.IsDirichlet) (v : Lp ℝ 2 μ) (r l : ℝ) (φ : X → ℝ) :=
   ∫ x, daviesWeight (l/r) φ x * (h.heat (r^2) v x)^2 ∂μ
 
-omit K [CompleteSpace X] in
+omit [CompleteSpace X] in
 theorem weighted_integrable (v : Lp ℝ 2 μ) (a : LipschitzWith 1 φ) (b : ∀ x, φ x ≤ M)
     (p : 0 ≤ l) (hr : 0 < r) :
     Integrable (fun x => daviesWeight (l/r) φ x * (h.heat (r^2) v x)^2) μ := by
   obtain ⟨_,e⟩ := h.davies_multiplier d m a b (div_nonneg p hr.le)
   exact (h.heatWeight_integral v e (pow_pos hr 2)).1
 
-omit K [CompleteSpace X] in
+omit [CompleteSpace X] in
 theorem weighted_lower (v : Lp ℝ 2 μ) (a : LipschitzWith 1 φ) (b : ∀ x, φ x ≤ M)
     (i : ∀ x, 0 ≤ φ x) (p : 0 ≤ l) (hr : 0 < r) :
     ‖h.heat (r^2) v‖^2 ≤ weightedMass h v r l φ := by
@@ -42,7 +42,7 @@ omit [CompleteSpace X] in
 theorem weighted_initial (a : LipschitzWith 1 φ) (b : ∀ x, φ x ≤ M)
     (p : 0 ≤ l) (j : ∀ᵐ x ∂μ, v x ≠ 0 → φ x = 0) (hr : 0 < r) :
     weightedMass h v r l φ ≤ exp (2*l^2)*‖v‖^2 := by
-  have H := h.davies_initial d m K a b (div_nonneg p hr.le) j (pow_pos hr 2)
+  have H := h.davies_initial d m a b (div_nonneg p hr.le) j (pow_pos hr 2)
   rw [show -(2*(l/r)^2)*r^2 = -(2*l^2) by field_simp,exp_neg,inv_mul_le_iff₀ (exp_pos _)] at H
   exact H
 
@@ -53,7 +53,7 @@ theorem weighted_double (v : Lp ℝ 2 μ) (a : LipschitzWith 1 φ) (b : ∀ x, �
   obtain ⟨T,e⟩ := h.davies_multiplier d m a b (show 0 ≤ 2*l/r by positivity)
   have f := pow_pos hr 2
   have g := pow_pos (half_pos hr) 2
-  have L := h.heatWeight_antitone d m K v e a (show (r/2)^2 ∈ Ioi (0:ℝ) from g) (show r^2 ∈ Ioi (0:ℝ) from f) (by nlinarith)
+  have L := h.heatWeight_antitone d m v e a (show (r/2)^2 ∈ Ioi (0:ℝ) from g) (show r^2 ∈ Ioi (0:ℝ) from f) (by nlinarith)
   dsimp only at L
   rw [(h.heatWeight_integral v e f).2,(h.heatWeight_integral v e g).2,
     show -(2*(2*l/r)^2)*r^2 = -(8*l^2) by field_simp;ring,

@@ -49,7 +49,7 @@ theorem intrinsic_dg (hf : Measurable f) (i : MeasurableSet A)
     ← ENNReal.ofReal_mul (exp_pos _).le,← ofReal_integral_eq_lintegral_ofReal
       (sq_L2 (h.heat t v) EventuallyEq.rfl).1.integrableOn (Eventually.of_forall fun _ => sq_nonneg _)]
   apply ENNReal.ofReal_le_ofReal
-  have H := h.davies_L2 d m K g i r sep ht
+  have H := h.davies_L2 d m g i r sep ht
   rw [← (sq_L2 v q.coeFn_toLp).2] at H
   simpa only [sq_abs] using H
 

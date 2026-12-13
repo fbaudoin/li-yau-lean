@@ -59,7 +59,7 @@ theorem nash_row (hr : 0 < r) (j : r ≤ R) (o : X) :
     Integrable (fun x => exp (2*(l/r)*dist x o) * p (r^2) o x ^ 2) μ ∧
     (∫ x, exp (2*(l/r)*dist x o) * p (r^2) o x ^ 2 ∂μ) ≤
       nashCost hc hC hl / (μ (ball o r)).toReal :=
-  K.nash_row_from_heat h d m hc Dbl hC hl (K.heat_nash_of_pi h d m hc Dbl hC P) hr j o
+  K.nash_row_from_heat h d m hc Dbl hC hl (heat_nash_of_pi h d m hc Dbl hC P) hr j o
 
 theorem nash_diagonal (hr : 0 < r) (j : r ≤ R) (o : X) :
     p (r^2+r^2) o o ≤ nashCost hc hC hl / (μ (ball o r)).toReal := by

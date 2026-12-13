@@ -15,7 +15,7 @@ variable (m : h.Intrinsic d) [CompleteSpace X] [μ.IsOpenPosMeasure]
   {l : ℝ} {φ : X → ℝ} {v : Lp ℝ 2 μ}
 namespace Kernel
 variable (K : h.Kernel p)
-include K m
+include m
 
 omit [CompleteSpace X] in
 theorem weighted_split (v : Lp ℝ 2 μ) (a : LipschitzWith 1 φ) (b : ∀ x, φ x ≤ M)
@@ -29,7 +29,7 @@ theorem weighted_split (v : Lp ℝ 2 μ) (a : LipschitzWith 1 φ) (b : ∀ x, φ
   let w := fun x => daviesWeight (l/r) φ x * (h.heat (r^2) v x)^2
   have I : Integrable w μ := weighted_integrable h d m v a b p hr
   have J := weighted_integrable h d m v a b (show 0 ≤ 2*l by positivity) hr
-  have H := K.weighted_double h d m v a b p hr
+  have H := weighted_double h d m v a b p hr
   have S : MeasurableSet A := measurableSet_ball
   rw [show weightedMass h v r l φ = _ from (integral_add_compl S I).symm]
   apply add_le_add

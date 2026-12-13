@@ -1,3 +1,4 @@
+import LiYau.FormBallData
 import LiYau.BookTheorem
 import LiYau.BookRepresentation
 import LiYau.BookSemigroup
@@ -4550,3 +4551,9 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Book.sharp
 #print axioms LiYau.Book.weak_optimal
 #print axioms LiYau.Book.euclidean_books
+
+#print axioms LiYau.FormData.IsDirichlet.BallData.volume_double
+#print axioms LiYau.FormData.IsDirichlet.BallData.volume_move
+#print axioms LiYau.FormData.IsDirichlet.BallData.packing
+#print axioms LiYau.FormData.IsDirichlet.BallData.net_integral
+#print axioms LiYau.FormData.IsDirichlet.BallData.net_cover_integral
