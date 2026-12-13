@@ -1,3 +1,12 @@
+import LiYau.VectorOpenHormander
+import LiYau.VectorOpenWeak
+import LiYau.VectorRegularCut
+import LiYau.VectorPathPositive
+import LiYau.VectorPathHarnack
+import LiYau.VectorPathBound
+import LiYau.VectorPathChain
+import LiYau.VectorOpenRegular
+import LiYau.VectorOpenChart
 import LiYau.VectorOpenGlue
 import LiYau.LieCharacterization
 import LiYau.LieSmoothIff
@@ -7520,3 +7529,17 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.VectorForm.weak_distributional_on
 #print axioms LiYau.VectorForm.DensityChart.chart_square_on
 #print axioms LiYau.VectorForm.DensityChart.equation_on
+#print axioms LiYau.VectorForm.SmoothDensity.regular_on
+#print axioms LiYau.VectorForm.SmoothDensity.smooth_on
+#print axioms LiYau.VectorForm.SmoothDensity.caloric_on
+#print axioms LiYau.VectorForm.Velocity.diagonal
+#print axioms LiYau.VectorForm.Travel.compare
+#print axioms LiYau.VectorForm.ControlDistance.compare
+#print axioms LiYau.VectorForm.ControlDistance.harnack
+#print axioms LiYau.VectorForm.LocalEstimate.comparison
+#print axioms LiYau.VectorForm.LocalComparison.positive
+#print axioms LiYau.VectorForm.Caloric.cut
+#print axioms LiYau.VectorForm.Caloric.regular
+#print axioms LiYau.VectorForm.SmoothDensity.local_weak
+#print axioms LiYau.VectorForm.SmoothDensity.local_weak_hormander
+#print axioms LiYau.VectorForm.SmoothDensity.complete_smooth_kernel

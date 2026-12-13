@@ -2624,3 +2624,9 @@ The run started from `cbc1db4` on `codex/compact-spectral-gap`. The top of this 
 
 * `VectorForm.weak_distributional_on` and `DensityChart.equation_on` now work on any open spatial patch. The previous statements on the full strip follow by specialization. `VectorForm.open_glue` pastes local smooth representatives using a countable subcover and equality of continuous versions.
 * Lake rebuilt the downstream modules and both targets, and CheckAxioms passed (11,523 theorems). Independent trust-zero and incremental kernel replay passed through `dd60056`. Next apply these results on arbitrary time intervals in `SmoothDensity.caloric_on`.
+
+### Local weak solutions and complete Hörmander kernels
+
+* `VectorForm.SmoothDensity.caloric_on` gives a smooth representative on an open rectangle with bracket rank on its spatial patch. The representative agrees almost everywhere for the product measure and is unique among continuous versions. `Caloric.regular` verifies form regularity under Lipschitz cutoffs.
+* [VectorOpenHormander](LiYau/VectorOpenHormander.lean) proves `local_weak_hormander` under global bracket generation. It includes strict pointwise positivity, comparison along horizontal curves and uniform interior estimates for the representative of an integrated weak solution. `complete_smooth_kernel` gives joint smoothness on complete spaces.
+* Both Lake targets and CheckAxioms passed (11,560 theorems). Next identify the book form domain using matching boundary traces.
