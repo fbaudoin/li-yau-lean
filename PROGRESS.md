@@ -2517,3 +2517,8 @@ The run started from `cbc1db4` on `codex/compact-spectral-gap`. The top of this 
 
 * `Horizontal.Hormander.solvable_doubling` derives all-scale volume doubling from the polynomial upper bound alone, via the adjoint flag, nilshadow and rotating charts. `solvable_iff` proves both equivalences, `solvable_estimates` supplies common constants for the kernel, positive weak and classical solutions, and `solvable_gradient` gives a time-independent gradient constant.
 * Both Lake targets and the axiom checker passed (17,476 declarations including 11,014 theorems across 1,792 audited modules). The outstanding general case is polynomial growth with non-solvable Lie algebra and unbounded adjoint image. The compact quotient above the lowering ideal may then have a noncommuting semisimple part.
+
+### Compact actions for the non-solvable quotient
+
+* `Levi.fixed` minimizes the maximum of a Euclidean norm over a compact operator family. `Bounded.reduce` obtains an infinitesimally fixed representative of an invariant coset. `Bounded.hom` passes the bound to spaces of linear maps, hence also bilinear maps.
+* Both Lake targets and the axiom checker passed. Independent trust-zero rebuilding and incremental kernel replay passed through `c9ceb0b`. Next, prove the first and second Whitehead lemmas in this setting to split abelian extensions.

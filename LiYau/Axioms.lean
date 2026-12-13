@@ -1,3 +1,6 @@
+import LiYau.LeviHom
+import LiYau.LeviAction
+import LiYau.LeviFixed
 import LiYau.LieSolvable
 import LiYau.BlowFull
 import LiYau.BlowRank
@@ -7355,3 +7358,8 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Horizontal.Hormander.solvable_estimates
 #print axioms LiYau.Horizontal.Hormander.solvable_gradient
 #print axioms LiYau.Horizontal.Hormander.solvable_iff
+#print axioms LiYau.Levi.fixed
+#print axioms LiYau.Levi.Bounded.fixedPoint
+#print axioms LiYau.Levi.Bounded.reduce
+#print axioms LiYau.Levi.hom_word
+#print axioms LiYau.Levi.Bounded.hom
