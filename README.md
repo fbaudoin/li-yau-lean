@@ -52,6 +52,8 @@ Lean 4 (`leanprover/lean4:v4.37.0-rc2`) and Mathlib (master, pinned in `lake-man
 
 ## From Lie group geometry to heat estimates
 
+[CDCompact](LiYau/CDCompact.lean) and [CDPositive](LiYau/CDPositive.lean) prove the two-gradient estimate directly by a maximum principle on compact manifolds. [CDKernel](LiYau/CDKernel.lean) gives the Li–Yau and Poincaré corollaries for a smooth heat kernel satisfying the classical equation. The hypotheses include the smooth operator calculus, horizontal and vertical commutation, generalized CD and identification of the horizontal square with the form density. In Lean the curvature lower bound is −R.
+
 [BGSmooth](LiYau/BGSmooth.lean) passes differential estimates on smooth nonnegative densities to the heat kernel by strong convergence after half the heat time. [BGPoincare](LiYau/BGPoincare.lean) derives Li–Yau and the real integral same-ball (1,1)-Poincaré inequality from the nonvertical part of the semigroup estimate quoted from Baudoin–Garofalo. The input is explicit in `Kernel.BG.Semigroup` with b = 1 + 3κ/(2ρ₂) and R = max(0, −ρ₁).
 
 [LieCompact](LiYau/LieCompact.lean) and [LieCompactSpectrum](LiYau/LieCompactSpectrum.lean) prove the compact Lie group case. The optimal first-power gradient exponent on smooth functions equals the optimal exponent on the full form domain and the first positive eigenvalue of the smooth sum of squares with a minus sign. [LieEigenTranslate](LiYau/LieEigenTranslate.lean) smooths by averaging left translations.
@@ -205,7 +207,7 @@ hypotheses (fields of interface structures) that state
 
 [FormWBEReps](LiYau/FormWBEReps.lean) proves the same-ball (2,2)-Poincaré inequality directly from the intrinsic form, kernel, doubling and weak Bakry–Émery at a positive scale. [FormRowBound](LiYau/FormRowBound.lean) supplies the required row bounds without LY or PHI.
 
-[The axiom audit](LiYau/Axioms.lean) checks 2,983 declarations.
+[The axiom audit](LiYau/Axioms.lean) checks 2,997 declarations.
 One uses no axioms. The others depend only on `propext`, `Classical.choice`
 and `Quot.sound`. The hypotheses supplied through structures remain explicit.
 

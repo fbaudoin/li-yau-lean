@@ -1,3 +1,12 @@
+import LiYau.CDKernel
+import LiYau.CDSemigroup
+import LiYau.CDPositive
+import LiYau.CDCompact
+import LiYau.CDMaximum
+import LiYau.CDQuantity
+import LiYau.CDWeights
+import LiYau.CDEvolution
+import LiYau.CDCalculus
 import LiYau.BGPoincare
 import LiYau.FormL1Poincare
 import LiYau.BGKernel
@@ -4802,3 +4811,26 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.FormData.IsDirichlet.Kernel.BG.control
 #print axioms LiYau.FormData.IsDirichlet.Kernel.BG.li_yau
 #print axioms LiYau.FormData.IsDirichlet.Kernel.BG.poincare
+
+#print axioms LiYau.Curvature.Smooth.time
+
+#print axioms LiYau.Curvature.Calculus.log_heat
+#print axioms LiYau.Curvature.Calculus.LogHeat.horizontal
+#print axioms LiYau.Curvature.Calculus.LogHeat.vertical
+
+#print axioms LiYau.Curvature.square_bound
+
+#print axioms LiYau.Curvature.Calculus.LogHeat.bound
+
+#print axioms LiYau.Curvature.Calculus.maximum_bound
+
+#print axioms LiYau.Curvature.Calculus.LogHeat.estimate
+
+#print axioms LiYau.Curvature.Calculus.positive
+#print axioms LiYau.Curvature.Calculus.horizontal_bound
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.BG.of_CD
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.BG.compact_LY
+#print axioms LiYau.FormData.IsDirichlet.Kernel.BG.compact_poincare
+#print axioms LiYau.FormData.IsDirichlet.Kernel.variable_kernel_LY

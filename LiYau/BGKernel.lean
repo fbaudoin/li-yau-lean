@@ -46,16 +46,18 @@ private theorem fix_coeff {g v : ℝ} (ht : 0 < t) (c : 0 ≤ C)
     _ = δ*v + δ/α*(C/t) := by rw [mul_add,← mul_assoc,div_mul_cancel₀ _ y.ne']
     _ ≤ _ := by rw [mul_div_assoc];gcongr
 
-theorem semigroup_LY (c : 0 < C) (q : 0 ≤ ρ) (j : 1 ≤ δ)
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ X] in
+theorem variable_kernel_LY (c : 0 < C) (q : 0 ≤ ρ) (j : 1 ≤ δ)
     (u : ∀ t > 0, ρ*t < 1 → 1 ≤ a t ∧ a t ≤ δ ∧ b t ≤ C/t)
-    (l : ∀ t > 0, ρ*t < 1 → ∀ f : X → ℝ, CMDiff ∞ f → HasCompactSupport f →
-      (∀ x, 0 ≤ f x) → (∫ x, f x ∂μ) = 1 → DensityEstimate h d p t (a t) (b t) f) :
+    (l : ∀ t > 0, ρ*t < 1 → ∀ x : X,
+      ∀ᵐ y ∂μ, h.localGamma d (fun z => log (p t x z)) y ≤
+        a t * (deriv (fun s => p s x y) t / p t x y) + b t) :
     h.HasLY d p (δ*C) (δ*C*ρ) δ := by
   have k (t) (ht : 0 < t) (i : ρ*t < 1) (x : X) :
       ∀ᵐ y ∂μ, h.localGamma d (fun z => log (p t x z)) y ≤
         δ * (deriv (fun s => p s x y) t / p t x y) + δ*C/t := by
     obtain ⟨r,s,w⟩ := u t ht i
-    filter_upwards [K.smooth_to_kernel h d I ht x (l t ht i)] with y hy
+    filter_upwards [l t ht i x] with y hy
     exact fix_coeff ht c.le r s w (h.localGamma_nonneg d _ _) hy
   rcases q.eq_or_lt with e|e
   · subst ρ
@@ -82,6 +84,14 @@ theorem semigroup_LY (c : 0 < C) (q : 0 ≤ ρ) (j : 1 ≤ δ)
     exact congrArg (· / p t x y) (congrFun (iteratedDeriv_one (f := fun s => p s x y)) t)
   rw [d₁,add_zero]
   exact hy
+
+theorem semigroup_LY (c : 0 < C) (q : 0 ≤ ρ) (j : 1 ≤ δ)
+    (u : ∀ t > 0, ρ*t < 1 → 1 ≤ a t ∧ a t ≤ δ ∧ b t ≤ C/t)
+    (l : ∀ t > 0, ρ*t < 1 → ∀ f : X → ℝ, CMDiff ∞ f → HasCompactSupport f →
+      (∀ x, 0 ≤ f x) → (∫ x, f x ∂μ) = 1 → DensityEstimate h d p t (a t) (b t) f) :
+    h.HasLY d p (δ*C) (δ*C*ρ) δ := by
+  exact K.variable_kernel_LY h d m c q j u
+    (fun t ht i x => K.smooth_to_kernel h d I ht x (l t ht i))
 
 end Kernel
 end
