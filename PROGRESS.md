@@ -2039,3 +2039,10 @@ Next target prop:intrinsic-id for variable smooth vector fields. Start by closin
 * `Travel.path` realizes arbitrary finite concatenations, with finitely many exceptional times. `finite_lipschitz` and `projected_lipschitz` give Lipschitz bounds for smooth projections. `Travel.ac` reparametrizes on the unit interval with integrated cost equal to the original duration.
 * `ControlDistance.subunit` combines this realization with the upper gradient estimate for distance functions, proving equality of both infima. `Accessible.subunit` produces the metric required in the smooth manifold theorems from local accessibility.
 * `lake build LiYau LiYau.Axioms` passed with 3,306 checks, standard axioms only. Next derive local accessibility from brackets.
+
+### Maximal reachable slices and the control metric
+
+* `VectorForm.LocalFlows.accessible` in VectorBracketAccessible proves the small-time neighborhood conclusion of Chow–Rashevskii given full bracket rank everywhere and joint smoothness of local flows. `LocalFlows` asks for the local ODE with initial value and joint smoothness near each (0,x), without a group law, completeness, or any transport bound.
+* A slice of maximal dimension in a short orbit must contain the generators in its tangent spaces, since a transverse field would give a larger slice by flowing for a short signed time. Tangency passes to brackets by a closed-subspace derivative argument. Full dimension gives an open set by the inverse function theorem. Reversing short trips brings that neighborhood back to the starting point.
+* `LocalFlows.subunit` produces the compatible polar metric on preconnected manifolds. Joint smooth dependence of local ODE solutions on initial data is still needed. The ordinary pointwise local integral-curve existence result alone does not provide it.
+* `lake build LiYau LiYau.Axioms` passed with 3,326 checks, standard axioms only. Independent replay passed. Next use the constructed metric in the two manifold estimates.

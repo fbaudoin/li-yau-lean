@@ -1,3 +1,11 @@
+import LiYau.VectorBracketAccessible
+import LiYau.VectorSliceExtend
+import LiYau.VectorSliceMotion
+import LiYau.VectorSliceDerivative
+import LiYau.VectorSliceSplit
+import LiYau.VectorSliceOrbit
+import LiYau.VectorSliceOpen
+import LiYau.VectorBracketTangent
 import LiYau.VectorTravelDistance
 import LiYau.VectorTravelAC
 import LiYau.VectorTravelProjection
@@ -5425,3 +5433,31 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 
 #print axioms LiYau.VectorForm.ControlDistance.subunit
 #print axioms LiYau.VectorForm.Accessible.subunit
+
+#print axioms LiYau.VectorForm.slice_derivative
+#print axioms LiYau.VectorForm.slice_word
+#print axioms LiYau.VectorForm.slice_top
+
+#print axioms LiYau.VectorForm.slice_start
+#print axioms LiYau.VectorForm.slice_open
+
+#print axioms LiYau.VectorForm.Orbit.self
+#print axioms LiYau.VectorForm.Orbit.comp
+#print axioms LiYau.VectorForm.Orbit.back
+#print axioms LiYau.VectorForm.Slice.start
+#print axioms LiYau.VectorForm.Slice.finish
+
+#print axioms LiYau.VectorForm.slice_split
+
+#print axioms LiYau.VectorForm.initial_derivative
+#print axioms LiYau.VectorForm.slice_derivative_extend
+
+#print axioms LiYau.VectorForm.flow_travel
+#print axioms LiYau.VectorForm.flow_orbit
+
+#print axioms LiYau.VectorForm.Slice.extend
+
+#print axioms LiYau.VectorForm.Slice.maximal
+#print axioms LiYau.VectorForm.LocalFlows.full
+#print axioms LiYau.VectorForm.LocalFlows.accessible
+#print axioms LiYau.VectorForm.LocalFlows.subunit

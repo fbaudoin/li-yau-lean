@@ -1,3 +1,11 @@
+import LiYau.VectorBracketAccessible
+import LiYau.VectorSliceExtend
+import LiYau.VectorSliceMotion
+import LiYau.VectorSliceDerivative
+import LiYau.VectorSliceSplit
+import LiYau.VectorSliceOrbit
+import LiYau.VectorSliceOpen
+import LiYau.VectorBracketTangent
 import LiYau.VectorTravelDistance
 import LiYau.VectorTravelAC
 import LiYau.VectorTravelProjection
