@@ -1862,3 +1862,10 @@ Next prove that `Horizontal.infinitesimal` in LieAdSmooth agrees with the Mathli
 * FormDaviesFlow uses core density in the form norm in the weighted-energy argument. FormDavies and FormNashSplit now work without a kernel. FormNashData uses the L¹ contraction for indicator inputs.
 * FormBallData supplies the finite-net volume and integration bounds independently of any heat kernel. FormNash through FormNashIterate now need only intrinsic geometry, local volume doubling and Poincaré. Updated callers, including GroupNash.
 * lake build LiYau LiYau.Axioms passed with 2,866 checks using standard axioms only. Next derive local bounds, oscillation decay and continuous evaluation rows.
+
+### Local heat bounds and De Giorgi sublevel iteration
+
+* RegularAverage and RegularHeat prove almost-everywhere local bounds uniform over initial data in the unit ball of L², for the solution and its operator. The finite net proof uses Poincaré to control the excess over the dyadic mean bound.
+* RegularSuper derives the integrated supersolution test from the operator identity for bounded affine transforms on a ball. RegularCut, RegularTest and RegularEnergy give the truncation Caccioppoli estimate by measurable level locality and the bounded Leibniz rule.
+* RegularScale and RegularSmall prove that sufficiently small relative measure below 1 forces a lower bound of 1/2 almost everywhere on the half ball if the rescaled negative source is at most 1. The threshold is uniform over the allowed radii.
+* lake build LiYau LiYau.Axioms passed with 2,881 checks using standard axioms only. Next use a logarithmic test, Poincaré and the small-sublevel result to contract oscillations.

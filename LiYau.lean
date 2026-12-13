@@ -1,3 +1,11 @@
+import LiYau.RegularSmall
+import LiYau.RegularScale
+import LiYau.RegularEnergy
+import LiYau.RegularTest
+import LiYau.RegularSuper
+import LiYau.RegularCut
+import LiYau.RegularHeat
+import LiYau.RegularAverage
 import LiYau.FormBallData
 import LiYau.BookTheorem
 import LiYau.BookRepresentation

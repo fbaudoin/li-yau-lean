@@ -1,3 +1,11 @@
+import LiYau.RegularSmall
+import LiYau.RegularScale
+import LiYau.RegularEnergy
+import LiYau.RegularTest
+import LiYau.RegularSuper
+import LiYau.RegularCut
+import LiYau.RegularHeat
+import LiYau.RegularAverage
 import LiYau.FormBallData
 import LiYau.BookTheorem
 import LiYau.BookRepresentation
@@ -4557,3 +4565,26 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.FormData.IsDirichlet.BallData.packing
 #print axioms LiYau.FormData.IsDirichlet.BallData.net_integral
 #print axioms LiYau.FormData.IsDirichlet.BallData.net_cover_integral
+
+#print axioms LiYau.FormData.IsDirichlet.Regularity.average_bound
+
+#print axioms LiYau.FormData.IsDirichlet.Regularity.meanRow_pair
+#print axioms LiYau.FormData.IsDirichlet.Regularity.heat_bound
+#print axioms LiYau.FormData.IsDirichlet.Regularity.heat_local
+
+#print axioms LiYau.FormData.IsDirichlet.Regularity.cutoff
+
+#print axioms LiYau.FormData.IsDirichlet.Regularity.super_of_operator
+
+#print axioms LiYau.FormData.IsDirichlet.Regularity.test
+#print axioms LiYau.FormData.IsDirichlet.Regularity.product
+#print axioms LiYau.FormData.IsDirichlet.Regularity.low_rule
+
+#print axioms LiYau.FormData.IsDirichlet.Regularity.energy
+
+#print axioms LiYau.FormData.IsDirichlet.Regularity.cost_scale
+#print axioms LiYau.FormData.IsDirichlet.Regularity.reduce_step
+#print axioms LiYau.FormData.IsDirichlet.Regularity.scale_choice
+
+#print axioms LiYau.FormData.IsDirichlet.Regularity.sublevel_step
+#print axioms LiYau.FormData.IsDirichlet.Regularity.small
