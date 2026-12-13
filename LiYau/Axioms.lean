@@ -1,3 +1,16 @@
+import LiYau.LieGradedLY
+import LiYau.LieGrading
+import LiYau.LieUnimodular
+import LiYau.LieDilation
+import LiYau.HaarGraded
+import LiYau.HaarAutomorphism
+import LiYau.HaarDetRate
+import LiYau.HaarRate
+import LiYau.HaarChartBounds
+import LiYau.HaarChartSets
+import LiYau.HaarChartDerivative
+import LiYau.HaarChartCompare
+import LiYau.HaarChartFubini
 import LiYau.LieGrowth
 import LiYau.GroupPower
 import LiYau.LieControlLY
@@ -3496,3 +3509,47 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Horizontal.ControlDistance.dimension
 #print axioms LiYau.Horizontal.ControlDistance.small_volume
 #print axioms LiYau.Horizontal.ControlDistance.power_volume
+
+#print axioms LiYau.HaarChart.average
+
+#print axioms LiYau.HaarChart.compare
+#print axioms LiYau.HaarChart.jac_bounds
+
+#print axioms LiYau.HaarChart.shift_near
+
+#print axioms LiYau.HaarChart.compact_inside
+#print axioms LiYau.HaarChart.sets
+
+#print axioms LiYau.HaarChart.bounds
+
+#print axioms LiYau.HaarChart.pow_compare
+#print axioms LiYau.HaarChart.iterate
+#print axioms LiYau.HaarChart.rate
+
+#print axioms LiYau.HaarChart.det_rate
+
+#print axioms LiYau.HaarChart.char_image
+#print axioms LiYau.HaarChart.char_det
+
+#print axioms LiYau.HaarChart.diagonal_det
+#print axioms LiYau.HaarChart.eigen
+#print axioms LiYau.HaarChart.graded
+
+#print axioms LiYau.Horizontal.Scales.derivative
+#print axioms LiYau.Horizontal.Scales.pair
+#print axioms LiYau.Horizontal.pair_scale
+#print axioms LiYau.Horizontal.Scales.distance
+
+#print axioms LiYau.Horizontal.div_zero
+#print axioms LiYau.Horizontal.laplace_eq_sum
+
+#print axioms LiYau.Horizontal.Grading.volume
+#print axioms LiYau.Horizontal.Grading.scale
+#print axioms LiYau.Horizontal.Grading.doubling
+#print axioms LiYau.Horizontal.Grading.unimodular
+#print axioms LiYau.Horizontal.Grading.estimates
+
+#print axioms LiYau.Horizontal.Grading.solution
+#print axioms LiYau.Horizontal.Grading.local_LY
+#print axioms LiYau.Horizontal.Grading.gradient
+#print axioms LiYau.Horizontal.Grading.constants

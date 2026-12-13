@@ -5,6 +5,8 @@ F. Baudoin and G. Yang, arXiv:2612.09973. The formalization follows `tex version
 
 Lean 4 (`leanprover/lean4:v4.37.0-rc2`) and Mathlib (master, pinned in `lake-manifest.json`).
 
+[LieGradedLY](LiYau/LieGradedLY.lean) proves the pointwise sum-of-squares cylinder estimate and first-power gradient bound for a compatible control metric and one smooth graded automorphism. [HaarAutomorphism](LiYau/HaarAutomorphism.lean) derives the Haar scaling factor from the Jacobian at the identity. [LieGrading](LiYau/LieGrading.lean) gives the dimension exponent, metric scaling and unimodularity.
+
 [LieControlMetric](LiYau/LieControlMetric.lean) identifies the smooth dual distance with subunit travel time for a compatible control metric. [LieGrowth](LiYau/LieGrowth.lean) gives kernel, positive weak and smooth strip estimates from small-scale power volume, with zero defect under two-sided power growth also at infinity. [LieControlLY](LiYau/LieControlLY.lean) proves the doubling equivalence, polynomial upper bound and squared entropy obstruction.
 
 [LieGenerator](LiYau/LieGenerator.lean) identifies the differential operator including the Haar divergence correction. [LieApplication](LiYau/LieApplication.lean), [LieStrip](LiYau/LieStrip.lean) and [LieGradient](LiYau/LieGradient.lean) derive pointwise estimates from the smooth horizontal heat equation, the dual distance and doubling or dilation. Smoothness of the solution is assumed. No form or kernel is supplied as input.
@@ -132,7 +134,7 @@ hypotheses (fields of interface structures) that state
 
 [FormWBEReps](LiYau/FormWBEReps.lean) proves the same-ball (2,2)-Poincaré inequality directly from the intrinsic form, kernel, doubling and weak Bakry–Émery at a positive scale. [FormRowBound](LiYau/FormRowBound.lean) supplies the required row bounds without LY or PHI.
 
-[The axiom audit](LiYau/Axioms.lean) checks 2,280 declarations.
+[The axiom audit](LiYau/Axioms.lean) checks 2,311 declarations.
 One uses no axioms. The others depend only on `propext`, `Classical.choice`
 and `Quot.sound`. The hypotheses supplied through structures remain explicit.
 
