@@ -1,3 +1,13 @@
+import LiYau.BlowCriterion
+import LiYau.BlowRotate
+import LiYau.BlowCover
+import LiYau.BlowCompare
+import LiYau.BlowAtlas
+import LiYau.BlowLift
+import LiYau.BlowBound
+import LiYau.BlowLimit
+import LiYau.BlowScale
+import LiYau.BlowTower
 import LiYau.LieNilshadow
 import LiYau.RotationAssemble
 import LiYau.RotationJacobi
@@ -7290,3 +7300,14 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Rotation.assemble
 #print axioms LiYau.Horizontal.nilshadow
 #print axioms LiYau.Horizontal.Hormander.polynomial_nilshadow
+#print axioms LiYau.Horizontal.Blow.tower_nil
+#print axioms LiYau.Horizontal.Blow.tower_preserved
+#print axioms LiYau.Horizontal.Blow.intertwines
+#print axioms LiYau.Horizontal.Blow.limit_generates
+#print axioms LiYau.Horizontal.Blow.uniform
+#print axioms LiYau.Horizontal.Blow.cover_path
+#print axioms LiYau.Horizontal.Blow.Atlas.ball
+#print axioms LiYau.Horizontal.Blow.Atlas.compare
+#print axioms LiYau.Horizontal.Blow.Atlas.volume
+#print axioms LiYau.Horizontal.Blow.rotated
+#print axioms LiYau.Horizontal.Blow.criterion

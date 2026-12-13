@@ -2481,3 +2481,8 @@ The run started from `cbc1db4` on `codex/compact-spectral-gap`. The top of this 
 * [RotationAssemble](LiYau/RotationAssemble.lean) projects along the lowering ideal and combines the commuting rotations of a Cartan basis. Their exponentials are jointly bounded. [RotationJacobi](LiYau/RotationJacobi.lean) verifies Jacobi and a common nilpotence bound for the modified bracket.
 * [LieNilshadow](LiYau/LieNilshadow.lean) proves `Hormander.polynomial_nilshadow` on solvable groups. The modified bracket is skew, satisfies Jacobi and all products of dim E + 1 adjoint operators vanish. Both targets built and 17,009 constants including 10,818 theorems passed the axiom audit.
 * The next geometric step is a control-ball covering using the descending series of this new bracket. The old nilpotent theorem cannot be applied directly because the original multiplication still carries the rotations.
+
+### Rescaling the auxiliary bracket
+
+* [BlowTower](LiYau/BlowTower.lean), [BlowScale](LiYau/BlowScale.lean) and [BlowLimit](LiYau/BlowLimit.lean) construct the limiting bracket on the model space from a nilpotent auxiliary bracket. [BlowBound](LiYau/BlowBound.lean) controls every bounded operator preserving its descending series in the rescaled coordinates.
+* [BlowCriterion](LiYau/BlowCriterion.lean) proves `Horizontal.Blow.criterion` allowing arbitrary oscillation in a bounded rotation group preserving this series. [BlowCover](LiYau/BlowCover.lean) gives `Atlas.volume` from the charts, lifting paths with uniformly bounded frame distortion. Both targets built and the audit checked 17,205 constants including 10,896 theorems. Next construct the charts by combining families of words from the ideal and from the Cartan supplement.
