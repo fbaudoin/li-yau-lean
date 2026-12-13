@@ -1,3 +1,10 @@
+import LiYau.LieCompactSpectrum
+import LiYau.LieEigenSpectrum
+import LiYau.LieEigenTranslate
+import LiYau.LieCompact
+import LiYau.LieSmoothRate
+import LiYau.FormHeatEigen
+import LiYau.FormCoreRate
 import LiYau.CarnotVolume
 import LiYau.CarnotTheorem
 import LiYau.CarnotGroup

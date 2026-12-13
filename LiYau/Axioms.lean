@@ -1,3 +1,10 @@
+import LiYau.LieCompactSpectrum
+import LiYau.LieEigenSpectrum
+import LiYau.LieEigenTranslate
+import LiYau.LieCompact
+import LiYau.LieSmoothRate
+import LiYau.FormHeatEigen
+import LiYau.FormCoreRate
 import LiYau.CarnotVolume
 import LiYau.CarnotTheorem
 import LiYau.CarnotGroup
@@ -4747,3 +4754,25 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Horizontal.Stratification.gradient
 
 #print axioms LiYau.Horizontal.Stratification.volume
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.real_gradient_iff
+#print axioms LiYau.FormData.IsDirichlet.Kernel.gradient_dense
+#print axioms LiYau.FormData.IsDirichlet.Kernel.real_rate_iff
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.heat_eigen_iff
+#print axioms LiYau.FormData.IsDirichlet.Kernel.continuous_eigen
+
+#print axioms LiYau.FormData.IsDirichlet.HorizontalForm.smooth_rate_iff
+
+#print axioms LiYau.Horizontal.Hormander.compact_doubling
+#print axioms LiYau.Horizontal.Hormander.compact_estimates
+#print axioms LiYau.Horizontal.Hormander.compact_decay
+
+#print axioms LiYau.Horizontal.Eigen.commute
+#print axioms LiYau.Horizontal.Eigen.smooth_average
+#print axioms LiYau.Horizontal.Eigen.nonzero
+
+#print axioms LiYau.Horizontal.Eigen.smooth_eigen
+#print axioms LiYau.Horizontal.Eigen.spectrum
+
+#print axioms LiYau.Horizontal.Hormander.compact_spectrum

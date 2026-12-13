@@ -52,6 +52,8 @@ Lean 4 (`leanprover/lean4:v4.37.0-rc2`) and Mathlib (master, pinned in `lake-man
 
 ## From Lie group geometry to heat estimates
 
+[LieCompact](LiYau/LieCompact.lean) and [LieCompactSpectrum](LiYau/LieCompactSpectrum.lean) prove the compact Lie group case. The optimal first-power gradient exponent on smooth functions equals the optimal exponent on the full form domain and the first positive eigenvalue of the smooth sum of squares with a minus sign. [LieEigenTranslate](LiYau/LieEigenTranslate.lean) smooths by averaging left translations.
+
 [CarnotTheorem](LiYau/CarnotTheorem.lean) proves the dimension-only cylinder, kernel, weak-solution and first-power gradient estimates from stratification of the Lie algebra on a simply connected group. [CarnotLayers](LiYau/CarnotLayers.lean) indexes the first layer by zero with weight one. [LieIntegrateEquiv](LiYau/LieIntegrateEquiv.lean) integrates bracket-preserving linear equivalences to smooth group automorphisms. [CarnotVolume](LiYau/CarnotVolume.lean) gives exact Haar ball volume at every radius.
 
 [LieNilpotent](LiYau/LieNilpotent.lean) proves global volume doubling, scale-invariant Li–Yau and the first-power H.-Q. Li gradient estimate for connected groups with nilpotent Lie algebra and any bracket-generating family. No grading, simple connectivity or volume hypothesis is required. [LieLargeLimit](LiYau/LieLargeLimit.lean) uses weights from the descending central series. [PathContinue](LiYau/PathContinue.lean) continues local inverses along paths by compactness, allowing the charts to be many-to-one. [LieLargeCover](LiYau/LieLargeCover.lean) gives a fixed covering number at all sufficiently large radii.
@@ -201,7 +203,7 @@ hypotheses (fields of interface structures) that state
 
 [FormWBEReps](LiYau/FormWBEReps.lean) proves the same-ball (2,2)-Poincaré inequality directly from the intrinsic form, kernel, doubling and weak Bakry–Émery at a positive scale. [FormRowBound](LiYau/FormRowBound.lean) supplies the required row bounds without LY or PHI.
 
-[The axiom audit](LiYau/Axioms.lean) checks 2,956 declarations.
+[The axiom audit](LiYau/Axioms.lean) checks 2,971 declarations.
 One uses no axioms. The others depend only on `propext`, `Classical.choice`
 and `Quot.sound`. The hypotheses supplied through structures remain explicit.
 
@@ -1061,7 +1063,7 @@ formalized.
 | Corollary `cor:BG-Poincare` | not formalized |
 | Lemma `lem:DG-local` | not formalized |
 | Proposition `prop:Hormander-local-LY` | not formalized |
-| Theorem `thm:compact-LY` | not formalized |
+| Theorem `thm:compact-LY` | `Hormander.compact_estimates` and `Hormander.compact_spectrum` on compact connected Lie groups with left-invariant fields. General manifolds still open. |
 | Proposition `prop:homogeneous-LY` | not formalized |
 | Theorem `thm:Lie-groups` | `Hormander.estimates` (a), `Hormander.entropy` (c). For (b), equivalence with doubling, polynomial necessity and sufficiency given two-sided power growth at infinity in [LieGroupGrowth](LiYau/LieGroupGrowth.lean). |
 | Proposition `prop:Carnot-LY` | `Stratification.local_cylinder` and `Stratification.estimates` directly from algebraic stratification |
