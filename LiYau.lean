@@ -1,3 +1,7 @@
+import LiYau.FormActive
+import LiYau.FormEnvelope
+import LiYau.CompactPenalty
+import LiYau.CompactEnvelope
 import LiYau.FormAdmissibleLimit
 import LiYau.VectorLocal
 import LiYau.VectorGamma

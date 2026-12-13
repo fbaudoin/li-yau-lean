@@ -1948,3 +1948,9 @@ Next target prop:intrinsic-id for variable smooth vector fields. Start by closin
 * VectorGamma.gamma identifies the carré du champ on the entire graph, using continuity of localized L² norms. VectorLocal.gamma_smooth removes the support restriction by smooth cutoffs. Smooth functions with horizontal norm at most one are admissible.
 * VectorControl proves the smooth bound for finite concatenations of differentiable subunit arcs. FormAdmissibleLimit proves stability on open sets of finite measure under bounded pointwise convergence to a continuous function.
 * lake build LiYau LiYau.Axioms passed with 3,054 checks, standard axioms only. Next construct local envelopes and prove the viscosity criterion. Arbitrary absolutely continuous paths and locally Lipschitz factorizations in prop:intrinsic-id remain outside these statements.
+
+### Local envelopes
+
+* FormEnvelope and FormActive prove that a continuous compact maximum satisfies the local unit energy constraint when this holds in neighborhoods of the active branches. Finite lattice maxima, pointwise closure and localization also allow vanishing slack.
+* CompactEnvelope and CompactPenalty show continuity and uniform concentration of maximizers of f(y) minus n times a continuous penalty on a compact set. The result controls both the approximation error and the scaled penalty.
+* lake build LiYau LiYau.Axioms passed with 3,063 checks, standard axioms only. Next apply these results to squared distances in smooth coordinates.

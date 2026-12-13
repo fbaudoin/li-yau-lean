@@ -1,3 +1,7 @@
+import LiYau.FormActive
+import LiYau.FormEnvelope
+import LiYau.CompactPenalty
+import LiYau.CompactEnvelope
 import LiYau.FormAdmissibleLimit
 import LiYau.VectorLocal
 import LiYau.VectorGamma
@@ -4947,3 +4951,16 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.VectorForm.smooth_admissible
 
 #print axioms LiYau.FormData.IsDirichlet.admissible_limit
+
+#print axioms LiYau.Envelope.active
+#print axioms LiYau.Envelope.continuous_max
+
+#print axioms LiYau.Envelope.selectors
+#print axioms LiYau.Envelope.concentration
+#print axioms LiYau.Envelope.concentration_bound
+
+#print axioms LiYau.FormData.IsDirichlet.admissible_cover
+#print axioms LiYau.FormData.IsDirichlet.admissible_envelope
+
+#print axioms LiYau.FormData.IsDirichlet.admissible_active
+#print axioms LiYau.FormData.IsDirichlet.admissible_relaxed
