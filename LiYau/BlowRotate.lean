@@ -30,11 +30,10 @@ variable {P : E → X} {Q : X → E} {u : E} {ρ C D : ℝ}
 open NormedSpace
 omit [LieGroup I ∞ X] [Fintype ι] [I.Boundaryless]
 
-theorem rotated {v : E} (p : r ≠ 0) (c : ‖A-1‖ < 1/8)
+theorem rotated_operator (v : E) (p : r ≠ 0) (c : ‖A-1‖ < 1/8)
     (a : ∀ v, Rotation.Derivation L (R v))
     (d : 1 ≤ D) (b : ∀ v, ‖W.rescale (exp (R v)) 0 r‖ ≤ D)
-    (h : Body I P u (exp (R v) * (scale W r * A))) :
-    ∃ B, Good (2*D) B ∧ Body I P u (scale W r * B) := by
+    : ∃ B, Good (2*D) B ∧ exp (R v) * (scale W r * A) = scale W r * B := by
   let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let := NormedAlgebra.restrictScalars ℚ ℝ (Op)
   let Z := fun w => W.rescale (exp (R w)) 0 r
@@ -48,8 +47,8 @@ theorem rotated {v : E} (p : r ≠ 0) (c : ‖A-1‖ < 1/8)
     have m : scale W r (Z (-v) (Z v w)) = scale W r w := DFunLike.congr_fun q w
     exact Function.LeftInverse.injective (show Function.LeftInverse (scale W r⁻¹) (scale W r)
       from cancel' W p) m
-  rw [← mul_assoc,e,mul_assoc] at h
-  refine ⟨_,fun w => ?_,h⟩
+  rw [← mul_assoc,e,mul_assoc]
+  refine ⟨_,fun w => ?_,rfl⟩
   have l (y z : E) : ‖Z y z‖ ≤ D * ‖z‖ :=
     ((Z y).le_opNorm z).trans (mul_le_mul_of_nonneg_right (b y) (norm_nonneg _))
   have g := l (-v) (Z v (A w))
@@ -57,6 +56,15 @@ theorem rotated {v : E} (p : r ≠ 0) (c : ‖A-1‖ < 1/8)
   obtain ⟨m,n⟩ := Large.almost_id c w
   change ‖w‖ ≤ 2*D*‖Z v (A w)‖ ∧ ‖Z v (A w)‖ ≤ 2*D*‖w‖
   exact ⟨by linarith,by nlinarith [l v (A w)]⟩
+
+theorem rotated {v : E} (p : r ≠ 0) (c : ‖A-1‖ < 1/8)
+    (a : ∀ v, Rotation.Derivation L (R v))
+    (d : 1 ≤ D) (b : ∀ v, ‖W.rescale (exp (R v)) 0 r‖ ≤ D)
+    (h : Body I P u (exp (R v) * (scale W r * A))) :
+    ∃ B, Good (2*D) B ∧ Body I P u (scale W r * B) := by
+  obtain ⟨B,hB,e⟩ := rotated_operator W v p c a d b
+  rw [e] at h
+  exact ⟨B,hB,h⟩
 
 end Blow
 end

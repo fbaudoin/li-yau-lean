@@ -2577,3 +2577,8 @@ The run started from `cbc1db4` on `codex/compact-spectral-gap`. The top of this 
 
 * `projected` and `projected_scale` identify the scaling on the quotient. `central_frame` proves generation modulo the central complement. `normal_family` realizes the corresponding derivatives by real words of linear cost, with values in the radical after left translation.
 * Both Lake targets and the axiom checker passed. The next step is a quantitative local inversion for paths with velocity in the radical.
+
+### Uniformly controlled transverse completion
+
+* `rotated_operator` separates the linear estimate from the map realizing it. `leaves` supplies chart bounds after adding a transverse linear operator. The original word derivative maps into the radical, and the added term takes values in the lifted complement.
+* Both Lake targets and the axiom checker passed. Use this completion for local inversion along the radical.

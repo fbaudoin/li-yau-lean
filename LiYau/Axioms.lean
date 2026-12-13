@@ -1,3 +1,4 @@
+import LiYau.BlowLeaf
 import LiYau.BlowNormal
 import LiYau.BlowPartial
 import LiYau.BlowProjection
@@ -7447,3 +7448,5 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Horizontal.Blow.central_frame
 #print axioms LiYau.Horizontal.Blow.normal_reach
 #print axioms LiYau.Horizontal.Blow.normal_family
+#print axioms LiYau.Horizontal.Blow.rotated_operator
+#print axioms LiYau.Horizontal.Blow.leaves
