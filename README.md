@@ -210,7 +210,7 @@ hypotheses (fields of interface structures) that state
 
 [FormWBEReps](LiYau/FormWBEReps.lean) proves the same-ball (2,2)-Poincaré inequality directly from the intrinsic form, kernel, doubling and weak Bakry–Émery at a positive scale. [FormRowBound](LiYau/FormRowBound.lean) supplies the required row bounds without LY or PHI.
 
-[The axiom audit](LiYau/Axioms.lean) checks 3,087 declarations.
+[The axiom audit](LiYau/Axioms.lean) checks 3,106 declarations.
 One uses no axioms. The others depend only on `propext`, `Classical.choice`
 and `Quot.sound`. The hypotheses supplied through structures remain explicit.
 
@@ -1065,7 +1065,7 @@ formalized.
 | Proposition `prop:smoothing-poisson` | `PEKernel.local_grad`, `LinkKernel.poisson_est`, `CYKernel.cheng_yau`, `LiYau.absorption_step`, `absorption` |
 | Proposition `prop:local-poisson` | Steps 1–5 `IIKernel.kill_mass`, `bounded_CY`, `replacement`, `lipschitz_lebesgue`, `PE_ii`; Step 6 `IIKernel.PE_extend`, `IICKernel.osc_bound`, `poisson_sg`, `ii_to_i_unif_gen` |
 | Corollary `cor:bounded-time-change` | `Weight.bounded_time_change`, `Weight.bounded_time_change_global`, `Weight.scale_invariant_iff` |
-| Proposition `prop:intrinsic-id` | not formalized |
+| Proposition `prop:intrinsic-id` | [VectorForm.ControlDistance.intrinsic](LiYau/VectorIntrinsic.lean) for global smooth vector fields with continuous negative divergences and the metric of differentiable control arcs. The manuscript also allows absolutely continuous paths and local Lipschitz factorizations. |
 | Corollary `cor:BG-LY` | `Kernel.BG.li_yau` from the quoted smooth-data semigroup bound under the intrinsic form assumptions |
 | Corollary `cor:BG-Poincare` | `Kernel.BG.poincare` under the same inputs for the local form domain near the closed ball |
 | Lemma `lem:DG-local` | not formalized |

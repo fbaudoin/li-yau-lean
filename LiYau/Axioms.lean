@@ -1,3 +1,12 @@
+import LiYau.VectorIntrinsic
+import LiYau.VectorTouch
+import LiYau.VectorTouchTest
+import LiYau.VectorWeakMaximum
+import LiYau.PositiveGlue
+import LiYau.VectorWeakChain
+import LiYau.VectorPairLimit
+import LiYau.VectorDirection
+import LiYau.VectorBump
 import LiYau.VectorTravel
 import LiYau.VectorArc
 import LiYau.RightComparison
@@ -5012,3 +5021,31 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 
 #print axioms LiYau.VectorForm.Contact.travel
 #print axioms LiYau.VectorForm.ControlDistance.contact_iff
+
+#print axioms LiYau.VectorForm.bump
+#print axioms LiYau.VectorForm.perturb_diff
+
+#print axioms LiYau.VectorForm.along_adjoint
+#print axioms LiYau.VectorForm.direction_ae
+#print axioms LiYau.VectorForm.direction_core
+#print axioms LiYau.VectorForm.scalar_integral
+
+#print axioms LiYau.VectorForm.scalar_pair_limit
+#print axioms LiYau.VectorForm.scalar_limit
+
+#print axioms LiYau.VectorForm.weak_chain
+
+#print axioms LiYau.Envelope.Glue.slope
+#print axioms LiYau.Envelope.Glue.slope_bound
+#print axioms LiYau.Envelope.Glue.estimate
+
+#print axioms LiYau.VectorForm.no_cap
+
+#print axioms LiYau.VectorForm.subtract_test
+#print axioms LiYau.VectorForm.direction_unit
+
+#print axioms LiYau.VectorForm.touch
+
+#print axioms LiYau.VectorForm.admissible_contact
+#print axioms LiYau.VectorForm.ControlDistance.admissible_iff
+#print axioms LiYau.VectorForm.ControlDistance.intrinsic

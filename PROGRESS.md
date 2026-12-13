@@ -1966,3 +1966,9 @@ Next target prop:intrinsic-id for variable smooth vector fields. Start by closin
 
 * RightComparison passes from interior forward variations to endpoint bounds. VectorArc applies it to active lower branches along a controlled arc, then removes the penalization. VectorTravel proves equivalence of the smooth upper-test inequality and the metric 1-Lipschitz bound for continuous functions under the control metric hypothesis.
 * lake build LiYau LiYau.Axioms passed with 3,087 checks, standard axioms only. Next prove Contact from energy admissibility via a weak scalar chain rule.
+
+### Weak graph comparison and intrinsic identification
+
+* VectorDirection, VectorPairLimit and VectorWeakChain pass a bounded nonlinear chain identity to the graph via strong L² approximation. PositiveGlue and VectorWeakMaximum exclude a positive interior cap under strictly negative weak directional derivative, with the variable divergence absorbed by making the cap small.
+* VectorTouch proves the viscosity inequality by subtracting a local smooth upper test with a small bump. VectorIntrinsic.admissible_contact and ControlDistance.admissible_iff give both directions. VectorForm.ControlDistance.intrinsic proves equality with the travel-time metric on smooth global systems, assuming full support and the continuous adjoint identities. The distance is assumed finite and compatible with the topology through the ambient metric. The proof does not assume a heat kernel or a smoothing estimate.
+* lake build LiYau LiYau.Axioms passed with 3,106 checks, standard axioms only. Next extend from differentiable control arcs to absolutely continuous paths and the dual symbol norm. Local Lipschitz factorizations remain open.

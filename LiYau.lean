@@ -1,3 +1,12 @@
+import LiYau.VectorIntrinsic
+import LiYau.VectorTouch
+import LiYau.VectorTouchTest
+import LiYau.VectorWeakMaximum
+import LiYau.PositiveGlue
+import LiYau.VectorWeakChain
+import LiYau.VectorPairLimit
+import LiYau.VectorDirection
+import LiYau.VectorBump
 import LiYau.VectorTravel
 import LiYau.VectorArc
 import LiYau.RightComparison
