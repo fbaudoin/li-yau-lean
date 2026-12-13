@@ -1,3 +1,12 @@
+import LiYau.TreeWeak
+import LiYau.TreeAhlfors
+import LiYau.TreeLinear
+import LiYau.TreeIntrinsic
+import LiYau.TreeGraphRadial
+import LiYau.TreeGamma
+import LiYau.TreeEnergyMeasure
+import LiYau.TreeDirichlet
+import LiYau.TreeEnvelope
 import LiYau.TreeGraphLocal
 import LiYau.TreeClosable
 import LiYau.TreeAbsolute
@@ -4219,3 +4228,30 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 
 #print axioms LiYau.Tree.Atlas.local_energy
 #print axioms LiYau.Tree.Atlas.Primitive.product
+
+#print axioms LiYau.Tree.lip_uniform
+
+#print axioms LiYau.Tree.Atlas.dirichlet
+
+#print axioms LiYau.Tree.Atlas.measure_eq
+#print axioms LiYau.Tree.Atlas.dominant
+
+#print axioms LiYau.Tree.Atlas.gamma
+#print axioms LiYau.Tree.Atlas.local_gamma
+
+#print axioms LiYau.Tree.Atlas.radial
+#print axioms LiYau.Tree.Atlas.distance_cone
+
+#print axioms LiYau.Tree.Atlas.intrinsic
+
+#print axioms LiYau.Tree.Atlas.kernel
+#print axioms LiYau.Tree.Atlas.li_yau
+#print axioms LiYau.Tree.Atlas.global
+#print axioms LiYau.Tree.Atlas.converse
+#print axioms LiYau.Tree.Atlas.global_converse
+
+#print axioms LiYau.Tree.Atlas.scale_iff
+
+#print axioms LiYau.Tree.Atlas.weak_li_yau
+#print axioms LiYau.Tree.Atlas.weak_global
+#print axioms LiYau.Tree.Atlas.scale_weak_iff

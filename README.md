@@ -15,10 +15,11 @@ Lean 4 (`leanprover/lean4:v4.37.0-rc2`) and Mathlib (master, pinned in `lake-man
 | Theorems C and D | [FormTheoremCD](LiYau/FormTheoremCD.lean) | Standing complete intrinsic form and kernel hypotheses. The equivalences are uniform over the chosen set of radii. |
 | Lie groups | [LieGeneration](LiYau/LieGeneration.lean), [LieDoublingIff](LiYau/LieDoublingIff.lean), [LieGeneratedLY](LiYau/LieGeneratedLY.lean) | Infinitesimal generation on a connected group. Local doubling gives finite defect, global doubling gives zero defect, and one graded dilation gives dimension-only constants. |
 
-## Real trees
+## Local and real trees
 
-[TreeConverse](LiYau/TreeConverse.lean) proves `thm:tree-linear` (b) for any intrinsic form satisfying the standing hypotheses, using the four-point characterization of real trees and Mathlib’s one-dimensional Hausdorff measure. [TreeVolume](LiYau/TreeVolume.lean) gives the lower Ahlfors bound and the doubling implication for (a).
-[TreeSufficiency](LiYau/TreeSufficiency.lean) proves (a) for intrinsic forms satisfying the local resistance estimate [Radial](LiYau/TreeRadial.lean). This includes construction of the heat kernel, same-ball Poincaré and Cheng–Yau. The arclength form construction remains separate.
+[TreeLinear](LiYau/TreeLinear.lean) proves both parts of `thm:tree-linear` for the constructed arclength form. Start with a nontrivial proper geodesic space with locally finite one-dimensional Hausdorff measure. The local four-point property gives a countable atlas by [TreeSkeleton](LiYau/TreeSkeleton.lean). The nontriviality assumption ensures full support, since a singleton has zero length. No form, kernel or resistance bound is an input.
+
+[TreeDirichlet](LiYau/TreeDirichlet.lean), [TreeAbsolute](LiYau/TreeAbsolute.lean), [TreeGamma](LiYau/TreeGamma.lean) and [TreeIntrinsic](LiYau/TreeIntrinsic.lean) prove `lem:tree-form`. [TreeSufficiency](LiYau/TreeSufficiency.lean) gives explicit constants from linear volume growth. With the global four-point condition, [TreeAhlfors](LiYau/TreeAhlfors.lean) proves the scale-invariant equivalence using radii up to the extended diameter. [TreeWeak](LiYau/TreeWeak.lean) treats all positive weak solutions.
 
 ## Bounded time changes
 
@@ -179,7 +180,7 @@ hypotheses (fields of interface structures) that state
 
 [FormWBEReps](LiYau/FormWBEReps.lean) proves the same-ball (2,2)-Poincaré inequality directly from the intrinsic form, kernel, doubling and weak Bakry–Émery at a positive scale. [FormRowBound](LiYau/FormRowBound.lean) supplies the required row bounds without LY or PHI.
 
-[The axiom audit](LiYau/Axioms.lean) checks 2,695 declarations.
+[The axiom audit](LiYau/Axioms.lean) checks 2,713 declarations.
 One uses no axioms. The others depend only on `propext`, `Classical.choice`
 and `Quot.sound`. The hypotheses supplied through structures remain explicit.
 

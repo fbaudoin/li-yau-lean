@@ -1777,3 +1777,9 @@ Next prove that `Horizontal.infinitesimal` in LieAdSmooth agrees with the Mathli
 * TreeGraph through TreeMarkov construct the graph closure of compact Lipschitz pairs and prove the Markov property by weak lower semicontinuity. Segment.pull and Segment.test express endpoint increments as continuous linear tests of the gradient.
 * Atlas.version proves existence of a continuous representative for every graph pair. Primitive.absolute gives absolute continuity along each compact segment and its derivative, Primitive.resistance gives the sharp resistance inequality. Primitive.identify and Atlas.injective prove closability. Atlas.local_energy gives strong locality and Primitive.product identifies product derivatives.
 * This uses the nontrivial geodesic case so arclength has full support. On a singleton Hausdorff length vanishes. No volume upper bound is needed. The full build lake build LiYau LiYau.Axioms passed with 2,695 checks using only standard axioms. Next finish regularity by compact Lipschitz approximation, then identify the energy measure.
+
+### lem:tree-form and thm:tree-linear for the constructed arclength form
+
+* TreeEnvelope gives support-preserving Lipschitz approximation. Atlas.dirichlet, measure_eq, dominant, gamma, radial and intrinsic establish the remaining regularity, energy density, local resistance, and metric assertions. Atlas.kernel constructs a continuous positive heat kernel.
+* Atlas.li_yau, global, converse and global_converse give both directions with explicit constants. Atlas.scale_iff treats Ahlfors regularity up to the extended diameter. TreeWeak gives weak-solution versions. All hold for any countable atlas provided by LocalTree.atlas, on nontrivial proper geodesic spaces with locally finite Hausdorff length. The converse requires FourPoint.
+* lake build LiYau LiYau.Axioms passed with 2,713 checks using only standard axioms. Next derive the separate bounded-harmonic estimate lem:tree-CY at its stated radii.
