@@ -1519,3 +1519,23 @@ passed with 1,972 checks, standard axioms only. Next target (ii) ⇒
 * lake build LiYau LiYau.Axioms passed, 2,028 audited declarations, standard
   axioms only. Next target is the homogeneous and group applications in
   Section 7, keeping the geometric and analytic inputs explicit.
+
+### Doubling groups and the analytic part of the H.-Q. Li estimate
+
+* GroupShift through GroupConvolution derive translation of the domain,
+  generator and energy density from left invariance of the heat kernel.
+  FormSlopeIntegral bounds gradients of form-valued Bochner integrals.
+* GroupAutocorrelation and GroupMean prove a Nash estimate by averaging
+  translates. The original weighted iteration now also accepts this
+  heat-specific Nash inequality. The prior PI statements are unchanged.
+* FormWeightedGradient and NashGradientL1 give integral gradient estimates.
+  GroupWBE proves weak Bakry–Émery on unimodular groups under local doubling.
+  GroupModular derives unimodularity from global doubling.
+* GroupLY proves group_LY and group_gradient with only the doubling constant
+  in the estimates. GroupEndpoint proves group_pointwise for continuous
+  gradient representatives and homogeneous_endpoint under a single dilation
+  of ratio 2 with measure factor 2^Q. No reverse Poincaré or Gaussian gradient
+  input is required. The bridge from actual Lie algebra, differential and
+  growth data to these hypotheses is still open.
+* lake build LiYau LiYau.Axioms passed. 2,067 checks, standard axioms only.
+  Next handle the local-scale argument without unimodularity.

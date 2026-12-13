@@ -1,3 +1,23 @@
+import LiYau.GroupEndpoint
+import LiYau.GroupLY
+import LiYau.GroupWBE
+import LiYau.NashGradientL1
+import LiYau.NashGradientLimit
+import LiYau.NashGradientEnergy
+import LiYau.NashGradient
+import LiYau.GroupModular
+import LiYau.GroupInversion
+import LiYau.GroupNash
+import LiYau.GroupMean
+import LiYau.GroupAutocorrelation
+import LiYau.GroupConvolution
+import LiYau.GroupOrbit
+import LiYau.GroupGamma
+import LiYau.GroupOperator
+import LiYau.GroupShift
+import LiYau.FormWeightedGradient
+import LiYau.L2Averaging
+import LiYau.FormSlopeIntegral
 import LiYau.FormTheoremCD
 import LiYau.FormEllipticWBE
 import LiYau.FormJetPair
@@ -3042,3 +3062,62 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.FormData.IsDirichlet.Kernel.theoremC
 #print axioms LiYau.FormData.IsDirichlet.Kernel.theoremD
 #print axioms LiYau.FormData.IsDirichlet.jet_one_symm
+
+#print axioms LiYau.FormData.IsDirichlet.formSlope_smul
+#print axioms LiYau.FormData.IsDirichlet.formSlope_add
+#print axioms LiYau.FormData.IsDirichlet.formSlope_integral
+
+#print axioms LiYau.FormData.bounded_L2_ae
+
+#print axioms LiYau.FormData.IsDirichlet.weighted_gradient
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.left_heat
+#print axioms LiYau.FormData.IsDirichlet.Kernel.left_domain
+#print axioms LiYau.FormData.IsDirichlet.Kernel.translate_energy
+#print axioms LiYau.FormData.IsDirichlet.Kernel.translate_norm
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.translate_operator
+#print axioms LiYau.FormData.IsDirichlet.Kernel.translate_increment
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.translate_gamma_test
+#print axioms LiYau.FormData.IsDirichlet.Kernel.translate_gamma
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.translate_heat_continuous
+#print axioms LiYau.FormData.IsDirichlet.Kernel.translate_row_continuous
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.convolution_gradient
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.correlation_lip
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.group_mean
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.group_ball
+#print axioms LiYau.FormData.IsDirichlet.Kernel.group_nash
+
+#print axioms LiYau.group_inversion
+
+#print axioms LiYau.modular_trivial
+#print axioms LiYau.right_of_doubling
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.nash_norm
+#print axioms LiYau.FormData.IsDirichlet.Kernel.nash_test_norm
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.nash_gradient_energy
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.gradient_weight
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.nash_gradient_L1
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.group_wbe
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.group_LY
+#print axioms LiYau.FormData.IsDirichlet.Kernel.group_gradient
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.group_pointwise
+#print axioms LiYau.FormData.IsDirichlet.Kernel.dilation_doubling
+#print axioms LiYau.FormData.IsDirichlet.Kernel.homogeneous_endpoint
+#print axioms LiYau.FormData.IsDirichlet.Kernel.heat_nash_of_pi
+#print axioms LiYau.FormData.IsDirichlet.Kernel.nash_step_from_heat
+#print axioms LiYau.FormData.IsDirichlet.Kernel.nash_iterate_from_heat
+#print axioms LiYau.FormData.IsDirichlet.Kernel.nash_weighted_from_heat
+#print axioms LiYau.FormData.IsDirichlet.Kernel.nash_row_from_heat

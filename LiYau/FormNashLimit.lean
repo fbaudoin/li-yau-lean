@@ -22,8 +22,11 @@ open ShortTimeKernel
 
 variable {n : ℕ} {l ε : ℝ} {φ : X → ℝ} {v : Lp ℝ 2 μ}
 
+variable (J : HeatNash h R c C)
+include J in
+omit P in
 set_option maxHeartbeats 600000 in
-theorem nash_weighted (pε : 0 < ε) (u : ε ≤ 1) (hl : 1 ≤ l)
+theorem nash_weighted_from_heat (pε : 0 < ε) (u : ε ≤ 1) (hl : 1 ≤ l)
     (q : (exp (2*l*n)*(4*C*ε^2*c^3) + exp (8*l^2 - 2*l*((n:ℝ)-1)))*c ≤ 1/2)
     (hr : 0 < r) (j : r ≤ R) (o : X) :
     (∫⁻ x, ENNReal.ofReal (exp (2*(l/r)*dist x o) * p (r^2) o x ^ 2) ∂μ) ≤
@@ -69,7 +72,7 @@ theorem nash_weighted (pε : 0 < ε) (u : ε ≤ 1) (hl : 1 ≤ l)
   intro B hB
   obtain ⟨k,hk⟩ := hB.exists
   apply hk.trans
-  have H := K.nash_iterate h d m hc Dbl hC P pε u hl q (a k) (b k)
+  have H := K.nash_iterate_from_heat h d m hc Dbl hC J pε u hl q (a k) (b k)
     (fun _ => le_max_right _ _) (o:=o) (fun x => max_le ((sub_le_self _ (p₀ k).le).trans
       (min_le_left _ _)) dist_nonneg) k hr j (s:=s k) rfl
     (fun x hx => max_eq_right (sub_nonpos.mpr ((min_le_left _ _).trans (mem_ball.mp hx).le)))
@@ -90,6 +93,13 @@ theorem nash_weighted (pε : 0 < ε) (u : ε ≤ 1) (hl : 1 ≤ l)
   apply ENNReal.ofReal_le_ofReal
   rw [div_le_iff₀ (pow_pos (v₀ k) 2),div_mul_eq_mul_div]
   exact H
+
+theorem nash_weighted (pε : 0 < ε) (u : ε ≤ 1) (hl : 1 ≤ l)
+    (q : (exp (2*l*n)*(4*C*ε^2*c^3) + exp (8*l^2 - 2*l*((n:ℝ)-1)))*c ≤ 1/2)
+    (hr : 0 < r) (j : r ≤ R) (o : X) :
+    (∫⁻ x, ENNReal.ofReal (exp (2*(l/r)*dist x o) * p (r^2) o x ^ 2) ∂μ) ≤
+      ENNReal.ofReal (nashBase c l ε n / (μ (ball o r)).toReal) :=
+  K.nash_weighted_from_heat h d m hc Dbl hC (K.heat_nash_of_pi h d m hc Dbl hC P) pε u hl q hr j o
 
 end Kernel
 end

@@ -36,7 +36,10 @@ theorem indicator_sq {E : Set X} (i : MeasurableSet E) (k : μ E < ⊤) :
 def ballInput (o : X) (s : ℝ) : Lp ℝ 2 μ :=
   indicatorConstLp 2 measurableSet_ball (h.intrinsic_ball_finite d m o s).ne (1:ℝ)
 
-theorem nash_iterate (pε : 0 < ε) (u : ε ≤ 1) (hl : 1 ≤ l)
+variable (J : HeatNash h R c C)
+include J in
+omit P in
+theorem nash_iterate_from_heat (pε : 0 < ε) (u : ε ≤ 1) (hl : 1 ≤ l)
     (q : (exp (2*l*n)*(4*C*ε^2*c^3) + exp (8*l^2 - 2*l*((n:ℝ)-1)))*c ≤ 1/2)
     (a : LipschitzWith 1 φ) (b : ∀ x, φ x ≤ A) (f : ∀ x, 0 ≤ φ x)
     (e : ∀ x, φ x ≤ dist x o) (k : ℕ)
@@ -73,12 +76,23 @@ theorem nash_iterate (pε : 0 < ε) (u : ε ≤ 1) (hl : 1 ≤ l)
         (Nat.cast_nonneg n))) _) (y x))
     obtain ⟨I,L⟩ := K.indicator_mass h measurableSet_ball (h.intrinsic_ball_finite d m o s)
       (pow_pos hr 2)
-    refine K.nash_step h d m hc Dbl hC P pε u hl q a b f hr j
+    refine K.nash_step_from_heat h d m hc Dbl hC J pε u hl q a b f hr j
       (fun x hx => (e x).trans (mem_ball.mp hx).le) ?_ I L Z
     intro x hx
     have g := y x
     rw [min_eq_right (not_lt.mp (mt mem_ball.mpr hx))] at g
     linarith
+
+theorem nash_iterate (pε : 0 < ε) (u : ε ≤ 1) (hl : 1 ≤ l)
+    (q : (exp (2*l*n)*(4*C*ε^2*c^3) + exp (8*l^2 - 2*l*((n:ℝ)-1)))*c ≤ 1/2)
+    (a : LipschitzWith 1 φ) (b : ∀ x, φ x ≤ A) (f : ∀ x, 0 ≤ φ x)
+    (e : ∀ x, φ x ≤ dist x o) (k : ℕ)
+    (hr : 0 < r) (j : r ≤ R) (hs : s = r/2^k)
+    (z : ∀ x ∈ ball o s, φ x = 0)
+    (y : ∀ x, min (dist x o) (n*r) - s ≤ φ x) :
+    weightedMass h (ballInput h d m o s) r l φ ≤
+      nashBase c l ε n * (μ (ball o s)).toReal^2 / (μ (ball o r)).toReal :=
+  K.nash_iterate_from_heat h d m hc Dbl hC (K.heat_nash_of_pi h d m hc Dbl hC P) pε u hl q a b f e k hr j hs z y
 
 end Kernel
 end

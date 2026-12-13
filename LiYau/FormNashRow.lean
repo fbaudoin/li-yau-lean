@@ -31,12 +31,15 @@ omit K m Dbl P in
 theorem nashCost_pos : 0 < nashCost hc hC hl :=
   nashBase_pos hc (nash_parameters hc hC hl).choose_spec.choose_spec.2.1 _ _
 
-theorem nash_row (hr : 0 < r) (j : r ≤ R) (o : X) :
+variable (J : HeatNash h R c C)
+include J in
+omit P in
+theorem nash_row_from_heat (hr : 0 < r) (j : r ≤ R) (o : X) :
     Integrable (fun x => exp (2*(l/r)*dist x o) * p (r^2) o x ^ 2) μ ∧
     (∫ x, exp (2*(l/r)*dist x o) * p (r^2) o x ^ 2 ∂μ) ≤
       nashCost hc hC hl / (μ (ball o r)).toReal := by
   obtain ⟨_,i,u,q⟩ := (nash_parameters hc hC hl).choose_spec.choose_spec
-  have H := K.nash_weighted h d m hc Dbl hC P i u hl q hr j o
+  have H := K.nash_weighted_from_heat h d m hc Dbl hC J i u hl q hr j o
   have y : Continuous (p (r^2) o) := (K.spatial _ (pow_pos hr 2)).comp
     (continuous_const.prodMk continuous_id)
   have f : Integrable (fun x => exp (2*(l/r)*dist x o) * p (r^2) o x ^ 2) μ := by
@@ -51,6 +54,12 @@ theorem nash_row (hr : 0 < r) (j : r ≤ R) (o : X) :
     ofReal_integral_eq_lintegral_ofReal f (Eventually.of_forall fun _ =>
       mul_nonneg (exp_pos _).le (sq_nonneg _))]
   exact H
+
+theorem nash_row (hr : 0 < r) (j : r ≤ R) (o : X) :
+    Integrable (fun x => exp (2*(l/r)*dist x o) * p (r^2) o x ^ 2) μ ∧
+    (∫ x, exp (2*(l/r)*dist x o) * p (r^2) o x ^ 2 ∂μ) ≤
+      nashCost hc hC hl / (μ (ball o r)).toReal :=
+  K.nash_row_from_heat h d m hc Dbl hC hl (K.heat_nash_of_pi h d m hc Dbl hC P) hr j o
 
 theorem nash_diagonal (hr : 0 < r) (j : r ≤ R) (o : X) :
     p (r^2+r^2) o o ≤ nashCost hc hC hl / (μ (ball o r)).toReal := by
