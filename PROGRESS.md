@@ -2507,3 +2507,8 @@ The run started from `cbc1db4` on `codex/compact-spectral-gap`. The top of this 
 
 * `ideal_first`, `cartan_first`, `ideal_drift`, `cartan_drift` and `cross_drift` give two additive classes of derivatives. The cross action starts the ideal word in a shifted frame so conjugating by a Cartan arc returns to the desired frame.
 * Both Lake targets and the axiom checker passed. It remains to span every limiting layer and assemble a single full-rank chart.
+
+### A full rank chart from the modified bracket
+
+* `mixed_action` uses Jacobi to control mixed brackets by moving the ideal input to the innermost position. `mixed_generates` proves that the two attainable subspaces span the whole model. `reach_full` decomposes the identity and `atlas` realizes it as a product of two words with bounded oscillatory frame.
+* Both Lake targets and the axiom checker passed. Apply the chart to the polynomial-growth flag in the solvable case.
