@@ -2362,3 +2362,9 @@ Next target prop:intrinsic-id for variable smooth vector fields. Start by closin
 
 * [VaryingSmoothDrift](LiYau/VaryingSmoothDrift.lean) proves `Varying.smooth_comparison` and `Varying.interior_at` for smooth families with arbitrary smooth horizontal drift. Adding a real coordinate and a vertical field gives the required divergence without changing the operator on functions pulled back by projection. Bracket rank is preserved on the zero section.
 * Both Lake targets passed (21,795 jobs). The check covered 16,143 constants including 10,335 theorems in 1,672 modules. Next specialize to a single limiting operator and construct the step-two family.
+
+### Step-two interior theorem
+
+* [VaryingLimit](LiYau/VaryingLimit.lean) reduces the scale-uniform estimate to bracket rank of one limiting operator. [VaryingStepTwo](LiYau/VaryingStepTwo.lean) proves `Varying.step_two` at each Euclidean point where the fields and first brackets span, allowing arbitrary smooth horizontal drift. No rank constancy, global bounds or symmetry assumption is needed.
+* The projection sends (z,w) to y + a Σ zᵢVᵢ(y) + a²w. The lifted fields use smooth directional difference quotients. Extra fields project to zero and recover the original directions in the second factor at a = 0. First brackets give the remaining directions there.
+* Both Lake targets passed (21,809 jobs), with 16,250 constants including 10,375 theorems checked in 1,679 modules. Next transfer through volume charts.

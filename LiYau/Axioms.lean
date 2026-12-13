@@ -1,3 +1,10 @@
+import LiYau.VaryingStepTwo
+import LiYau.VaryingStepRank
+import LiYau.VaryingStepBracket
+import LiYau.VaryingStepFields
+import LiYau.VaryingLinearize
+import LiYau.VaryingSecant
+import LiYau.VaryingLimit
 import LiYau.VaryingSmoothDrift
 import LiYau.VaryingDriftCompare
 import LiYau.VaryingPadding
@@ -7006,3 +7013,23 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Varying.Compare.descend
 #print axioms LiYau.Varying.smooth_comparison
 #print axioms LiYau.Varying.interior_at
+#print axioms LiYau.Varying.limit
+#print axioms LiYau.Varying.secant_smooth
+#print axioms LiYau.Varying.secant_zero
+#print axioms LiYau.Varying.secant_eq
+#print axioms LiYau.Varying.synthesis_apply
+#print axioms LiYau.Varying.synthesis_basis
+#print axioms LiYau.Varying.synthesis_smooth
+#print axioms LiYau.Varying.offset_apply
+#print axioms LiYau.Varying.offset_smooth
+#print axioms LiYau.Varying.plane_smooth
+#print axioms LiYau.Varying.plane_derivative
+#print axioms LiYau.Varying.lift_smooth
+#print axioms LiYau.Varying.freeze
+#print axioms LiYau.Varying.lift_zoom
+#print axioms LiYau.Varying.at_zero
+#print axioms LiYau.Varying.limit_derivative
+#print axioms LiYau.Varying.limit_bracket
+#print axioms LiYau.Varying.limit_rank
+#print axioms LiYau.Varying.unpad
+#print axioms LiYau.Varying.step_two
