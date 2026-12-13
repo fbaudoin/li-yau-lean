@@ -1888,3 +1888,9 @@ Next prove that `Horizontal.infinitesimal` in LieAdSmooth agrees with the Mathli
 * PathContinue, LieLocalSection and LieLargeLift continue local inverses without an injectivity assumption. LieLargeCompare compares charts at two comparable scales. LieLargeCover obtains a uniform covering number at infinity. GroupGlobalDoubling joins the doubling ranges.
 * LieNilpotent gives global doubling, kernel, weak and smooth solution estimates with zero defect, and the global first-power gradient estimate. No growth assumption, simple connectivity or dilation is required. This covers the nilpotent case of thm:Lie-groups (b) and thm:intro-Li. The general polynomial-growth converse remains open.
 * lake build LiYau LiYau.Axioms passed with 2,925 checks, standard axioms only. Next construct the Carnot dilation directly from graded Lie algebra data.
+
+### From Lie algebra maps to global smooth group maps
+
+* LocalHomTrack, LocalHomPaths and LocalHomExtend extend a local multiplication law by products of increments along paths, using homotopy invariance and simple connectivity.
+* LiePairedFrame through LieLocalLaw construct simultaneous exponential coordinates, compare maps by the derivative of their quotient, and deduce the local group law. LieIntegrate and LieIntegrateEquiv give smooth global endomorphisms and automorphisms with prescribed bracket-preserving differential on a simply connected finite-dimensional real Lie group.
+* lake build LiYau LiYau.Axioms passed with 2,944 declarations checked, standard axioms only. Next apply integration to algebraically stratified groups.

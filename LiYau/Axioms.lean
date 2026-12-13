@@ -1,3 +1,14 @@
+import LiYau.LieIntegrateEquiv
+import LiYau.LieIntegrate
+import LiYau.LieLocalLaw
+import LiYau.LieBodyUnique
+import LiYau.LieRealizes
+import LiYau.LiePairInverse
+import LiYau.LiePairedFrame
+import LiYau.LieSmoothFlow
+import LiYau.LocalHomExtend
+import LiYau.LocalHomPaths
+import LiYau.LocalHomTrack
 import LiYau.LieNilpotent
 import LiYau.GroupGlobalDoubling
 import LiYau.PathContinue
@@ -4684,3 +4695,33 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Horizontal.Hormander.nilpotent_doubling
 #print axioms LiYau.Horizontal.Hormander.nilpotent_estimates
 #print axioms LiYau.Horizontal.Hormander.nilpotent_gradient
+
+#print axioms LiYau.LocalHom.Law.track
+
+#print axioms LiYau.LocalHom.Law.homotopy
+
+#print axioms LiYau.LocalHom.local_unique
+#print axioms LiYau.LocalHom.global
+
+#print axioms LiYau.Horizontal.Integration.field_smooth
+#print axioms LiYau.Horizontal.Integration.line_smooth
+
+#print axioms LiYau.Horizontal.Integration.Pair.mul
+#print axioms LiYau.Horizontal.Integration.adj_pair
+#print axioms LiYau.Horizontal.Integration.basic
+
+#print axioms LiYau.Horizontal.Integration.pair_exists
+#print axioms LiYau.Horizontal.Integration.smooth_inverse
+
+#print axioms LiYau.Horizontal.Integration.realize
+#print axioms LiYau.Horizontal.Integration.Realizes.comp
+
+#print axioms LiYau.Horizontal.Integration.equal_on
+
+#print axioms LiYau.Horizontal.Integration.Realizes.unique
+#print axioms LiYau.Horizontal.Integration.Realizes.local_law
+
+#print axioms LiYau.Horizontal.Integration.Realizes.derivative
+#print axioms LiYau.Horizontal.Integration.integrate
+
+#print axioms LiYau.Horizontal.Integration.integrate_equiv
