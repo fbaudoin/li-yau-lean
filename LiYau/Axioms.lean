@@ -1,3 +1,13 @@
+import LiYau.CDFlowWeak
+import LiYau.CDFlowKernel
+import LiYau.CDFlowFlat
+import LiYau.CDFlowBochner
+import LiYau.CDFlowCommute
+import LiYau.CDFlowCalculus
+import LiYau.CDFlowFamily
+import LiYau.CDFlowLog
+import LiYau.CDFlowTime
+import LiYau.CDFlow
 import LiYau.CDKernel
 import LiYau.CDSemigroup
 import LiYau.CDPositive
@@ -4834,3 +4844,28 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.FormData.IsDirichlet.Kernel.BG.compact_LY
 #print axioms LiYau.FormData.IsDirichlet.Kernel.BG.compact_poincare
 #print axioms LiYau.FormData.IsDirichlet.Kernel.variable_kernel_LY
+
+#print axioms LiYau.Curvature.Flow.maximum
+#print axioms LiYau.Curvature.Flow.joint
+
+#print axioms LiYau.Curvature.Flow.mixed
+#print axioms LiYau.Curvature.Flow.time
+
+#print axioms LiYau.Curvature.Flow.log_second
+
+#print axioms LiYau.Curvature.Flow.lap_time
+#print axioms LiYau.Curvature.Flow.pair_time
+
+#print axioms LiYau.Curvature.Flow.estimate
+
+#print axioms LiYau.Curvature.Flow.commute_diff
+#print axioms LiYau.Curvature.Flow.commute
+
+#print axioms LiYau.Curvature.Flow.bochner
+
+#print axioms LiYau.Curvature.Flow.flat_CD
+#print axioms LiYau.Curvature.Flow.flat_LY
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.BG.commuting_kernel
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.BG.commuting_weak

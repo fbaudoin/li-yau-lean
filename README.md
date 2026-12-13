@@ -14,7 +14,8 @@ Lean 4 (`leanprover/lean4:v4.37.0-rc2`) and Mathlib (master, pinned in `lake-man
 | Positive solutions and unique initial measures | [FormPositiveIff](LiYau/FormPositiveIff.lean), [FormTraceRegular](LiYau/FormTraceRegular.lean) | Complete intrinsic space, standing kernel hypotheses and kernel Li–Yau. No global energy bound on the solution. |
 | Theorems A and B | [FormIntrinsicA](LiYau/FormIntrinsicA.lean), [FormIntrinsicAP](LiYau/FormIntrinsicAP.lean), [FormIntrinsicBF](LiYau/FormIntrinsicBF.lean) | The intrinsic form, its kernel and the stated Li–Yau estimate. |
 | Theorems C and D | [FormTheoremCD](LiYau/FormTheoremCD.lean) | Standing complete intrinsic form and kernel hypotheses. The equivalences are uniform over the chosen set of radii. |
-| Lie groups | [LieGeneration](LiYau/LieGeneration.lean), [LieDoublingIff](LiYau/LieDoublingIff.lean), [LieGeneratedLY](LiYau/LieGeneratedLY.lean) | Infinitesimal generation on a connected group. Local doubling gives finite defect, global doubling gives zero defect, and one graded dilation gives dimension-only constants. |
+| Lie groups | [LieGroupTheorem](LiYau/LieGroupTheorem.lean), [LieNilpotent](LiYau/LieNilpotent.lean), [CarnotTheorem](LiYau/CarnotTheorem.lean) | Bracket generation on a connected group gives finite defect. Nilpotence gives zero defect. Stratification and simple connectivity give dimension-only constants. |
+| Smooth flows and curvature | [CDFlowCalculus](LiYau/CDFlowCalculus.lean), [CDKernel](LiYau/CDKernel.lean), [BGPoincare](LiYau/BGPoincare.lean) | Direct compact maximum principle or the quoted smooth-data semigroup bound on general complete spaces. |
 
 ## Constructing the heat kernel
 
@@ -51,6 +52,8 @@ Lean 4 (`leanprover/lean4:v4.37.0-rc2`) and Mathlib (master, pinned in `lake-man
 [WeightKernel](LiYau/WeightKernel.lean) constructs the strictly positive continuous weighted heat kernel from the original Li–Yau estimate. [PowerRowLimit](LiYau/PowerRowLimit.lean) and [WeightApproxRow](LiYau/WeightApproxRow.lean) prove local uniform convergence of the smoothed rows in L². [EvaluationPositive](LiYau/EvaluationPositive.lean) gives nonvanishing via generator-domain cutoffs.
 
 ## From Lie group geometry to heat estimates
+
+[CDFlowCalculus](LiYau/CDFlowCalculus.lean) constructs the calculus for sums of squares from finite families of smooth one-parameter actions. [CDFlowBochner](LiYau/CDFlowBochner.lean) proves the Bochner identity for commuting directions. For m mutually commuting flows on a compact manifold, [CDFlowFlat](LiYau/CDFlowFlat.lean) gives the classical m/(2t) estimate for positive smooth solutions. [CDFlowKernel](LiYau/CDFlowKernel.lean) and [CDFlowWeak](LiYau/CDFlowWeak.lean) retain that coefficient for the associated kernel and positive weak solutions given smooth evolution of smooth data, agreement of the energy density and the indicated form assumptions.
 
 [CDCompact](LiYau/CDCompact.lean) and [CDPositive](LiYau/CDPositive.lean) prove the two-gradient estimate directly by a maximum principle on compact manifolds. [CDKernel](LiYau/CDKernel.lean) gives the Li–Yau and Poincaré corollaries for a smooth heat kernel satisfying the classical equation. The hypotheses include the smooth operator calculus, horizontal and vertical commutation, generalized CD and identification of the horizontal square with the form density. In Lean the curvature lower bound is −R.
 
@@ -207,7 +210,7 @@ hypotheses (fields of interface structures) that state
 
 [FormWBEReps](LiYau/FormWBEReps.lean) proves the same-ball (2,2)-Poincaré inequality directly from the intrinsic form, kernel, doubling and weak Bakry–Émery at a positive scale. [FormRowBound](LiYau/FormRowBound.lean) supplies the required row bounds without LY or PHI.
 
-[The axiom audit](LiYau/Axioms.lean) checks 2,997 declarations.
+[The axiom audit](LiYau/Axioms.lean) checks 3,012 declarations.
 One uses no axioms. The others depend only on `propext`, `Classical.choice`
 and `Quot.sound`. The hypotheses supplied through structures remain explicit.
 
