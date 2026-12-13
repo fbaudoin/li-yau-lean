@@ -1,3 +1,8 @@
+import LiYau.VaryingCriterion
+import LiYau.VaryingTransport
+import LiYau.VaryingBall
+import LiYau.VaryingProjection
+import LiYau.VaryingZoom
 import LiYau.VaryingChow
 import LiYau.VaryingEndpoint
 import LiYau.VaryingMaximal

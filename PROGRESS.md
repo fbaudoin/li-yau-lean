@@ -2352,3 +2352,8 @@ Next target prop:intrinsic-id for variable smooth vector fields. Start by closin
 
 * [VaryingChow](LiYau/VaryingChow.lean) proves `Varying.chow`. For a smooth family over compact parameters in a finite dimensional normed space, bracket rank at the center gives a common neighborhood reachable from the center in any prescribed positive time. The parameter stays fixed along each path. The proof uses the smooth ODE theorem, maximal reachable slices with starting point and parameter variables, and openness of their endpoint map.
 * Both Lake targets passed (21,775 jobs), with 16,031 constants including 10,286 theorems checked in 1,662 modules. Next transport the estimates through local maps that intertwine scaled generators.
+
+### Shrinking cylinders
+
+* [VaryingCriterion](LiYau/VaryingCriterion.lean) proves `Varying.criterion` and `Varying.comparison`. A fixed-domain comparison transfers to `InteriorAt` through local scaled maps over a compact parameter set. Paths of the cutoff system project with controlled speed, so no additional ball inclusion assumption is required. The maps need no inverse.
+* Both Lake targets passed (21,785 jobs), with 16,093 constants including 10,310 theorems in 1,667 modules. Next allow arbitrary smooth drift in the family comparison, and construct such maps for step two.

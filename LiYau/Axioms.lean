@@ -1,3 +1,8 @@
+import LiYau.VaryingCriterion
+import LiYau.VaryingTransport
+import LiYau.VaryingBall
+import LiYau.VaryingProjection
+import LiYau.VaryingZoom
 import LiYau.VaryingChow
 import LiYau.VaryingEndpoint
 import LiYau.VaryingMaximal
@@ -6975,3 +6980,12 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Varying.endpoint
 #print axioms LiYau.Varying.reach
 #print axioms LiYau.Varying.chow
+#print axioms LiYau.Varying.Zoom.first
+#print axioms LiYau.Varying.Zoom.second
+#print axioms LiYau.Varying.Zoom.caloric
+#print axioms LiYau.Varying.velocity
+#print axioms LiYau.Varying.project
+#print axioms LiYau.Varying.ball_image
+#print axioms LiYau.Varying.Zoom.estimate
+#print axioms LiYau.Varying.criterion
+#print axioms LiYau.Varying.comparison
