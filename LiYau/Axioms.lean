@@ -1,3 +1,14 @@
+import LiYau.ParabolicPoleFlat
+import LiYau.ParabolicPoleBound
+import LiYau.ParabolicOffPole
+import LiYau.ParabolicPole
+import LiYau.VectorBoundedKernel
+import LiYau.VectorBoundedProper
+import LiYau.VectorFundamental
+import LiYau.VectorCausal
+import LiYau.VectorMovingInitial
+import LiYau.VectorHeatInitial
+import LiYau.VectorRowTest
 import LiYau.ParabolicMassGradient
 import LiYau.ParabolicLocalMass
 import LiYau.ParabolicLocalTest
@@ -6589,3 +6600,22 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.VectorForm.Parabolic.interior_mass
 #print axioms LiYau.VectorForm.Parabolic.caloric_along
 #print axioms LiYau.VectorForm.Parabolic.interior_gradient
+#print axioms LiYau.VectorForm.moving_test
+#print axioms LiYau.VectorForm.heat_initial
+#print axioms LiYau.VectorForm.moving_initial
+#print axioms LiYau.VectorForm.causal_measurable
+#print axioms LiYau.VectorForm.causal_slice
+#print axioms LiYau.VectorForm.causal_mass
+#print axioms LiYau.VectorForm.causal_test
+#print axioms LiYau.VectorForm.fundamental
+#print axioms LiYau.VectorForm.BoundedSystem.lower
+#print axioms LiYau.VectorForm.BoundedSystem.proper
+#print axioms LiYau.VectorForm.euclidean_accessible
+#print axioms LiYau.VectorForm.BoundedSystem.kernel
+#print axioms LiYau.VectorForm.Parabolic.bounded_pole
+#print axioms LiYau.VectorForm.Parabolic.Pole.weak
+#print axioms LiYau.VectorForm.Parabolic.off_pole
+#print axioms LiYau.VectorForm.Parabolic.pole_bound
+#print axioms LiYau.VectorForm.Parabolic.off_smooth
+#print axioms LiYau.VectorForm.Parabolic.pole_zero
+#print axioms LiYau.VectorForm.Parabolic.pole_flat
