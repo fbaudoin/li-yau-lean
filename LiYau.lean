@@ -1,3 +1,5 @@
+import LiYau.VectorBracketHomogeneous
+import LiYau.VectorBracketCompact
 import LiYau.VectorBracketAccessible
 import LiYau.VectorSliceExtend
 import LiYau.VectorSliceMotion

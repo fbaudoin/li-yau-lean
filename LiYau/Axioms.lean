@@ -1,3 +1,5 @@
+import LiYau.VectorBracketHomogeneous
+import LiYau.VectorBracketCompact
 import LiYau.VectorBracketAccessible
 import LiYau.VectorSliceExtend
 import LiYau.VectorSliceMotion
@@ -5461,3 +5463,8 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.VectorForm.LocalFlows.full
 #print axioms LiYau.VectorForm.LocalFlows.accessible
 #print axioms LiYau.VectorForm.LocalFlows.subunit
+
+#print axioms LiYau.VectorForm.LocalFlows.intrinsic
+#print axioms LiYau.VectorForm.LocalFlows.compact
+
+#print axioms LiYau.VectorForm.LocalFlows.weighted

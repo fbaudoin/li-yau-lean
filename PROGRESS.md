@@ -2046,3 +2046,9 @@ Next target prop:intrinsic-id for variable smooth vector fields. Start by closin
 * A slice of maximal dimension in a short orbit must contain the generators in its tangent spaces, since a transverse field would give a larger slice by flowing for a short signed time. Tangency passes to brackets by a closed-subspace derivative argument. Full dimension gives an open set by the inverse function theorem. Reversing short trips brings that neighborhood back to the starting point.
 * `LocalFlows.subunit` produces the compatible polar metric on preconnected manifolds. Joint smooth dependence of local ODE solutions on initial data is still needed. The ordinary pointwise local integral-curve existence result alone does not provide it.
 * `lake build LiYau LiYau.Axioms` passed with 3,326 checks, standard axioms only. Independent replay passed. Next use the constructed metric in the two manifold estimates.
+
+### Manifold estimates with the constructed metric
+
+* `LocalFlows.intrinsic` and `LocalFlows.compact` use the travel metric constructed from joint local flows and full bracket rank. The compact theorem retains distributional hypoellipticity and the two local DG interior bounds. All balls in the analytic input use the newly constructed metric.
+* `LocalFlows.weighted` does the same for positive integer coordinate weights using only rank at zero. Next derive smooth flows in the weighted case by finite iteration of the triangular coordinate equations.
+* `lake build LiYau LiYau.Axioms` passed with 3,329 checks, standard axioms only.
