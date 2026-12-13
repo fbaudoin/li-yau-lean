@@ -15,6 +15,14 @@ Lean 4 (`leanprover/lean4:v4.37.0-rc2`) and Mathlib (master, pinned in `lake-man
 | Theorems C and D | [FormTheoremCD](LiYau/FormTheoremCD.lean) | Standing complete intrinsic form and kernel hypotheses. The equivalences are uniform over the chosen set of radii. |
 | Lie groups | [LieGeneration](LiYau/LieGeneration.lean), [LieDoublingIff](LiYau/LieDoublingIff.lean), [LieGeneratedLY](LiYau/LieGeneratedLY.lean) | Infinitesimal generation on a connected group. Local doubling gives finite defect, global doubling gives zero defect, and one graded dilation gives dimension-only constants. |
 
+## Euclidean books
+
+[BookTheorem](LiYau/BookTheorem.lean) proves `prop:euclidean-books` for every page dimension `d + 1` and `N ≥ 2` pages. For both the kernel and all positive weak solutions the least coefficient at zero defect is `(N − 1)²`.
+
+[BookDirichlet](LiYau/BookDirichlet.lean) closes compact Lipschitz functions in the sum of the pagewise Sobolev norms. This uses a common value along the spine on the core. The project does not separately characterize the domain by a Sobolev trace operator. [BookGamma](LiYau/BookGamma.lean) identifies the energy density and [BookIntrinsic](LiYau/BookIntrinsic.lean) recovers the glued metric.
+
+[BookResidual](LiYau/BookResidual.lean) tests the two-image formula by unfolding pairs of pages. [BookRepresentation](LiYau/BookRepresentation.lean) proves that the formula gives the kernel of this form. [BookOptimal](LiYau/BookOptimal.lean) obtains sharpness by taking one-sided limits to the spine.
+
 ## Local and real trees
 
 [TreeLinear](LiYau/TreeLinear.lean) proves both parts of `thm:tree-linear` for the constructed arclength form. Start with a nontrivial proper geodesic space with locally finite one-dimensional Hausdorff measure. The local four-point property gives a countable atlas by [TreeSkeleton](LiYau/TreeSkeleton.lean). The nontriviality assumption ensures full support, since a singleton has zero length. No form, kernel or resistance bound is an input.
@@ -182,7 +190,7 @@ hypotheses (fields of interface structures) that state
 
 [FormWBEReps](LiYau/FormWBEReps.lean) proves the same-ball (2,2)-Poincaré inequality directly from the intrinsic form, kernel, doubling and weak Bakry–Émery at a positive scale. [FormRowBound](LiYau/FormRowBound.lean) supplies the required row bounds without LY or PHI.
 
-[The axiom audit](LiYau/Axioms.lean) checks 2,850 declarations.
+[The axiom audit](LiYau/Axioms.lean) checks 2,861 declarations.
 One uses no axioms. The others depend only on `propext`, `Classical.choice`
 and `Quot.sound`. The hypotheses supplied through structures remain explicit.
 
@@ -1051,7 +1059,7 @@ formalized.
 | Theorem `thm:tree-linear` | [TreeLinear](LiYau/TreeLinear.lean), [TreeAhlfors](LiYau/TreeAhlfors.lean), [TreeWeak](LiYau/TreeWeak.lean) |
 | Lemma `lem:tree-CY` | `Radial.cheng_yau`, `Radial.bounded_harmonic` |
 | Example `ex:finite-graphs` | `Network.estimates` in [GraphEstimate](LiYau/GraphEstimate.lean) |
-| Proposition `prop:euclidean-books` | `Book.form_optimal` for the explicit density with the closed form’s local energy. [BookIntrinsic](LiYau/BookIntrinsic.lean) recovers the metric. Kernel identification remains open.
+| Proposition `prop:euclidean-books` | `Book.euclidean_books` in [BookTheorem](LiYau/BookTheorem.lean) |
 ## Proof notes (routes that differ from the text)
 
 * Lemma `Harnack-form` (1) ⇒ (2): instead of differentiating `r ↦ f(r, γ(r))` a.e. (Rademacher),

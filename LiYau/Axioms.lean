@@ -1,3 +1,8 @@
+import LiYau.BookTheorem
+import LiYau.BookRepresentation
+import LiYau.BookSemigroup
+import LiYau.BookInitial
+import LiYau.BookVariance
 import LiYau.BookOperator
 import LiYau.FormHeatUniqueness
 import LiYau.BookResidual
@@ -4529,3 +4534,19 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 
 #print axioms LiYau.Book.row_operator
 #print axioms LiYau.Book.evolve
+
+#print axioms LiYau.Book.variance
+#print axioms LiYau.Book.applyRow_bound
+
+#print axioms LiYau.Book.moment
+#print axioms LiYau.Book.initial
+
+#print axioms LiYau.Book.row_limit
+#print axioms LiYau.Book.ck
+
+#print axioms LiYau.Book.represents
+#print axioms LiYau.Book.isKernel
+
+#print axioms LiYau.Book.sharp
+#print axioms LiYau.Book.weak_optimal
+#print axioms LiYau.Book.euclidean_books

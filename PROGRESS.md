@@ -1849,3 +1849,10 @@ Next prove that `Horizontal.infinitesimal` in LieAdSmooth agrees with the Mathli
 * BookPairTest and BookResidual unfold the variational equation into two-page integrals. The reflection isometry transports both gradients and the row sums reassemble the full weak equation, without an extra boundary assumption.
 * BookOperator proves the generator identity on the closed domain. FormHeatUniqueness uses backward testing to give the time-shift identity for positive-time rows.
 * `lake build LiYau LiYau.Axioms` passed with 2,850 checks and only the standard axioms. Initial convergence, representation and Chapman–Kolmogorov remain.
+
+### Euclidean books · sharp coefficient
+
+* BookVariance proves contraction of the explicit integral operator. BookInitial gives quantitative convergence on Lipschitz data. BookSemigroup proves the pointwise composition law by the row time shift.
+* BookRepresentation uses lower semicontinuity of the L² norm against dense Lipschitz comparisons to recover semigroup representation for arbitrary L² data. No kernel assumptions enter.
+* BookTheorem proves `prop:euclidean-books` and the same optimal coefficient for positive weak solutions. The form is defined by Lipschitz closure. A separate trace-space characterization of its full domain is outside this proof.
+* `lake build LiYau LiYau.Axioms` passed with 2,861 checks and only the standard axioms.
