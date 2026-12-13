@@ -1478,3 +1478,14 @@ The weak Poisson equation uses local form and L² representatives on
 relatively compact open patches. Full lake build LiYau LiYau.Axioms
 passed with 1,972 checks, standard axioms only. Next target (ii) ⇒
 (iii), starting with local smoothing from doubling and Poincaré.
+
+### Weighted Nash estimates under (ii)
+
+* Proved the covering, packing and integrated overlap bounds for local nets.
+  Same-ball PI gives a local Nash estimate. Applied this to heat evolutions
+  of normalized ball indicators with an exponential distance weight.
+* Iterated at decreasing scales and passed to kernel rows by continuity
+  and Fatou. The resulting nash_row and nash_diagonal use VD and PI alone.
+  NashExponential integrates the distance weight by annuli.
+* Full build passed with 1,996 audited declarations. The reverse implication
+  from (ii) still requires the harmonic gradient argument.

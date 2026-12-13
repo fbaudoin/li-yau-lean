@@ -1,3 +1,17 @@
+import LiYau.NashExponential
+import LiYau.FormNashRow
+import LiYau.FormNashLimit
+import LiYau.FormBallAverage
+import LiYau.FormNashIterate
+import LiYau.FormNashStep
+import LiYau.NashParameters
+import LiYau.FormNashSplit
+import LiYau.FormNashWeight
+import LiYau.FormNashData
+import LiYau.FormNash
+import LiYau.FormPoincareReal
+import LiYau.NashSum
+import LiYau.NashCover
 import LiYau.FormUniformII
 import LiYau.FormChengYau
 import LiYau.FormUniformHub
@@ -2916,3 +2930,41 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 
 #print axioms LiYau.FormData.IsDirichlet.Kernel.wbe_to_elliptic
 #print axioms LiYau.FormData.IsDirichlet.Kernel.LY_uniform_elliptic
+
+#print axioms LiYau.ShortTimeKernel.finite_net
+#print axioms LiYau.ShortTimeKernel.packing
+
+#print axioms LiYau.ShortTimeKernel.net_integral
+#print axioms LiYau.ShortTimeKernel.net_cover_integral
+
+#print axioms LiYau.FormData.IsDirichlet.HasPoincare.real
+#print axioms LiYau.FormData.IsDirichlet.HasPoincare.mass
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.net_volume
+#print axioms LiYau.FormData.IsDirichlet.Kernel.local_nash
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.indicator_mass
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.weighted_lower
+#print axioms LiYau.FormData.IsDirichlet.Kernel.weighted_initial
+#print axioms LiYau.FormData.IsDirichlet.Kernel.weighted_double
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.weighted_split
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.nash_parameters
+#print axioms LiYau.FormData.IsDirichlet.Kernel.nash_unroll
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.nash_step
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.nash_iterate
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.row_average_limit
+#print axioms LiYau.FormData.IsDirichlet.Kernel.ballInput_limit
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.nash_weighted
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.nash_row
+#print axioms LiYau.FormData.IsDirichlet.Kernel.nash_diagonal
+
+#print axioms LiYau.ShortTimeKernel.radial_integral
+#print axioms LiYau.FormData.IsDirichlet.heat_energy_step

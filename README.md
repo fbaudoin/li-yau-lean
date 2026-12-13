@@ -37,6 +37,8 @@ spaces. It uses the actual form heat kernel and preserves the kernel constants.
 
 [FormUniformLY](LiYau/FormUniformLY.lean) and [FormUniformC](LiYau/FormUniformC.lean) give **Theorem C (i) ⇔ (iii) ⇔ (iv) ⇔ (v) ⇔ (vi)**. [FormUniformII](LiYau/FormUniformII.lean) proves (i) ⇒ (ii) for arbitrary local representatives. [FormUniformD](LiYau/FormUniformD.lean) and [FormUniformHub](LiYau/FormUniformHub.lean) prove the equivalence of **Theorem D (a), (b), (c)** with kernel Li–Yau, including weak PHI. Use a singleton of radii for a fixed scale or the universal set for the scale-invariant result. The remaining direction in Theorem C is (ii) ⇒ (i).
 
+[FormNashRow](LiYau/FormNashRow.lean) derives weighted square-integrability of heat rows and an on-diagonal upper bound from local doubling and same-ball Poincaré alone. The constants are independent of the scale.
+
 [FormPatchOrder](LiYau/FormPatchOrder.lean) proves heat-semigroup domination for positive weak solutions under kernel LY without any global energy condition. [FormSliceMoment](LiYau/FormSliceMoment.lean) gives finite later heat moments everywhere and reduces equality to the reverse inequality for one later moment.
 
 [FormGoodTimes](LiYau/FormGoodTimes.lean) proves exact heat evolution between every pair of times in a common full-measure set under kernel LY alone on a complete intrinsic space with the standing form and kernel hypotheses. It uses no global L² condition on the solution.
@@ -112,7 +114,7 @@ hypotheses (fields of interface structures) that state
 
 [FormWBEReps](LiYau/FormWBEReps.lean) proves the same-ball (2,2)-Poincaré inequality directly from the intrinsic form, kernel, doubling and weak Bakry–Émery at a positive scale. [FormRowBound](LiYau/FormRowBound.lean) supplies the required row bounds without LY or PHI.
 
-[The axiom audit](LiYau/Axioms.lean) checks 1,972 declarations.
+[The axiom audit](LiYau/Axioms.lean) checks 1,996 declarations.
 One uses no axioms. The others depend only on `propext`, `Classical.choice`
 and `Quot.sound`. The hypotheses supplied through structures remain explicit.
 
