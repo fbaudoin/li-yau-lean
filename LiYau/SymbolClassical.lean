@@ -34,8 +34,8 @@ variable {Z : DiffusionSymbol I X} {ρ κ : ℝ}
 smooth compact data and strictly positive times. No quantitative dependence on
 the data, time horizon or curvature parameters is required. -/
 def GradientBounds (A Z : DiffusionSymbol I X) (μ : Measure X) (p : ℝ → X → X → ℝ) :=
-  ∀ f : X → ℝ, CMDiff ∞ f → HasCompactSupport f → ∀ T > 0, ∃ M : ℝ,
-    ∀ t ∈ Ioc 0 T, ∀ x,
+  ∀ f : X → ℝ, CMDiff ∞ f → HasCompactSupport f → ∀ a T : ℝ, 0 < a → a < T → ∃ M : ℝ,
+    ∀ t ∈ Icc a T, ∀ x,
       A.pair (evolve μ p f t) (evolve μ p f t) x ≤ M ∧
       Z.pair (evolve μ p f t) (evolve μ p f t) x ≤ M
 

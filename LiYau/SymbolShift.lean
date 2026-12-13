@@ -31,11 +31,11 @@ theorem shift_time (ε : ℝ) (j : 0 < t) :
 
 theorem shift_controlled (m : ∀ t > 0, ∀ x, 0 ≤ u t x)
     {B : ℝ} (y : ∀ t > 0, ∀ x, |u t x| ≤ B ∧ |timeD u t x| ≤ B)
-    (w : ∀ T > 0, ∃ M : ℝ, ∀ t ∈ Ioc 0 T, ∀ x,
+    (w : ∀ a T : ℝ, 0 < a → a < T → ∃ M : ℝ, ∀ t ∈ Icc a T, ∀ x,
       A.pair (u t) (u t) x ≤ M ∧ Z.pair (u t) (u t) x ≤ M)
     (v : 0 < ε) : A.Controlled Z (shift u ε) := by
   intro a t i j
-  obtain ⟨M,p⟩ := w _ (i.trans j)
+  obtain ⟨M,p⟩ := w a t i j
   refine ⟨max (B+ε) (max (M/ε^2) (B/ε)),fun r hr x => ?_⟩
   have z := i.trans_le hr.1
   have q (x) : ε ≤ shift u ε r x := le_add_of_nonneg_left (m r z x)
@@ -48,7 +48,7 @@ theorem shift_controlled (m : ∀ t > 0, ∀ x, 0 ≤ u t x)
       show shift u ε r = (fun y => u r y + ε) from rfl,D.shift_energy C]
     exact div_le_div₀ (le_trans (D.pair_nonneg _ _) b) b (by positivity)
       (pow_le_pow_left₀ v.le (q x) 2)
-  obtain ⟨b₁,b₂⟩ := p r ⟨z,hr.2⟩ x
+  obtain ⟨b₁,b₂⟩ := p r hr x
   have L := le_trans (le_max_left (M/ε^2) (B/ε)) (le_max_right (B+ε) _)
   refine ⟨le_trans ?_ (le_max_left _ _),(l A b₁).trans L,(l Z b₂).trans L,
     le_trans ?_ ((le_max_right _ _).trans (le_max_right _ _))⟩

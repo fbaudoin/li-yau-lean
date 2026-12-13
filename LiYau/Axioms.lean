@@ -1,3 +1,17 @@
+import LiYau.SymbolBakry
+import LiYau.SymbolInteriorGradient
+import LiYau.SymbolBernsteinWindow
+import LiYau.SymbolExcess
+import LiYau.SymbolRootSub
+import LiYau.SymbolRootEnergy
+import LiYau.SymbolBernstein
+import LiYau.SymbolBEDual
+import LiYau.SymbolBEExpansion
+import LiYau.SymbolBEProduct
+import LiYau.SymbolSquareComparison
+import LiYau.SymbolSquareWindow
+import LiYau.SymbolLocalWeight
+import LiYau.SymbolLocalizedCut
 import LiYau.SymbolBEClassical
 import LiYau.SymbolBE
 import LiYau.SymbolConservative
@@ -6190,3 +6204,53 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.DiffusionSymbol.be_kernel
 #print axioms LiYau.DiffusionSymbol.be_smooth
 #print axioms LiYau.DiffusionSymbol.be_weak
+
+#print axioms LiYau.DiffusionSymbol.IsClosure.weighted_norm
+
+#print axioms LiYau.DiffusionSymbol.cutoff_seq
+
+#print axioms LiYau.DiffusionSymbol.local_weight
+#print axioms LiYau.DiffusionSymbol.local_potential
+
+#print axioms LiYau.DiffusionSymbol.square_window
+
+#print axioms LiYau.DiffusionSymbol.square_comparison
+
+#print axioms LiYau.DiffusionSymbol.pair_reg
+#print axioms LiYau.DiffusionSymbol.pair_leibniz
+#print axioms LiYau.DiffusionSymbol.pair_plus
+#print axioms LiYau.DiffusionSymbol.pair_scale
+#print axioms LiYau.DiffusionSymbol.product_energy
+#print axioms LiYau.DiffusionSymbol.mixed_square
+
+#print axioms LiYau.DiffusionSymbol.op_product_energy
+#print axioms LiYau.DiffusionSymbol.pair_op_product
+
+#print axioms LiYau.DiffusionSymbol.bochner_product
+#print axioms LiYau.DiffusionSymbol.bochner_dual
+
+#print axioms LiYau.DiffusionSymbol.bern_pos
+#print axioms LiYau.DiffusionSymbol.root_sq
+#print axioms LiYau.DiffusionSymbol.root_smooth
+#print axioms LiYau.DiffusionSymbol.bern_cross
+
+#print axioms LiYau.DiffusionSymbol.bern_dual
+#print axioms LiYau.DiffusionSymbol.root_energy
+
+#print axioms LiYau.DiffusionSymbol.bern_evolution
+#print axioms LiYau.DiffusionSymbol.root_sub
+
+#print axioms LiYau.DiffusionSymbol.excess_square
+#print axioms LiYau.DiffusionSymbol.excess_nonpos
+#print axioms LiYau.DiffusionSymbol.gradient_of_excess
+
+#print axioms LiYau.DiffusionSymbol.bernstein
+
+#print axioms LiYau.DiffusionSymbol.interior_gradient
+
+#print axioms LiYau.DiffusionSymbol.heat_gradient
+#print axioms LiYau.DiffusionSymbol.bakry_conservative
+#print axioms LiYau.DiffusionSymbol.bakry_kernel
+#print axioms LiYau.DiffusionSymbol.bakry_signed
+#print axioms LiYau.DiffusionSymbol.bakry_smooth
+#print axioms LiYau.DiffusionSymbol.bakry_weak

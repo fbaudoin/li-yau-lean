@@ -28,16 +28,16 @@ include K d q
 variable {ρ₁ : ℝ}
 local notation "Z₀" => trivialSymbol I X
 variable (h : A.BakryEmery s ρ₁ N) (n : 0 < N)
-  (w : ∀ f : X → ℝ, CMDiff ∞ f → HasCompactSupport f → ∀ T > 0, ∃ M : ℝ,
-    ∀ t ∈ Ioc 0 T, ∀ x, A.pair (evolve μ p f t) (evolve μ p f t) x ≤ M)
+  (w : ∀ f : X → ℝ, CMDiff ∞ f → HasCompactSupport f → ∀ a T : ℝ, 0 < a → a < T → ∃ M : ℝ,
+    ∀ t ∈ Icc a T, ∀ x, A.pair (evolve μ p f t) (evolve μ p f t) x ≤ M)
 include h n w
 
 omit h n s d q K [CompleteSpace X] [I.Boundaryless] [BorelSpace X]
     [LocallyCompactSpace X] [SecondCountableTopology X] [FiniteDimensional ℝ E]
     [MeasurableSpace E] [BorelSpace E] [ν.IsAddHaarMeasure] in
 theorem trivial_bounds : A.GradientBounds (Z₀) μ p := by
-  intro f c l T i
-  obtain ⟨M,j⟩ := w f c l T i
+  intro f c l a T i j
+  obtain ⟨M,j⟩ := w f c l a T i j
   refine ⟨max M 0,fun t ht x => ⟨(j t ht x).trans (le_max_left _ _),?_⟩⟩
   rw [trivial_pair]
   exact le_max_right _ _

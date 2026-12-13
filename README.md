@@ -15,7 +15,8 @@ Lean 4 (`leanprover/lean4:v4.37.0-rc2`) and Mathlib (master, pinned in `lake-man
 | Theorems A and B | [FormIntrinsicA](LiYau/FormIntrinsicA.lean), [FormIntrinsicAP](LiYau/FormIntrinsicAP.lean), [FormIntrinsicBF](LiYau/FormIntrinsicBF.lean) | The intrinsic form, its kernel and the stated Li–Yau estimate. |
 | Theorems C and D | [FormTheoremCD](LiYau/FormTheoremCD.lean) | Standing complete intrinsic form and kernel hypotheses. The equivalences are uniform over the chosen set of radii. |
 | Lie groups | [LieGroupTheorem](LiYau/LieGroupTheorem.lean), [LieNilpotent](LiYau/LieNilpotent.lean), [CarnotTheorem](LiYau/CarnotTheorem.lean) | Bracket generation on a connected group gives finite defect. Nilpotence gives zero defect. Stratification and simple connectivity give dimension-only constants. |
-| Smooth diffusion symbols | [SymbolMetric](LiYau/SymbolMetric.lean), [SymbolCorollaries](LiYau/SymbolCorollaries.lean), [SymbolCDWeak](LiYau/SymbolCDWeak.lean) | Smooth positive density and finite polar metric inducing the topology for the intrinsic form. The BG corollaries also require completeness, a smooth positive heat kernel, stochastic completeness, bounded heat gradients on compact data, commutation and generalized CD. |
+| Smooth diffusion symbols | [SymbolMetric](LiYau/SymbolMetric.lean), [SymbolCorollaries](LiYau/SymbolCorollaries.lean), [SymbolCDWeak](LiYau/SymbolCDWeak.lean) | Smooth positive density and finite polar metric inducing the topology for the intrinsic form. The generalized CD results use completeness, a smooth positive heat kernel, commutation and bounds on both gradients of heat evolutions of compact smooth data on closed positive-time windows. They take either conservation or finite integrated vertical energy on those windows. |
+| Ordinary Bakry–Émery CD | [SymbolBakry](LiYau/SymbolBakry.lean) | Smooth positive density, complete polar metric, smooth positive form heat kernel and finite-dimensional CD. Conservation and heat gradient bounds are derived. |
 | Smooth vector fields on manifolds | [VectorCompactEuclidean](LiYau/VectorCompactEuclidean.lean), [VectorSmoothDensity](LiYau/VectorSmoothDensity.lean) | The form is constructed from smooth positive density. Full bracket rank gives the intrinsic metric. Smooth local flows are proved in [VectorSmoothODE](LiYau/VectorSmoothODE.lean) and [VectorChartFlow](LiYau/VectorChartFlow.lean). The compact estimates additionally use two Euclidean PDE inputs, Hörmander regularity and the DG08 interior bounds. |
 | Weighted homogeneous fields | [VectorWeightedInputs](LiYau/VectorWeightedInputs.lean) | Positive integer weights, degree one and bracket generation at the origin give the control metric. The all-scale estimates use the same two analytic inputs. |
 | Smooth flows and curvature | [CDFlowCalculus](LiYau/CDFlowCalculus.lean), [CDKernel](LiYau/CDKernel.lean), [BGPoincare](LiYau/BGPoincare.lean) | Direct compact maximum principle or bounded comparison via heat barriers on complete conservative spaces. |
@@ -61,6 +62,12 @@ Lean 4 (`leanprover/lean4:v4.37.0-rc2`) and Mathlib (master, pinned in `lake-man
 [CDCompact](LiYau/CDCompact.lean) and [CDPositive](LiYau/CDPositive.lean) prove the two-gradient estimate directly by a maximum principle on compact manifolds. [CDKernel](LiYau/CDKernel.lean) gives the Li–Yau and Poincaré corollaries for a smooth heat kernel satisfying the classical equation. [SymbolCompact](LiYau/SymbolCompact.lean) derives the calculus, kernel equation and density identity directly from two smooth nonnegative symbols, smooth density, finite polar metric and smooth kernel rows. It assumes commutation and generalized CD. In Lean the curvature lower bound is −R.
 
 [BGSmooth](LiYau/BGSmooth.lean) passes differential estimates on smooth nonnegative densities to the heat kernel by strong convergence after half the heat time. [BGPoincare](LiYau/BGPoincare.lean) derives Li–Yau and the real integral same-ball (1,1)-Poincaré inequality from the horizontal part of the Baudoin–Garofalo semigroup estimate. [SymbolClassical](LiYau/SymbolClassical.lean) proves the two-gradient estimate under the standing hypotheses, including stochastic completeness and bounded heat gradients. The abstract input is explicit in `Kernel.BG.Semigroup` with b = 1 + 3κ/(2ρ₂) and R = max(0, −ρ₁).
+
+[SymbolKernelTwo](LiYau/SymbolKernelTwo.lean) passes both gradients to the kernel by shrinking smooth densities to a point. [SymbolCDWeak](LiYau/SymbolCDWeak.lean) transfers the signed-curvature estimate to the unique heat-potential representative of each positive weak solution. It uses derivatives along smooth gradient flows. [SymbolDualTwo](LiYau/SymbolDualTwo.lean) proves equivalence with the pointwise formula on smooth logarithmic slices. [SymbolCDSmooth](LiYau/SymbolCDSmooth.lean) applies it to arbitrary positive classical solutions. At nonnegative curvature the coefficient is b and the cost is Nb²/(2t).
+
+[SymbolConservative](LiYau/SymbolConservative.lean) derives conservation when the integrated vertical energy is bounded over compact positive-time intervals. In the ordinary Bakry–Émery case the auxiliary symbol is zero. [SymbolSquareComparison](LiYau/SymbolSquareComparison.lean) proves comparison for smooth subsolutions with uniformly square-integrable positive parts. [SymbolInteriorGradient](LiYau/SymbolInteriorGradient.lean) applies it to a square root of the Bernstein quantity and obtains the required gradient bounds from the horizontal energy.
+
+[SymbolBakry](LiYau/SymbolBakry.lean) collects the ordinary finite-dimensional CD results. For every real lower curvature bound, `bakry_conservative` proves conservation and `bakry_signed` gives a finite-defect kernel inequality. For nonnegative curvature, `bakry_kernel`, `bakry_smooth` and `bakry_weak` give the coefficient 1 and cost N/(2t). The weak result gives a unique initial measure, a continuous representative and the form estimate almost everywhere in space at each positive time in the strip.
 
 [LieCompact](LiYau/LieCompact.lean) and [LieCompactSpectrum](LiYau/LieCompactSpectrum.lean) prove the compact Lie group case. The optimal first-power gradient exponent on smooth functions equals the optimal exponent on the full form domain and the first positive eigenvalue of the smooth sum of squares with a minus sign. [LieEigenTranslate](LiYau/LieEigenTranslate.lean) smooths by averaging left translations.
 
@@ -204,8 +211,8 @@ proved on compact spaces and under the kernel Li–Yau estimate with δ > 0.
 ## Summary
 
 The abstract part of the paper (Sections 2–6) is formalized: Theorems A, B, C, D, Corollary
-`bounded-time-change`, Propositions `positive` and `compact-abstract`, and the abstract step of
-Corollary `BG-LY`, with every lemma they use. The proofs are complete relative to explicit
+`bounded-time-change`, Propositions `positive` and `compact-abstract`, and the abstract steps of
+Corollaries `BG-LY` and `BG-Poincare`. The smooth symbol proofs above also derive the semigroup estimate from generalized CD. The proofs are complete relative to explicit
 hypotheses (fields of interface structures) that state
 
 * **(A)** the results the paper quotes from the literature, and
@@ -213,7 +220,7 @@ hypotheses (fields of interface structures) that state
 
 [FormWBEReps](LiYau/FormWBEReps.lean) proves the same-ball (2,2)-Poincaré inequality directly from the intrinsic form, kernel, doubling and weak Bakry–Émery at a positive scale. [FormRowBound](LiYau/FormRowBound.lean) supplies the required row bounds without LY or PHI.
 
-[The axiom audit](LiYau/Axioms.lean) checks 3,721 declarations.
+[The axiom audit](LiYau/Axioms.lean) checks 3,756 declarations.
 One uses no axioms. The others depend only on `propext`, `Classical.choice`
 and `Quot.sound`. The hypotheses supplied through structures remain explicit.
 
@@ -238,7 +245,7 @@ The Neumann interval realizes `CKernel`, `ScoreKernel` and the Borel
 `IICKernel` with the zero-trace semigroup. On relative open sets the
 [weak equation with zero trace](LiYau/IntervalPartIntegrated.lean)
 is equivalent to semigroup evolution. The full interval heat kernel
-satisfies `LY(A, Λ, δ)` exactly when A ≥ δ/2 for Λ ≥ 0 and δ ≥ 1. The group results above cover part of the applications in Sections 7–8. Further work includes Theorem E, the remaining geometric inputs, nonsmooth examples and Appendix A.
+satisfies `LY(A, Λ, δ)` exactly when A ≥ δ/2 for Λ ≥ 0 and δ ≥ 1. For Theorem E the outstanding group-theoretic implication is polynomial upper growth to doubling. For general bracket-generating systems the outstanding Euclidean PDE inputs are listed below. The theorem table also covers nonsmooth examples and the local reductions in Appendix A.
 
 ## Main theorems: Lean against the paper
 
@@ -1014,8 +1021,7 @@ recovering each heat-kernel integral. The initial measure may have infinite mass
 
 ## Paper labels and Lean names
 
-Labels of `tex version/Li_Yau_formalized.tex`, in order. Results of Sections 7–8 and Appendix A are not
-formalized.
+Labels of `tex version/Li_Yau_formalized.tex`, in order. The entries for Sections 7–8 and Appendix A specify the geometric and PDE inputs still used.
 
 | Label | Lean |
 |---|---|

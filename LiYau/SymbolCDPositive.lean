@@ -38,7 +38,7 @@ variable [CompleteSpace X] {P : ℝ → X → X → ℝ} (m : A.SubunitDistance)
   (K : letI := s.locallyFinite; (A.dirichlet s).Kernel P)
   (mass : (∀ t > 0, ∀ x, (∫ y, P t x y ∂μ) = 1) ∨ A.HeatEnergy Z μ u)
   {B : ℝ} (y : ∀ t > 0, ∀ x, |u t x| ≤ B ∧ |timeD u t x| ≤ B)
-  (w : ∀ T > 0, ∃ M : ℝ, ∀ t ∈ Ioc 0 T, ∀ x,
+  (w : ∀ a T : ℝ, 0 < a → a < T → ∃ M : ℝ, ∀ t ∈ Icc a T, ∀ x,
     A.pair (u t) (u t) x ≤ M ∧ Z.pair (u t) (u t) x ≤ M)
 include m q K mass y w
 open FormData.IsDirichlet.Kernel
