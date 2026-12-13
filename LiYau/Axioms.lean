@@ -1,3 +1,8 @@
+import LiYau.LieLevi
+import LiYau.LeviSection
+import LiYau.LeviPerfect
+import LiYau.LeviQuotient
+import LiYau.LeviProjection
 import LiYau.LeviLift
 import LiYau.LeviFault
 import LiYau.LeviBlock
@@ -7384,3 +7389,10 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Levi.fault_two
 #print axioms LiYau.Levi.improve
 #print axioms LiYau.Levi.split
+#print axioms LiYau.Levi.Bounded.projection
+#print axioms LiYau.Levi.Bounded.complement
+#print axioms LiYau.Levi.quotient_type
+#print axioms LiYau.Levi.perfect_quotient
+#print axioms LiYau.Levi.Flag.section_exists
+#print axioms LiYau.Horizontal.levi_flag
+#print axioms LiYau.Horizontal.levi_section

@@ -2537,3 +2537,8 @@ The run started from `cbc1db4` on `codex/compact-spectral-gap`. The top of this 
 
 * `Levi.lift_rep` gives the representation on one abelian layer. `fault_two` proves that the bracket defect is an alternating two-cocycle. `improve` corrects one layer using `second`. `split` iterates the correction to obtain an exact bracket-preserving lift.
 * Both Lake targets and the axiom checker passed. Next, isolate the perfect quotient modulo the center and bound the action of its lift.
+
+### A Levi section without a solvability assumption
+
+* `Levi.perfect_quotient` isolates the perfect part of a bounded adjoint quotient by an invariant projection. `Levi.Flag.section_exists` splits it through the filtration of the lowering ideal. `Horizontal.levi_section` applies this result to the flag supplied by `Hormander.polynomial_flag`. The kernel of the quotient map brackets into the lowering ideal.
+* Both Lake targets and the axiom checker passed. The next step is to bound the action of the section on the whole algebra, using the first Whitehead lemma.
