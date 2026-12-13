@@ -1,3 +1,5 @@
+import LiYau.BalancedCombine
+import LiYau.BalancedProduct
 import LiYau.LieLeviNet
 import LiYau.BalancedNet
 import LiYau.LeviSubgroup
@@ -7418,3 +7420,8 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Balanced.subgroup_net
 #print axioms LiYau.Horizontal.ControlDistance.subgroup_uniform
 #print axioms LiYau.Horizontal.ControlDistance.rotation_net
+#print axioms LiYau.Balanced.separate_product
+#print axioms LiYau.Balanced.long_conjugate
+#print axioms LiYau.Balanced.transfer
+#print axioms LiYau.Balanced.combine
+#print axioms LiYau.Balanced.product_volume

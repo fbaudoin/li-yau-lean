@@ -2557,3 +2557,8 @@ The run started from `cbc1db4` on `codex/compact-spectral-gap`. The top of this 
 
 * `Balanced.subgroup_net` proves a covering bound at each fixed fraction of word length in a subgroup with uniform conjugation control and local square roots. `ControlDistance.rotation_net` gives such a subgroup containing every line whose adjoint action is an exponential of the bounded family. No assertion that the subgroup itself is compact is needed.
 * Both Lake targets and the axiom checker passed. Next, combine this net with a covering bound for the normal directions.
+
+### Combining two covering estimates
+
+* `Balanced.separate_product` separates short steps into normal factors and balanced factors. `transfer` controls distortion under right multiplication by a bounded-adjoint subgroup. `product_volume` combines the two nets into large-radius Haar volume doubling.
+* Both Lake targets and the axiom checker passed. To apply this reduction, construct a nilpotent model for the kernel of the perfect quotient and charts that cover its words.
