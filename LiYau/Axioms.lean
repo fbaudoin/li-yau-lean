@@ -1,3 +1,13 @@
+import LiYau.LieLower
+import LiYau.LieUniform
+import LiYau.LieDensity
+import LiYau.LieClosable
+import LiYau.LieDistribution
+import LiYau.LieCore
+import LiYau.LieGraph
+import LiYau.LieDivergence
+import LiYau.LieMassDerivative
+import LiYau.LieChartDerivative
 import LiYau.LieIntrinsic
 import LiYau.LieSmoothMetric
 import LiYau.LieProbability
@@ -3335,3 +3345,36 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.FormData.IsDirichlet.HorizontalForm.intrinsic_iff
 #print axioms LiYau.FormData.IsDirichlet.HorizontalForm.dominant
 #print axioms LiYau.FormData.IsDirichlet.HorizontalForm.intrinsic
+
+#print axioms LiYau.Horizontal.chart
+
+#print axioms LiYau.Horizontal.off
+#print axioms LiYau.Horizontal.mass_derivative
+
+#print axioms LiYau.Horizontal.mass_ratio
+#print axioms LiYau.Horizontal.divergence
+
+#print axioms LiYau.Horizontal.component_add
+#print axioms LiYau.Horizontal.component_smul
+
+#print axioms LiYau.Horizontal.compact
+#print axioms LiYau.Horizontal.smooth_mem
+#print axioms LiYau.Horizontal.seq
+#print axioms LiYau.Horizontal.energy
+#print axioms LiYau.Horizontal.energy_self
+#print axioms LiYau.Horizontal.graph_norm
+
+#print axioms LiYau.Horizontal.pairing
+#print axioms LiYau.Horizontal.distribution
+
+#print axioms LiYau.Horizontal.zero_on
+#print axioms LiYau.Horizontal.injective
+#print axioms LiYau.Horizontal.local_energy
+
+#print axioms LiYau.Horizontal.dense
+#print axioms LiYau.Horizontal.identify
+
+#print axioms LiYau.Horizontal.shift_small
+#print axioms LiYau.Horizontal.uniform
+
+#print axioms LiYau.Horizontal.lower

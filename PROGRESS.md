@@ -1630,3 +1630,9 @@ passed with 1,972 checks, standard axioms only. Next target (ii) ⇒
   only. Next construct the closed horizontal form from smooth data.
   Equivalence with the horizontal curve metric and the Lie growth inputs
   are still separate.
+
+### Horizontal Sobolev graph on a finite-dimensional Lie group
+
+* Take the closure of smooth compact data with all horizontal derivatives in the finite Hilbert sum of L² spaces. Differentiate the mass of right translates against left Haar measure to obtain the constant divergence correction. Test the distributional identity by smooth functions to prove locality and closability, including on non-unimodular groups.
+* Identify the energy on the smooth core and prove both L² and uniform density, the latter by compactly supported smooth convolution. Prove lower semicontinuity along sequences with a converging energy bound by weak Hilbert compactness.
+* `lake build LiYau LiYau.Axioms` passed with 2,210 checks, standard axioms only. The Markov property is the remaining condition for the constructed form.
