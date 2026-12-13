@@ -1,3 +1,14 @@
+import LiYau.ParabolicMassGradient
+import LiYau.ParabolicLocalMass
+import LiYau.ParabolicLocalTest
+import LiYau.ParabolicIdentity
+import LiYau.ParabolicParts
+import LiYau.SubellipticMassJet
+import LiYau.SubellipticMassEvaluation
+import LiYau.SubellipticMassPoint
+import LiYau.SubellipticMassControl
+import LiYau.SubellipticSolutionSpace
+import LiYau.SubellipticFunctional
 import LiYau.VectorBracketRotation
 import LiYau.VectorStepBracket
 import LiYau.VectorStepRotation
@@ -6559,3 +6570,22 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.VectorForm.Bochner.divergence_free_bracket
 #print axioms LiYau.VectorForm.SmoothDensity.compact_rotations
 #print axioms LiYau.VectorForm.SmoothDensity.compact_bracket_rotations
+#print axioms LiYau.Subelliptic.Localizer.test_functional
+#print axioms LiYau.Subelliptic.Localizer.solutions_closed
+#print axioms LiYau.Subelliptic.Localizer.mem_solutions
+#print axioms LiYau.Subelliptic.Localizer.solution_rep
+#print axioms LiYau.Subelliptic.Localizer.mass_control
+#print axioms LiYau.Subelliptic.Localizer.point_control
+#print axioms LiYau.Subelliptic.Localizer.evaluation_at
+#print axioms LiYau.Subelliptic.Localizer.evaluation
+#print axioms LiYau.Subelliptic.Localizer.interior_jet
+#print axioms LiYau.VectorForm.Parabolic.divergence_space
+#print axioms LiYau.VectorForm.Parabolic.parts_space
+#print axioms LiYau.VectorForm.Parabolic.parts_time
+#print axioms LiYau.VectorForm.Parabolic.test_identity
+#print axioms LiYau.VectorForm.Parabolic.laplace_test
+#print axioms LiYau.VectorForm.Parabolic.local_test
+#print axioms LiYau.VectorForm.Parabolic.caloric_test
+#print axioms LiYau.VectorForm.Parabolic.interior_mass
+#print axioms LiYau.VectorForm.Parabolic.caloric_along
+#print axioms LiYau.VectorForm.Parabolic.interior_gradient
