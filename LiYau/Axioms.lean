@@ -1,3 +1,12 @@
+import LiYau.VectorRegularHomogeneous
+import LiYau.VectorRegularCompact
+import LiYau.VectorRegularSolution
+import LiYau.VectorRegularKernel
+import LiYau.VectorWeakRegularity
+import LiYau.VectorKernelExistence
+import LiYau.VectorEvaluation
+import LiYau.EvaluationLipschitz
+import LiYau.EvaluationClosed
 import LiYau.VectorWeakConverse
 import LiYau.VectorWeakSlice
 import LiYau.VectorVersion
@@ -5266,3 +5275,29 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 
 #print axioms LiYau.VectorForm.weak_equation
 #print axioms LiYau.VectorForm.caloric_iff
+
+#print axioms LiYau.cutoff_operator
+
+#print axioms LiYau.eval_lipschitz
+#print axioms LiYau.rows_of_lipschitz
+
+#print axioms LiYau.VectorForm.compact_lipschitz
+#print axioms LiYau.VectorForm.smooth_evaluation
+
+#print axioms LiYau.VectorForm.evaluation_nonzero
+#print axioms LiYau.VectorForm.kernel_exists
+
+#print axioms LiYau.VectorForm.continuous_slice
+#print axioms LiYau.VectorForm.WeakRegular.heat
+
+#print axioms LiYau.VectorForm.WeakRegular.rows
+#print axioms LiYau.VectorForm.WeakRegular.kernel
+#print axioms LiYau.VectorForm.WeakRegular.pair
+
+#print axioms LiYau.VectorForm.WeakRegular.solution
+
+#print axioms LiYau.VectorForm.smooth_rates_of_pair
+#print axioms LiYau.VectorForm.WeakRegular.estimates
+#print axioms LiYau.VectorForm.WeakRegular.compact
+
+#print axioms LiYau.VectorForm.WeakRegular.homogeneous

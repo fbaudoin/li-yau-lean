@@ -37,7 +37,9 @@ def smoothRates (V : ι → Field I X) (μ : Measure X) (p : ℝ → X → X →
     ∀ x, horizontalNorm V (fun z => ∫ y, p t z y * f y ∂μ) x ≤
       C * exp (-(r*t)) * ∫ y, p t x y * horizontalNorm V f y ∂μ}
 
-theorem smooth_rates (q : SmoothKernel I p) : smoothRates V μ p = (hV).formRates dV p := by
+omit [I.Boundaryless] in
+theorem smooth_rates_of_pair (q : ∀ t > 0, ∀ f : X → ℝ, CMDiff ∞ f →
+    CMDiff ∞ (fun z => ∫ y, p t z y * f y ∂μ)) : smoothRates V μ p = (hV).formRates dV p := by
   symm
   ext r
   constructor
@@ -45,7 +47,7 @@ theorem smooth_rates (q : SmoothKernel I p) : smoothRates V μ p = (hV).formRate
     refine ⟨C,c,fun t ht f l x => ?_⟩
     obtain ⟨a,n⟩ := smooth_mem μ V l (HasCompactSupport.of_compactSpace _)
     have e : ⇑((form μ V).j a) =ᵐ[μ] f := n none
-    have j := q.heat (μ:=μ) ht l.continuous
+    have j := q t ht f l
     have u : horizontalNorm V f =ᵐ[μ] fun y => √((hV).localGamma dV f y) := by
       filter_upwards [gamma_smooth D l] with y hy
       rw [hy]; rfl
@@ -74,12 +76,15 @@ theorem smooth_rates (q : SmoothKernel I p) : smoothRates V μ p = (hV).formRate
   rintro v ⟨g,i,k,n⟩
   have j : ⇑((form μ V).j v) =ᵐ[μ] g := n none
   apply (K.real_gradient_iff (hV) dV ht j).mpr
-  filter_upwards [gamma_smooth D (q.heat (μ:=μ) ht i.continuous)] with x w
+  filter_upwards [gamma_smooth D (q t ht g i)] with x w
   rw [w]
   refine (b t ht g i x).trans_eq (congrArg (C * exp (-(r*t)) * ·) ?_)
   apply integral_congr_ae
   filter_upwards [gamma_smooth D i] with y hy
   rw [hy];rfl
+
+theorem smooth_rates (q : SmoothKernel I p) : smoothRates V μ p = (hV).formRates dV p :=
+  smooth_rates_of_pair B K (fun _ ht _ l => q.heat ht l.continuous)
 
 end VectorForm
 end

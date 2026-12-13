@@ -1,3 +1,12 @@
+import LiYau.VectorRegularHomogeneous
+import LiYau.VectorRegularCompact
+import LiYau.VectorRegularSolution
+import LiYau.VectorRegularKernel
+import LiYau.VectorWeakRegularity
+import LiYau.VectorKernelExistence
+import LiYau.VectorEvaluation
+import LiYau.EvaluationLipschitz
+import LiYau.EvaluationClosed
 import LiYau.VectorWeakConverse
 import LiYau.VectorWeakSlice
 import LiYau.VectorVersion
