@@ -1,3 +1,16 @@
+import LiYau.SymbolMetric
+import LiYau.SymbolDirichlet
+import LiYau.SymbolMarkov
+import LiYau.SymbolClamp
+import LiYau.SymbolLower
+import LiYau.SymbolLocality
+import LiYau.SymbolMultiplier
+import LiYau.SymbolProduct
+import LiYau.SymbolInjective
+import LiYau.SymbolParts
+import LiYau.SymbolSpace
+import LiYau.SymbolGraph
+import LiYau.SymbolTests
 import LiYau.SymbolIntrinsic
 import LiYau.SymbolContactEnergy
 import LiYau.SymbolUpper
@@ -5829,3 +5842,49 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 
 #print axioms LiYau.DiffusionSymbol.IsClosure.admissible_iff
 #print axioms LiYau.DiffusionSymbol.IsClosure.intrinsic
+
+#print axioms LiYau.DiffusionSymbol.Test.smooth
+#print axioms LiYau.DiffusionSymbol.Test.compact
+#print axioms LiYau.DiffusionSymbol.Test.integrable
+#print axioms LiYau.DiffusionSymbol.Test.mass
+#print axioms LiYau.DiffusionSymbol.Test.value_ae
+
+#print axioms LiYau.DiffusionSymbol.Test.inner_eq
+#print axioms LiYau.DiffusionSymbol.Test.contract
+
+#print axioms LiYau.DiffusionSymbol.Test.read
+#print axioms LiYau.DiffusionSymbol.Test.ae
+#print axioms LiYau.DiffusionSymbol.energy
+#print axioms LiYau.DiffusionSymbol.Test.energy_eq
+#print axioms LiYau.DiffusionSymbol.graph_norm
+#print axioms LiYau.DiffusionSymbol.seq
+#print axioms LiYau.DiffusionSymbol.energy_nonneg
+
+#print axioms LiYau.DiffusionSymbol.Test.parts
+
+#print axioms LiYau.DiffusionSymbol.Test.local_energy
+#print axioms LiYau.DiffusionSymbol.injective
+
+#print axioms LiYau.DiffusionSymbol.pair_product
+#print axioms LiYau.DiffusionSymbol.Test.product_val
+#print axioms LiYau.DiffusionSymbol.Test.norm_sq
+
+#print axioms LiYau.DiffusionSymbol.Test.graph_integrable
+#print axioms LiYau.DiffusionSymbol.Test.product_bound
+#print axioms LiYau.DiffusionSymbol.Test.multiplier
+
+#print axioms LiYau.DiffusionSymbol.localized
+#print axioms LiYau.DiffusionSymbol.stronglyLocal
+
+#print axioms LiYau.DiffusionSymbol.lower
+
+#print axioms LiYau.DiffusionSymbol.Test.smooth_contract
+#print axioms LiYau.DiffusionSymbol.Test.core_contract
+
+#print axioms LiYau.DiffusionSymbol.markov
+
+#print axioms LiYau.DiffusionSymbol.dense
+#print axioms LiYau.DiffusionSymbol.dirichlet
+
+#print axioms LiYau.DiffusionSymbol.isClosure
+#print axioms LiYau.DiffusionSymbol.intrinsic

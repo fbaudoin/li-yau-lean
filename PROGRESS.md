@@ -2113,3 +2113,10 @@ Next target prop:intrinsic-id for variable smooth vector fields. Start by closin
 * SymbolCost and SymbolEnvelope control the energy of active branches of the local sup convolution. SymbolUpper gives the integral inequality on polar absolutely continuous paths. SymbolContactEnergy proves the unit energy constraint from the same upper tests by local relaxation.
 * In SymbolIntrinsic, `DiffusionSymbol.IsClosure.admissible_iff` and `intrinsic` give both directions for a finite polar metric inducing the manifold topology, on a boundaryless manifold with smooth positive density. No completeness or heat kernel hypothesis is needed. The starting form here is a regular strongly local Dirichlet closure on smooth compact tests. Next construct it directly.
 * `lake build LiYau LiYau.Axioms` passed (21,095 jobs, 3,538 checks, standard axioms only).
+
+### Constructing the form of a smooth symbol (sec:manifold-form)
+
+* SymbolTests, SymbolGraph and SymbolSpace give the pre-Hilbert graph inner product on compact smooth functions, take the separated completion and extend the contraction to L². SymbolParts uses the smooth density adjoint of the symbol gradient to construct a smooth generator localized in any prescribed neighborhood of the test support. SymbolInjective proves closability by testing the kernel of the L² map against this dense space.
+* SymbolProduct through SymbolLocality prove boundedness of compact smooth multipliers and localization of approximations, yielding strong locality on the completion. SymbolLower, SymbolClamp and SymbolMarkov prove lower semicontinuity and the Markov property. SymbolDirichlet assembles regularity and density.
+* `DiffusionSymbol.isClosure` and `DiffusionSymbol.intrinsic` (SymbolMetric) remove the assumed form. The inputs for prop:intrinsic-id are now the symbol, smooth density and finite topology-inducing polar metric. The construction uses no quoted PDE estimates. Next specialize the BG corollaries to the resulting form with the classical symbol gradient and smooth kernel.
+* `lake build LiYau LiYau.Axioms` passed (21,121 jobs, 3,571 checks, standard axioms only).
