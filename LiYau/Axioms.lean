@@ -1,3 +1,5 @@
+import LiYau.LiePolynomialHaar
+import LiYau.GroupPolynomialHaar
 import LiYau.VectorHormanderAll
 import LiYau.SignatureInterior
 import LiYau.SignatureInduction
@@ -7156,3 +7158,5 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Signature.dg08
 #print axioms LiYau.VectorForm.SmoothDensity.local_hormander
 #print axioms LiYau.VectorForm.SmoothDensity.compact_hormander
+#print axioms LiYau.FormData.IsDirichlet.PolynomialGrowth.unimodular
+#print axioms LiYau.Horizontal.Hormander.polynomial_haar

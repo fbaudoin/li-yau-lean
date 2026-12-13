@@ -2427,3 +2427,8 @@ The run started from `cbc1db4` on `codex/compact-spectral-gap`. The top of this 
 
 * [VectorHormanderAll](LiYau/VectorHormanderAll.lean) applies `Signature.dg08` in volume charts. `VectorForm.SmoothDensity.local_hormander` gives the local estimate and uniform backward comparisons on compact subsets. `compact_hormander` proves both parts of `thm:compact-LY`, including optimality in both spectra of admissible gradient decay rates. It takes a smooth positive density and bracket generation on a nontrivial compact connected smooth manifold without boundary.
 * Both Lake targets built and the axiom audit checked 16,584 constants including 10,529 theorems in 1,715 modules. The outstanding group implication is global doubling from `FormData.IsDirichlet.PolynomialGrowth` alone.
+
+### Polynomial growth and the modular character
+
+* [GroupPolynomialHaar](LiYau/GroupPolynomialHaar.lean) proves `PolynomialGrowth.unimodular` for proper left-invariant group metrics. The preimage of a unit ball under right translation grows by a power of the modular character, while its enclosing ball has radius linear in the exponent.
+* [LiePolynomialHaar](LiYau/LiePolynomialHaar.lean) proves `Hormander.polynomial_haar` in the control metric. This supplies the unimodularity step cited in the proof of Theorem E(b), including vanishing of every Haar divergence correction. Global doubling remains open. Both targets built and 16,588 constants passed the axiom audit.
