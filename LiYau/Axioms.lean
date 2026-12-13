@@ -1,3 +1,10 @@
+import LiYau.BookOperator
+import LiYau.FormHeatUniqueness
+import LiYau.BookResidual
+import LiYau.BookPairTest
+import LiYau.BookEuclidHeat
+import LiYau.BookEuclidParts
+import LiYau.BookLaplacian
 import LiYau.BookRowDomain
 import LiYau.BookThreshold
 import LiYau.BookBellGradient
@@ -4502,3 +4509,23 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Book.row_grad
 #print axioms LiYau.Book.row_grad_mem
 #print axioms LiYau.Book.row_domain
+
+#print axioms LiYau.Book.flux_diff
+#print axioms LiYau.Book.laplace
+
+#print axioms LiYau.Book.Euclidean.parts
+#print axioms LiYau.Book.Euclidean.gradient_mem
+
+#print axioms LiYau.Book.euclid_heat
+
+#print axioms LiYau.Book.pair_compact
+#print axioms LiYau.Book.mirror_inner
+
+#print axioms LiYau.Book.residual_flip
+#print axioms LiYau.Book.error_page
+#print axioms LiYau.Book.weak_equation
+
+#print axioms LiYau.FormData.IsDirichlet.strong_unique
+
+#print axioms LiYau.Book.row_operator
+#print axioms LiYau.Book.evolve

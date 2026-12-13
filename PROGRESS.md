@@ -1842,3 +1842,10 @@ Next prove that `Horizontal.infinitesimal` in LieAdSmooth agrees with the Mathli
 * BookRadial bounds row Lipschitz constants and proves compactness of positive superlevels. BookBellGradient computes the Euclidean gradient and proves square integrability.
 * BookThreshold closes positive functions by subtracting a threshold and taking the positive part. BookRowDomain identifies both components of the graph limit for each reflected row.
 * `lake build LiYau LiYau.Axioms` passed with 2,837 checks and only the standard axioms.
+
+### Euclidean books · operator evolution
+
+* BookLaplacian and BookEuclidHeat identify the Gaussian Laplacian with its time derivative and integrate by parts against compact Lipschitz tests.
+* BookPairTest and BookResidual unfold the variational equation into two-page integrals. The reflection isometry transports both gradients and the row sums reassemble the full weak equation, without an extra boundary assumption.
+* BookOperator proves the generator identity on the closed domain. FormHeatUniqueness uses backward testing to give the time-shift identity for positive-time rows.
+* `lake build LiYau LiYau.Axioms` passed with 2,850 checks and only the standard axioms. Initial convergence, representation and Chapman–Kolmogorov remain.
