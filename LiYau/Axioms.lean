@@ -1,3 +1,12 @@
+import LiYau.RegularBarrier
+import LiYau.RegularEvaluation
+import LiYau.RegularRows
+import LiYau.RegularDecay
+import LiYau.RegularOsc
+import LiYau.RegularRaise
+import LiYau.RegularLogEnergy
+import LiYau.RegularLog
+import LiYau.FormKernelExistence
 import LiYau.RegularSmall
 import LiYau.RegularScale
 import LiYau.RegularEnergy
@@ -4588,3 +4597,27 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 
 #print axioms LiYau.FormData.IsDirichlet.Regularity.sublevel_step
 #print axioms LiYau.FormData.IsDirichlet.Regularity.small
+
+#print axioms LiYau.FormData.IsDirichlet.kernel_from_VD_PI
+
+#print axioms LiYau.FormData.IsDirichlet.Regularity.log_bound
+#print axioms LiYau.FormData.IsDirichlet.Regularity.reciprocal_rule
+
+#print axioms LiYau.FormData.IsDirichlet.Regularity.log_energy
+
+#print axioms LiYau.FormData.IsDirichlet.Regularity.raise
+
+#print axioms LiYau.FormData.IsDirichlet.Regularity.affine_raise
+#print axioms LiYau.FormData.IsDirichlet.Regularity.contract
+
+#print axioms LiYau.FormData.IsDirichlet.Regularity.iterate
+#print axioms LiYau.FormData.IsDirichlet.Regularity.oscillation
+
+#print axioms LiYau.FormData.IsDirichlet.Regularity.approx_cauchy
+#print axioms LiYau.FormData.IsDirichlet.Regularity.row_continuous
+
+#print axioms LiYau.FormData.IsDirichlet.Regularity.row_rep
+#print axioms LiYau.FormData.IsDirichlet.Regularity.evaluation
+
+#print axioms LiYau.FormData.IsDirichlet.Regularity.barrier
+#print axioms LiYau.FormData.IsDirichlet.Regularity.row_nonzero

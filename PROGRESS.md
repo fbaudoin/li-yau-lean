@@ -1869,3 +1869,9 @@ Next prove that `Horizontal.infinitesimal` in LieAdSmooth agrees with the Mathli
 * RegularSuper derives the integrated supersolution test from the operator identity for bounded affine transforms on a ball. RegularCut, RegularTest and RegularEnergy give the truncation Caccioppoli estimate by measurable level locality and the bounded Leibniz rule.
 * RegularScale and RegularSmall prove that sufficiently small relative measure below 1 forces a lower bound of 1/2 almost everywhere on the half ball if the rescaled negative source is at most 1. The threshold is uniform over the allowed radii.
 * lake build LiYau LiYau.Axioms passed with 2,881 checks using standard axioms only. Next use a logarithmic test, Poincaré and the small-sublevel result to contract oscillations.
+
+### Lemma lem:kernel-from-VD-PI completed
+
+* FormKernelExistence.kernel_from_VD_PI (namespace FormData.IsDirichlet) constructs the kernel from the standing complete intrinsic assumptions, VolumeBound and HasPoincare at any positive radius. The constants for the two hypotheses may differ. The all-scale case follows by restricting to radius one.
+* RegularLog through RegularDecay prove the logarithmic energy bound, lower bound from half the ball and geometric oscillation decay. RegularRows and RegularEvaluation pass from normalized heat averages to continuous L² rows by duality. RegularBarrier applies the small-sublevel lemma to resolvents to rule out zero rows everywhere. ContinuousPositive and FormKernelTime then supply positivity and joint continuity.
+* lake build LiYau LiYau.Axioms passed with 2,896 checks using standard axioms only. Next connect existence to the kernel-free elliptic and weak formulations of Theorems C and D.

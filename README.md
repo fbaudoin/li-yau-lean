@@ -15,6 +15,12 @@ Lean 4 (`leanprover/lean4:v4.37.0-rc2`) and Mathlib (master, pinned in `lake-man
 | Theorems C and D | [FormTheoremCD](LiYau/FormTheoremCD.lean) | Standing complete intrinsic form and kernel hypotheses. The equivalences are uniform over the chosen set of radii. |
 | Lie groups | [LieGeneration](LiYau/LieGeneration.lean), [LieDoublingIff](LiYau/LieDoublingIff.lean), [LieGeneratedLY](LiYau/LieGeneratedLY.lean) | Infinitesimal generation on a connected group. Local doubling gives finite defect, global doubling gives zero defect, and one graded dilation gives dimension-only constants. |
 
+## Constructing the heat kernel
+
+[FormKernelExistence](LiYau/FormKernelExistence.lean) proves `lem:kernel-from-VD-PI` from local doubling and the same-ball (2,2)-Poincaré inequality on a single positive range of radii. It constructs a strictly positive symmetric kernel representing the heat semigroup at every positive time, with joint continuity and pointwise Chapman–Kolmogorov.
+
+[RegularHeat](LiYau/RegularHeat.lean) obtains local bounds from the Nash iteration before a kernel is available. [RegularSmall](LiYau/RegularSmall.lean) and [RegularRaise](LiYau/RegularRaise.lean) use a De Giorgi sublevel iteration and a logarithmic test to raise the essential infimum. [RegularDecay](LiYau/RegularDecay.lean) controls oscillations uniformly for initial data in the unit ball of L². [RegularEvaluation](LiYau/RegularEvaluation.lean) constructs continuous evaluation rows and [RegularBarrier](LiYau/RegularBarrier.lean) excludes zero rows by applying the sublevel estimate to resolvents of ball indicators.
+
 ## Euclidean books
 
 [BookTheorem](LiYau/BookTheorem.lean) proves `prop:euclidean-books` for every page dimension `d + 1` and `N ≥ 2` pages. For both the kernel and all positive weak solutions the least coefficient at zero defect is `(N − 1)²`.
@@ -190,7 +196,7 @@ hypotheses (fields of interface structures) that state
 
 [FormWBEReps](LiYau/FormWBEReps.lean) proves the same-ball (2,2)-Poincaré inequality directly from the intrinsic form, kernel, doubling and weak Bakry–Émery at a positive scale. [FormRowBound](LiYau/FormRowBound.lean) supplies the required row bounds without LY or PHI.
 
-[The axiom audit](LiYau/Axioms.lean) checks 2,881 declarations.
+[The axiom audit](LiYau/Axioms.lean) checks 2,896 declarations.
 One uses no axioms. The others depend only on `propext`, `Classical.choice`
 and `Quot.sound`. The hypotheses supplied through structures remain explicit.
 
@@ -1006,7 +1012,7 @@ formalized.
 | Lemma `lem:Lipschitz-calculus` | (b) `FormData.Compatible.multiplier`; (a), (c) fields `EnergyStructure.lipschitz`, `slope` (group A); (gradient-test) field `PoincareKernel.test_fn` (B) |
 | Lemma `lem:kernel-L2` | Proved for the constructed flow from Assumption (c) in `FormKernelRows`, `FormKernelJet`, `FormKernelTime`. Abstract interfaces still expose fields. |
 | Lemma `lem:Davies-Gaffney` | `davies_L2`, `intrinsic_dg`, `Kernel.dg_avg`, `Kernel.dg_short` |
-| Lemma `lem:kernel-from-VD-PI` | General statement still open. `Weight.analytic` constructs the time-changed kernel directly using the original Li–Yau bound. |
+| Lemma `lem:kernel-from-VD-PI` | [`kernel_from_VD_PI`](LiYau/FormKernelExistence.lean) for general complete intrinsic spaces, including joint continuity and everywhere positivity. |
 | Lemma `lem:kernel-gradient` | (a) fields `TKernel.{Gk, Gk_meas, Gk_version}` (B); (b) `TKernel.grad_rep_cpt` (from field `kernel_ucont`, Lemma `kernel-L2`(a)), `TKernel.floc_P`, `floc_P_all`; (c) `TKernel.grad_rep` |
 | Definition `def:weak-solution` | `FormData.Weak`, `FormData.weak_iff_tests`, `FormData.lift_iff_local`, `FormData.Weak.cutoff_derivative` |
 | Lemma `lem:Harnack-form` | `LiYau.harnack_of_LY`, `LiYau.LY_of_harnack`, `LiYau.LY_iff_harnack`, `HeatKernelSpace.positive_LY` |
