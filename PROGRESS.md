@@ -2227,3 +2227,9 @@ Next target prop:intrinsic-id for variable smooth vector fields. Start by closin
 * SubellipticBracket, SubellipticWords and SubellipticFrame obtain the time gain, use the Jacobi identity for arbitrary bracket words, and extract a common strictly positive gain ε from rank on the compact set. SubellipticDifferentiate and SubellipticIterate preserve the divergence source equation under differentiation.
 * `Subelliptic.iterate_gain` bounds derivatives of order n by O(r^(n(1−ε))) in L² for a uniformly bounded family satisfying the differentiated equation and scale closure. The next step is to realize this family by kernels applied to the distributional solution.
 * Both Lake targets passed (21,381 jobs). The whole-library check passed for 13,516 constants including 9,479 theorems.
+
+### Applying the gain to distributional solutions
+
+* SubellipticJet through SubellipticSupport prove the uniform kernel estimates by differentiating scaled differences. The kernels have fixed compact support and vanish when r‖x−y‖ > 1.
+* SubellipticIntegral through SubellipticResolve construct smoothings of a locally integrable weak solution. The two-variable computation in `Subelliptic.Localizer.slice_adj` gives the precise source and divergence terms after testing the equation. `Subelliptic.Localizer.gain` now applies the common gain at all orders to these actual smoothings. Next convert this into rapid decay of the localized solution.
+* Both Lake targets passed (21,401 jobs). The whole-library check passed for 13,702 constants including 9,566 theorems.

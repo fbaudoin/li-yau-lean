@@ -1,3 +1,13 @@
+import LiYau.SubellipticResolve
+import LiYau.SubellipticSource
+import LiYau.SubellipticMixed
+import LiYau.SubellipticSpace
+import LiYau.SubellipticLift
+import LiYau.SubellipticIntegral
+import LiYau.SubellipticSupport
+import LiYau.SubellipticProfile
+import LiYau.SubellipticDifference
+import LiYau.SubellipticJet
 import LiYau.SubellipticIterate
 import LiYau.SubellipticDifferentiate
 import LiYau.SubellipticFrame
@@ -6371,3 +6381,14 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Subelliptic.Stable.next
 #print axioms LiYau.Subelliptic.Resolves.next
 #print axioms LiYau.Subelliptic.iterate_gain
+#print axioms LiYau.Subelliptic.Localizer.Jet.smooth
+#print axioms LiYau.Subelliptic.Localizer.Jet.delta
+#print axioms LiYau.Subelliptic.Localizer.Jet.profile_test
+#print axioms LiYau.Subelliptic.Localizer.start
+#print axioms LiYau.Subelliptic.Localizer.weighted_smooth
+#print axioms LiYau.Subelliptic.Localizer.lift_scale
+#print axioms LiYau.Subelliptic.Localizer.order
+#print axioms LiYau.Subelliptic.Localizer.mixed
+#print axioms LiYau.Subelliptic.Localizer.slice_adj
+#print axioms LiYau.Subelliptic.Localizer.resolve
+#print axioms LiYau.Subelliptic.Localizer.gain
