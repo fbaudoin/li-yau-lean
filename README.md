@@ -15,6 +15,7 @@ Lean 4 (`leanprover/lean4:v4.37.0-rc2`) and Mathlib (master, pinned in `lake-man
 | Theorems A and B | [FormIntrinsicA](LiYau/FormIntrinsicA.lean), [FormIntrinsicAP](LiYau/FormIntrinsicAP.lean), [FormIntrinsicBF](LiYau/FormIntrinsicBF.lean) | The intrinsic form, its kernel and the stated Li–Yau estimate. |
 | Theorems C and D | [FormTheoremCD](LiYau/FormTheoremCD.lean) | Standing complete intrinsic form and kernel hypotheses. The equivalences are uniform over the chosen set of radii. |
 | Lie groups | [LieGroupTheorem](LiYau/LieGroupTheorem.lean), [LieNilpotent](LiYau/LieNilpotent.lean), [CarnotTheorem](LiYau/CarnotTheorem.lean) | Bracket generation on a connected group gives finite defect. Nilpotence gives zero defect. Stratification and simple connectivity give dimension-only constants. |
+| Smooth diffusion symbols | [SymbolMetric](LiYau/SymbolMetric.lean), [SymbolCurvature](LiYau/SymbolCurvature.lean) | Smooth positive density and finite polar metric inducing the topology for the intrinsic form. The BG corollaries also require completeness, a smooth positive heat kernel and the quoted smooth-data estimate. |
 | Smooth vector fields on manifolds | [VectorCompactEuclidean](LiYau/VectorCompactEuclidean.lean), [VectorSmoothDensity](LiYau/VectorSmoothDensity.lean) | The form is constructed from smooth positive density. Full bracket rank gives the intrinsic metric. Smooth local flows are proved in [VectorSmoothODE](LiYau/VectorSmoothODE.lean) and [VectorChartFlow](LiYau/VectorChartFlow.lean). The compact estimates additionally use two Euclidean PDE inputs, Hörmander regularity and the DG08 interior bounds. |
 | Weighted homogeneous fields | [VectorWeightedInputs](LiYau/VectorWeightedInputs.lean) | Positive integer weights, degree one and bracket generation at the origin give the control metric. The all-scale estimates use the same two analytic inputs. |
 | Smooth flows and curvature | [CDFlowCalculus](LiYau/CDFlowCalculus.lean), [CDKernel](LiYau/CDKernel.lean), [BGPoincare](LiYau/BGPoincare.lean) | Direct compact maximum principle or the quoted smooth-data semigroup bound on general complete spaces. |
@@ -212,7 +213,7 @@ hypotheses (fields of interface structures) that state
 
 [FormWBEReps](LiYau/FormWBEReps.lean) proves the same-ball (2,2)-Poincaré inequality directly from the intrinsic form, kernel, doubling and weak Bakry–Émery at a positive scale. [FormRowBound](LiYau/FormRowBound.lean) supplies the required row bounds without LY or PHI.
 
-[The axiom audit](LiYau/Axioms.lean) checks 3,571 declarations.
+[The axiom audit](LiYau/Axioms.lean) checks 3,582 declarations.
 One uses no axioms. The others depend only on `propext`, `Classical.choice`
 and `Quot.sound`. The hypotheses supplied through structures remain explicit.
 
@@ -1068,8 +1069,8 @@ formalized.
 | Proposition `prop:local-poisson` | Steps 1–5 `IIKernel.kill_mass`, `bounded_CY`, `replacement`, `lipschitz_lebesgue`, `PE_ii`; Step 6 `IIKernel.PE_extend`, `IICKernel.osc_bound`, `poisson_sg`, `ii_to_i_unif_gen` |
 | Corollary `cor:bounded-time-change` | `Weight.bounded_time_change`, `Weight.bounded_time_change_global`, `Weight.scale_invariant_iff` |
 | Proposition `prop:intrinsic-id` | [VectorForm.SmoothDensity.intrinsic](LiYau/VectorSmoothDensity.lean) for global smooth vector fields with smooth positive density and the polar speed on absolutely continuous paths. [ControlDistance.intrinsic](LiYau/VectorIntrinsic.lean) treats differentiable control arcs separately. [DiffusionSymbol.intrinsic](LiYau/SymbolMetric.lean) constructs the regular strongly local closure and identifies the intrinsic distance for a smooth nonnegative symbol with smooth positive density, without a factorization hypothesis. |
-| Corollary `cor:BG-LY` | `Kernel.BG.li_yau` from the quoted smooth-data semigroup bound under the intrinsic form assumptions |
-| Corollary `cor:BG-Poincare` | `Kernel.BG.poincare` under the same inputs for the local form domain near the closed ball |
+| Corollary `cor:BG-LY` | [DiffusionSymbol.bg_curvature](LiYau/SymbolCurvature.lean) gives the pointwise estimate from the quoted classical smooth-data inequality, smooth density, complete polar metric and smooth positive heat kernel |
+| Corollary `cor:BG-Poincare` | [DiffusionSymbol.bg_poincare](LiYau/SymbolBG.lean) and [bg_uniform](LiYau/SymbolCurvature.lean) for functions smooth near the closed ball, with the same inputs |
 | Lemma `lem:DG-local` | [VectorForm.LocalInterior.dg_local](LiYau/VectorLocalLY.lean) from the patchwise DG interior estimates of orders zero and one. [DGOrders.uniform](LiYau/VectorDGOrders.lean) and [SmoothDensity.dg](LiYau/VectorChartInterior.lean) reduce these to the two estimates for an individual Euclidean solution in dimension at least three |
 | Proposition `prop:Hormander-local-LY` | [SmoothDensity.local_bracket](LiYau/VectorLocalBracket.lean) for positive classical solutions under full bracket rank, smooth density and the two Euclidean DG08 estimates |
 | Theorem `thm:compact-LY` | [VectorForm.SmoothDensity.compact_euclidean](LiYau/VectorCompactEuclidean.lean) constructs the metric and kernel for a smooth global system of full bracket rank with smooth density, Euclidean distributional hypoellipticity and the individual DG08 estimates. The compact Lie group case also has `Hormander.compact_estimates` and `Hormander.compact_spectrum` from left-invariant bracket generation. |

@@ -1,3 +1,10 @@
+import LiYau.SymbolCurvature
+import LiYau.SymbolBG
+import LiYau.SymbolNear
+import LiYau.SymbolPointwise
+import LiYau.SymbolSemigroup
+import LiYau.SymbolLog
+import LiYau.SymbolHeat
 import LiYau.SymbolMetric
 import LiYau.SymbolDirichlet
 import LiYau.SymbolMarkov
@@ -5888,3 +5895,21 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 
 #print axioms LiYau.DiffusionSymbol.isClosure
 #print axioms LiYau.DiffusionSymbol.intrinsic
+
+#print axioms LiYau.VectorForm.SmoothKernel.heat_compact
+
+#print axioms LiYau.DiffusionSymbol.log_energy
+#print axioms LiYau.DiffusionSymbol.average_pos
+
+#print axioms LiYau.DiffusionSymbol.semigroup
+
+#print axioms LiYau.DiffusionSymbol.pointwise_iff
+
+#print axioms LiYau.DiffusionSymbol.IsClosure.near_compact
+
+#print axioms LiYau.DiffusionSymbol.bg_li_yau
+#print axioms LiYau.DiffusionSymbol.bg_poincare
+
+#print axioms LiYau.DiffusionSymbol.dimensionFactor_ge
+#print axioms LiYau.DiffusionSymbol.bg_curvature
+#print axioms LiYau.DiffusionSymbol.bg_uniform
