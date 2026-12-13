@@ -1,3 +1,18 @@
+import LiYau.ParabolicPositiveScales
+import LiYau.ParabolicFixedRange
+import LiYau.ParabolicFixedBracket
+import LiYau.ParabolicFixedInterior
+import LiYau.ParabolicEdgeSlab
+import LiYau.ParabolicEdgeDelay
+import LiYau.ParabolicEdgeChain
+import LiYau.ParabolicEdgeLower
+import LiYau.ParabolicEdgeCut
+import LiYau.ParabolicEdgeBounds
+import LiYau.ParabolicEdgeMass
+import LiYau.ParabolicEdge
+import LiYau.VectorHeatCaloric
+import LiYau.ParabolicComparison
+import LiYau.ParabolicMaximum
 import LiYau.ParabolicPoleFlat
 import LiYau.ParabolicPoleBound
 import LiYau.ParabolicOffPole
@@ -6619,3 +6634,25 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.VectorForm.Parabolic.off_smooth
 #print axioms LiYau.VectorForm.Parabolic.pole_zero
 #print axioms LiYau.VectorForm.Parabolic.pole_flat
+#print axioms LiYau.VectorForm.heat_deriv_smooth
+#print axioms LiYau.VectorForm.heat_caloric
+#print axioms LiYau.VectorForm.diagonal_monotone
+#print axioms LiYau.VectorForm.Parabolic.local_maximum
+#print axioms LiYau.VectorForm.Parabolic.compare_max
+#print axioms LiYau.VectorForm.Parabolic.bounded_evolution
+#print axioms LiYau.VectorForm.Parabolic.start_heat
+#print axioms LiYau.VectorForm.Parabolic.start_continuous
+#print axioms LiYau.VectorForm.Parabolic.edge_mass
+#print axioms LiYau.VectorForm.Parabolic.core_bound
+#print axioms LiYau.VectorForm.Parabolic.edge_bounds
+#print axioms LiYau.VectorForm.Parabolic.edge_cut
+#print axioms LiYau.VectorForm.Parabolic.short_lower
+#print axioms LiYau.VectorForm.Parabolic.shift
+#print axioms LiYau.VectorForm.Parabolic.LowerMass.add
+#print axioms LiYau.VectorForm.Parabolic.lower_delay
+#print axioms LiYau.VectorForm.Parabolic.slab_control
+#print axioms LiYau.VectorForm.Parabolic.fixed_interior
+#print axioms LiYau.VectorForm.Parabolic.fixed_bracket
+#print axioms LiYau.VectorForm.Parabolic.comparable
+#print axioms LiYau.VectorForm.Parabolic.ScaleBound.mono
+#print axioms LiYau.VectorForm.Parabolic.positive_scales
