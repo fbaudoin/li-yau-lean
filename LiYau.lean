@@ -1,3 +1,6 @@
+import LiYau.LieClosedForm
+import LiYau.LieClamp
+import LiYau.SmoothClamp
 import LiYau.LieLower
 import LiYau.LieUniform
 import LiYau.LieDensity

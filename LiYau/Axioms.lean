@@ -1,3 +1,6 @@
+import LiYau.LieClosedForm
+import LiYau.LieClamp
+import LiYau.SmoothClamp
 import LiYau.LieLower
 import LiYau.LieUniform
 import LiYau.LieDensity
@@ -3378,3 +3381,18 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Horizontal.uniform
 
 #print axioms LiYau.Horizontal.lower
+
+#print axioms LiYau.Horizontal.rounded_smooth
+#print axioms LiYau.Horizontal.rounded_bound
+#print axioms LiYau.Horizontal.smoothClamp_zero
+#print axioms LiYau.Horizontal.smoothClamp_smooth
+#print axioms LiYau.Horizontal.smoothClamp_bound
+#print axioms LiYau.Horizontal.smoothClamp_le
+#print axioms LiYau.Horizontal.smoothClamp_limit
+
+#print axioms LiYau.Horizontal.chain
+#print axioms LiYau.Horizontal.smooth_contract
+#print axioms LiYau.Horizontal.core_contract
+
+#print axioms LiYau.Horizontal.markov
+#print axioms LiYau.Horizontal.dirichlet

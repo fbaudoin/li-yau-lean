@@ -5,6 +5,8 @@ F. Baudoin and G. Yang, arXiv:2612.09973. The formalization follows `tex version
 
 Lean 4 (`leanprover/lean4:v4.37.0-rc2`) and Mathlib (master, pinned in `lake-manifest.json`).
 
+[LieClosedForm](LiYau/LieClosedForm.lean) proves that the closure of a finite family of horizontal derivatives on smooth compact functions is a regular strongly local Dirichlet form for left Haar measure, without a bracket-generation or doubling assumption.
+
 [LieGraph](LiYau/LieGraph.lean) constructs the closed horizontal Sobolev graph. [LieClosable](LiYau/LieClosable.lean) proves closability and strong locality by integration by parts, including the modular term for left Haar measure.
 
 [GroupDominance](LiYau/GroupDominance.lean) proves energy dominance from form invariance alone for left Haar measure. [LieIntrinsic](LiYau/LieIntrinsic.lean) identifies the intrinsic distance with the smooth dual horizontal metric via smoothing by left translates.
@@ -126,7 +128,7 @@ hypotheses (fields of interface structures) that state
 
 [FormWBEReps](LiYau/FormWBEReps.lean) proves the same-ball (2,2)-Poincaré inequality directly from the intrinsic form, kernel, doubling and weak Bakry–Émery at a positive scale. [FormRowBound](LiYau/FormRowBound.lean) supplies the required row bounds without LY or PHI.
 
-[The axiom audit](LiYau/Axioms.lean) checks 2,210 declarations.
+[The axiom audit](LiYau/Axioms.lean) checks 2,222 declarations.
 One uses no axioms. The others depend only on `propext`, `Classical.choice`
 and `Quot.sound`. The hypotheses supplied through structures remain explicit.
 

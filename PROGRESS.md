@@ -1636,3 +1636,9 @@ passed with 1,972 checks, standard axioms only. Next target (ii) ⇒
 * Take the closure of smooth compact data with all horizontal derivatives in the finite Hilbert sum of L² spaces. Differentiate the mass of right translates against left Haar measure to obtain the constant divergence correction. Test the distributional identity by smooth functions to prove locality and closability, including on non-unimodular groups.
 * Identify the energy on the smooth core and prove both L² and uniform density, the latter by compactly supported smooth convolution. Prove lower semicontinuity along sequences with a converging energy bound by weak Hilbert compactness.
 * `lake build LiYau LiYau.Axioms` passed with 2,210 checks, standard axioms only. The Markov property is the remaining condition for the constructed form.
+
+### Markov contraction and horizontal Dirichlet form
+
+* Smooth the two absolute values in the expression for clipping to [0,1], normalizing at zero to preserve compact support. Bound the scalar derivatives by one, apply the manifold chain rule and pass to the closed graph using dominated L² convergence and lower semicontinuity.
+* `Horizontal.dirichlet μ V` assembles all nine defining fields of the regular strongly local form from the finite family on a second-countable locally compact finite-dimensional real Lie group with left Haar measure. No bracket generation or metric identity is used at this step.
+* `lake build LiYau LiYau.Axioms` passed with 2,222 checks, standard axioms only. Next identify the differential operator including the constant Haar divergence term.
