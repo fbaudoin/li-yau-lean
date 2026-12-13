@@ -2442,3 +2442,8 @@ The run started from `cbc1db4` on `codex/compact-spectral-gap`. The top of this 
 
 * [LieAdNaturality](LiYau/LieAdNaturality.lean) proves equivariance of the infinitesimal adjoint map. [LieAdQuotient](LiYau/LieAdQuotient.lean) gives polynomial bounds modulo its kernel. [LieAdCentral](LiYau/LieAdCentral.lean) controls every bracket by the product of the quotient norms using a linear section.
 * [LieAdTravel](LiYau/LieAdTravel.lean) bounds the speed of Ad on subunit arcs and integrates along finite travels. [LieAdBound](LiYau/LieAdBound.lean) proves `Horizontal.Hormander.polynomial_ad` with no assumption on the centre. Both targets built and 16,654 constants including 10,579 theorems passed the axiom audit. Global doubling is still to be deduced.
+
+### Invariant filtration from polynomial growth
+
+* [GrowthRatio](LiYau/GrowthRatio.lean) chooses a translate whose orbit norm on a prescribed ball is bounded by a fixed multiple of its central value. [GrowthOrbit](LiYau/GrowthOrbit.lean) normalizes these translates and takes a converging subsequence on the quotient unit sphere. Every proper invariant subspace therefore has a strictly larger invariant subspace with bounded orbits modulo the first one.
+* [GrowthFlag](LiYau/GrowthFlag.lean) and [LieAdFlag](LiYau/LieAdFlag.lean) give `Hormander.polynomial_flag`. The construction exhausts the Lie algebra in at most its dimension. Both Lake targets built and 16,688 constants passed the axiom audit. The next step is to identify the ideal acting trivially on these quotients and control the remaining action.

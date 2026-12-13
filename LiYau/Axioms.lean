@@ -1,3 +1,7 @@
+import LiYau.LieAdFlag
+import LiYau.GrowthFlag
+import LiYau.GrowthOrbit
+import LiYau.GrowthRatio
 import LiYau.LieAdBound
 import LiYau.LieAdTravel
 import LiYau.LieAdQuotient
@@ -7181,3 +7185,8 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Horizontal.ad_speed
 #print axioms LiYau.Horizontal.ControlDistance.polynomial_ad
 #print axioms LiYau.Horizontal.Hormander.polynomial_ad
+#print axioms LiYau.Growth.translate
+#print axioms LiYau.Growth.step_lt
+#print axioms LiYau.Growth.flag_top
+#print axioms LiYau.Horizontal.adFlag_bound
+#print axioms LiYau.Horizontal.Hormander.polynomial_flag
