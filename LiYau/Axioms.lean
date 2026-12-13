@@ -1,3 +1,11 @@
+import LiYau.LieGammaSmooth
+import LiYau.LieGamma
+import LiYau.LieForm
+import LiYau.LieDifferential
+import LiYau.LieHorizontal
+import LiYau.GroupSymmetry
+import LiYau.GroupCoreShift
+import LiYau.GroupLeftForm
 import LiYau.GroupLocalLY
 import LiYau.GroupLocalWBE
 import LiYau.GroupWeightedL1
@@ -3145,3 +3153,29 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.FormData.IsDirichlet.Kernel.correlation_control
 #print axioms LiYau.FormData.IsDirichlet.Kernel.group_mean_control
 #print axioms LiYau.FormData.IsDirichlet.Kernel.group_local_nash
+
+#print axioms LiYau.FormData.IsDirichlet.LeftForm.energy
+#print axioms LiYau.FormData.IsDirichlet.LeftForm.operator
+#print axioms LiYau.FormData.IsDirichlet.LeftForm.heat
+
+#print axioms LiYau.FormData.IsDirichlet.leftForm_of_dense
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.row_shift
+#print axioms LiYau.FormData.IsDirichlet.Kernel.left_iff
+
+#print axioms LiYau.horizontal_mul
+#print axioms LiYau.horizontal_continuous
+#print axioms LiYau.horizontalPair_continuous
+#print axioms LiYau.horizontalNorm_continuous
+#print axioms LiYau.horizontal_shift
+
+#print axioms LiYau.horizontal_congr
+#print axioms LiYau.horizontalPair_support
+#print axioms LiYau.horizontalPair_test
+
+#print axioms LiYau.FormData.IsDirichlet.HorizontalForm.left
+#print axioms LiYau.FormData.IsDirichlet.HorizontalForm.leftKernel
+
+#print axioms LiYau.FormData.IsDirichlet.HorizontalForm.gamma_core
+
+#print axioms LiYau.FormData.IsDirichlet.HorizontalForm.gamma_smooth

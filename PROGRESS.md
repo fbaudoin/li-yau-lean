@@ -1551,3 +1551,20 @@ passed with 1,972 checks, standard axioms only. Next target (ii) ⇒
   A, C and delta depend only on the local doubling constant.
 * lake build LiYau LiYau.Axioms passed with 2,079 standard or axiom-free
   checks. Next derive kernel invariance from form invariance.
+
+### Translation symmetry and the Lie differential
+
+* GroupLeftForm, GroupCoreShift and GroupSymmetry prove that the kernel
+  is left invariant exactly when the form is. The forward construction
+  of an invariant kernel from an existing kernel needs only energy control
+  under translation on a dense core.
+* LieHorizontal and LieDifferential use Mathlib's GroupLieAlgebra,
+  mulInvariantVectorField and mvfderiv. For the closure of the sum of the
+  horizontal energies on compactly supported smooth functions (LieForm),
+  translation invariance follows. LieGamma and LieGammaSmooth identify
+  localGamma almost everywhere with the squared horizontal gradient,
+  first by smooth testing and then by localization.
+* lake build LiYau LiYau.Axioms passed with 2,097 checks, standard axioms
+  only. Next prove smoothness of heat convolution on compact smooth data.
+  The existence of the closed form, intrinsic metric and kernel for a
+  bracket-generating family is separate.
