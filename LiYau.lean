@@ -1,3 +1,7 @@
+import LiYau.VectorBracketGap
+import LiYau.VectorEigenBound
+import LiYau.VectorEigenGradient
+import LiYau.VectorEigen
 import LiYau.VectorWeightedKernel
 import LiYau.VectorBracketKernel
 import LiYau.VectorBracketRegular

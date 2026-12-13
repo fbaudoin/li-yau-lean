@@ -1,3 +1,7 @@
+import LiYau.VectorBracketGap
+import LiYau.VectorEigenBound
+import LiYau.VectorEigenGradient
+import LiYau.VectorEigen
 import LiYau.VectorWeightedKernel
 import LiYau.VectorBracketKernel
 import LiYau.VectorBracketRegular
@@ -6432,3 +6436,10 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.VectorForm.weighted_dg08
 #print axioms LiYau.VectorForm.SmoothDensity.compact_kernel
 #print axioms LiYau.VectorForm.weighted_kernel
+#print axioms LiYau.VectorForm.smooth_eigen
+#print axioms LiYau.VectorForm.WeakRegular.eigen
+#print axioms LiYau.VectorForm.WeakRegular.spectrum
+#print axioms LiYau.VectorForm.eigen_nonflat
+#print axioms LiYau.VectorForm.smooth_bound
+#print axioms LiYau.VectorForm.WeakRegular.gap
+#print axioms LiYau.VectorForm.SmoothDensity.compact_gap
