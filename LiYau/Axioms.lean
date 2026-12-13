@@ -1,3 +1,14 @@
+import LiYau.LieGradient
+import LiYau.LieStrip
+import LiYau.LieApplication
+import LiYau.GroupComplete
+import LiYau.LieSolutions
+import LiYau.LieLocalPath
+import LiYau.LieSmoothPath
+import LiYau.SmoothL2
+import LiYau.SmoothL2Derivative
+import LiYau.LieGenerator
+import LiYau.LieSmoothHorizontal
 import LiYau.LieClosedForm
 import LiYau.LieClamp
 import LiYau.SmoothClamp
@@ -3396,3 +3407,42 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 
 #print axioms LiYau.Horizontal.markov
 #print axioms LiYau.Horizontal.dirichlet
+
+#print axioms LiYau.Horizontal.smooth_family
+#print axioms LiYau.Horizontal.smooth
+
+#print axioms LiYau.Horizontal.haarDiv_spec
+#print axioms LiYau.Horizontal.laplace_congr
+#print axioms LiYau.Horizontal.laplace_mem
+#print axioms LiYau.Horizontal.by_parts
+#print axioms LiYau.Horizontal.generator
+
+#print axioms LiYau.slope_uniform
+#print axioms LiYau.compact_L2_deriv
+
+#print axioms LiYau.timeD_smooth
+#print axioms LiYau.timeD_has
+#print axioms LiYau.compact_L2_smooth
+
+#print axioms LiYau.Horizontal.slice
+#print axioms LiYau.Horizontal.path
+
+#print axioms LiYau.Horizontal.localize
+#print axioms LiYau.Horizontal.caloric
+
+#print axioms LiYau.Horizontal.Solution.classical
+#print axioms LiYau.Horizontal.Solution.localSol
+
+#print axioms LiYau.complete_left
+
+#print axioms LiYau.Horizontal.kernel_LY
+#print axioms LiYau.Horizontal.Solution.local_LY
+#print axioms LiYau.Horizontal.Solution.dimension_LY
+
+#print axioms LiYau.Horizontal.Solution.radius_LY
+#print axioms LiYau.Horizontal.Solution.global_LY
+#print axioms LiYau.Horizontal.Solution.strip_LY
+
+#print axioms LiYau.Horizontal.local_gradient
+#print axioms LiYau.Horizontal.global_gradient
+#print axioms LiYau.Horizontal.dimension_gradient
