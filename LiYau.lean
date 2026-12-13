@@ -1,3 +1,9 @@
+import LiYau.VectorWeightedCoordinates
+import LiYau.VectorLinearHomogeneous
+import LiYau.VectorDilationTests
+import LiYau.VectorLinearChart
+import LiYau.VectorDilationFamily
+import LiYau.VectorDilationAdjoint
 import LiYau.VectorManifoldTheorem
 import LiYau.VectorHypoelliptic
 import LiYau.VectorWeakDistributional

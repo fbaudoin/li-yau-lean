@@ -1,3 +1,9 @@
+import LiYau.VectorWeightedCoordinates
+import LiYau.VectorLinearHomogeneous
+import LiYau.VectorDilationTests
+import LiYau.VectorLinearChart
+import LiYau.VectorDilationFamily
+import LiYau.VectorDilationAdjoint
 import LiYau.VectorManifoldTheorem
 import LiYau.VectorHypoelliptic
 import LiYau.VectorWeakDistributional
@@ -5346,3 +5352,23 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 
 #print axioms LiYau.VectorForm.SmoothDensity.correction_spec
 #print axioms LiYau.VectorForm.SmoothDensity.compact
+
+#print axioms LiYau.VectorForm.Scales.adjoint
+
+#print axioms LiYau.VectorForm.Scales.inverse
+#print axioms LiYau.VectorForm.Dilations.expands
+#print axioms LiYau.VectorForm.Dilations.vanish
+
+#print axioms LiYau.VectorForm.VolumeCoordinates.integral
+#print axioms LiYau.VectorForm.VolumeCoordinates.density
+#print axioms LiYau.VectorForm.VolumeCoordinates.jacobian
+
+#print axioms LiYau.VectorForm.VolumeCoordinates.separate
+#print axioms LiYau.VectorForm.VolumeCoordinates.scales
+
+#print axioms LiYau.VectorForm.DegreeOne.dilations
+#print axioms LiYau.VectorForm.DegreeOne.zero
+#print axioms LiYau.VectorForm.DegreeOne.homogeneous
+
+#print axioms LiYau.VectorForm.anisotropic_apply
+#print axioms LiYau.VectorForm.weighted_homogeneous

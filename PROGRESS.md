@@ -2021,3 +2021,9 @@ Next target prop:intrinsic-id for variable smooth vector fields. Start by closin
 * FormWeakL2 derives space-time square integrability on patches. VectorWeakTest proves the tensor identity. FormTimePairing and FormTimeTesting prove the varying-test equation by time mollification, integration by parts and the strong L² limit. VectorSpaceTimeTest, VectorDistributionL2 and VectorWeakDistributional handle every smooth compactly supported space-time test, including product integrability and signs.
 * VectorForm.Hypoelliptic.weak_regular reduces WeakRegular to the distributional smoothness input on open strips. VectorForm.SmoothDensity.compact constructs the adjoints and positive kernel and proves both parts of the compact theorem from the polar subunit metric, that parabolic hypoellipticity input and the patchwise DG bounds. No bracket-to-regularity implication is asserted.
 * lake build LiYau LiYau.Axioms passed with 3,261 checks and only standard axioms. Next derive the vanishing divergence for homogeneous fields.
+
+### Homogeneous fields in volume coordinates
+
+* VectorDilationAdjoint and VectorDilationFamily prove covariance of the negative divergence for constant-Jacobian maps, and its vanishing by contraction to the fixed point. The proof uses the scalar derivative identity, with no polynomiality assumption on coefficients.
+* VectorLinearChart and VectorDilationTests identify the density and volume factor in global coordinates and recover the vector identity from scalar tests. VectorLinearHomogeneous and VectorWeightedCoordinates prove the conclusions of prop:homogeneous-LY for the specified anisotropic dilations given SubunitDistance, Hypoelliptic and LocalInterior. No divergence or kernel assumption remains.
+* lake build LiYau LiYau.Axioms passed with 3,275 checks, standard axioms only. Next propagate bracket generation from the origin.
