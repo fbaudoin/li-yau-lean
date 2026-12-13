@@ -52,6 +52,8 @@ Lean 4 (`leanprover/lean4:v4.37.0-rc2`) and Mathlib (master, pinned in `lake-man
 
 ## From Lie group geometry to heat estimates
 
+[BGSmooth](LiYau/BGSmooth.lean) passes differential estimates on smooth nonnegative densities to the heat kernel by strong convergence after half the heat time. [BGPoincare](LiYau/BGPoincare.lean) derives Li–Yau and the real integral same-ball (1,1)-Poincaré inequality from the nonvertical part of the semigroup estimate quoted from Baudoin–Garofalo. The input is explicit in `Kernel.BG.Semigroup` with b = 1 + 3κ/(2ρ₂) and R = max(0, −ρ₁).
+
 [LieCompact](LiYau/LieCompact.lean) and [LieCompactSpectrum](LiYau/LieCompactSpectrum.lean) prove the compact Lie group case. The optimal first-power gradient exponent on smooth functions equals the optimal exponent on the full form domain and the first positive eigenvalue of the smooth sum of squares with a minus sign. [LieEigenTranslate](LiYau/LieEigenTranslate.lean) smooths by averaging left translations.
 
 [CarnotTheorem](LiYau/CarnotTheorem.lean) proves the dimension-only cylinder, kernel, weak-solution and first-power gradient estimates from stratification of the Lie algebra on a simply connected group. [CarnotLayers](LiYau/CarnotLayers.lean) indexes the first layer by zero with weight one. [LieIntegrateEquiv](LiYau/LieIntegrateEquiv.lean) integrates bracket-preserving linear equivalences to smooth group automorphisms. [CarnotVolume](LiYau/CarnotVolume.lean) gives exact Haar ball volume at every radius.
@@ -203,7 +205,7 @@ hypotheses (fields of interface structures) that state
 
 [FormWBEReps](LiYau/FormWBEReps.lean) proves the same-ball (2,2)-Poincaré inequality directly from the intrinsic form, kernel, doubling and weak Bakry–Émery at a positive scale. [FormRowBound](LiYau/FormRowBound.lean) supplies the required row bounds without LY or PHI.
 
-[The axiom audit](LiYau/Axioms.lean) checks 2,971 declarations.
+[The axiom audit](LiYau/Axioms.lean) checks 2,983 declarations.
 One uses no axioms. The others depend only on `propext`, `Classical.choice`
 and `Quot.sound`. The hypotheses supplied through structures remain explicit.
 
@@ -1059,8 +1061,8 @@ formalized.
 | Proposition `prop:local-poisson` | Steps 1–5 `IIKernel.kill_mass`, `bounded_CY`, `replacement`, `lipschitz_lebesgue`, `PE_ii`; Step 6 `IIKernel.PE_extend`, `IICKernel.osc_bound`, `poisson_sg`, `ii_to_i_unif_gen` |
 | Corollary `cor:bounded-time-change` | `Weight.bounded_time_change`, `Weight.bounded_time_change_global`, `Weight.scale_invariant_iff` |
 | Proposition `prop:intrinsic-id` | not formalized |
-| Corollary `cor:BG-LY` | abstract step: `HeatKernelSpace.LY_of_variable_coeff`, `LY_of_variable_coeff_rho` |
-| Corollary `cor:BG-Poincare` | not formalized |
+| Corollary `cor:BG-LY` | `Kernel.BG.li_yau` from the quoted smooth-data semigroup bound under the intrinsic form assumptions |
+| Corollary `cor:BG-Poincare` | `Kernel.BG.poincare` under the same inputs for the local form domain near the closed ball |
 | Lemma `lem:DG-local` | not formalized |
 | Proposition `prop:Hormander-local-LY` | not formalized |
 | Theorem `thm:compact-LY` | `Hormander.compact_estimates` and `Hormander.compact_spectrum` on compact connected Lie groups with left-invariant fields. General manifolds still open. |

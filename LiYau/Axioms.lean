@@ -1,3 +1,10 @@
+import LiYau.BGPoincare
+import LiYau.FormL1Poincare
+import LiYau.BGKernel
+import LiYau.BGSmooth
+import LiYau.BGLimit
+import LiYau.BGSplit
+import LiYau.BGApproximation
 import LiYau.LieCompactSpectrum
 import LiYau.LieEigenSpectrum
 import LiYau.LieEigenTranslate
@@ -4776,3 +4783,22 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Horizontal.Eigen.spectrum
 
 #print axioms LiYau.Horizontal.Hormander.compact_spectrum
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.heat_test_norm
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.split_density
+#print axioms LiYau.FormData.IsDirichlet.Kernel.estimate_split
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.density_limit
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.smooth_source
+#print axioms LiYau.FormData.IsDirichlet.Kernel.smooth_to_kernel
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.semigroup_LY
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.slope_integrable_on
+#print axioms LiYau.FormData.IsDirichlet.Kernel.poincare_one
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.BG.control
+#print axioms LiYau.FormData.IsDirichlet.Kernel.BG.li_yau
+#print axioms LiYau.FormData.IsDirichlet.Kernel.BG.poincare
