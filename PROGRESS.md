@@ -2619,3 +2619,8 @@ The run started from `cbc1db4` on `codex/compact-spectral-gap`. The top of this 
 * [LieSmoothEstimate](LiYau/LieSmoothEstimate.lean) proves `Horizontal.Hormander.kernel_of_smooth` by testing on each positive kernel section. [LieSmoothIff](LiYau/LieSmoothIff.lean) identifies smooth and kernel estimates with the same constants for arbitrary nonnegative defect.
 * [LieCharacterization](LiYau/LieCharacterization.lean) proves `Hormander.characterization` and `smooth_polynomial_iff`. Each of the three zero-defect estimates is equivalent to polynomial upper growth, even allowing any positive time coefficient for necessity. A common coefficient at least one suffices. `smooth_entropy` includes the squared entropy obstruction. This completes the Lie group theorem and, with `polynomial_gradient`, the general H.-Q. Li estimate.
 * Both Lake targets and CheckAxioms passed (11,517 theorems). Next audit the local weak formulation for arbitrary open rectangles, including the smooth representative used by the local Hörmander result.
+
+### Local weak solutions in volume coordinates
+
+* `VectorForm.weak_distributional_on` and `DensityChart.equation_on` now work on any open spatial patch. The previous statements on the full strip follow by specialization. `VectorForm.open_glue` pastes local smooth representatives using a countable subcover and equality of continuous versions.
+* Lake rebuilt the downstream modules and both targets, and CheckAxioms passed (11,523 theorems). Independent trust-zero and incremental kernel replay passed through `dd60056`. Next apply these results on arbitrary time intervals in `SmoothDensity.caloric_on`.

@@ -31,21 +31,24 @@ variable {T : ℝ}
 
 /-- The distributional heat equation against all smooth compactly supported tests.
 The sign is that of the formal adjoint of the negative of ∂ₜ − L. -/
-def Distributional (μ : Measure X) (V : ι → Field I X) (A : ι → X → ℝ)
-    (T : ℝ) (u : ℝ → X → ℝ) :=
-  (∀ K : Set (ℝ × X), IsCompact K → K ⊆ Ioo 0 T ×ˢ univ →
+def DistributionalOn (μ : Measure X) (V : ι → Field I X) (A : ι → X → ℝ)
+    (T : ℝ) (U : Set X) (u : ℝ → X → ℝ) :=
+  (∀ K : Set (ℝ × X), IsCompact K → K ⊆ Ioo 0 T ×ˢ U →
     MemLp u.uncurry 2 (((volume : Measure ℝ).prod μ).restrict K)) ∧
   ∀ w : ℝ → X → ℝ, ContMDiff P S ∞ w.uncurry → HasCompactSupport w.uncurry →
-    tsupport w.uncurry ⊆ Ioo 0 T ×ˢ univ →
+    tsupport w.uncurry ⊆ Ioo 0 T ×ˢ U →
     Integrable (adjointTest V A w * u.uncurry) ((volume : Measure ℝ).prod μ) ∧
     (∫ z, (adjointTest V A w * u.uncurry) z ∂((volume : Measure ℝ).prod μ)) = 0
 
+def Distributional (μ : Measure X) (V : ι → Field I X) (A : ι → X → ℝ)
+    (T : ℝ) (u : ℝ → X → ℝ) := DistributionalOn μ V A T univ u
+
 omit [μ.IsOpenPosMeasure] in
-theorem weak_distributional (p : 0 < T) (h : (form μ V).Weak (Ioo 0 T) univ u) :
-    Distributional μ V A T u := by
-  refine ⟨fun _ k i => weak_square p h k i,?_⟩
+theorem weak_distributional_on (oU : IsOpen U) (p : 0 < T) (h : (form μ V).Weak (Ioo 0 T) U u) :
+    DistributionalOn μ V A T U u := by
+  refine ⟨fun _ k i => weak_square_on oU p h k i,?_⟩
   intro w c k i
-  have b := weak_square p h k.isCompact i
+  have b := weak_square_on oU p h k.isCompact i
   have m : MemLp (adjointTest V A w) 2 ((volume : Measure ℝ).prod μ) :=
     (adjoint_continuous B c).memLp_of_hasCompactSupport
       (HasCompactSupport.of_support_subset_isCompact k.isCompact adjoint_support)
@@ -57,7 +60,12 @@ theorem weak_distributional (p : 0 < T) (h : (form μ V).Weak (Ioo 0 T) univ u) 
     rw [Pi.mul_apply,r,zero_mul]
   refine ⟨g,?_⟩
   rw [integral_prod _ g]
-  exact distributional B p h c k i
+  exact distributional_on B oU p h c k i
+
+omit [μ.IsOpenPosMeasure] in
+theorem weak_distributional (p : 0 < T) (h : (form μ V).Weak (Ioo 0 T) univ u) :
+    Distributional μ V A T u :=
+  weak_distributional_on B isOpen_univ p h
 
 end VectorForm
 end

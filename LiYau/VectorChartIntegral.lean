@@ -23,8 +23,9 @@ namespace DensityChart
 variable (h : DensityChart I μ ν e (fun _ => 1))
 include h
 
-theorem chart_square {u : ℝ → X → ℝ} {T : ℝ}
-    (b : ∀ K : Set (ℝ × X), IsCompact K → K ⊆ Ioo 0 T ×ˢ univ →
+theorem chart_square_on {u : ℝ → X → ℝ} {T : ℝ}
+    {U : Set X} (r : e.source ⊆ U)
+    (b : ∀ K : Set (ℝ × X), IsCompact K → K ⊆ Ioo 0 T ×ˢ U →
       MemLp u.uncurry 2 ((Ω).restrict K))
     {K : Set (ℝ × E)} (k : IsCompact K) (j : K ⊆ Ioo 0 T ×ˢ e.target) :
     MemLp (fun z : ℝ × E => u z.1 (e.symm z.2)) 2 ((Λ).restrict K) := by
@@ -36,7 +37,7 @@ theorem chart_square {u : ℝ → X → ℝ} {T : ℝ}
     ⟨mem_univ _,e.map_target (j m).2⟩
   have q := h.chart_back.restrict_preimage p.measurableSet
   rw [Measure.restrict_restrict_of_subset v] at q
-  have d := (b _ p (image_subset_iff.mpr fun _ m => ⟨(j m).1,mem_univ _⟩)).comp_measurePreserving q
+  have d := (b _ p (image_subset_iff.mpr fun _ m => ⟨(j m).1,r (e.map_target (j m).2)⟩)).comp_measurePreserving q
   have s : K ⊆ chartBack e ⁻¹' (G '' K) := by
     intro z m
     rw [mem_preimage,chartBack_eq (j m).2]
@@ -47,6 +48,13 @@ theorem chart_square {u : ℝ → X → ℝ} {T : ℝ}
   apply i.ae_eq
   filter_upwards [ae_restrict_mem k.measurableSet] with z m
   simp [chartBack_eq (j m).2]
+
+theorem chart_square {u : ℝ → X → ℝ} {T : ℝ}
+    (b : ∀ K : Set (ℝ × X), IsCompact K → K ⊆ Ioo 0 T ×ˢ univ →
+      MemLp u.uncurry 2 ((Ω).restrict K))
+    {K : Set (ℝ × E)} (k : IsCompact K) (j : K ⊆ Ioo 0 T ×ˢ e.target) :
+    MemLp (fun z : ℝ × E => u z.1 (e.symm z.2)) 2 ((Λ).restrict K) :=
+  h.chart_square_on (subset_univ _) b k j
 
 theorem chart_integral {f : ℝ × X → ℝ} {g : ℝ × E → ℝ}
     (a : Function.support f ⊆ S₀) (b : Function.support g ⊆ T₀)

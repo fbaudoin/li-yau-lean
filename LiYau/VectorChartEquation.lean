@@ -52,14 +52,15 @@ variable (h : DensityChart I μ ν e (fun _ => 1))
 include h
 variable [μ.IsOpenPosMeasure]
 
-theorem equation (a : ChartFields V Y e)
+theorem equation_on {U : Set X} (r : e.source ⊆ U)
+    (a : ChartFields V Y e)
     (b : ∀ i, CMDiff ∞ (A i) ∧ Adjoint μ (V i) (A i))
-    (p : Distributional μ V A T u) :
+    (p : DistributionalOn μ V A T U u) :
     ChartEquation ν Y T e.target (fun t => u t ∘ e.symm) := by
-  refine ⟨fun _ k i => h.chart_square p.1 k i,?_⟩
+  refine ⟨fun _ k i => h.chart_square_on r p.1 k i,?_⟩
   intro w c k j
   obtain ⟨v,C,K,L,D⟩ := h.lift_test c k j
-  obtain ⟨m,n⟩ := p.2 v C K (L.trans (prod_mono_right (subset_univ _)))
+  obtain ⟨m,n⟩ := p.2 v C K (L.trans (prod_mono_right r))
   refine h.chart_integral ?_ ?_ ?_ m n
   · intro z i
     have d : adjointTest V A v z ≠ 0 := left_ne_zero_of_mul (show
@@ -73,6 +74,12 @@ theorem equation (a : ChartFields V Y e)
   intro z i
   simp only [Pi.mul_apply,h.pull_adjoint_test a b C D z i]
   rfl
+
+theorem equation (a : ChartFields V Y e)
+    (b : ∀ i, CMDiff ∞ (A i) ∧ Adjoint μ (V i) (A i))
+    (p : Distributional μ V A T u) :
+    ChartEquation ν Y T e.target (fun t => u t ∘ e.symm) :=
+  h.equation_on (subset_univ _) a b p
 
 end DensityChart
 end

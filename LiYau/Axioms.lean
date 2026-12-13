@@ -1,3 +1,4 @@
+import LiYau.VectorOpenGlue
 import LiYau.LieCharacterization
 import LiYau.LieSmoothIff
 import LiYau.LieSmoothEstimate
@@ -7513,3 +7514,9 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Horizontal.Hormander.smooth_polynomial_iff
 #print axioms LiYau.Horizontal.Hormander.characterization
 #print axioms LiYau.Horizontal.Hormander.smooth_entropy
+#print axioms LiYau.VectorForm.open_glue
+#print axioms LiYau.VectorForm.weak_square_on
+#print axioms LiYau.VectorForm.distributional_on
+#print axioms LiYau.VectorForm.weak_distributional_on
+#print axioms LiYau.VectorForm.DensityChart.chart_square_on
+#print axioms LiYau.VectorForm.DensityChart.equation_on

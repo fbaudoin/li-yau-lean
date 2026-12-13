@@ -28,9 +28,9 @@ variable {J L : Set ℝ} {O U : Set X} {u w : ℝ → X → ℝ}
 include B
 
 omit [SigmaFinite μ] [μ.IsOpenPosMeasure] in
-theorem distributional {T : ℝ} (p : 0 < T) (h : (form μ V).Weak (Ioo 0 T) univ u)
+theorem distributional_on {T : ℝ} (oU : IsOpen U) (p : 0 < T) (h : (form μ V).Weak (Ioo 0 T) U u)
     (c : ContMDiff P S ∞ w.uncurry) (k : HasCompactSupport w.uncurry)
-    (i : tsupport w.uncurry ⊆ Ioo 0 T ×ˢ univ) :
+    (i : tsupport w.uncurry ⊆ Ioo 0 T ×ˢ U) :
     (∫ t, ∫ y, (dt w t y + laplace V A (w t) y) * u t y ∂μ) = 0 := by
   let W := Prod.fst '' tsupport w.uncurry
   let K := Prod.snd '' tsupport w.uncurry
@@ -40,8 +40,9 @@ theorem distributional {T : ℝ} (p : 0 < T) (h : (form μ V).Weak (Ioo 0 T) uni
     rintro _ ⟨q,hq,rfl⟩
     exact (i hq).1
   obtain ⟨a,d,m,n,l,s,g,y⟩ := test_window p b j
-  obtain ⟨O,o,e,z⟩ := exists_isOpen_superset_and_isCompact_closure r
-  obtain ⟨f,⟨q,t⟩,E'⟩ := h.2 _ isCompact_Icc ordConnected_Icc l O o z (subset_univ _)
+  obtain ⟨O,o,e,dO,z⟩ := exists_open_between_and_isCompact_closure r oU
+    (by rintro _ ⟨q,hq,rfl⟩; exact (i hq).2)
+  obtain ⟨f,⟨q,t⟩,E'⟩ := h.2 _ isCompact_Icc ordConnected_Icc l O o z dO
   have x (s) (y) (hy : y ∉ K) : w s y = 0 :=
     image_eq_zero_of_notMem_tsupport (f:=w.uncurry) (x:=(s,y)) (fun v => hy ⟨_,v,rfl⟩)
   obtain ⟨v,C,H'⟩ := form_path μ V c r x
@@ -67,6 +68,13 @@ theorem distributional {T : ℝ} (p : 0 < T) (h : (form μ V).Weak (Ioo 0 T) uni
     rw [show w τ = 0 from funext (Z _ M')]
     simp
   simp [L₀,L₁,FormData.timeTest,G,F]
+
+omit [SigmaFinite μ] [μ.IsOpenPosMeasure] in
+theorem distributional {T : ℝ} (p : 0 < T) (h : (form μ V).Weak (Ioo 0 T) univ u)
+    (c : ContMDiff P S ∞ w.uncurry) (k : HasCompactSupport w.uncurry)
+    (i : tsupport w.uncurry ⊆ Ioo 0 T ×ˢ univ) :
+    (∫ t, ∫ y, (dt w t y + laplace V A (w t) y) * u t y ∂μ) = 0 :=
+  distributional_on B isOpen_univ p h c k i
 
 end VectorForm
 end

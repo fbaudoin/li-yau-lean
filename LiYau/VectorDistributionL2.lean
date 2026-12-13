@@ -30,17 +30,24 @@ include B
 variable {T : ℝ} {K : Set (ℝ × X)}
 
 omit B [μ.IsOpenPosMeasure] [FiniteDimensional ℝ E] [μ.Regular] [SecondCountableTopology X] in
-theorem weak_square (p : 0 < T) (h : (form μ V).Weak (Ioo 0 T) univ u)
-    (k : IsCompact K) (i : K ⊆ Ioo 0 T ×ˢ univ) :
+theorem weak_square_on (oU : IsOpen U) (p : 0 < T) (h : (form μ V).Weak (Ioo 0 T) U u)
+    (k : IsCompact K) (i : K ⊆ Ioo 0 T ×ˢ U) :
     MemLp u.uncurry 2 (((volume : Measure ℝ).prod μ).restrict K) := by
   obtain ⟨a,d,m,n,l,s,g,y⟩ := test_window p (k.image continuous_fst)
     (by rintro _ ⟨q,hq,rfl⟩; exact (i hq).1)
-  obtain ⟨O,o,e,z⟩ := exists_isOpen_superset_and_isCompact_closure (k.image continuous_snd)
-  apply (h.square isCompact_Icc ordConnected_Icc l o z (subset_univ _)).mono_measure
+  obtain ⟨O,o,e,dO,z⟩ := exists_open_between_and_isCompact_closure (k.image continuous_snd) oU
+    (by rintro _ ⟨q,hq,rfl⟩; exact (i hq).2)
+  apply (h.square isCompact_Icc ordConnected_Icc l o z dO).mono_measure
   apply Measure.restrict_mono _ le_rfl
   intro q hq
   have v := y (mem_image_of_mem Prod.fst hq)
   exact ⟨⟨s.le.trans v.1,v.2.trans g.le⟩,e (mem_image_of_mem Prod.snd hq)⟩
+
+omit B [μ.IsOpenPosMeasure] [FiniteDimensional ℝ E] [μ.Regular] [SecondCountableTopology X] in
+theorem weak_square (p : 0 < T) (h : (form μ V).Weak (Ioo 0 T) univ u)
+    (k : IsCompact K) (i : K ⊆ Ioo 0 T ×ˢ univ) :
+    MemLp u.uncurry 2 (((volume : Measure ℝ).prod μ).restrict K) :=
+  weak_square_on isOpen_univ p h k i
 
 def adjointTest (V : ι → Field I X) (A : ι → X → ℝ) (w : ℝ → X → ℝ) (q : ℝ × X) :=
   dt w q.1 q.2 + laplace V A (w q.1) q.2
