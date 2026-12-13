@@ -1,3 +1,17 @@
+import LiYau.VectorGlobalL1
+import LiYau.TransportOverlap
+import LiYau.VectorLocalOscillation
+import LiYau.VectorVolumeIntegral
+import LiYau.TransportOscillation
+import LiYau.TransportRectangle
+import LiYau.TransportEndpoint
+import LiYau.TransportSlice
+import LiYau.TransportExtend
+import LiYau.TransportMotion
+import LiYau.TransportAction
+import LiYau.TransportVariation
+import LiYau.TransportChange
+import LiYau.TransportChart
 import LiYau.VectorBracketGap
 import LiYau.VectorEigenBound
 import LiYau.VectorEigenGradient
@@ -6443,3 +6457,19 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.VectorForm.smooth_bound
 #print axioms LiYau.VectorForm.WeakRegular.gap
 #print axioms LiYau.VectorForm.SmoothDensity.compact_gap
+#print axioms LiYau.VectorForm.Transport.push
+#print axioms LiYau.VectorForm.Transport.variation
+#print axioms LiYau.VectorForm.Transport.action
+#print axioms LiYau.VectorForm.Transport.Motion.extend
+#print axioms LiYau.VectorForm.Transport.Motion.step
+#print axioms LiYau.VectorForm.Transport.transverse
+#print axioms LiYau.VectorForm.Transport.full
+#print axioms LiYau.VectorForm.Transport.reachable
+#print axioms LiYau.VectorForm.Transport.Motion.rect
+#print axioms LiYau.VectorForm.Transport.Motion.oscillation
+#print axioms LiYau.VectorForm.Transport.local_estimate
+#print axioms LiYau.VectorForm.DensityChart.integral_back
+#print axioms LiYau.VectorForm.DensityChart.smooth_extension
+#print axioms LiYau.VectorForm.SmoothDensity.local_oscillation
+#print axioms LiYau.VectorForm.Transport.glue_bounds
+#print axioms LiYau.VectorForm.SmoothDensity.global_l1
