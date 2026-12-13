@@ -1,3 +1,10 @@
+import LiYau.SubellipticRapid
+import LiYau.SubellipticPowers
+import LiYau.SubellipticConvolve
+import LiYau.SubellipticDilation
+import LiYau.SubellipticDirections
+import LiYau.SubellipticLone
+import LiYau.SubellipticFrequency
 import LiYau.SubellipticResolve
 import LiYau.SubellipticSource
 import LiYau.SubellipticMixed
@@ -6392,3 +6399,15 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Subelliptic.Localizer.slice_adj
 #print axioms LiYau.Subelliptic.Localizer.resolve
 #print axioms LiYau.Subelliptic.Localizer.gain
+#print axioms LiYau.Subelliptic.Localizer.frequency
+#print axioms LiYau.Subelliptic.Localizer.repeat_frequency
+#print axioms LiYau.Subelliptic.Localizer.uniform_fourier
+#print axioms LiYau.Subelliptic.Localizer.upper
+#print axioms LiYau.Subelliptic.Localizer.dilate
+#print axioms LiYau.Subelliptic.Localizer.near_origin
+#print axioms LiYau.Subelliptic.Localizer.mass
+#print axioms LiYau.Subelliptic.Localizer.convolve
+#print axioms LiYau.Subelliptic.Localizer.convolve_norm
+#print axioms LiYau.Subelliptic.Localizer.trade
+#print axioms LiYau.Subelliptic.Localizer.rapid
+#print axioms LiYau.Subelliptic.Localizer.smooth

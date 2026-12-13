@@ -2233,3 +2233,9 @@ Next target prop:intrinsic-id for variable smooth vector fields. Start by closin
 * SubellipticJet through SubellipticSupport prove the uniform kernel estimates by differentiating scaled differences. The kernels have fixed compact support and vanish when r‖x−y‖ > 1.
 * SubellipticIntegral through SubellipticResolve construct smoothings of a locally integrable weak solution. The two-variable computation in `Subelliptic.Localizer.slice_adj` gives the precise source and divergence terms after testing the equation. `Subelliptic.Localizer.gain` now applies the common gain at all orders to these actual smoothings. Next convert this into rapid decay of the localized solution.
 * Both Lake targets passed (21,401 jobs). The whole-library check passed for 13,702 constants including 9,566 theorems.
+
+### Fourier decay from arbitrary bracket rank
+
+* SubellipticFrequency through SubellipticDirections bound the Fourier transform by the L² norms of finitely many directional derivatives on a fixed compact support. SubellipticDilation and SubellipticConvolve identify the smoothing with a convolution and control its Fourier multiplier from below.
+* SubellipticPowers and SubellipticRapid combine those estimates. For any requested decay power N the proof chooses n with nε ≥ N + dim. `Subelliptic.Localizer.smooth` obtains a smooth representative for a cutoff of the solution via Fourier inversion. Next specialize to chart equations.
+* Both Lake targets passed (21,415 jobs). The whole-library check passed for 13,818 constants including 9,603 theorems.
