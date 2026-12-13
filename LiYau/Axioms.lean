@@ -1,3 +1,13 @@
+import LiYau.VectorFrequency
+import LiYau.VectorSobolevGain
+import LiYau.SobolevAbsorb
+import LiYau.SobolevWeights
+import LiYau.SobolevTruncate
+import LiYau.SobolevDual
+import LiYau.SobolevGlue
+import LiYau.SobolevLocal
+import LiYau.SobolevSmooth
+import LiYau.SobolevMoments
 import LiYau.SymbolBakry
 import LiYau.SymbolInteriorGradient
 import LiYau.SymbolBernsteinWindow
@@ -6254,3 +6264,21 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.DiffusionSymbol.bakry_signed
 #print axioms LiYau.DiffusionSymbol.bakry_smooth
 #print axioms LiYau.DiffusionSymbol.bakry_weak
+#print axioms LiYau.Regularity.moments
+#print axioms LiYau.Regularity.smooth_rep
+#print axioms LiYau.Regularity.order_zero
+#print axioms LiYau.Regularity.bootstrap
+#print axioms LiYau.Regularity.cutoff_smooth
+#print axioms LiYau.Regularity.glue
+#print axioms LiYau.Regularity.local_rep
+#print axioms LiYau.Regularity.represent
+#print axioms LiYau.Regularity.limit_bound
+#print axioms LiYau.Regularity.sobolev_limit
+#print axioms LiYau.Regularity.truncate_tendsto
+#print axioms LiYau.Regularity.truncate_smooth
+#print axioms LiYau.Regularity.sobolev_iff_bound
+#print axioms LiYau.Regularity.absorb
+#print axioms LiYau.Regularity.gain_of_step
+#print axioms LiYau.VectorForm.hormander_of_gain
+#print axioms LiYau.VectorForm.FrequencyStep.gain
+#print axioms LiYau.VectorForm.hormander_of_frequency
