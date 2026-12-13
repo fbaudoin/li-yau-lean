@@ -1,3 +1,9 @@
+import LiYau.LieAdStructure
+import LiYau.LieAdCompactQuotient
+import LiYau.LieAdIdeal
+import LiYau.GrowthQuotient
+import LiYau.GrowthBlock
+import LiYau.GrowthDetector
 import LiYau.LieAdFlag
 import LiYau.GrowthFlag
 import LiYau.GrowthOrbit
@@ -7190,3 +7196,15 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Growth.flag_top
 #print axioms LiYau.Horizontal.adFlag_bound
 #print axioms LiYau.Horizontal.Hormander.polynomial_flag
+#print axioms LiYau.Growth.modulo
+#print axioms LiYau.Growth.block_bound
+#print axioms LiYau.Growth.compact_quotient
+#print axioms LiYau.Horizontal.stable_deriv
+#print axioms LiYau.Horizontal.adFlag_deriv
+#print axioms LiYau.Horizontal.lowering_stable
+#print axioms LiYau.Horizontal.lowering_ideal
+#print axioms LiYau.Horizontal.adFlag_conjugate
+#print axioms LiYau.Horizontal.lowering_bounded
+#print axioms LiYau.Horizontal.lowering_compact
+#print axioms LiYau.Horizontal.lowering_product
+#print axioms LiYau.Horizontal.Hormander.polynomial_structure

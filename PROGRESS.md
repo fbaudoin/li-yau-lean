@@ -2447,3 +2447,8 @@ The run started from `cbc1db4` on `codex/compact-spectral-gap`. The top of this 
 
 * [GrowthRatio](LiYau/GrowthRatio.lean) chooses a translate whose orbit norm on a prescribed ball is bounded by a fixed multiple of its central value. [GrowthOrbit](LiYau/GrowthOrbit.lean) normalizes these translates and takes a converging subsequence on the quotient unit sphere. Every proper invariant subspace therefore has a strictly larger invariant subspace with bounded orbits modulo the first one.
 * [GrowthFlag](LiYau/GrowthFlag.lean) and [LieAdFlag](LiYau/LieAdFlag.lean) give `Hormander.polynomial_flag`. The construction exhausts the Lie algebra in at most its dimension. Both Lake targets built and 16,688 constants passed the axiom audit. The next step is to identify the ideal acting trivially on these quotients and control the remaining action.
+
+### A nilpotent ideal and compact quotient action
+
+* [LieAdIdeal](LiYau/LieAdIdeal.lean) defines `lowering I X` as the directions whose infinitesimal action lowers every level. This subspace is Ad-invariant and an ideal. [LieAdCompactQuotient](LiYau/LieAdCompactQuotient.lean) bounds the remaining quotient orbits by testing each block and applying compactness of the quotient unit sphere.
+* [LieAdStructure](LiYau/LieAdStructure.lean) proves `Hormander.polynomial_structure`. The quotient action has compact closure in the operator space, and all products of dim E infinitesimal actions from the ideal vanish. This does not assert compactness of a quotient Lie group. Both targets built and the audit checked 16,739 constants including 10,641 theorems. The remaining geometric goal is an all-scale covering bound for the control balls.
