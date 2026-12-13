@@ -1794,3 +1794,8 @@ Next prove that `Horizontal.infinitesimal` in LieAdSmooth agrees with the Mathli
 * MetricGraph.Network uses a nonempty metric space covered by finitely many compact intervals or rays, glued only at their endpoints, with the path metric specified as the infimum over walks. Network.exit, cover_ball and volume give the bound 2(N+1)r. Network.proper, geodesic and localTree derive the geometric hypotheses, including loops, by interpolation and the radial metric on small balls.
 * Network.estimates proves scale-invariant Li–Yau for the arclength form, for the kernel and all positive weak solutions. This uses the variational definition of the graph form. A separate differential-operator domain characterization at vertices is not used.
 * lake build LiYau LiYau.Axioms passed with 2,731 checks using only standard axioms. Next derive the optimal coefficient of the explicit Euclidean book kernel.
+
+### prop:euclidean-books, pagewise inequality
+
+* Book.kernel is the Gaussian reflection formula on N pages of dimension d+1. Book.criterion computes the two spatial derivatives and the time quotient from the function itself. Book.HasLY uses every source, every positive time and Lebesgue-a.e. target in each open page. Book.sufficient gives A = (d+1)δ/2 + δ + N − 1 whenever δ ≥ (N−1)². Book.optimal and coefficient_iff prove necessity via continuity up to the spine.
+* This conclusion is for the explicit formula and pagewise gradient. The variational identification on the glued space remains separate. lake build LiYau LiYau.Axioms passed with 2,747 checks using only standard axioms. Next derive the Gaussian and gluing identities.

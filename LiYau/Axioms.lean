@@ -1,3 +1,12 @@
+import LiYau.BookOptimal
+import LiYau.BookPages
+import LiYau.BookUpper
+import LiYau.BookScore
+import LiYau.BookTangential
+import LiYau.BookDerivatives
+import LiYau.BookLog
+import LiYau.BookCorrection
+import LiYau.BookKernel
 import LiYau.GraphEstimate
 import LiYau.GraphLocal
 import LiYau.GraphDistance
@@ -4298,3 +4307,28 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.MetricGraph.Network.localTree
 
 #print axioms LiYau.MetricGraph.Network.estimates
+
+#print axioms LiYau.Book.page_pos
+#print axioms LiYau.Book.spine
+
+#print axioms LiYau.Book.q_mul
+#print axioms LiYau.Book.q_square
+#print axioms LiYau.Book.log_factor
+
+#print axioms LiYau.Book.log_chain
+
+#print axioms LiYau.Book.time_deriv
+#print axioms LiYau.Book.normal_deriv
+
+#print axioms LiYau.Book.tangential_sq
+
+#print axioms LiYau.Book.criterion
+
+#print axioms LiYau.Book.score_bound
+
+#print axioms LiYau.Book.sufficient
+#print axioms LiYau.Book.HasLY.on_page
+
+#print axioms LiYau.Book.HasLY.necessary
+#print axioms LiYau.Book.coefficient_iff
+#print axioms LiYau.Book.optimal
