@@ -1,3 +1,5 @@
+import LiYau.BlowTravel
+import LiYau.RotationAutomorphism
 import LiYau.BlowCriterion
 import LiYau.BlowRotate
 import LiYau.BlowCover

@@ -2486,3 +2486,9 @@ The run started from `cbc1db4` on `codex/compact-spectral-gap`. The top of this 
 
 * [BlowTower](LiYau/BlowTower.lean), [BlowScale](LiYau/BlowScale.lean) and [BlowLimit](LiYau/BlowLimit.lean) construct the limiting bracket on the model space from a nilpotent auxiliary bracket. [BlowBound](LiYau/BlowBound.lean) controls every bounded operator preserving its descending series in the rescaled coordinates.
 * [BlowCriterion](LiYau/BlowCriterion.lean) proves `Horizontal.Blow.criterion` allowing arbitrary oscillation in a bounded rotation group preserving this series. [BlowCover](LiYau/BlowCover.lean) gives `Atlas.volume` from the charts, lifting paths with uniformly bounded frame distortion. Both targets built and the audit checked 17,205 constants including 10,896 theorems. Next construct the charts by combining families of words from the ideal and from the Cartan supplement.
+
+### Unrestricted directions at linear travel cost
+
+* `Horizontal.Blow.line_cost` bounds travel time by a uniform multiple of |t|+1 for any line in a bounded set of Lie algebra directions, using a translated smooth test and chaining. The arc itself need not be horizontal.
+* `Rotation.Derivation.automorphism` integrates infinitesimal derivations. `Modification.ideal_exp` and `cartan_exp` compare the original adjoint flow with the modified flow on the ideal and along the Cartan directions respectively.
+* Both Lake targets and the axiom checker passed. The independent trust-zero rebuild and incremental kernel replay also passed through the previous chart criterion. Next, combine the two transport laws at reciprocal radius.
