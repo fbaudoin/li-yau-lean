@@ -224,6 +224,8 @@ hypotheses (fields of interface structures) that state
 One uses no axioms. The others depend only on `propext`, `Classical.choice`
 and `Quot.sound`. The hypotheses supplied through structures remain explicit.
 
+After building, run `lake env lean tools/CheckAxioms.lean` for a second check. It fails on any dependency outside those three axioms across the constants in every LiYau module imported by the library root. The named audit also guards against removal or renaming of a listed result.
+
 `Model.consistent` realizes the original interfaces together on the one-point
 space with Dirac measure, constant kernel 1 and zero energy. The model
 lies outside the paper's two-point setting. The interval exposes an obstruction
