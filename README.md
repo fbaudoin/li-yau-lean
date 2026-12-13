@@ -5,6 +5,24 @@ F. Baudoin and G. Yang, arXiv:2612.09973. The formalization follows `tex version
 
 Lean 4 (`leanprover/lean4:v4.37.0-rc2`) and Mathlib (master, pinned in `lake-manifest.json`).
 
+## Current proof routes
+
+| Goal | Start here | Inputs that matter |
+|---|---|---|
+| Heat flow and weak solutions | [FormHeatWeak](LiYau/FormHeatWeak.lean) | A complete Dirichlet form. The heat flow is constructed. |
+| Positive solutions and unique initial measures | [FormPositiveIff](LiYau/FormPositiveIff.lean), [FormTraceRegular](LiYau/FormTraceRegular.lean) | Complete intrinsic space, standing kernel hypotheses and kernel Li–Yau. No global energy bound on the solution. |
+| Theorems A and B | [FormIntrinsicA](LiYau/FormIntrinsicA.lean), [FormIntrinsicAP](LiYau/FormIntrinsicAP.lean), [FormIntrinsicBF](LiYau/FormIntrinsicBF.lean) | The intrinsic form, its kernel and the stated Li–Yau estimate. |
+| Theorems C and D | [FormTheoremCD](LiYau/FormTheoremCD.lean) | Standing complete intrinsic form and kernel hypotheses. The equivalences are uniform over the chosen set of radii. |
+| Lie groups | [LieGeneration](LiYau/LieGeneration.lean), [LieDoublingIff](LiYau/LieDoublingIff.lean), [LieGeneratedLY](LiYau/LieGeneratedLY.lean) | Infinitesimal generation on a connected group. Local doubling gives finite defect, global doubling gives zero defect, and one graded dilation gives dimension-only constants. |
+
+## From Lie group geometry to heat estimates
+
+[LieAdRank](LiYau/LieAdRank.lean) gives a finite rank test for `Horizontal.Generates`. Start with the horizontal subspace and add its images under the infinitesimal adjoint operators. It suffices to perform as many steps as the manifold dimension. [LieAdDerivative](LiYau/LieAdDerivative.lean) and [LieAdSmooth](LiYau/LieAdSmooth.lean) prove stability of the span of arbitrarily short conjugates under these operators. This yields the control metric with its original topology and the exact open-ball criterion `Generates.travel_iff`.
+
+[LieWeakGrowth](LiYau/LieWeakGrowth.lean) and [LieWeakEntropy](LiYau/LieWeakEntropy.lean) give weak-solution converses. With local doubling, scale-invariant weak Li–Yau is equivalent to global doubling. A kernel and a weak estimate force the squared volume entropy to be at most the defect. [LieGeneratedLY](LiYau/LieGeneratedLY.lean) works directly with travel times for its pointwise cylinder conclusion.
+
+The remaining geometric steps include identifying the infinitesimal adjoint operators with Mathlib's Lie bracket, deriving small-scale doubling in the general Hörmander setting and deriving global doubling from polynomial upper growth. The graded results take a smooth graded automorphism as input.
+
 [LieFrame](LiYau/LieFrame.lean) derives local accessibility when the fields span the tangent space at the identity. [LieAdSpan](LiYau/LieAdSpan.lean) handles the span of conjugates by arbitrarily short paths, or a single bounded budget for a graded group.
 
 [LieDuration](LiYau/LieDuration.lean) constructs a compatible control metric on a connected group from arbitrarily small local travel times. The travel infimum equals the smooth dual distance. [LieGradedAccess](LiYau/LieGradedAccess.lean) obtains local accessibility from a single full-rank endpoint map or a countable closed cover with bounded travel on each piece.
@@ -26,6 +44,8 @@ Lean 4 (`leanprover/lean4:v4.37.0-rc2`) and Mathlib (master, pinned in `lake-man
 [GroupLY](LiYau/GroupLY.lean) proves scale-invariant Li–Yau and the first-power gradient inequality on globally doubling groups under the standing intrinsic form assumptions, a left-invariant metric, left Haar measure and left-invariant heat kernel. [GroupEndpoint](LiYau/GroupEndpoint.lean) gives the pointwise estimate for continuous gradient representatives. A dilation scaling distance by two and measure by 2^Q gives a constant depending only on Q. [LieForm](LiYau/LieForm.lean) proves kernel invariance for the closure of the horizontal energy of a Lie algebra family. [LieGammaSmooth](LiYau/LieGammaSmooth.lean) identifies the energy density with the squared horizontal gradient on smooth functions. [GroupConstruction](LiYau/GroupConstruction.lean) constructs the strictly positive kernel under local doubling at one radius. [LieEndpoint](LiYau/LieEndpoint.lean) works directly with the closed form and intrinsic metric.
 [LieHeat](LiYau/LieHeat.lean) proves the pointwise first-power inequality with actual Lie derivatives on smooth compact data, including the dimension-only constant under dilation. Heat regularity here follows from smooth convolution.
 [GroupLocalLY](LiYau/GroupLocalLY.lean) proves the finite-scale estimates under local doubling without unimodularity, with an exponential time factor for the gradient.
+
+## Dirichlet forms and intrinsic estimates
 
 The [DirichletForms adapter](LiYau/FormResolvent.lean) uses Yukaeru’s pinned library.
 [FormRecovery](LiYau/FormRecovery.lean) proves resolvent convergence in the graph norm
@@ -140,7 +160,7 @@ hypotheses (fields of interface structures) that state
 
 [FormWBEReps](LiYau/FormWBEReps.lean) proves the same-ball (2,2)-Poincaré inequality directly from the intrinsic form, kernel, doubling and weak Bakry–Émery at a positive scale. [FormRowBound](LiYau/FormRowBound.lean) supplies the required row bounds without LY or PHI.
 
-[The axiom audit](LiYau/Axioms.lean) checks 2,375 declarations.
+[The axiom audit](LiYau/Axioms.lean) checks 2,410 declarations.
 One uses no axioms. The others depend only on `propext`, `Classical.choice`
 and `Quot.sound`. The hypotheses supplied through structures remain explicit.
 
@@ -165,8 +185,7 @@ The Neumann interval realizes `CKernel`, `ScoreKernel` and the Borel
 `IICKernel` with the zero-trace semigroup. On relative open sets the
 [weak equation with zero trace](LiYau/IntervalPartIntegrated.lean)
 is equivalent to semigroup evolution. The full interval heat kernel
-satisfies `LY(A, Λ, δ)` exactly when A ≥ δ/2 for Λ ≥ 0 and δ ≥ 1. Theorem E, the examples of Sections 7–8, Appendix A and
-the construction of the time-changed form and kernel remain open.
+satisfies `LY(A, Λ, δ)` exactly when A ≥ δ/2 for Λ ≥ 0 and δ ≥ 1. The group results above cover part of the applications in Sections 7–8. Further work includes Theorem E, the remaining geometric inputs, nonsmooth examples, Appendix A and construction of the time-changed form and kernel.
 
 ## Main theorems: Lean against the paper
 
@@ -1003,9 +1022,9 @@ formalized.
 | Proposition `prop:Hormander-local-LY` | not formalized |
 | Theorem `thm:compact-LY` | not formalized |
 | Proposition `prop:homogeneous-LY` | not formalized |
-| Theorem `thm:Lie-groups` | not formalized |
-| Proposition `prop:Carnot-LY` | not formalized |
-| Corollary `cor:poly-gradient` | not formalized |
+| Theorem `thm:Lie-groups` | (a) from local doubling, (b) doubling equivalence and polynomial necessity, (c) entropy obstruction. See `Generates.doubling`, `Generates.polynomial`, `Generates.entropy`. |
+| Proposition `prop:Carnot-LY` | `Grading.generated_local` and `generated_kernel` under infinitesimal generation and a graded dilation |
+| Corollary `cor:poly-gradient` | `group_local_gradient`, `group_gradient` under doubling, `Grading.generated_gradient` for smooth compact data |
 | Lemma `lem:tree-form` | not formalized |
 | Theorem `thm:tree-linear` | not formalized |
 | Lemma `lem:tree-CY` | not formalized |
@@ -1080,6 +1099,6 @@ Run `lake build LiYau LiYau.Axioms` to include the axiom audit. The linters `unu
 
 ## Version control
 
-The project is a git repository (branch `main`). The tag `v1.0-reference` marks the reference
+The current development branch is `codex/compact-spectral-gap`. The tag `v1.0-reference` marks the reference
 version: Theorems A–D of the paper, a warning-free build, and 319 audited declarations.
 Build logs, `.lake/`, LaTeX auxiliary files and `_archive/` are not tracked.

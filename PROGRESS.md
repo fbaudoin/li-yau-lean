@@ -1680,3 +1680,17 @@ passed with 1,972 checks, standard axioms only. Next target (ii) ⇒
 * LieArc establishes C¹ regularity and two-sided travel estimates for integral curves of constant horizontal velocity. LieWord and LieWordRank construct finite products of paths and calculate the rank by restricting to coordinate axes.
 * LieFrame derives accessibility when the original fields span the Lie algebra. LieConjugate and LieAdSpan extend this to full span of adjoint translates by arbitrarily short horizontal paths. One fixed budget suffices under a grading. Linear independence bounds the required number of arcs by the manifold dimension.
 * lake build LiYau LiYau.Axioms passed with 2,375 checks, standard axioms only. Next pass to infinitesimal adjoint derivatives.
+
+### Infinitesimal generation, graded estimates and volume converses
+
+* LieAdAction, LieAdDerivative and LieAdSmooth construct the smooth adjoint representation, differentiate it along constant subunit arcs and prove stability of the span of arbitrarily short conjugates. LieGeneration derives accessibility and a compatible travel-time metric from infinitesimal generation at the identity. LieAdRank gives an equivalent test using at most dim G iterations.
+* LieGeneratedLY gives the closed-cylinder differential inequality with C(Q)/R², kernel and positive-solution estimates with 4C(Q)/t, and a first-power gradient inequality under generation and one graded dilation on a connected group. The hypotheses do not require a supplied metric adapted to the fields, a Dirichlet form, a heat kernel or a volume estimate.
+* LieDoublingIff, LieWeakGrowth and LieWeakEntropy characterize simultaneous kernel, weak and smooth strip estimates by local doubling (finite defect) and global doubling (zero defect). The weak-only converse uses existence of a kernel, automatic under local doubling. Volume entropy squared bounds the defect from below.
+
+### End of the eight-hour run, 13 December 2026
+
+Starting revision `052a102`. The pinned Yukaeru adapter now feeds the heat, energy and weak-solution constructions. For the direct proofs use FormIntrinsicA, FormIntrinsicAP, FormIntrinsicB, FormIntrinsicBF, FormTheoremCD, FormPositiveIff, FormTraceRegular and FormSharpDecay. The standing intrinsic form, completeness and kernel hypotheses are explicit. The positive trace and transfer results use kernel Li–Yau. The general form construction alone gives L² heat evolution without requiring a pointwise kernel.
+
+Verification with `lake build LiYau LiYau.Axioms` passed (20,101 jobs). Of 2,410 checks, 2,409 depend only on propext, Classical.choice and Quot.sound, one is axiom-free. The project sources have no proof placeholders. The README lists the principal entry points.
+
+Next prove that `Horizontal.infinitesimal` in LieAdSmooth agrees with the Mathlib Lie bracket after the tangent-space identification. Then derive local doubling for bracket-generating groups and global doubling from polynomial growth to finish the general Lie group statement. The graded application still needs the construction of a smooth graded automorphism from the traditional Carnot data. Separate tasks include the time-changed form and kernel, the remaining manifold applications, nonsmooth examples and Appendix A.

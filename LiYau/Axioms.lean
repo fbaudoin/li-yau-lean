@@ -1,3 +1,12 @@
+import LiYau.LieWeakEntropy
+import LiYau.LieWeakGrowth
+import LiYau.LieDoublingIff
+import LiYau.LieAdRank
+import LiYau.LieGeneratedLY
+import LiYau.LieGeneration
+import LiYau.LieAdSmooth
+import LiYau.LieAdDerivative
+import LiYau.LieAdAction
 import LiYau.LieAdSpan
 import LiYau.LieConjugate
 import LiYau.LieFrame
@@ -3651,3 +3660,47 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Horizontal.ad_near
 #print axioms LiYau.Horizontal.accessible_of_ad
 #print axioms LiYau.Horizontal.Grading.accessible_of_ad
+
+#print axioms LiYau.Horizontal.Ad_apply
+#print axioms LiYau.Horizontal.Ad_one
+#print axioms LiYau.Horizontal.Ad_mul
+
+#print axioms LiYau.Horizontal.localDirections.basic
+#print axioms LiYau.Horizontal.localDirections.move
+#print axioms LiYau.Horizontal.localDirections.derive
+#print axioms LiYau.Horizontal.AdGenerating.accessible
+
+#print axioms LiYau.Horizontal.smooth_Ad
+#print axioms LiYau.Horizontal.smooth_action
+#print axioms LiYau.Horizontal.flow_action
+
+#print axioms LiYau.Horizontal.Generates.ad
+#print axioms LiYau.Horizontal.Generates.accessible
+#print axioms LiYau.Horizontal.Generates.reachable
+#print axioms LiYau.Horizontal.Generates.control
+#print axioms LiYau.Horizontal.Generates.dual_duration
+#print axioms LiYau.Horizontal.Generates.travel_iff
+
+#print axioms LiYau.Horizontal.Grading.generated_local
+#print axioms LiYau.Horizontal.Grading.generated_kernel
+#print axioms LiYau.Horizontal.Grading.generated_gradient
+
+#print axioms LiYau.Horizontal.adLayer_mono
+#print axioms LiYau.Horizontal.adLayer_step
+#print axioms LiYau.Horizontal.generates_of_full
+#print axioms LiYau.Horizontal.Generates.rank
+#print axioms LiYau.Horizontal.generates_iff_rank
+
+#print axioms LiYau.Horizontal.ControlDistance.local_iff
+#print axioms LiYau.Horizontal.ControlDistance.global_iff
+#print axioms LiYau.Horizontal.Generates.doubling
+
+#print axioms LiYau.Horizontal.ControlDistance.weak_kernel
+#print axioms LiYau.Horizontal.ControlDistance.weak_global
+#print axioms LiYau.Horizontal.ControlDistance.weak_local
+#print axioms LiYau.Horizontal.ControlDistance.local_of_kernel
+
+#print axioms LiYau.Horizontal.ControlDistance.weak_entropy
+#print axioms LiYau.Horizontal.ControlDistance.weak_scale_iff
+#print axioms LiYau.Horizontal.Generates.entropy
+#print axioms LiYau.Horizontal.Generates.polynomial
