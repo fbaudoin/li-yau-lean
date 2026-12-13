@@ -1,3 +1,11 @@
+import LiYau.VectorFullRank
+import LiYau.VectorCDKernel
+import LiYau.VectorCD
+import LiYau.VectorBochnerBound
+import LiYau.VectorBochner
+import LiYau.VectorFrameControl
+import LiYau.VectorBracketAction
+import LiYau.VectorSymbol
 import LiYau.VectorElliptic
 import LiYau.ParabolicRegularity
 import LiYau.ParabolicFourier
@@ -6320,3 +6328,18 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.VectorForm.DensityChart.spanning
 #print axioms LiYau.VectorForm.SmoothDensity.elliptic
 #print axioms LiYau.VectorForm.SmoothDensity.compact_elliptic
+#print axioms LiYau.VectorForm.squares_pair
+#print axioms LiYau.VectorForm.squares_operator
+#print axioms LiYau.VectorForm.euclidean_action
+#print axioms LiYau.VectorForm.SmoothDensity.action
+#print axioms LiYau.VectorForm.euclidean_control
+#print axioms LiYau.VectorForm.SmoothDensity.field_bound
+#print axioms LiYau.VectorForm.Bochner.expansion
+#print axioms LiYau.VectorForm.Bochner.error_eq
+#print axioms LiYau.VectorForm.Bochner.err_bound
+#print axioms LiYau.VectorForm.Bochner.bochner_bound
+#print axioms LiYau.VectorForm.Bochner.trace_bound
+#print axioms LiYau.VectorForm.SmoothDensity.full_cd
+#print axioms LiYau.VectorForm.SmoothDensity.full_kernel
+#print axioms LiYau.VectorForm.SmoothDensity.full_estimates
+#print axioms LiYau.VectorForm.SmoothDensity.compact_full_rank

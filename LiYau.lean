@@ -1,3 +1,11 @@
+import LiYau.VectorFullRank
+import LiYau.VectorCDKernel
+import LiYau.VectorCD
+import LiYau.VectorBochnerBound
+import LiYau.VectorBochner
+import LiYau.VectorFrameControl
+import LiYau.VectorBracketAction
+import LiYau.VectorSymbol
 import LiYau.VectorElliptic
 import LiYau.ParabolicRegularity
 import LiYau.ParabolicFourier
