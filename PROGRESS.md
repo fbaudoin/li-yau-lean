@@ -2379,3 +2379,8 @@ Next target prop:intrinsic-id for variable smooth vector fields. Start by closin
 
 * [VectorDGConverse](LiYau/VectorDGConverse.lean) gives `dg_orders_iff` for proper accessible systems with the stated topological hypotheses by uniformizing over the compact closure of the centers. [VectorStepOrders](LiYau/VectorStepOrders.lean) proves `euclidean_step_orders`, the DG08 conclusion for every step-two system, and `step_orders` for any smooth horizontal drift.
 * Both Lake targets passed (21,819 jobs), with 16,280 constants including 10,391 theorems in 1,684 modules. The general smooth higher-step case remains.
+
+### Reduction for arbitrary bracket lengths
+
+* [VaryingApproximate](LiYau/VaryingApproximate.lean) proves `Varying.approximate`. Choose words of lengths at most n spanning at the target point. A bracket-generating model at zero suffices if its smooth projection intertwines the fields up to a smooth error times the radius to the nth power. Adding a vertical coordinate in the target vector space corrects the error exactly. The scaled bracket identity supplies auxiliary fields projecting to zero. Together with the original lifted words they span all vertical directions.
+* [VaryingOrders](LiYau/VaryingOrders.lean) proves `Varying.dg_of_approximation`. This is a sufficient geometric condition for DG08. Constructing the approximations in general is still open. Both Lake targets passed (21,837 jobs), with 16,376 constants including 10,426 theorems in 1,693 modules.

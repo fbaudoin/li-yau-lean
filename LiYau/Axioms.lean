@@ -1,3 +1,12 @@
+import LiYau.VaryingOrders
+import LiYau.VaryingApproximate
+import LiYau.VaryingExact
+import LiYau.VaryingRemainder
+import LiYau.VaryingAugmented
+import LiYau.VaryingNullRank
+import LiYau.VaryingNullFields
+import LiYau.VaryingJointWord
+import LiYau.VaryingScaleWord
 import LiYau.VectorStepOrders
 import LiYau.VectorDGConverse
 import LiYau.VectorStepAll
@@ -7049,3 +7058,20 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.VectorForm.dg_orders_iff
 #print axioms LiYau.VectorForm.step_orders
 #print axioms LiYau.VectorForm.euclidean_step_orders
+#print axioms LiYau.Varying.scale_word
+#print axioms LiYau.Varying.partial_joint
+#print axioms LiYau.Varying.eval_joint
+#print axioms LiYau.Varying.null_smooth
+#print axioms LiYau.Varying.augment_smooth
+#print axioms LiYau.Varying.augment_map
+#print axioms LiYau.Varying.augment_rank
+#print axioms LiYau.Varying.augmented
+#print axioms LiYau.Varying.corrected_smooth
+#print axioms LiYau.Varying.corrected_derivative
+#print axioms LiYau.Varying.higher_smooth
+#print axioms LiYau.Varying.higher_fst
+#print axioms LiYau.Varying.higher_map
+#print axioms LiYau.Varying.approximate
+#print axioms LiYau.Varying.all_orders
+#print axioms LiYau.Varying.orders_of_approximation
+#print axioms LiYau.Varying.dg_of_approximation
