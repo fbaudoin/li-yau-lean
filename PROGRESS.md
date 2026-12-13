@@ -2608,3 +2608,8 @@ The run started from `cbc1db4` on `codex/compact-spectral-gap`. The top of this 
 
 * [HaarJacobian](LiYau/HaarJacobian.lean) constructs the density from the determinant of left translation back to an anchor in the chart. The chain rule proves invariance. [HaarTranslation](LiYau/HaarTranslation.lean) proves local change of variables, and [HaarAverage](LiYau/HaarAverage.lean) uses two orders of integration, including the right translation factor for nonunimodular groups.
 * [HaarSmooth](LiYau/HaarSmooth.lean) proves `HaarChart.smooth` for left Haar measure, supplying `VectorForm.SmoothDensity`. Both Lake targets and CheckAxioms passed. Through `8e96ae9` incremental trust-zero compilation and kernel replay also passed. Next connect the Lie group fields to `VectorForm.WeakRegular`.
+
+### Invariant kernel regularity
+
+* [LieInvariantRank](LiYau/LieInvariantRank.lean) transfers Lie algebra generation to bracket rank of the invariant fields at every point. [LieInvariantKernel](LiYau/LieInvariantKernel.lean) identifies their formal adjoints from the Haar divergence.
+* `Horizontal.Hormander.weak_regular` supplies joint smooth representatives on nontrivial connected groups. `smooth_kernel` and `kernel_solution` apply on every connected group, using the semigroup identity separately on a singleton. Both Lake targets and CheckAxioms passed. Next prove the same-constant equivalence `Hormander.smooth_iff`.

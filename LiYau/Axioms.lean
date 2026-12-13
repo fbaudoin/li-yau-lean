@@ -1,3 +1,5 @@
+import LiYau.LieInvariantKernel
+import LiYau.LieInvariantRank
 import LiYau.HaarSmooth
 import LiYau.HaarAverage
 import LiYau.HaarTranslation
@@ -7493,3 +7495,9 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.HaarChart.Frame.average
 #print axioms LiYau.HaarChart.Frame.chart
 #print axioms LiYau.HaarChart.smooth
+#print axioms LiYau.Horizontal.Hormander.algebra_span
+#print axioms LiYau.Horizontal.Hormander.bracket_rank
+#print axioms LiYau.Horizontal.invariant_adjoint
+#print axioms LiYau.Horizontal.Hormander.weak_regular
+#print axioms LiYau.Horizontal.Hormander.smooth_kernel
+#print axioms LiYau.Horizontal.Hormander.kernel_solution

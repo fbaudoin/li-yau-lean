@@ -1,3 +1,5 @@
+import LiYau.LieInvariantKernel
+import LiYau.LieInvariantRank
 import LiYau.HaarSmooth
 import LiYau.HaarAverage
 import LiYau.HaarTranslation
