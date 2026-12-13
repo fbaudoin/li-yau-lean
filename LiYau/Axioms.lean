@@ -1,3 +1,7 @@
+import LiYau.LieReachable
+import LiYau.LieDualSpace
+import LiYau.LieDualBaire
+import LiYau.LieDual
 import LiYau.LieGradedLY
 import LiYau.LieGrading
 import LiYau.LieUnimodular
@@ -3553,3 +3557,27 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Horizontal.Grading.local_LY
 #print axioms LiYau.Horizontal.Grading.gradient
 #print axioms LiYau.Horizontal.Grading.constants
+
+#print axioms LiYau.Horizontal.test_zero
+#print axioms LiYau.Horizontal.Reachable.finite
+#print axioms LiYau.Horizontal.Reachable.lub
+#print axioms LiYau.Horizontal.Reachable.nonneg
+#print axioms LiYau.Horizontal.Reachable.self
+#print axioms LiYau.Horizontal.Reachable.triangle
+#print axioms LiYau.Horizontal.Reachable.symm
+#print axioms LiYau.Horizontal.Reachable.left
+#print axioms LiYau.Horizontal.Reachable.closed
+
+#print axioms LiYau.Horizontal.Reachable.dilate
+#print axioms LiYau.Horizontal.Reachable.bounded
+#print axioms LiYau.Horizontal.Reachable.small
+
+#print axioms LiYau.Horizontal.Reachable.separate
+#print axioms LiYau.Horizontal.Reachable.eq
+#print axioms LiYau.Horizontal.Reachable.horizontal
+#print axioms LiYau.Horizontal.Reachable.isometric
+
+#print axioms LiYau.Horizontal.Grading.geometry
+#print axioms LiYau.Horizontal.Grading.reachable_kernel
+#print axioms LiYau.Horizontal.Grading.reachable_local
+#print axioms LiYau.Horizontal.Grading.reachable_gradient
