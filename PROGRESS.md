@@ -1961,3 +1961,8 @@ Next target prop:intrinsic-id for variable smooth vector fields. Start by closin
 * VectorViscosity.contact_admissible deduces unit energy from the smooth upper test inequality by compact maximization and local limits. VectorContactLip derives that inequality from a metric Lipschitz bound by testing short integral curves in opposite directions.
 * VectorDistance.ControlDistance.lower exhibits the distance function itself as a witness. This assumes the ambient metric is the infimum of finite concatenations of differentiable controlled arcs, and a continuous integration-by-parts coefficient for each smooth field, with regular Borel measure. No kernel estimates or bracket conditions are used.
 * lake build LiYau LiYau.Axioms passed with 3,080 checks, standard axioms only. Next prove the reverse direction using contact tests on the weak graph.
+
+### Contact inequality and controlled oscillation
+
+* RightComparison passes from interior forward variations to endpoint bounds. VectorArc applies it to active lower branches along a controlled arc, then removes the penalization. VectorTravel proves equivalence of the smooth upper-test inequality and the metric 1-Lipschitz bound for continuous functions under the control metric hypothesis.
+* lake build LiYau LiYau.Axioms passed with 3,087 checks, standard axioms only. Next prove Contact from energy admissibility via a weak scalar chain rule.

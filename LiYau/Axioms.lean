@@ -1,3 +1,6 @@
+import LiYau.VectorTravel
+import LiYau.VectorArc
+import LiYau.RightComparison
 import LiYau.VectorDistance
 import LiYau.VectorContactLip
 import LiYau.VectorViscosity
@@ -4999,3 +5002,13 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 
 #print axioms LiYau.VectorForm.ControlDistance.admissible
 #print axioms LiYau.VectorForm.ControlDistance.lower
+
+#print axioms LiYau.Envelope.right_gain
+#print axioms LiYau.Envelope.compare_right
+#print axioms LiYau.Envelope.compare_interior
+
+#print axioms LiYau.VectorForm.strict_lower
+#print axioms LiYau.VectorForm.arc_chart
+
+#print axioms LiYau.VectorForm.Contact.travel
+#print axioms LiYau.VectorForm.ControlDistance.contact_iff

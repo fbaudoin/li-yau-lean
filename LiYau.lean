@@ -1,3 +1,6 @@
+import LiYau.VectorTravel
+import LiYau.VectorArc
+import LiYau.RightComparison
 import LiYau.VectorDistance
 import LiYau.VectorContactLip
 import LiYau.VectorViscosity
