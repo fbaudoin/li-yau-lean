@@ -1,3 +1,9 @@
+import LiYau.VectorClassicalLY
+import LiYau.VectorExpansion
+import LiYau.VectorDilationCylinder
+import LiYau.VectorDilationTime
+import LiYau.VectorDilationSpeed
+import LiYau.VectorDilation
 import LiYau.VectorLocalLY
 import LiYau.VectorDGUniform
 import LiYau.VectorDG
@@ -5178,3 +5184,23 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 
 #print axioms LiYau.VectorForm.LocalInterior.dg_local
 #print axioms LiYau.VectorForm.LocalInterior.local_ly
+
+#print axioms LiYau.VectorForm.Scales.first
+#print axioms LiYau.VectorForm.Scales.second
+
+#print axioms LiYau.VectorForm.Scales.speed
+#print axioms LiYau.VectorForm.Scales.path
+#print axioms LiYau.VectorForm.Scales.dist_le
+
+#print axioms LiYau.VectorForm.Scales.caloric
+#print axioms LiYau.VectorForm.Scales.point
+
+#print axioms LiYau.VectorForm.Scales.cylinder
+#print axioms LiYau.VectorForm.Expands.shrink
+
+#print axioms LiYau.VectorForm.Expands.proper
+#print axioms LiYau.VectorForm.Expands.all_scales
+
+#print axioms LiYau.VectorForm.initial_face
+#print axioms LiYau.VectorForm.AllScales.classical
+#print axioms LiYau.VectorForm.homogeneous

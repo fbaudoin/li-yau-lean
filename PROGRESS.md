@@ -1991,3 +1991,9 @@ Next target prop:intrinsic-id for variable smooth vector fields. Start by closin
 * VectorJoint, VectorMixed and VectorCaloric prove mixed differentiation, the equation for the time derivative, and closure under the auxiliary linear combination. VectorDG and VectorDGUniform turn the two patchwise interior estimates in LocalInterior into the compact-uniform backward bounds of lem:DG-local.
 * TemporalCompact uses just a compact enlarged ball. VectorBackwardStep and VectorCenter apply the temporal lower bound and integrate the optimal scalar projection with a square-root time substitution. VectorLocalLY proves prop:Hormander-local-LY for positive classical solutions, including the center point and uniform small radii on compact sets. The DG interior bounds are explicit external inputs. This does not derive hypoellipticity for weak solutions.
 * lake build LiYau LiYau.Axioms passed with 3,177 checks and only standard axioms. Next transport classical estimates by dilation.
+
+### Homogeneous classical solutions
+
+* VectorDilationSpeed transports the polar speed of AC paths and deduces the metric bound. VectorDilationTime and VectorDilationCylinder prove covariance of the sum of squares, classical equation and logarithmic inequality.
+* VectorExpansion derives properness and the all-scale cylinder estimate by contracting into one compact ball. VectorClassicalLY takes the lower time face to zero without loss of constant. The theorem homogeneous treats the classical solution conclusions of prop:homogeneous-LY under Expands, SubunitDistance and LocalInterior. It does not construct the distance or the heat kernel from the bracket condition.
+* lake build LiYau LiYau.Axioms passed with 3,191 checks and only standard axioms. Next derive the classical kernel equation from the form generator and smoothness.

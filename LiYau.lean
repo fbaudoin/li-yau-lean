@@ -1,3 +1,9 @@
+import LiYau.VectorClassicalLY
+import LiYau.VectorExpansion
+import LiYau.VectorDilationCylinder
+import LiYau.VectorDilationTime
+import LiYau.VectorDilationSpeed
+import LiYau.VectorDilation
 import LiYau.VectorLocalLY
 import LiYau.VectorDGUniform
 import LiYau.VectorDG
