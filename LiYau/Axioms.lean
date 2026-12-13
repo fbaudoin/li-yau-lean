@@ -1,3 +1,14 @@
+import LiYau.VectorManifoldTheorem
+import LiYau.VectorHypoelliptic
+import LiYau.VectorWeakDistributional
+import LiYau.VectorDistributionL2
+import LiYau.VectorSpaceTimeTest
+import LiYau.VectorTestPair
+import LiYau.VectorTestPath
+import LiYau.FormTimeTesting
+import LiYau.FormTimePairing
+import LiYau.VectorWeakTest
+import LiYau.FormWeakL2
 import LiYau.VectorRegularHomogeneous
 import LiYau.VectorRegularCompact
 import LiYau.VectorRegularSolution
@@ -5301,3 +5312,37 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.VectorForm.WeakRegular.compact
 
 #print axioms LiYau.VectorForm.WeakRegular.homogeneous
+
+#print axioms LiYau.FormData.restricted_bound
+#print axioms LiYau.FormData.Lift.square
+#print axioms LiYau.FormData.Weak.square
+
+#print axioms LiYau.VectorForm.laplace_off
+#print axioms LiYau.VectorForm.weak_tensor
+
+#print axioms LiYau.FormData.time_pair_bound
+#print axioms LiYau.FormData.time_pair_limit
+
+#print axioms LiYau.FormData.timeTest_cont
+#print axioms LiYau.FormData.timeTest_compact
+#print axioms LiYau.FormData.timeTest_zero
+#print axioms LiYau.FormData.Equation.varying
+
+#print axioms LiYau.VectorForm.test_window
+#print axioms LiYau.VectorForm.test_time_support
+#print axioms LiYau.VectorForm.dt_off
+
+#print axioms LiYau.VectorForm.test_pair
+
+#print axioms LiYau.VectorForm.distributional
+
+#print axioms LiYau.VectorForm.weak_square
+#print axioms LiYau.VectorForm.adjoint_support
+#print axioms LiYau.VectorForm.adjoint_continuous
+
+#print axioms LiYau.VectorForm.weak_distributional
+
+#print axioms LiYau.VectorForm.Hypoelliptic.weak_regular
+
+#print axioms LiYau.VectorForm.SmoothDensity.correction_spec
+#print axioms LiYau.VectorForm.SmoothDensity.compact
