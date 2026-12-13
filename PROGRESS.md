@@ -1783,3 +1783,8 @@ Next prove that `Horizontal.infinitesimal` in LieAdSmooth agrees with the Mathli
 * TreeEnvelope gives support-preserving Lipschitz approximation. Atlas.dirichlet, measure_eq, dominant, gamma, radial and intrinsic establish the remaining regularity, energy density, local resistance, and metric assertions. Atlas.kernel constructs a continuous positive heat kernel.
 * Atlas.li_yau, global, converse and global_converse give both directions with explicit constants. Atlas.scale_iff treats Ahlfors regularity up to the extended diameter. TreeWeak gives weak-solution versions. All hold for any countable atlas provided by LocalTree.atlas, on nontrivial proper geodesic spaces with locally finite Hausdorff length. The converse requires FourPoint.
 * lake build LiYau LiYau.Axioms passed with 2,713 checks using only standard axioms. Next derive the separate bounded-harmonic estimate lem:tree-CY at its stated radii.
+
+### lem:tree-CY for bounded weakly harmonic functions
+
+* Radial.continuous_version glues local representatives on open sets. Radial.bounded_harmonic takes any essential bound M on the ball of radius 4s and gives a continuous version there with Lipschitz constant 4 logCost(K) M / s on the half-s ball for 0 < s ≤ R/2. This uses a positive translate, the logarithmic test and a cutoff centered at the first comparison point.
+* lake build LiYau LiYau.Axioms passed with 2,718 checks and only standard axioms. Next derive the finite metric graph example by analyzing distances along edges.

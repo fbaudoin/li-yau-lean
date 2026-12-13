@@ -1,3 +1,7 @@
+import LiYau.TreeBounded
+import LiYau.TreeBoundedLog
+import LiYau.TreeHarmonicShift
+import LiYau.TreeContinuous
 import LiYau.TreeWeak
 import LiYau.TreeAhlfors
 import LiYau.TreeLinear
@@ -4255,3 +4259,12 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Tree.Atlas.weak_li_yau
 #print axioms LiYau.Tree.Atlas.weak_global
 #print axioms LiYau.Tree.Atlas.scale_weak_iff
+
+#print axioms LiYau.Tree.Radial.continuous_version
+
+#print axioms LiYau.Tree.harmonic_shift
+#print axioms LiYau.Tree.log_back
+
+#print axioms LiYau.Tree.Radial.shift_lip
+
+#print axioms LiYau.Tree.Radial.bounded_harmonic
