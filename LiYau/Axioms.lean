@@ -1,3 +1,12 @@
+import LiYau.FormWeakLocalLY
+import LiYau.FormWBEElliptic
+import LiYau.FormChainLimit
+import LiYau.FormChainPower
+import LiYau.FormChainBound
+import LiYau.FormChainRow
+import LiYau.PowerLimit
+import LiYau.PowerChain
+import LiYau.PowerGain
 import LiYau.HarnackRadial
 import LiYau.FormWBEReverse
 import LiYau.FormWBEPHI
@@ -2847,3 +2856,27 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.FormData.IsDirichlet.Kernel.wbe_to_LY
 #print axioms LiYau.FormData.IsDirichlet.Kernel.wbe_local_LY
 #print axioms LiYau.harnack_chain
+
+#print axioms LiYau.FormData.power_gain
+
+#print axioms LiYau.FormData.ChainEstimate.bounded_derivative
+
+#print axioms LiYau.FormData.derivative_limit
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.chainRow_deriv
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.wbe_chain_estimate
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.wbe_chain_power
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.chainRow_trace
+#print axioms LiYau.FormData.IsDirichlet.Kernel.wbe_chain_limit
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.wbe_elliptic
+#print axioms LiYau.FormData.IsDirichlet.Kernel.wbe_weak_phi
+#print axioms LiYau.FormData.IsDirichlet.Kernel.wbe_continuous_version
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.wbe_locLY
+#print axioms LiYau.FormData.IsDirichlet.Kernel.wbe_HG
+#print axioms LiYau.FormData.IsDirichlet.Kernel.wbe_weak_local_LY
+#print axioms LiYau.FormData.IsDirichlet.Kernel.wbe_mean_error_near

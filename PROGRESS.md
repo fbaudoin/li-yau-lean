@@ -1450,3 +1450,15 @@ PHI nor an elliptic regularity hypothesis is assumed for this implication.
 Full lake build LiYau LiYau.Axioms passed with 1,937 checks, standard
 axioms only. Next prove continuity of local iterates of the Laplacian
 for the weak PHI transfer. The route from (ii) to (i) remains open.
+
+### Theorem D, weak Harnack and local weak Li–Yau from (iii)
+
+PowerGain, PowerChain and PowerLimit remove polynomial growth of the
+regularized local elliptic chain by integrating derivative bounds.
+FormChainRow through FormChainLimit use the localized heat equation in
+the square root of time and identify the continuous limit by L² convergence.
+FormWBEElliptic proves EllipticContinuity, WeakPHI and continuous versions.
+FormWeakLocalLY supplies conditions (b), (c) and the weak-solution
+conclusion of thm:local-characterizations for integrated tests.
+Full lake build LiYau LiYau.Axioms passed with 1,952 checks, standard
+axioms only. Next connect the converse statements at all scales.
