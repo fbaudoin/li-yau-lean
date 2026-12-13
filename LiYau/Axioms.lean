@@ -1,3 +1,6 @@
+import LiYau.LieCartan
+import LiYau.JordanCartan
+import LiYau.LieSolvableQuotient
 import LiYau.LieRotationDerivation
 import LiYau.RotationDerivation
 import LiYau.JordanDerivation
@@ -7268,3 +7271,8 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Rotation.Split.kernel
 #print axioms LiYau.Horizontal.ad_derivation
 #print axioms LiYau.Horizontal.rotation_centralizes
+#print axioms LiYau.Horizontal.lowering_square
+#print axioms LiYau.Horizontal.lowering_solvable
+#print axioms LiYau.Jordan.engel_cover
+#print axioms LiYau.Jordan.cartan_action
+#print axioms LiYau.Horizontal.solvable_supplement

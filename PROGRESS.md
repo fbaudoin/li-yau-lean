@@ -2470,3 +2470,8 @@ The run started from `cbc1db4` on `codex/compact-spectral-gap`. The top of this 
 
 * [JordanHom](LiYau/JordanHom.lean) and [JordanDerivation](LiYau/JordanDerivation.lean) prove that semisimple components respect intertwiners and derivations. [LieRotationDerivation](LiYau/LieRotationDerivation.lean) gives `rotation_centralizes` on every generalized zero direction of the generator. The next algebraic step is splitting a solvable group into a Cartan subalgebra and the lowering ideal.
 * Both Lake targets built and 16,925 constants including 10,769 theorems passed the axiom audit.
+
+### Solvable groups
+
+* [LieSolvableQuotient](LiYau/LieSolvableQuotient.lean) uses bounded quotient orbits to descend the derived series and prove that every bracket belongs to the lowering ideal. [LieCartan](LiYau/LieCartan.lean) proves `solvable_supplement` via an Engel subalgebra and the kernel/range decomposition of one adjoint operator. Both targets built and 16,949 constants passed the axiom audit.
+* Next combine commuting rotations along this supplement and prove nilpotence for the modified bracket. The non-solvable compact quotient case is separate.
