@@ -1724,3 +1724,9 @@ Next prove that `Horizontal.infinitesimal` in LieAdSmooth agrees with the Mathli
 * WeightVolume, LieInverseVolume and LieBallVolume convert both box inclusions to Haar bounds. LieLocalPower derives local two-sided power growth.
 * Hormander.estimates in LieGroupTheorem proves thm:Lie-groups (a) for the kernel, positive weak and smooth solutions. LieGroupGrowth proves (c), the doubling characterization and polynomial necessity. The converse from polynomial upper growth alone still needs a proof. LieGroupGradient gives cor:poly-gradient (a) and a global version under doubling.
 * lake build LiYau LiYau.Axioms passed with 2,530 checks and only standard axioms. Next construct the bounded time change at form level.
+
+### Bounded Borel time changes
+
+* WeightMeasure through WeightForm construct weighted L² and an equivalent complete graph norm, preserve the energy pairing and prove the Dirichlet axioms and equality of local domains.
+* WeightEnergy proves equality of core energy measures and transfers dominance. WeightGamma uses core approximation and subsequences. WeightLocalGamma proves the full local density formula in eq:time-change-form even for weights with only almost everywhere bounds.
+* lake build LiYau LiYau.Axioms passed with 2,542 checks, standard axioms only. Next construct the intrinsic metric and establish the generator formula. The weighted heat kernel still has to be constructed.

@@ -15,6 +15,10 @@ Lean 4 (`leanprover/lean4:v4.37.0-rc2`) and Mathlib (master, pinned in `lake-man
 | Theorems C and D | [FormTheoremCD](LiYau/FormTheoremCD.lean) | Standing complete intrinsic form and kernel hypotheses. The equivalences are uniform over the chosen set of radii. |
 | Lie groups | [LieGeneration](LiYau/LieGeneration.lean), [LieDoublingIff](LiYau/LieDoublingIff.lean), [LieGeneratedLY](LiYau/LieGeneratedLY.lean) | Infinitesimal generation on a connected group. Local doubling gives finite defect, global doubling gives zero defect, and one graded dilation gives dimension-only constants. |
 
+## Bounded time changes
+
+[WeightMeasure](LiYau/WeightMeasure.lean) starts with almost everywhere bounds on a Borel function. [WeightGraph](LiYau/WeightGraph.lean) renorms the domain and [WeightForm](LiYau/WeightForm.lean) proves regularity, strong locality and equality of local domains. [WeightEnergy](LiYau/WeightEnergy.lean) proves invariance of the core energy measures. [WeightLocalGamma](LiYau/WeightLocalGamma.lean) proves the density identity for every function on its maximal region of local membership, with both densities zero outside.
+
 ## From Lie group geometry to heat estimates
 
 [LieAdBracket](LiYau/LieAdBracket.lean) identifies the infinitesimal adjoint action with Mathlib’s Lie bracket. [LieHormander](LiYau/LieHormander.lean) proves that the standard Lie span condition is equivalent to `Horizontal.Generates`. Apply `Hormander.generates` to use the metric and heat results below.
@@ -162,7 +166,7 @@ hypotheses (fields of interface structures) that state
 
 [FormWBEReps](LiYau/FormWBEReps.lean) proves the same-ball (2,2)-Poincaré inequality directly from the intrinsic form, kernel, doubling and weak Bakry–Émery at a positive scale. [FormRowBound](LiYau/FormRowBound.lean) supplies the required row bounds without LY or PHI.
 
-[The axiom audit](LiYau/Axioms.lean) checks 2,530 declarations.
+[The axiom audit](LiYau/Axioms.lean) checks 2,542 declarations.
 One uses no axioms. The others depend only on `propext`, `Classical.choice`
 and `Quot.sound`. The hypotheses supplied through structures remain explicit.
 
@@ -187,7 +191,7 @@ The Neumann interval realizes `CKernel`, `ScoreKernel` and the Borel
 `IICKernel` with the zero-trace semigroup. On relative open sets the
 [weak equation with zero trace](LiYau/IntervalPartIntegrated.lean)
 is equivalent to semigroup evolution. The full interval heat kernel
-satisfies `LY(A, Λ, δ)` exactly when A ≥ δ/2 for Λ ≥ 0 and δ ≥ 1. The group results above cover part of the applications in Sections 7–8. Further work includes Theorem E, the remaining geometric inputs, nonsmooth examples, Appendix A and construction of the time-changed form and kernel.
+satisfies `LY(A, Λ, δ)` exactly when A ≥ δ/2 for Λ ≥ 0 and δ ≥ 1. The group results above cover part of the applications in Sections 7–8. Further work includes Theorem E, the remaining geometric inputs, nonsmooth examples, Appendix A and construction of the time-changed kernel.
 
 ## Main theorems: Lean against the paper
 

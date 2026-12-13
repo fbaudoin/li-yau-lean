@@ -1,3 +1,9 @@
+import LiYau.WeightLocalGamma
+import LiYau.WeightGamma
+import LiYau.WeightEnergy
+import LiYau.WeightForm
+import LiYau.WeightGraph
+import LiYau.WeightMeasure
 import LiYau.LieGroupGradient
 import LiYau.LieGroupGrowth
 import LiYau.LieGroupTheorem
@@ -3902,3 +3908,21 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Horizontal.Hormander.GradientEstimate.mono
 #print axioms LiYau.Horizontal.Hormander.gradient
 #print axioms LiYau.Horizontal.Hormander.gradient_global
+
+#print axioms LiYau.Weight.transport
+#print axioms LiYau.Weight.integral
+
+#print axioms LiYau.Weight.equiv
+#print axioms LiYau.Weight.graph
+
+#print axioms LiYau.Weight.dirichlet
+#print axioms LiYau.Weight.localDomain
+
+#print axioms LiYau.Weight.measure
+#print axioms LiYau.Weight.dominant
+
+#print axioms LiYau.Weight.coreGamma
+#print axioms LiYau.Weight.formGamma
+
+#print axioms LiYau.Weight.localGamma_mul
+#print axioms LiYau.Weight.localGamma_div
