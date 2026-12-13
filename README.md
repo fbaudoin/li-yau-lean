@@ -210,7 +210,7 @@ hypotheses (fields of interface structures) that state
 
 [FormWBEReps](LiYau/FormWBEReps.lean) proves the same-ball (2,2)-Poincaré inequality directly from the intrinsic form, kernel, doubling and weak Bakry–Émery at a positive scale. [FormRowBound](LiYau/FormRowBound.lean) supplies the required row bounds without LY or PHI.
 
-[The axiom audit](LiYau/Axioms.lean) checks 3,191 declarations.
+[The axiom audit](LiYau/Axioms.lean) checks 3,208 declarations.
 One uses no axioms. The others depend only on `propext`, `Classical.choice`
 and `Quot.sound`. The hypotheses supplied through structures remain explicit.
 
@@ -1070,8 +1070,8 @@ formalized.
 | Corollary `cor:BG-Poincare` | `Kernel.BG.poincare` under the same inputs for the local form domain near the closed ball |
 | Lemma `lem:DG-local` | [VectorForm.LocalInterior.dg_local](LiYau/VectorLocalLY.lean) from the patchwise DG interior estimates of orders zero and one |
 | Proposition `prop:Hormander-local-LY` | `VectorForm.LocalInterior.local_ly` for smooth positive classical solutions, conditional on that same local input |
-| Theorem `thm:compact-LY` | `Hormander.compact_estimates` and `Hormander.compact_spectrum` on compact connected Lie groups with left-invariant fields. General manifolds still open. |
-| Proposition `prop:homogeneous-LY` | [VectorForm.homogeneous](LiYau/VectorClassicalLY.lean) for classical solutions and all cylinders, assuming the DG input, subunit metric and degree-one dilations |
+| Theorem `thm:compact-LY` | [VectorForm.compact_estimates](LiYau/VectorCompact.lean) for global smooth fields with adjoints, subunit metric, smooth kernel and DG interior estimates. The compact Lie group case also has `Hormander.compact_estimates` and `Hormander.compact_spectrum` from left-invariant bracket generation. |
+| Proposition `prop:homogeneous-LY` | [VectorForm.homogeneous](LiYau/VectorClassicalLY.lean) for classical solutions and all cylinders, assuming the DG input, subunit metric and degree-one dilations. [VectorForm.homogeneous_weak](LiYau/VectorHomogeneousWeak.lean) adds the kernel and unrestricted positive weak solutions given zero adjoint corrections and smooth kernel rows. |
 | Theorem `thm:Lie-groups` | `Hormander.estimates` (a), `Hormander.entropy` (c). For (b), equivalence with doubling, polynomial necessity and sufficiency given two-sided power growth at infinity in [LieGroupGrowth](LiYau/LieGroupGrowth.lean). |
 | Proposition `prop:Carnot-LY` | `Stratification.local_cylinder` and `Stratification.estimates` directly from algebraic stratification |
 | Corollary `cor:poly-gradient` | `Hormander.gradient` (a), `Hormander.gradient_global` under doubling, `Stratification.gradient` (c) for the full form domain and pointwise on smooth compact data |

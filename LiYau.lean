@@ -1,3 +1,12 @@
+import LiYau.VectorCompact
+import LiYau.VectorSmoothRate
+import LiYau.VectorKernelSmooth
+import LiYau.VectorHomogeneousWeak
+import LiYau.VectorCompactWeak
+import LiYau.VectorKernelBound
+import LiYau.VectorKernelEquation
+import LiYau.VectorLaplacian
+import LiYau.FormLaplacianCongr
 import LiYau.VectorClassicalLY
 import LiYau.VectorExpansion
 import LiYau.VectorDilationCylinder

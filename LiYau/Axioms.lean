@@ -1,3 +1,12 @@
+import LiYau.VectorCompact
+import LiYau.VectorSmoothRate
+import LiYau.VectorKernelSmooth
+import LiYau.VectorHomogeneousWeak
+import LiYau.VectorCompactWeak
+import LiYau.VectorKernelBound
+import LiYau.VectorKernelEquation
+import LiYau.VectorLaplacian
+import LiYau.FormLaplacianCongr
 import LiYau.VectorClassicalLY
 import LiYau.VectorExpansion
 import LiYau.VectorDilationCylinder
@@ -5204,3 +5213,29 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.VectorForm.initial_face
 #print axioms LiYau.VectorForm.AllScales.classical
 #print axioms LiYau.VectorForm.homogeneous
+
+#print axioms LiYau.FormData.Laplacian.sub
+#print axioms LiYau.FormData.IsDirichlet.laplacian_eqOn
+#print axioms LiYau.FormData.IsDirichlet.Kernel.laplacian_deriv
+
+#print axioms LiYau.VectorForm.adjointsOf
+#print axioms LiYau.VectorForm.laplace_continuous
+#print axioms LiYau.VectorForm.laplacian_pointwise
+
+#print axioms LiYau.VectorForm.kernel_equation
+#print axioms LiYau.VectorForm.kernel_caloric
+
+#print axioms LiYau.VectorForm.kernel_bound
+#print axioms LiYau.VectorForm.kernel_small
+
+#print axioms LiYau.VectorForm.compact_weak
+
+#print axioms LiYau.VectorForm.homogeneous_weak
+
+#print axioms LiYau.VectorForm.SmoothKernel.rows
+#print axioms LiYau.VectorForm.SmoothKernel.heat
+
+#print axioms LiYau.VectorForm.smooth_rates
+
+#print axioms LiYau.VectorForm.kernel_pointwise
+#print axioms LiYau.VectorForm.compact_estimates
