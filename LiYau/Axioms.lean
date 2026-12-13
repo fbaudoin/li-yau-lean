@@ -1,3 +1,4 @@
+import LiYau.LieSolvable
 import LiYau.BlowFull
 import LiYau.BlowRank
 import LiYau.BlowMixed
@@ -7349,3 +7350,8 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Horizontal.Blow.decompose
 #print axioms LiYau.Horizontal.Blow.reach_full
 #print axioms LiYau.Horizontal.Blow.atlas
+#print axioms LiYau.Horizontal.Hormander.modified_doubling
+#print axioms LiYau.Horizontal.Hormander.solvable_doubling
+#print axioms LiYau.Horizontal.Hormander.solvable_estimates
+#print axioms LiYau.Horizontal.Hormander.solvable_gradient
+#print axioms LiYau.Horizontal.Hormander.solvable_iff

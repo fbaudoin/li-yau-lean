@@ -2512,3 +2512,8 @@ The run started from `cbc1db4` on `codex/compact-spectral-gap`. The top of this 
 
 * `mixed_action` uses Jacobi to control mixed brackets by moving the ideal input to the innermost position. `mixed_generates` proves that the two attainable subspaces span the whole model. `reach_full` decomposes the identity and `atlas` realizes it as a product of two words with bounded oscillatory frame.
 * Both Lake targets and the axiom checker passed. Apply the chart to the polynomial-growth flag in the solvable case.
+
+### Theorem E(b) for connected Lie groups with solvable Lie algebra
+
+* `Horizontal.Hormander.solvable_doubling` derives all-scale volume doubling from the polynomial upper bound alone, via the adjoint flag, nilshadow and rotating charts. `solvable_iff` proves both equivalences, `solvable_estimates` supplies common constants for the kernel, positive weak and classical solutions, and `solvable_gradient` gives a time-independent gradient constant.
+* Both Lake targets and the axiom checker passed (17,476 declarations including 11,014 theorems across 1,792 audited modules). The outstanding general case is polynomial growth with non-solvable Lie algebra and unbounded adjoint image. The compact quotient above the lowering ideal may then have a noncommuting semisimple part.
