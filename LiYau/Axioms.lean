@@ -1,3 +1,12 @@
+import LiYau.LieBallBox
+import LiYau.LieWeightPath
+import LiYau.LieWeightSpeed
+import LiYau.LieBoxLower
+import LiYau.LieWeightBounds
+import LiYau.LieWeightPull
+import LiYau.LieWeightInverse
+import LiYau.PathCover
+import LiYau.PathBarrier
 import LiYau.LieAttainFull
 import LiYau.LieAttainExp
 import LiYau.LieFamilyConjugate
@@ -3830,3 +3839,32 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 
 #print axioms LiYau.Horizontal.Weighted.attainable_full
 #print axioms LiYau.Horizontal.Weighted.attainable_identity
+
+#print axioms LiYau.Horizontal.path_speed
+#print axioms LiYau.Horizontal.path_barrier
+
+#print axioms LiYau.Horizontal.image_guard
+#print axioms LiYau.Horizontal.image_cover
+
+#print axioms LiYau.Horizontal.Weighted.chart_deriv
+#print axioms LiYau.Horizontal.Weighted.inverse_exists
+
+#print axioms LiYau.Horizontal.Weighted.pull_apply
+#print axioms LiYau.Horizontal.Weighted.pull_chain
+#print axioms LiYau.Horizontal.Weighted.InverseChart.pull_equation
+#print axioms LiYau.Horizontal.Weighted.InverseChart.pull_at
+
+#print axioms LiYau.Horizontal.Weighted.inverse_norm
+#print axioms LiYau.Horizontal.Weighted.box_exists
+
+#print axioms LiYau.Horizontal.Weighted.Box.lower
+
+#print axioms LiYau.Horizontal.Weighted.speed_pos
+#print axioms LiYau.Horizontal.Weighted.control_norm
+#print axioms LiYau.Horizontal.Weighted.velocity_pull
+
+#print axioms LiYau.Horizontal.Weighted.Box.path
+#print axioms LiYau.Horizontal.Weighted.travel_near
+
+#print axioms LiYau.Horizontal.Weighted.Box.upper
+#print axioms LiYau.Horizontal.Weighted.Box.ball_box

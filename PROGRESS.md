@@ -1712,3 +1712,9 @@ Next prove that `Horizontal.infinitesimal` in LieAdSmooth agrees with the Mathli
 * LieFrameProduct, LieScaledFamily and LieScaledArc prove the left-trivialized product law and transport in anisotropic coordinates. LieWeightedChart produces a fixed C¹ chart candidate with derivative the identity and rescaled differential close to the identity.
 * LieAttain, LieFamilyConjugate, LieAttainExp and LieAttainFull realize the same limiting differential using paths of cost O(r). The subspace of attainable directions is invariant under exponentials of the limiting horizontal adjoint maps. Differentiating gives all directions by LieWeightLimit.
 * `lake build LiYau LiYau.Axioms` passed with 2,490 checks. Next quantify the image of these two maps and their Haar volume.
+
+### Local ball-box theorem
+
+* PathBarrier and PathCover prove speed control and quantitative image coverage when the derivative bound is available only in the target neighborhood. LieWeightInverse through LieWeightBounds construct the inverse coordinate chart and control the rescaled inverse.
+* LieBoxLower places the entire weighted coordinate box in a control ball of radius C r. LieWeightSpeed and LieWeightPath bound every subunit path, including finite concatenations and varying controls. LieBallBox puts the ball of radius c r in the same box. Neither doubling nor a graded automorphism is required.
+* `lake build LiYau LiYau.Axioms` passed, 2,510 checks, standard axioms only. Next compute the Haar volume of these boxes.
