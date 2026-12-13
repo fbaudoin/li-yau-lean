@@ -13,7 +13,7 @@ The current manuscript is `tex version/Li_Yau_formalized.tex`.
 * [VectorStepAll](LiYau/VectorStepAll.lean) proves `SmoothDensity.local_step_two` and `SmoothDensity.compact_step_two_all` for systems whose fields and first brackets span. Both parts of `thm:compact-LY` hold for all positive times in this case, with no supplied DG estimates or transverse symmetries.
 * Under general bracket generation, [VectorBracketTail](LiYau/VectorBracketTail.lean) gives compact Li–Yau with time coefficient 1 and sharp gradient decay at the first positive eigenvalue after every positive waiting time. Constants may depend on the waiting time. [VectorGlobalL1](LiYau/VectorGlobalL1.lean) gives global L¹ Poincaré under the same geometric hypotheses.
 * [SignatureInterior](LiYau/SignatureInterior.lean) proves `Signature.dg08` at arbitrary bracket length. [VectorHormanderAll](LiYau/VectorHormanderAll.lean) gives `SmoothDensity.local_hormander` and `SmoothDensity.compact_hormander` with no extra analytic input, completing both parts of the compact theorem.
-* The outstanding step for Theorem E is to deduce global doubling from a polynomial volume upper bound on a connected Lie group.
+* [LiePolynomial](LiYau/LiePolynomial.lean) proves global doubling and the first-power gradient inequality on connected Lie groups from the polynomial volume upper bound. [LieCharacterization](LiYau/LieCharacterization.lean) proves Theorem E(b) for the kernel, positive weak and positive smooth solutions.
 
 ## Compact spaces
 
@@ -2613,3 +2613,9 @@ The run started from `cbc1db4` on `codex/compact-spectral-gap`. The top of this 
 
 * [LieInvariantRank](LiYau/LieInvariantRank.lean) transfers Lie algebra generation to bracket rank of the invariant fields at every point. [LieInvariantKernel](LiYau/LieInvariantKernel.lean) identifies their formal adjoints from the Haar divergence.
 * `Horizontal.Hormander.weak_regular` supplies joint smooth representatives on nontrivial connected groups. `smooth_kernel` and `kernel_solution` apply on every connected group, using the semigroup identity separately on a singleton. Both Lake targets and CheckAxioms passed. Next prove the same-constant equivalence `Hormander.smooth_iff`.
+
+### Lie group characterization and smooth solutions
+
+* [LieSmoothEstimate](LiYau/LieSmoothEstimate.lean) proves `Horizontal.Hormander.kernel_of_smooth` by testing on each positive kernel section. [LieSmoothIff](LiYau/LieSmoothIff.lean) identifies smooth and kernel estimates with the same constants for arbitrary nonnegative defect.
+* [LieCharacterization](LiYau/LieCharacterization.lean) proves `Hormander.characterization` and `smooth_polynomial_iff`. Each of the three zero-defect estimates is equivalent to polynomial upper growth, even allowing any positive time coefficient for necessity. A common coefficient at least one suffices. `smooth_entropy` includes the squared entropy obstruction. This completes the Lie group theorem and, with `polynomial_gradient`, the general H.-Q. Li estimate.
+* Both Lake targets and CheckAxioms passed (11,517 theorems). Next audit the local weak formulation for arbitrary open rectangles, including the smooth representative used by the local Hörmander result.

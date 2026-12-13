@@ -1,3 +1,6 @@
+import LiYau.LieCharacterization
+import LiYau.LieSmoothIff
+import LiYau.LieSmoothEstimate
 import LiYau.LieInvariantKernel
 import LiYau.LieInvariantRank
 import LiYau.HaarSmooth
@@ -7501,3 +7504,12 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Horizontal.Hormander.weak_regular
 #print axioms LiYau.Horizontal.Hormander.smooth_kernel
 #print axioms LiYau.Horizontal.Hormander.kernel_solution
+#print axioms LiYau.Horizontal.solution_iff_caloric
+#print axioms LiYau.Horizontal.Solution.positiveWeak
+#print axioms LiYau.Horizontal.Hormander.kernel_of_smooth
+#print axioms LiYau.Horizontal.Solution.pointwise
+#print axioms LiYau.Horizontal.smooth_of_weak
+#print axioms LiYau.Horizontal.Hormander.smooth_iff
+#print axioms LiYau.Horizontal.Hormander.smooth_polynomial_iff
+#print axioms LiYau.Horizontal.Hormander.characterization
+#print axioms LiYau.Horizontal.Hormander.smooth_entropy

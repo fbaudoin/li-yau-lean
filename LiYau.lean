@@ -1,3 +1,6 @@
+import LiYau.LieCharacterization
+import LiYau.LieSmoothIff
+import LiYau.LieSmoothEstimate
 import LiYau.LieInvariantKernel
 import LiYau.LieInvariantRank
 import LiYau.HaarSmooth
