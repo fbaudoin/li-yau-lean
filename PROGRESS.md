@@ -1668,3 +1668,9 @@ passed with 1,972 checks, standard axioms only. Next target (ii) ⇒
 * LieDual, LieDualBaire and LieDualSpace use finite subunit travel from the identity, Baire category on closed test sublevels, dilation and smooth bumps to construct the left-invariant smooth dual metric with the original topology.
 * LieReachable derives proper geodesic geometry, doubling, unimodularity, kernel and positive solution estimates, the pointwise cylinder inequality for the differential sum of squares and the first-power gradient estimate. These statements require no supplied control distance, form or kernel. The cylinder uses dual distance. Bracket generation alone has not yet been shown to give reachability.
 * lake build LiYau LiYau.Axioms passed with 2,331 checks, standard axioms only. Next construct the travel-time metric under local accessibility.
+
+### Travel-time geometry and regular endpoints
+
+* LieControl now defines velocities and paths using only the original topology and charts. LieReverse, LieAccessible and LieDuration prove reversal, the triangle inequality and local-to-global accessibility on a connected group. The new metric is compatible, realizes the infimum and coincides with the smooth dual distance.
+* LieEndpointMap uses a surjective derivative in an endpoint chart and a strict travel-time budget to give an open set of attainable endpoints. LieScaleTangent and LieContract prove exact time halving under the inverse dilation. LieGradedAccess deduces arbitrarily short local access from a single such family or a countable closed cover with bounded travel times.
+* lake build LiYau LiYau.Axioms passed with 2,357 checks, standard axioms only. Next produce endpoint families from horizontal directions.

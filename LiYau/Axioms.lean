@@ -1,3 +1,10 @@
+import LiYau.LieGradedAccess
+import LiYau.LieContract
+import LiYau.LieScaleTangent
+import LiYau.LieEndpointMap
+import LiYau.LieDuration
+import LiYau.LieAccessible
+import LiYau.LieReverse
 import LiYau.LieReachable
 import LiYau.LieDualSpace
 import LiYau.LieDualBaire
@@ -3581,3 +3588,36 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Horizontal.Grading.reachable_kernel
 #print axioms LiYau.Horizontal.Grading.reachable_local
 #print axioms LiYau.Horizontal.Grading.reachable_gradient
+
+#print axioms LiYau.Horizontal.Velocity.reverse
+#print axioms LiYau.Horizontal.Travel.reverse
+#print axioms LiYau.Horizontal.Travel.refl
+#print axioms LiYau.Horizontal.Travel.nonneg
+#print axioms LiYau.Horizontal.Travel.lower
+
+#print axioms LiYau.Horizontal.Reachable.infimum
+#print axioms LiYau.Horizontal.Reachable.below
+#print axioms LiYau.Horizontal.Reachable.duration_zero
+#print axioms LiYau.Horizontal.Reachable.duration_symm
+#print axioms LiYau.Horizontal.Reachable.duration_triangle
+#print axioms LiYau.Horizontal.Accessible.nearby
+#print axioms LiYau.Horizontal.Accessible.reachable
+
+#print axioms LiYau.Horizontal.Accessible.control
+#print axioms LiYau.Horizontal.Accessible.dual_eq
+#print axioms LiYau.Horizontal.Accessible.approximate
+
+#print axioms LiYau.Horizontal.RegularEndpoint.interior
+#print axioms LiYau.Horizontal.RegularEndpoint.near
+#print axioms LiYau.Horizontal.accessible_of_endpoints
+
+#print axioms LiYau.Horizontal.Scales.tangent
+#print axioms LiYau.Horizontal.Scales.sum
+
+#print axioms LiYau.Horizontal.Scales.inverse_sum
+#print axioms LiYau.Horizontal.Velocity.contract
+#print axioms LiYau.Horizontal.Travel.contract
+
+#print axioms LiYau.Horizontal.Grading.accessible
+#print axioms LiYau.Horizontal.Grading.endpoint
+#print axioms LiYau.Horizontal.Grading.closed_cover
