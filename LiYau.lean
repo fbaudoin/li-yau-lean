@@ -1,3 +1,6 @@
+import LiYau.VectorStepAll
+import LiYau.VectorStepInterior
+import LiYau.VectorStepChart
 import LiYau.VaryingStepTwo
 import LiYau.VaryingStepRank
 import LiYau.VaryingStepBracket

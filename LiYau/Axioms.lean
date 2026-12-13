@@ -1,3 +1,6 @@
+import LiYau.VectorStepAll
+import LiYau.VectorStepInterior
+import LiYau.VectorStepChart
 import LiYau.VaryingStepTwo
 import LiYau.VaryingStepRank
 import LiYau.VaryingStepBracket
@@ -7033,3 +7036,8 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Varying.limit_rank
 #print axioms LiYau.Varying.unpad
 #print axioms LiYau.Varying.step_two
+#print axioms LiYau.VectorForm.DensityChart.step
+#print axioms LiYau.VectorForm.Agrees.step
+#print axioms LiYau.VectorForm.SmoothDensity.step_interior
+#print axioms LiYau.VectorForm.SmoothDensity.local_step_two
+#print axioms LiYau.VectorForm.SmoothDensity.compact_step_two_all
