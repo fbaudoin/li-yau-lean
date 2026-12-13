@@ -2492,3 +2492,8 @@ The run started from `cbc1db4` on `codex/compact-spectral-gap`. The top of this 
 * `Horizontal.Blow.line_cost` bounds travel time by a uniform multiple of |t|+1 for any line in a bounded set of Lie algebra directions, using a translated smooth test and chaining. The arc itself need not be horizontal.
 * `Rotation.Derivation.automorphism` integrates infinitesimal derivations. `Modification.ideal_exp` and `cartan_exp` compare the original adjoint flow with the modified flow on the ideal and along the Cartan directions respectively.
 * Both Lake targets and the axiom checker passed. The independent trust-zero rebuild and incremental kernel replay also passed through the previous chart criterion. Next, combine the two transport laws at reciprocal radius.
+
+### Two compatible transport laws
+
+* `Blow.drift_scale` intertwines the exponential of the modified bracket with the scaled operator. `Blow.ideal_arc` works in a chosen frame on the ideal. `Blow.cartan_arc` shifts every frame by a known amount, including the inverse identity needed for conjugation.
+* Both Lake targets and the axiom checker passed. Next, close words under products and conjugation.

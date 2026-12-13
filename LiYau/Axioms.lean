@@ -1,3 +1,5 @@
+import LiYau.BlowArc
+import LiYau.BlowTransport
 import LiYau.BlowTravel
 import LiYau.RotationAutomorphism
 import LiYau.BlowCriterion
@@ -7317,3 +7319,8 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Rotation.Modification.ideal_exp
 #print axioms LiYau.Rotation.Modification.cartan_exp
 #print axioms LiYau.Horizontal.Blow.line_cost
+#print axioms LiYau.Horizontal.Blow.drift_scale
+#print axioms LiYau.Horizontal.Blow.Carry.mul
+#print axioms LiYau.Horizontal.Blow.Shift.mul
+#print axioms LiYau.Horizontal.Blow.ideal_arc
+#print axioms LiYau.Horizontal.Blow.cartan_arc
