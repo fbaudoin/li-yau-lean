@@ -1,3 +1,11 @@
+import LiYau.VectorWeightedTwo
+import LiYau.VectorTwoAffine
+import LiYau.VectorTwoWeights
+import LiYau.VectorFreeProjection
+import LiYau.VectorFreePolynomial
+import LiYau.VectorFreeMoment
+import LiYau.VectorFreeRank
+import LiYau.VectorFreeTwo
 import LiYau.VectorWeightedModel
 import LiYau.VectorScaledInterior
 import LiYau.VectorScaledPath

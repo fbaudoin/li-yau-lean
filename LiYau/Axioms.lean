@@ -1,3 +1,11 @@
+import LiYau.VectorWeightedTwo
+import LiYau.VectorTwoAffine
+import LiYau.VectorTwoWeights
+import LiYau.VectorFreeProjection
+import LiYau.VectorFreePolynomial
+import LiYau.VectorFreeMoment
+import LiYau.VectorFreeRank
+import LiYau.VectorFreeTwo
 import LiYau.VectorWeightedModel
 import LiYau.VectorScaledInterior
 import LiYau.VectorScaledPath
@@ -6671,3 +6679,25 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.VectorForm.model_interior
 #print axioms LiYau.VectorForm.weighted_model
 #print axioms LiYau.VectorForm.weighted_transitive
+#print axioms LiYau.VectorForm.FreeTwo.pos
+#print axioms LiYau.VectorForm.FreeTwo.smooth
+#print axioms LiYau.VectorForm.FreeTwo.homogeneous
+#print axioms LiYau.VectorForm.FreeTwo.derivative
+#print axioms LiYau.VectorForm.FreeTwo.leaf
+#print axioms LiYau.VectorForm.FreeTwo.bracket
+#print axioms LiYau.VectorForm.FreeTwo.rank
+#print axioms LiYau.VectorForm.FreeTwo.signed_frame
+#print axioms LiYau.VectorForm.FreeTwo.smooth_moment
+#print axioms LiYau.VectorForm.FreeTwo.moment_frame
+#print axioms LiYau.VectorForm.FreeTwo.smooth_first
+#print axioms LiYau.VectorForm.FreeTwo.smooth_second
+#print axioms LiYau.VectorForm.FreeTwo.first_frame
+#print axioms LiYau.VectorForm.FreeTwo.second_frame
+#print axioms LiYau.VectorForm.FreeTwo.project_zero
+#print axioms LiYau.VectorForm.FreeTwo.project_frame
+#print axioms LiYau.VectorForm.FreeTwo.scaled
+#print axioms LiYau.VectorForm.FreeTwo.models
+#print axioms LiYau.VectorForm.two_weights_ray
+#print axioms LiYau.VectorForm.affine_of_ray
+#print axioms LiYau.VectorForm.DegreeOne.affine
+#print axioms LiYau.VectorForm.weighted_two
