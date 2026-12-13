@@ -1,3 +1,5 @@
+import LiYau.BlowWordLine
+import LiYau.BlowWord
 import LiYau.BlowArc
 import LiYau.BlowTransport
 import LiYau.BlowTravel
@@ -7324,3 +7326,8 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Horizontal.Blow.Shift.mul
 #print axioms LiYau.Horizontal.Blow.ideal_arc
 #print axioms LiYau.Horizontal.Blow.cartan_arc
+#print axioms LiYau.Horizontal.Blow.Word.mul
+#print axioms LiYau.Horizontal.Blow.Word.conjugate
+#print axioms LiYau.Horizontal.Blow.limit_line
+#print axioms LiYau.Horizontal.Blow.cheap_line
+#print axioms LiYau.Horizontal.Blow.word_line

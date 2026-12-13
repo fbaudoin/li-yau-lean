@@ -2497,3 +2497,8 @@ The run started from `cbc1db4` on `codex/compact-spectral-gap`. The top of this 
 
 * `Blow.drift_scale` intertwines the exponential of the modified bracket with the scaled operator. `Blow.ideal_arc` works in a chosen frame on the ideal. `Blow.cartan_arc` shifts every frame by a known amount, including the inverse identity needed for conjugation.
 * Both Lake targets and the axiom checker passed. Next, close words under products and conjugation.
+
+### Rotating products and conjugation
+
+* `Word.mul` and `Word.conjugate` propagate travel bounds and derivatives in a frame depending on the scale. `word_line` realizes a rank-one derivative starting from any bounded family of directions. `cheap_line` provides long conjugating arcs at linear cost.
+* Both Lake targets and the axiom checker passed. The next step is to realize the full limiting frame by combining ideal and Cartan words.
