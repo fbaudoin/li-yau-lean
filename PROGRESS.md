@@ -1462,3 +1462,19 @@ FormWeakLocalLY supplies conditions (b), (c) and the weak-solution
 conclusion of thm:local-characterizations for integrated tests.
 Full lake build LiYau LiYau.Axioms passed with 1,952 checks, standard
 axioms only. Next connect the converse statements at all scales.
+
+### Uniform conditions of Theorems C and D
+
+FormUniformLY, FormUniformC, FormUniformD and FormUniformHub work for
+any family S of radii, using only its positive elements. The constants
+are chosen before R. Kernel.LY_infinite_iff identifies the universal
+case with zero additive loss. Kernel.LY_iff_wbe, LY_iff_ggb, LY_iff_qbe,
+LY_iff_quadratic, LY_iff_hub, LY_iff_HG and LY_iff_local give both
+directions of (i) versus (iii)–(vi) and (a)–(c). FormClassWeak gives
+the integrated equation on the neighborhood and transfers weak to
+regular PHI. FormStationary, FormChengYau and FormUniformII give
+Kernel.LY_uniform_elliptic, including (ii) for arbitrary representatives.
+The weak Poisson equation uses local form and L² representatives on
+relatively compact open patches. Full lake build LiYau LiYau.Axioms
+passed with 1,972 checks, standard axioms only. Next target (ii) ⇒
+(iii), starting with local smoothing from doubling and Poincaré.

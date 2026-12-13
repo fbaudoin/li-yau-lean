@@ -1,3 +1,11 @@
+import LiYau.FormUniformII
+import LiYau.FormChengYau
+import LiYau.FormUniformHub
+import LiYau.FormUniformD
+import LiYau.FormUniformC
+import LiYau.FormUniformLY
+import LiYau.FormStationary
+import LiYau.FormClassWeak
 import LiYau.FormWeakLocalLY
 import LiYau.FormWBEElliptic
 import LiYau.FormChainLimit
@@ -2880,3 +2888,31 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.FormData.IsDirichlet.Kernel.wbe_HG
 #print axioms LiYau.FormData.IsDirichlet.Kernel.wbe_weak_local_LY
 #print axioms LiYau.FormData.IsDirichlet.Kernel.wbe_mean_error_near
+
+#print axioms LiYau.FormData.ClassicalOn.weak
+#print axioms LiYau.FormData.IsDirichlet.phi_of_weak_phi
+
+#print axioms LiYau.FormData.WeakPoisson.harmonic_patch
+#print axioms LiYau.FormData.stationary_classical
+#print axioms LiYau.FormData.stationary_weak
+#print axioms LiYau.FormData.stationary_positive
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.LY_uniform_wbe
+#print axioms LiYau.FormData.IsDirichlet.Kernel.LY_iff_wbe
+#print axioms LiYau.FormData.IsDirichlet.Kernel.LY_all_scales
+#print axioms LiYau.FormData.IsDirichlet.Kernel.LY_infinite_iff
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.LY_iff_ggb
+#print axioms LiYau.FormData.IsDirichlet.Kernel.LY_iff_quadratic
+#print axioms LiYau.FormData.IsDirichlet.Kernel.LY_iff_qbe
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.local_to_LY
+#print axioms LiYau.FormData.IsDirichlet.Kernel.LY_iff_local
+#print axioms LiYau.FormData.IsDirichlet.Kernel.LY_iff_HG
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.LY_iff_hub
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.wbe_cheng_yau
+
+#print axioms LiYau.FormData.IsDirichlet.Kernel.wbe_to_elliptic
+#print axioms LiYau.FormData.IsDirichlet.Kernel.LY_uniform_elliptic
