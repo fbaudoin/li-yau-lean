@@ -1954,3 +1954,10 @@ Next target prop:intrinsic-id for variable smooth vector fields. Start by closin
 * FormEnvelope and FormActive prove that a continuous compact maximum satisfies the local unit energy constraint when this holds in neighborhoods of the active branches. Finite lattice maxima, pointwise closure and localization also allow vanishing slack.
 * CompactEnvelope and CompactPenalty show continuity and uniform concentration of maximizers of f(y) minus n times a continuous penalty on a compact set. The result controls both the approximation error and the scaled penalty.
 * lake build LiYau LiYau.Axioms passed with 3,063 checks, standard axioms only. Next apply these results to squared distances in smooth coordinates.
+
+### One direction of prop:intrinsic-id for smooth global systems
+
+* VectorChart constructs local coordinates with Lipschitz coefficients from smoothness on a boundaryless finite-dimensional manifold. VectorCost, VectorContact and VectorActive estimate the mismatch between the horizontal derivatives at the two arguments of a squared-coordinate penalty.
+* VectorViscosity.contact_admissible deduces unit energy from the smooth upper test inequality by compact maximization and local limits. VectorContactLip derives that inequality from a metric Lipschitz bound by testing short integral curves in opposite directions.
+* VectorDistance.ControlDistance.lower exhibits the distance function itself as a witness. This assumes the ambient metric is the infimum of finite concatenations of differentiable controlled arcs, and a continuous integration-by-parts coefficient for each smooth field, with regular Borel measure. No kernel estimates or bracket conditions are used.
+* lake build LiYau LiYau.Axioms passed with 3,080 checks, standard axioms only. Next prove the reverse direction using contact tests on the weak graph.

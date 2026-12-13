@@ -1,3 +1,12 @@
+import LiYau.VectorDistance
+import LiYau.VectorContactLip
+import LiYau.VectorViscosity
+import LiYau.VectorChart
+import LiYau.VectorContactEnergy
+import LiYau.VectorApprox
+import LiYau.VectorActive
+import LiYau.VectorContact
+import LiYau.VectorCost
 import LiYau.FormActive
 import LiYau.FormEnvelope
 import LiYau.CompactPenalty
@@ -4964,3 +4973,29 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 
 #print axioms LiYau.FormData.IsDirichlet.admissible_active
 #print axioms LiYau.FormData.IsDirichlet.admissible_relaxed
+
+#print axioms LiYau.VectorForm.push_smooth
+#print axioms LiYau.VectorForm.cost_diff
+#print axioms LiYau.VectorForm.cost_error
+
+#print axioms LiYau.VectorForm.unit_of_direction
+#print axioms LiYau.VectorForm.active_bound
+
+#print axioms LiYau.VectorForm.scaled_cont
+#print axioms LiYau.VectorForm.scaled_bound
+
+#print axioms LiYau.VectorForm.branch_approx
+
+#print axioms LiYau.VectorForm.admissible_smooth_on
+#print axioms LiYau.VectorForm.contact_on
+
+#print axioms LiYau.VectorForm.coordinates
+#print axioms LiYau.VectorForm.neighborhood
+
+#print axioms LiYau.VectorForm.contact_admissible
+
+#print axioms LiYau.VectorForm.curve
+#print axioms LiYau.VectorForm.ControlDistance.contact
+
+#print axioms LiYau.VectorForm.ControlDistance.admissible
+#print axioms LiYau.VectorForm.ControlDistance.lower

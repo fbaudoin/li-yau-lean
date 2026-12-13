@@ -1,3 +1,12 @@
+import LiYau.VectorDistance
+import LiYau.VectorContactLip
+import LiYau.VectorViscosity
+import LiYau.VectorChart
+import LiYau.VectorContactEnergy
+import LiYau.VectorApprox
+import LiYau.VectorActive
+import LiYau.VectorContact
+import LiYau.VectorCost
 import LiYau.FormActive
 import LiYau.FormEnvelope
 import LiYau.CompactPenalty
