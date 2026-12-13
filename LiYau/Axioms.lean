@@ -1,3 +1,8 @@
+import LiYau.VectorMartinet
+import LiYau.VectorGrushin
+import LiYau.VectorShearScale
+import LiYau.VectorShearRank
+import LiYau.VectorPowerShear
 import LiYau.VectorWeightedAll
 import LiYau.VectorGradedMaps
 import LiYau.VectorGradedRank
@@ -6794,3 +6799,24 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.VectorForm.Graded.BasisWords.maps
 #print axioms LiYau.VectorForm.Graded.BasisWords.nonempty
 #print axioms LiYau.VectorForm.weighted_all
+#print axioms LiYau.VectorForm.Shear.axis_val
+#print axioms LiYau.VectorForm.Shear.shear_deriv
+#print axioms LiYau.VectorForm.Shear.repeated_succ
+#print axioms LiYau.VectorForm.Shear.derivative
+#print axioms LiYau.VectorForm.Shear.repeated_val
+#print axioms LiYau.VectorForm.Shear.vertical
+#print axioms LiYau.VectorForm.Shear.degree
+#print axioms LiYau.VectorForm.Shear.scale_axis
+#print axioms LiYau.VectorForm.Shear.law_axis
+#print axioms LiYau.VectorForm.Shear.law_shear
+#print axioms LiYau.VectorForm.Shear.rank_of_axes
+#print axioms LiYau.VectorForm.grushin_pos
+#print axioms LiYau.VectorForm.grushin_degree
+#print axioms LiYau.VectorForm.grushin_vertical
+#print axioms LiYau.VectorForm.grushin_rank
+#print axioms LiYau.VectorForm.grushin_all
+#print axioms LiYau.VectorForm.martinet_pos
+#print axioms LiYau.VectorForm.martinet_degree
+#print axioms LiYau.VectorForm.martinet_vertical
+#print axioms LiYau.VectorForm.martinet_rank
+#print axioms LiYau.VectorForm.martinet_all

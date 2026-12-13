@@ -1,3 +1,8 @@
+import LiYau.VectorMartinet
+import LiYau.VectorGrushin
+import LiYau.VectorShearScale
+import LiYau.VectorShearRank
+import LiYau.VectorPowerShear
 import LiYau.VectorWeightedAll
 import LiYau.VectorGradedMaps
 import LiYau.VectorGradedRank
