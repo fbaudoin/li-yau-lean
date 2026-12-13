@@ -1,3 +1,5 @@
+import LiYau.VectorStepOrders
+import LiYau.VectorDGConverse
 import LiYau.VectorStepAll
 import LiYau.VectorStepInterior
 import LiYau.VectorStepChart
@@ -7041,3 +7043,9 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.VectorForm.SmoothDensity.step_interior
 #print axioms LiYau.VectorForm.SmoothDensity.local_step_two
 #print axioms LiYau.VectorForm.SmoothDensity.compact_step_two_all
+#print axioms LiYau.VectorForm.CenterBound.weaken
+#print axioms LiYau.VectorForm.compact_centers
+#print axioms LiYau.VectorForm.dg_orders
+#print axioms LiYau.VectorForm.dg_orders_iff
+#print axioms LiYau.VectorForm.step_orders
+#print axioms LiYau.VectorForm.euclidean_step_orders

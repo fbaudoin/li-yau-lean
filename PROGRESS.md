@@ -2374,3 +2374,8 @@ Next target prop:intrinsic-id for variable smooth vector fields. Start by closin
 * [VectorStepChart](LiYau/VectorStepChart.lean) and [VectorStepInterior](LiYau/VectorStepInterior.lean) prove `SmoothDensity.step_interior` at each step-two point of a bracket-generating manifold, via volume charts and bounded extensions.
 * [VectorStepAll](LiYau/VectorStepAll.lean) proves `SmoothDensity.local_step_two` and `SmoothDensity.compact_step_two_all`. On a connected boundaryless manifold with smooth positive density where the fields and first brackets span at every point, the local proposition holds. On a compact such manifold the kernel is jointly smooth, the all-time zero-defect estimates hold for the kernel, positive classical solutions and representatives of positive weak solutions, and the optimal gradient decay exponent equals the first positive eigenvalue. No transverse symmetries or supplied DG estimates are needed.
 * Both Lake targets passed (21,815 jobs), with 16,261 constants including 10,382 theorems checked in 1,682 modules. Higher bracket lengths still require an additional argument.
+
+### Individual orders
+
+* [VectorDGConverse](LiYau/VectorDGConverse.lean) gives `dg_orders_iff` for proper accessible systems with the stated topological hypotheses by uniformizing over the compact closure of the centers. [VectorStepOrders](LiYau/VectorStepOrders.lean) proves `euclidean_step_orders`, the DG08 conclusion for every step-two system, and `step_orders` for any smooth horizontal drift.
+* Both Lake targets passed (21,819 jobs), with 16,280 constants including 10,391 theorems in 1,684 modules. The general smooth higher-step case remains.
