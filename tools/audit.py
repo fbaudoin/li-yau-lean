@@ -1,6 +1,7 @@
 """Audit the LiYau library from a checkout with the pinned Lake dependencies."""
 
 import argparse
+import filecmp
 from graphlib import TopologicalSorter
 import os
 from pathlib import Path
@@ -50,7 +51,19 @@ def named_checks(output):
     print(f"Verified {len(found)} named checks, {sum(not a for _, a in found)} axiom-free.")
 
 
+def compare_statements(lake_env, rebuilt_env, target):
+    outputs = [target / "lake.types", target / "rebuilt.types"]
+    for env, path in zip((lake_env, rebuilt_env), outputs):
+        subprocess.run(["lean", "-j1", "--trust=0", "-DElab.async=false",
+                        "tools/RecordStatements.lean"],
+                       env=dict(env, LIYAU_STATEMENTS=str(path)), check=True)
+    if not filecmp.cmp(*outputs, shallow=False):
+        raise SystemExit("Named statements differ between Lake and trust-zero builds")
+    print("All named statement encodings match across builds.")
+
+
 def rebuild(files, env, target):
+    lake_env = env
     paths = env["LEAN_PATH"].split(os.pathsep)
     index = [Path(p).resolve() for p in paths].index((ROOT / ".lake/build/lib/lean").resolve())
     paths[index] = str(target)
@@ -65,6 +78,8 @@ def rebuild(files, env, target):
         if name == "LiYau.Axioms":
             named_checks(log)
     subprocess.run([*cmd, "tools/CheckAxioms.lean"], env=env, check=True)
+    subprocess.run([*cmd, "tools/CheckRoutes.lean"], env=env, check=True)
+    compare_statements(lake_env, env, target)
 
 
 def replay(files, env):

@@ -331,9 +331,21 @@ and `Quot.sound`. The hypotheses supplied through structures remain explicit.
 
 Run `python3 tools/audit.py` from the repository root with Python 3.9 or later and the pinned Lake dependencies available. This checks the direct imports in `LiYau.lean`, builds both targets, verifies the named output and runs the library-wide axiom check. Keep project imports on separate lines in the form `import LiYau.Name` for the dependency scan.
 
-Two optional checks can each take over an hour. `--trust-zero` recompiles every project source into a temporary directory with `--trust=0` and asynchronous elaboration disabled, then checks axioms again. `--replay` runs the pinned toolchain’s `leanchecker-paranoid` on the Lake-built LiYau modules against their imports. Both reuse compiled dependencies. Passing both flags runs the checks sequentially.
+Two optional checks can each take several hours. They use the pinned compiled dependencies.
 
-After building, run `lake env lean tools/CheckAxioms.lean` for a second check. It fails on any dependency outside those three axioms across the constants in every LiYau module imported by the library root. The named audit also guards against removal or renaming of a listed result.
+* `--trust-zero` recompiles every project source into a temporary directory with
+  `--trust=0` and asynchronous elaboration disabled. It repeats the axiom and
+  route checks and [compares the named statement encodings](tools/RecordStatements.lean)
+  with the Lake build. Generated proof helpers can differ across elaboration modes.
+* `--replay` runs the pinned toolchain’s `leanchecker-paranoid` on the Lake-built
+  LiYau modules against their imports. Passing both flags runs the checks sequentially.
+
+To run just the library-wide axiom check after building, use
+`lake env lean tools/CheckAxioms.lean`. The named audit also guards against removal
+or renaming of a listed result. [CheckRoutes](tools/CheckRoutes.lean) inspects the
+statements and proof dependencies of all A–E results and five related results.
+It allows [the local solution class](LiYau/FormSolClass.lean) to prove
+`AcceptsRegular` internally while rejecting any dependence on `LinkKernel`.
 
 `Model.consistent` realizes the original interfaces together on the one-point
 space with Dirac measure, constant kernel 1 and zero energy. The model
