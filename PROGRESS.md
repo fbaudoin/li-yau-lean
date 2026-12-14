@@ -35,6 +35,29 @@ realizes the new default via `Interval.partIICKernel`.
 
 ## Verification
 
+The [Lean sources at fc7619f](https://github.com/fbaudoin/li-yau-lean/commit/fc7619f955dcad398d73ac95778533abd36f69b2)
+were unchanged through the [audit tooling at 8541432](https://github.com/fbaudoin/li-yau-lean/commit/854143238e383ef595efc860921cec02b5a0c9fd).
+Lean 4.37.0-rc2 and all ten dependency checkouts matched the pinned versions.
+The following checks passed locally on 14 December 2026.
+
+| Check | Result |
+|---|---|
+| `lake build LiYau LiYau.Axioms` | 22,465 jobs. A second checkout rebuilt all project modules with the same pinned dependencies. |
+| `python3 tools/audit.py` | 4,972 named checks, four axiom-free. The library check covered 19,671 constants in 2,007 modules. Only `propext`, `Classical.choice` and `Quot.sound` appeared. |
+| Proof dependencies | Checked the 13 A–E statements and five related results across 5,308 declarations. Adding either incompatibility theorem to the checked set triggered the guard. |
+| Trust-zero rebuild | All 2,009 project sources, including the smoke test and named audit, compiled with asynchronous elaboration disabled. All 4,972 statement encodings matched the Lake build. |
+| Kernel replay | Both Lake builds passed for 2,008 modules, including the named audit. The trust-zero output passed for all 2,009 modules. A separate replay passed for the 34 compiled DirichletForms modules. |
+| Standalone tests | `LiYau/Basic.lean`, `tools/BakryPoincare.lean` and `tools/CDAnalytic.lean` passed. |
+
+The trust-zero build generated fewer auxiliary declarations (19,565 library
+constants in total). Its axiom and route checks also passed. The two existing
+unused-variable warnings in `FormExteriorHeat.lean` and `ContinuousPositive.lean`
+remain. The verification step of the GitHub workflow ran locally with replay
+enabled. This record covers the project and the stated dependency checks.
+The Mathlib binaries were reused.
+
+### Reproducing the checks
+
 Run `lake exe cache get`, then `python3 tools/audit.py`. The latter builds
 both Lake targets, checks the named results and the full library for unexpected
 axioms, and checks proof dependencies with [CheckRoutes](tools/CheckRoutes.lean).
