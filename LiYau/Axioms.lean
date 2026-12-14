@@ -1,3 +1,8 @@
+import LiYau.LieForever
+import LiYau.LiePositiveStrips
+import LiYau.LiePotentialEstimate
+import LiYau.LiePotentialSmooth
+import LiYau.FormInfiniteTest
 import LiYau.BookBoundarySlices
 import LiYau.BookBoundaryContinuity
 import LiYau.BookPageExtension
@@ -7606,3 +7611,14 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Book.pagewise_iff
 #print axioms LiYau.Book.Boundary.trace_tendsto
 #print axioms LiYau.Book.PageSobolev.slices
+#print axioms LiYau.FormData.IsDirichlet.Kernel.row_forever
+#print axioms LiYau.FormData.IsDirichlet.Kernel.forever_iff
+#print axioms LiYau.Horizontal.Hormander.trace_solution
+#print axioms LiYau.Horizontal.Hormander.smooth_trace
+#print axioms LiYau.Horizontal.Hormander.smooth_trace_iff
+#print axioms LiYau.Horizontal.Hormander.strip_iff
+#print axioms LiYau.Horizontal.Hormander.positive_strips
+#print axioms LiYau.Horizontal.Hormander.polynomial_strips
+#print axioms LiYau.Horizontal.Hormander.forever_iff
+#print axioms LiYau.Horizontal.Hormander.polynomial_forever
+#print axioms LiYau.Horizontal.Hormander.entropy_forever

@@ -2660,3 +2660,9 @@ The run started from `cbc1db4` on `codex/compact-spectral-gap`. The top of this 
 
 * [BookBoundaryContinuity](LiYau/BookBoundaryContinuity.lean) gives continuous dependence on the pair of value and gradient. [BookBoundarySlices](LiYau/BookBoundarySlices.lean) proves `Book.PageSobolev.slices`. The sections have a continuous L² version in the height variable, agreeing almost everywhere at almost every positive height. At height zero it equals the unique weak trace.
 * Both Lake targets and CheckAxioms passed (11,883 theorems). Next audit the cumulative changes, in particular the precise quantifiers in the manifold and Lie group applications.
+
+### Testing only on infinite strips and identifying the Lie group representative
+
+* [FormInfiniteTest](LiYau/FormInfiniteTest.lean) proves `FormData.IsDirichlet.Kernel.forever_iff`. On complete intrinsic spaces the same constants work for the kernel if and only if they work for positive weak solutions defined for all positive times, using a single representative on all finite substrips.
+* [LiePotentialEstimate](LiYau/LiePotentialEstimate.lean) proves the heat potential of the unique initial measure is smooth and satisfies the pointwise estimate, including on the one-point group. [LiePositiveStrips](LiYau/LiePositiveStrips.lean) proves `Horizontal.Hormander.positive_strips` and `polynomial_strips`. The measurable representative is tested on its entire finite or infinite strip. [LieForever](LiYau/LieForever.lean) proves the same-constant equivalence, growth characterization and entropy obstruction when only solutions on the infinite strip are tested.
+* Both Lake targets passed (22,237 jobs). CheckAxioms checked 18,957 constants including 11,917 theorems. Clean trust-zero compilation and replay passed through `4b6c23c`. Next recheck all new results and verify the import and axiom audit counts.
