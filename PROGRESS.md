@@ -2673,3 +2673,15 @@ The run started from `cbc1db4` on `codex/compact-spectral-gap`. The top of this 
 
 * [tools/audit.py](tools/audit.py) checks imports, both Lake targets, named axiom dependencies and the library-wide audit. The optional flags `--trust-zero` and `--replay` check the project against the pinned compiled dependencies. Removed two unused section assumptions from `LocalComparison.positive` in [VectorPathPositive](LiYau/VectorPathPositive.lean).
 * `python3 tools/audit.py` passed with 4,655 named checks, four axiom-free. The library-wide audit covered 18,957 constants in 1,893 modules. Next finish the extended checks on the final Lean sources.
+
+### Verification of the December 14 results
+
+The Lean sources at `187d297` include 195 new modules and 335 additional named axiom checks relative to `64d8d05`.
+
+* `python3 tools/audit.py --trust-zero` compiled all 1,895 project files into an isolated directory. Both this build and the standard Lake build passed all 4,655 named checks. Four results use no axioms. The rest use only a subset of `propext`, `Classical.choice` and `Quot.sound`.
+* The library-wide check covered 1,893 imported modules. Lake produced 18,957 constants including 11,917 theorems. With asynchronous elaboration disabled, the fresh build produced 18,858 constants including 11,820 theorems. Comparing names showed differences only in generated helpers for simplification, pattern matching, proofs and auxiliary definitions.
+* `python3 tools/audit.py --replay` passed kernel replay for 1,895 project modules against their imports. The pinned DirichletForms dependency also passed replay for 34 modules and the axiom check for 550 constants. All ten dependency checkouts matched the manifest. The other dependencies were reused as compiled imports.
+* A separate build from a Git archive recompiled the 439 changed or transitively affected sources and reproduced the standard counts. All 204 changed Lean files passed with warnings treated as errors. The full Lake build still reports pre-existing unused section variables in FormExteriorHeat and ContinuousPositive. `lake env lean tools/BakryPoincare.lean` passed.
+* Compared the printed signatures including implicit arguments of `Book.lip_mul`, `DensityChart.equation`, `DensityChart.chart_square`, `weak_square`, `distributional`, `Distributional` and `weak_distributional` with the corresponding sources at `64d8d05`. All seven matched. Negative tests confirmed rejection of a missing direct import, missing and repeated named output, and an unexpected axiom.
+
+The checks above establish the Lean results under their stated hypotheses. In particular the general two-symbol curvature-dimension results in [SymbolCorollaries](LiYau/SymbolCorollaries.lean) still use the analytic assumptions listed in the README. A concrete next task is the Ornstein–Uhlenbeck example in the remark after `thm:elliptic-LY`. Start with the one-dimensional Mehler kernel relative to Gaussian measure and exhibit the failure of the kernel inequality at fixed positive time. Then prove the gradient estimates for the same semigroup to show why doubling matters.
