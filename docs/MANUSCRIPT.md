@@ -116,11 +116,14 @@ each test leaves the constants unchanged.
   density for almost every time and then almost every point. The estimate
   is product almost everywhere. Omitting the top slice has zero product measure.
 
-**Quantitative qualification.** The top-level equivalences quantify the space
-before the constants. They expressly enforce uniformity over radii within
-that space. Dependence only on input constants across spaces is checked by
-reading the witnesses in the [blueprint](BLUEPRINT.md). The release does
-not package every implication as a single theorem quantified over all spaces.
+**Dependence across spaces.** [Main.CD_family](../LiYau/AcrossSpaces.lean)
+puts each existential choice before every member of an arbitrary family of
+spaces, forms, kernels and radii. To fix input parameters, take the set of
+all tests satisfying the input inequalities with those parameters. The same
+output witnesses then work for the entire set. This argument also covers an
+empty family. [BookFamily](../LiYau/BookFamily.lean) supplies a nonempty family
+and proves its optimal common time coefficient. The older C and D statements
+remain useful for a fixed space. The [blueprint](BLUEPRINT.md) traces the costs.
 
 ## E
 
@@ -151,13 +154,13 @@ mathematical consequences from the manuscript's choice of proof.
 | `thm:local-characterizations` | `Main.D` | See D_regular, D_essential and D_weak above. |
 | `thm:intro-Li` | `Main.E` | See E_carnot for dimension dependence. |
 | `cor:kernel-Harnack` | `HeatKernelSpace.LY_iff_kernel_harnack` | Use intrinsicHeat and intrinsicHeat_LY_iff. Symmetry interchanges variables. |
-| `cor:SD-LY` | `TKernel.smoothing` | The sharp square root of Λ+A/t multiplies any pointwise bound. For a bounded Borel function clip on a null set at its essential supremum. The heat integrals are unchanged. |
+| `cor:SD-LY` | `TKernel.smoothing` | The stated square root of Λ+A/t multiplies any pointwise bound. For a bounded Borel function clip on a null set at its essential supremum. The heat integrals are unchanged. |
 | `prop:ana-moment` | `GradientKernel.moment` | First distance moment. Conservation is also exposed in A_conservative. |
 | `cor:score` | `EntropyKernel.score` | Explicit squared estimate with logarithms. To recover the displayed order, use log(1+u) ≤ u ≤ (1+u²)/2 for u = √(Λt), then take square roots. |
 | `prop:positive` | `Main.C_strip` | Also C_forever and the unique initial measure in Kernel.positive_trace. |
 | `prop:compact-abstract` | `FormData.IsDirichlet.Kernel.compact_abstract` | Compact nontrivial space, short times including t₀. Same δ at zero defect and a least positive spectral value equal to the greatest decay rate. |
-| `prop:local-mechanism` | `local_mechanism` | A conditional cylinder estimate from H and G. The regular solution class supplies its calculus. |
-| `prop:hub-LY` | `Main.D_weak` | Use D_essential at α = 1 to get LY at the input scale. D_weak gives regular and weak bounds there. Constants can be enlarged to cover the kernel as well. |
+| `prop:local-mechanism` | `FormData.IsDirichlet.compact_mechanism` | H and G on subcylinders of one compact cylinder. The proof derives the integral estimate and chain rule. No completeness assumption on X. |
+| `prop:hub-LY` | `Main.hub_costs` | One pair works for regular and weak solutions and the kernel with factor 4/t + 1/R². The constants precede the space and radius. |
 | `prop:semigroup-PI` | `FormData.IsDirichlet.Kernel.wbe_poincare` | Doubling and weak smoothing at the original scale, with no Gaussian input. |
 | `prop:smoothing-poisson` | `FormData.IsDirichlet.Kernel.wbe_poisson_ae` | Set r = ρ/2. Absorb the numerical factor 2 into the estimate. Both input bounds are essential. |
 | `prop:local-poisson` | `FormData.IsDirichlet.Kernel.elliptic_to_wbe` | Compose with wbe_poisson_ae. This avoids the historical unrestricted replacement axiom. |

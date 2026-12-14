@@ -25,10 +25,10 @@ variable {X : Type*} [MetricSpace X] [MeasurableSpace X] [OpensMeasurableSpace X
   [SecondCountableTopology X] [ProperSpace X] [GeodesicSpace X] (G : TKernel X)
 
 /-- **(iv) ⇒ (iii), weak Bakry–Émery**, with `K` depending only on `c`, `C_G`: `√Γ(P_t g) ≤ K/√t · ‖g‖_∞` a.e. for `0 < t ≤ R₀²`. -/
-theorem iv_to_wBE_unif
+theorem iv_to_wBE_cost
     (hgeo : ∀ y x : X, ∀ t : ℝ, 0 ≤ t → ∃ z, dist y z ≤ t ∧ dist z x ≤ max (dist y x - t) 0)
     {c CG : ℝ} (hc : 1 ≤ c) (hCG : 0 < CG) :
-    ∃ K : ℝ, 0 ≤ K ∧ ∀ R0 : ℝ, 0 < R0 →
+    ∀ R0 : ℝ, 0 < R0 →
     (∀ (x : X) (r : ℝ), 0 < r → r ≤ R0 →
       G.μ (ball x (2 * r)) ≤ ENNReal.ofReal c * G.μ (ball x r)) →
     (∀ t : ℝ, 0 < t → t ≤ R0 ^ 2 → ∀ᵐ z ∂G.μ, ∀ᵐ y ∂G.μ,
@@ -37,9 +37,10 @@ theorem iv_to_wBE_unif
     ∀ t : ℝ, 0 < t → t ≤ R0 ^ 2 → ∀ g : X → ℝ, Measurable g →
       ∀ M : ℝ, (∀ y, |g y| ≤ M) → HasCompactSupport g →
       ∀ᵐ z ∂G.μ, Real.sqrt (G.Γ (fun z => ∫ y, G.p t z y * g y ∂G.μ) z) ≤
-        K / Real.sqrt t * M := by
-  obtain ⟨K0, hK0, hgv0⟩ := gauss_vol_unif G.μ hgeo hc hCG
-  refine ⟨CG * K0.toReal, by positivity, fun R0 hR0 hD hGLY => ?_⟩
+        CG * (annulusCost c CG).toReal / Real.sqrt t * M := by
+  let K0 := annulusCost c CG
+  obtain ⟨hK0, hgv0⟩ := gauss_vol_cost G.μ hgeo hc hCG
+  intro R0 hR0 hD hGLY
   have hgv := hgv0 R0 hD
   intro t ht htR g hgm M hM hgc
   have : IsLocallyFiniteMeasure G.μ :=
@@ -181,7 +182,21 @@ theorem iv_to_wBE_unif
         rw [ENNReal.toReal_mul, ENNReal.toReal_ofReal (by positivity)]
     _ = CG * K0.toReal / s * M := by ring
 
-
+/-- **(iv) ⇒ (iii), weak Bakry–Émery**, with `K` depending only on `c`, `C_G`: `√Γ(P_t g) ≤ K/√t · ‖g‖_∞` a.e. for `0 < t ≤ R₀²`. -/
+theorem iv_to_wBE_unif
+    (hgeo : ∀ y x : X, ∀ t : ℝ, 0 ≤ t → ∃ z, dist y z ≤ t ∧ dist z x ≤ max (dist y x - t) 0)
+    {c CG : ℝ} (hc : 1 ≤ c) (hCG : 0 < CG) :
+    ∃ K : ℝ, 0 ≤ K ∧ ∀ R0 : ℝ, 0 < R0 →
+    (∀ (x : X) (r : ℝ), 0 < r → r ≤ R0 →
+      G.μ (ball x (2 * r)) ≤ ENNReal.ofReal c * G.μ (ball x r)) →
+    (∀ t : ℝ, 0 < t → t ≤ R0 ^ 2 → ∀ᵐ z ∂G.μ, ∀ᵐ y ∂G.μ,
+      G.Gk t z y ≤ CG / (Real.sqrt t * G.V y (Real.sqrt t)) *
+        Real.exp (-(dist z y ^ 2 / (CG * t)))) →
+    ∀ t : ℝ, 0 < t → t ≤ R0 ^ 2 → ∀ g : X → ℝ, Measurable g →
+      ∀ M : ℝ, (∀ y, |g y| ≤ M) → HasCompactSupport g →
+      ∀ᵐ z ∂G.μ, Real.sqrt (G.Γ (fun z => ∫ y, G.p t z y * g y ∂G.μ) z) ≤
+        K / Real.sqrt t * M :=
+  ⟨CG * (annulusCost c CG).toReal, by positivity, G.iv_to_wBE_cost hgeo hc hCG⟩
 
 /-- **(iv) ⇒ (iii), weak Bakry–Émery**: `√Γ(P_t g) ≤ K/√t · ‖g‖_∞` a.e. for `0 < t ≤ R₀²`. -/
 theorem iv_to_wBE

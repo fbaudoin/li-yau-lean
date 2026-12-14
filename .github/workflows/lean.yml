@@ -2,7 +2,7 @@ name: Lean verification
 on:
   pull_request:
   push:
-    branches: [main, codex/liyau-publication]
+    branches: [main, codex/liyau-publication, codex/liyau-referee]
     paths-ignore:
       - '**.md'
       - 'docs/**'
@@ -64,8 +64,10 @@ jobs:
           {
             git rev-parse HEAD
             lean --version
+            python3 docs/check_index.py
             lake build LiYau LiYau.Axioms
             python3 -u tools/audit.py "${args[@]}"
+            lake env lean -DwarningAsError=true docs/ThreePages.lean
             lake env lean LiYau/Basic.lean
             lake env lean tools/BakryPoincare.lean
             lake env lean tools/CDAnalytic.lean

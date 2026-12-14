@@ -1,3 +1,6 @@
+import LiYau.AcrossSpaces
+import LiYau.CompactCylinder
+import LiYau.BookFamily
 import LiYau.MainTheorems
 import LiYau.ThreePageTest
 import LiYau.PoissonCompatibility
@@ -8064,3 +8067,17 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.PoissonScope.nonBorel
 #print axioms LiYau.PoissonScope.noUnrestricted
 #print axioms LiYau.PoissonScope.noLinkAcceptsRegular
+
+#print axioms LiYau.annulusCost
+#print axioms LiYau.gauss_vol_cost
+#print axioms LiYau.TKernel.iv_to_wBE_cost
+#print axioms LiYau.temporal_on_cylinder
+#print axioms LiYau.local_mechanism_compact
+#print axioms LiYau.FormData.RegularOn.shift
+#print axioms LiYau.FormData.IsDirichlet.compact_mechanism
+#print axioms LiYau.Main.CD_family
+#print axioms LiYau.Main.hub_costs
+#print axioms LiYau.Book.sample_bound
+#print axioms LiYau.Book.sample_optimal
+#print axioms LiYau.Book.sample_uniform
+#print axioms LiYau.ScaleTest.joint

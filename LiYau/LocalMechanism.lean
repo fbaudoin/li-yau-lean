@@ -141,13 +141,11 @@ lemma theta0_nonneg {b CH : ℝ} (hCH : 1 ≤ CH) : 0 ≤ theta0 b CH := by
     rw [sub_pos, div_lt_one (by positivity)]; exact hτl
   positivity
 
-variable [ProperSpace X]
-
 set_option maxHeartbeats 4000000 in
 /-- **Proposition `local-mechanism`.** -/
-theorem local_mechanism (μ : Measure X) (Γ : (X → ℝ) → X → ℝ) (hΓ0 : ∀ f y, 0 ≤ Γ f y)
+theorem local_mechanism_compact (μ : Measure X) (Γ : (X → ℝ) → X → ℝ) (hΓ0 : ∀ f y, 0 ≤ Γ f y)
     {b CH CG η R t0 : ℝ} {x0 : X} (hb : 1 ≤ b) (hCH : 1 ≤ CH) (hCG : 0 ≤ CG) (hη : 0 < η)
-    (hR : 0 < R) {u ut : ℝ → X → ℝ}
+    (hR : 0 < R) (compact : IsCompact (cyl t0 x0 R)) {u ut : ℝ → X → ℝ}
     (hpos : ∀ q ∈ cyl t0 x0 R, 0 < u q.1 q.2)
     (hcu : ContinuousOn (fun q : ℝ × X => u q.1 q.2) (cyl t0 x0 R))
     (hcut : ContinuousOn (fun q : ℝ × X => ut q.1 q.2) (cyl t0 x0 R))
@@ -186,7 +184,7 @@ theorem local_mechanism (μ : Measure X) (Γ : (X → ℝ) → X → ℝ) (hΓ0 
   -- Step 1: `w = uₜ + θu ≥ 0` on `Q̄_{R/2}`
   have hw : ∀ q ∈ cyl t0 x0 (R / 2), 0 ≤ ut q.1 q.2 + θ * u q.1 q.2 := by
     intro q hq
-    have ht := temporal hb hCH hR hpos hcu hcut hder hHu hHw (by positivity : 0 < R / 2)
+    have ht := temporal_on_cylinder hb hCH hR compact hpos hcu hcut hder hHu hHw (by positivity : 0 < R / 2)
       (by linarith) hq
     have hu := hpos q (cyl_mono (by positivity) (by linarith) hq)
     have e : theta0 b CH / (R - R / 2) ^ 2 = θ := by
@@ -313,5 +311,46 @@ theorem local_mechanism (μ : Measure X) (Γ : (X → ℝ) → X → ℝ) (hΓ0 
       δ * ((4 * theta0 b CH + 16 * b ^ 2) / R ^ 2) := by ring
   rw [e2]
   linarith
+
+variable [ProperSpace X]
+
+set_option maxHeartbeats 4000000 in
+/-- **Proposition `local-mechanism`.** -/
+theorem local_mechanism (μ : Measure X) (Γ : (X → ℝ) → X → ℝ) (hΓ0 : ∀ f y, 0 ≤ Γ f y)
+    {b CH CG η R t0 : ℝ} {x0 : X} (hb : 1 ≤ b) (hCH : 1 ≤ CH) (hCG : 0 ≤ CG) (hη : 0 < η)
+    (hR : 0 < R) {u ut : ℝ → X → ℝ}
+    (hpos : ∀ q ∈ cyl t0 x0 R, 0 < u q.1 q.2)
+    (hcu : ContinuousOn (fun q : ℝ × X => u q.1 q.2) (cyl t0 x0 R))
+    (hcut : ContinuousOn (fun q : ℝ × X => ut q.1 q.2) (cyl t0 x0 R))
+    (hder : ∀ q ∈ cyl t0 x0 R, HasDerivAt (fun t => u t q.2) (ut q.1 q.2) q.1)
+    (hHu : ∀ s z h, 0 < h → cyl s z (b * Real.sqrt h) ⊆ cyl t0 x0 R → u (s - h) z ≤ CH * u s z)
+    (hHw : ∀ m s z h, 0 < h → cyl s z (b * Real.sqrt h) ⊆ cyl t0 x0 R →
+      (∀ q ∈ cyl s z (b * Real.sqrt h), 0 ≤ ut q.1 q.2 + m * u q.1 q.2) →
+      ut (s - h) z + m * u (s - h) z ≤ CH * (ut s z + m * u s z))
+    (hGu : ∀ s z h, 0 < h → cyl s z (b * Real.sqrt h) ⊆ cyl t0 x0 R →
+      ∀ᵐ y ∂μ.restrict (ball z (η * Real.sqrt h)),
+        Real.sqrt (Γ (u (s - h)) y) ≤ CG / Real.sqrt h * u s y)
+    (hGw : ∀ m s z h, 0 < h → cyl s z (b * Real.sqrt h) ⊆ cyl t0 x0 R →
+      (∀ q ∈ cyl s z (b * Real.sqrt h), 0 ≤ ut q.1 q.2 + m * u q.1 q.2) →
+      ∀ᵐ y ∂μ.restrict (ball z (η * Real.sqrt h)),
+        Real.sqrt (Γ (fun y => ut (s - h) y + m * u (s - h) y) y) ≤
+          CG / Real.sqrt h * (ut s y + m * u s y))
+    {s : ℝ} (hs1 : t0 - R ^ 2 / 16 < s) (hs2 : s ≤ t0)
+    (hTI : ∀ θ h, 0 ≤ θ → 0 < h → t0 - R ^ 2 / 4 ≤ s - h → ∀ φ : ℝ → ℝ,
+      IntervalIntegrable φ volume 0 h → (∀ σ ∈ Ioc 0 h, 0 ≤ φ σ) → AntitoneOn φ (Ioc 0 h) →
+      (∀ y ∈ ball x0 (R / 4), 0 ≤ ut s y + θ * u s y) →
+      (∀ σ ∈ Ioc 0 h, ∀ᵐ y ∂μ.restrict (ball x0 (R / 4)),
+        Real.sqrt (Γ (fun y => ut (s - σ) y + θ * u (s - σ) y) y) ≤
+          φ σ * (ut s y + θ * u s y)) →
+      ∀ᵐ y ∂μ.restrict (ball x0 (R / 4)), Real.sqrt (Γ (u s) y) ≤
+        Real.exp (-(θ * h)) * Real.sqrt (Γ (u (s - h)) y) +
+          (∫ σ in (0 : ℝ)..h, Real.exp (-(θ * σ)) * φ σ) * (ut s y + θ * u s y))
+    (hchain : ∀ᵐ y ∂μ.restrict (ball x0 (R / 4)),
+      Γ (fun y => Real.log (u s y)) y = Γ (u s) y / u s y ^ 2) :
+    ∀ᵐ y ∂μ.restrict (ball x0 (R / 4)),
+      Γ (fun y => Real.log (u s y)) y - max 1 (9 * CG ^ 2) * (ut s y / u s y) ≤
+        max 1 (9 * CG ^ 2) * (4 * theta0 b CH + 16 * b ^ 2) / R ^ 2 :=
+  local_mechanism_compact μ Γ hΓ0 hb hCH hCG hη hR
+    (isCompact_Icc.prod (isCompact_closedBall x0 R)) hpos hcu hcut hder hHu hHw hGu hGw hs1 hs2 hTI hchain
 
 end LiYau

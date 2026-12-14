@@ -264,19 +264,23 @@ noncomputable def gb (c C : ℝ) (j : ℕ) : ℝ≥0∞ :=
   ENNReal.ofReal (c ^ 2 * Real.exp (4 * Real.log c) * Real.exp (4 * Real.log c * (j + 1)) *
     Real.exp (-((j : ℝ) ^ 2 / C)))
 
+/-- The annulus sum involves only the doubling and Gaussian constants. -/
+noncomputable def annulusCost (c C : ℝ) : ℝ≥0∞ :=
+  ∑' j : ℕ, gb c C j * ENNReal.ofReal (c ^ 2 * Real.exp (4 * Real.log c * (j + 1)))
+
 /-- `gauss_vol` with the constant chosen before the scale: `K` depends only on `c` and `C`. -/
-theorem gauss_vol_unif
+theorem gauss_vol_cost
     (hgeo : ∀ y x : X, ∀ t : ℝ, 0 ≤ t → ∃ z, dist y z ≤ t ∧ dist z x ≤ max (dist y x - t) 0)
     {c : ℝ} (hc : 1 ≤ c) {C : ℝ} (hC : 0 < C) :
-    ∃ K : ℝ≥0∞, K ≠ ⊤ ∧ ∀ R0 : ℝ,
+    annulusCost c C ≠ ⊤ ∧ ∀ R0 : ℝ,
       (∀ (x : X) (r : ℝ), 0 < r → r ≤ R0 → μ (ball x (2 * r)) ≤ ENNReal.ofReal c * μ (ball x r)) →
       ∀ (x : X) (s : ℝ), 0 < s → s ≤ R0 →
       ∫⁻ y, ENNReal.ofReal (Real.exp (-((dist x y / s) ^ 2 / C))) *
-        (μ (ball x s) / μ (ball y s)) ∂μ ≤ K * μ (ball x s) := by
+        (μ (ball x s) / μ (ball y s)) ∂μ ≤ annulusCost c C * μ (ball x s) := by
   have hL : 0 ≤ 4 * Real.log c := by have := Real.log_nonneg hc; linarith
   have hc0 : 0 ≤ c := by linarith
-  refine ⟨∑' j : ℕ, gb c C j * ENNReal.ofReal (c ^ 2 * Real.exp (4 * Real.log c * (j + 1))),
-    ?_, fun R0 hD => ?_⟩
+  unfold annulusCost
+  refine ⟨?_, fun R0 hD => ?_⟩
   · set D : ℝ := c ^ 4 * Real.exp (3 * (4 * Real.log c) + C * (2 * (4 * Real.log c) + 1) ^ 2 / 4)
       with hDdef
     have hD0 : 0 ≤ D := by positivity
@@ -358,6 +362,17 @@ theorem gauss_vol_unif
           positivity
 
 
+
+/-- `gauss_vol` with the constant chosen before the scale: `K` depends only on `c` and `C`. -/
+theorem gauss_vol_unif
+    (hgeo : ∀ y x : X, ∀ t : ℝ, 0 ≤ t → ∃ z, dist y z ≤ t ∧ dist z x ≤ max (dist y x - t) 0)
+    {c : ℝ} (hc : 1 ≤ c) {C : ℝ} (hC : 0 < C) :
+    ∃ K : ℝ≥0∞, K ≠ ⊤ ∧ ∀ R0 : ℝ,
+      (∀ (x : X) (r : ℝ), 0 < r → r ≤ R0 → μ (ball x (2 * r)) ≤ ENNReal.ofReal c * μ (ball x r)) →
+      ∀ (x : X) (s : ℝ), 0 < s → s ≤ R0 →
+      ∫⁻ y, ENNReal.ofReal (Real.exp (-((dist x y / s) ^ 2 / C))) *
+        (μ (ball x s) / μ (ball y s)) ∂μ ≤ K * μ (ball x s) :=
+  ⟨annulusCost c C, gauss_vol_cost μ hgeo hc hC⟩
 
 /-- Gaussian volume sum, the measure-theoretic core of (iv) ⇒ (iii) in Theorem C
 (cf. [CJKS20, Proposition 4.2], [Gri09, Section 15]): under local doubling, uniformly in

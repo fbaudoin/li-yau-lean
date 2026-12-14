@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 REVISION = "243e21456a1076525fab786e2dc4526dd2b1b53220659e6ecdc62b4ebad283b1"
 
 
-def check(tex, index, audit, main):
+def check(tex, index, audit, main, family, routes):
     # The manuscript consistently labels its theorem environments on the opening line.
     environments = re.findall(
         r"^\\begin\{(?:mainthm|theorem|proposition|corollary)\}(.*)$", tex, re.M
@@ -27,9 +27,13 @@ def check(tex, index, audit, main):
         raise SystemExit("Duplicate manuscript labels")
     names = set(re.findall(r"^#print axioms LiYau\.(\S+)", audit, re.M))
     statements = set(re.findall(r"^theorem (\S+)", main, re.M))
+    statements.update(re.findall(r"^theorem (\S+)", family.split("namespace Main\n", 1)[1], re.M))
     targets = {name for _, name in rows} | {"Main." + name for name in statements}
     if not statements or targets - names:
         raise SystemExit(f"Check named axiom coverage: {sorted(targets - names)}")
+    protected = set(re.findall(r"`LiYau\.([\w.]+)", routes))
+    if targets - protected:
+        raise SystemExit(f"Missing proof route checks: {sorted(targets - protected)}")
     if hashlib.sha256(tex.encode()).hexdigest() != REVISION:
         raise SystemExit("The manuscript changed. Review the comparison before updating REVISION.")
     print(f"Checked {len(rows)} indexed results and {len(statements)} main statements.")
@@ -38,5 +42,6 @@ def check(tex, index, audit, main):
 if __name__ == "__main__":
     check(*[(ROOT / name).read_text(encoding="utf-8") for name in (
         "tex version/Li_Yau_formalized.tex", "docs/MANUSCRIPT.md",
-        "LiYau/Axioms.lean", "LiYau/MainTheorems.lean"
+        "LiYau/Axioms.lean", "LiYau/MainTheorems.lean",
+        "LiYau/AcrossSpaces.lean", "tools/CheckRoutes.lean"
     )])

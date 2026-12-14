@@ -92,14 +92,12 @@ lemma exp_aux {m h : ℝ} (_hm : 0 < m) (hh : 0 < h) :
   have : 0 ≤ (1 - Real.exp (-(m * h)) * (m * h + 1)) / h := div_nonneg (by linarith) hh.le
   linarith
 
-variable [ProperSpace X]
-
 set_option maxHeartbeats 2000000 in
 /-- **Lemma `temporal`.** Let `b ≥ 1`, `C_H ≥ 1`, and let `u > 0` be a function on the
 cylinder `Q̄_R(t₀,x₀)` with time derivative `uₜ`, both continuous on the cylinder. Assume (H)
 for `u` and, when nonnegative on the subcylinder, for `uₜ + m u`, on every subcylinder
 `Q̄_{b√h}(s,z) ⊆ Q̄_R(t₀,x₀)`. Then `∂ₜ log u ≥ -θ₀/(R-r)²` on `Q̄_r(t₀,x₀)`, `0 < r < R`. -/
-theorem temporal {b CH R t0 : ℝ} {x0 : X} (hb : 1 ≤ b) (hCH : 1 ≤ CH) (hR : 0 < R)
+theorem temporal_on_cylinder {b CH R t0 : ℝ} {x0 : X} (hb : 1 ≤ b) (hCH : 1 ≤ CH) (hR : 0 < R) (compact : IsCompact (cyl t0 x0 R))
     {u ut : ℝ → X → ℝ}
     (hpos : ∀ q ∈ cyl t0 x0 R, 0 < u q.1 q.2)
     (hcu : ContinuousOn (fun q : ℝ × X => u q.1 q.2) (cyl t0 x0 R))
@@ -116,10 +114,9 @@ theorem temporal {b CH R t0 : ℝ} {x0 : X} (hb : 1 ≤ b) (hCH : 1 ≤ CH) (hR 
   have hdiv : ContinuousOn (fun q : ℝ × X => -(ut q.1 q.2 / u q.1 q.2)) K :=
     (hcut.div hcu (fun q hq => (hpos q hq).ne')).neg
   have hgc : ContinuousOn g K := continuous_max.comp_continuousOn (hdiv.prodMk continuousOn_const)
-  have hcomp : ∀ a, IsCompact (cyl t0 x0 a) := fun a => isCompact_Icc.prod (isCompact_closedBall x0 a)
   set F : ℝ → ℝ := fun a => sSup (g '' cyl t0 x0 a) with hF
   have hbdd : ∀ a, 0 ≤ a → a ≤ R → BddAbove (g '' cyl t0 x0 a) := fun a ha haR =>
-    (hcomp a).bddAbove_image (hgc.mono (cyl_mono ha haR))
+    (compact.bddAbove_image hgc).mono (image_mono (cyl_mono ha haR))
   have hFle : ∀ a, 0 ≤ a → a ≤ R → ∀ q ∈ cyl t0 x0 a, g q ≤ F a := fun a ha haR q hq =>
     le_csSup (hbdd a ha haR) (mem_image_of_mem g hq)
   have hFlub : ∀ a, 0 ≤ a → ∀ B, (∀ q ∈ cyl t0 x0 a, g q ≤ B) → F a ≤ B := by
@@ -297,5 +294,27 @@ theorem temporal {b CH R t0 : ℝ} {x0 : X} (hb : 1 ≤ b) (hCH : 1 ≤ CH) (hR 
     have := (le_max_left _ _).trans hgq
     nlinarith [sq_nonneg (R - r)]
   linarith
+
+variable [ProperSpace X]
+
+set_option maxHeartbeats 2000000 in
+/-- **Lemma `temporal`.** Let `b ≥ 1`, `C_H ≥ 1`, and let `u > 0` be a function on the
+cylinder `Q̄_R(t₀,x₀)` with time derivative `uₜ`, both continuous on the cylinder. Assume (H)
+for `u` and, when nonnegative on the subcylinder, for `uₜ + m u`, on every subcylinder
+`Q̄_{b√h}(s,z) ⊆ Q̄_R(t₀,x₀)`. Then `∂ₜ log u ≥ -θ₀/(R-r)²` on `Q̄_r(t₀,x₀)`, `0 < r < R`. -/
+theorem temporal {b CH R t0 : ℝ} {x0 : X} (hb : 1 ≤ b) (hCH : 1 ≤ CH) (hR : 0 < R)
+    {u ut : ℝ → X → ℝ}
+    (hpos : ∀ q ∈ cyl t0 x0 R, 0 < u q.1 q.2)
+    (hcu : ContinuousOn (fun q : ℝ × X => u q.1 q.2) (cyl t0 x0 R))
+    (hcut : ContinuousOn (fun q : ℝ × X => ut q.1 q.2) (cyl t0 x0 R))
+    (hder : ∀ q ∈ cyl t0 x0 R, HasDerivAt (fun t => u t q.2) (ut q.1 q.2) q.1)
+    (hHu : ∀ s z h, 0 < h → cyl s z (b * Real.sqrt h) ⊆ cyl t0 x0 R → u (s - h) z ≤ CH * u s z)
+    (hHw : ∀ m s z h, 0 < h → cyl s z (b * Real.sqrt h) ⊆ cyl t0 x0 R →
+      (∀ q ∈ cyl s z (b * Real.sqrt h), 0 ≤ ut q.1 q.2 + m * u q.1 q.2) →
+      ut (s - h) z + m * u (s - h) z ≤ CH * (ut s z + m * u s z))
+    {r : ℝ} (hr : 0 < r) (hrR : r < R) {q : ℝ × X} (hq : q ∈ cyl t0 x0 r) :
+    -(theta0 b CH / (R - r) ^ 2) ≤ ut q.1 q.2 / u q.1 q.2 :=
+  temporal_on_cylinder hb hCH hR (isCompact_Icc.prod (isCompact_closedBall x0 R))
+    hpos hcu hcut hder hHu hHw hr hrR hq
 
 end LiYau
