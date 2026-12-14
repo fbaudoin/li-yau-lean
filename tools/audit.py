@@ -71,6 +71,7 @@ def replay(files, env):
     prefix = Path(capture(["lean", "--print-prefix"], env).strip())
     checker = prefix / "bin/leanchecker-paranoid"
     log = capture([checker, "-v", "LiYau"], env)
+    print(log, end="", flush=True)
     checked = set(re.findall(r"^replaying (\S+)", log, re.M))
     missing = set(files) - checked - {"LiYau.Basic"}
     if missing:
@@ -94,6 +95,7 @@ def main():
     named_checks(capture(["lean", "-DautoImplicit=false", "-DrelaxedAutoImplicit=false",
                           "LiYau/Axioms.lean"], env))
     subprocess.run(["lean", "tools/CheckAxioms.lean"], env=env, check=True)
+    subprocess.run(["lean", "tools/CheckRoutes.lean"], env=env, check=True)
     if args.trust_zero:
         with TemporaryDirectory(prefix="liyau-audit-") as tmp:
             rebuild(files, env, Path(tmp).resolve())
