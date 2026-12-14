@@ -7,8 +7,12 @@ Lean 4 (`leanprover/lean4:v4.37.0-rc2`) and Mathlib (master, pinned in `lake-man
 
 ## Reading the release
 
-Start with [MainTheorems.lean](LiYau/MainTheorems.lean) for the statements of A–E and
-[PROGRESS.md](PROGRESS.md) for the verification record and remaining research.
+Start with the [proof blueprint](docs/BLUEPRINT.md) and
+[manuscript audit](docs/MANUSCRIPT.md). The latter compares Theorems A–E clause
+by clause and indexes 28 results. [MainTheorems.lean](LiYau/MainTheorems.lean)
+contains the Lean statements. See the [release notes](docs/RELEASE.md) for
+reproducible checks and [PROGRESS.md](PROGRESS.md) for the latest results.
+
 The form-based declarations below are the reference versions. The earlier conditional
 proofs remain available for comparison. [PoissonCompatibility](LiYau/PoissonCompatibility.lean)
 explains why some combinations of the old hypotheses cannot model a nontrivial space.
@@ -325,7 +329,7 @@ positive radius the doubling ratios are unbounded over centers. At each
 positive time even an arbitrary finite additive cost cannot give the kernel
 Li–Yau estimate for any nonnegative time derivative coefficient.
 
-[The axiom audit](LiYau/Axioms.lean) checks 4,972 named declarations.
+[The axiom audit](LiYau/Axioms.lean) checks 4,977 named declarations.
 The allowed dependencies are `propext`, `Classical.choice`
 and `Quot.sound`. The hypotheses supplied through structures remain explicit.
 
@@ -381,10 +385,10 @@ All names in the second column belong to [LiYau.Main](LiYau/MainTheorems.lean).
 
 | Manuscript label | Lean | Scope |
 |---|---|---|
-| A · `thm:geometry` | `A_conservative`, `A_volume`, `A_entropy`, `A_gaussian`, `A_poincare` | The same ball occurs on both sides for every real exponent at least one. Its constant is independent of the exponent. |
+| A · `thm:geometry` | `A_conservative`, `A_volume`, `A_entropy`, `A_limsup`, `A_gaussian`, `A_poincare` | The same ball occurs on both sides for every real exponent at least one. Its constant is independent of the exponent. |
 | B · `thm:main-semigroup-gradient` | `B_kernel`, `B_domain` | Both estimates use the same constant. The exceptional set can depend on the time and the datum. |
-| C · `thm:elliptic-LY` | `C`, `C_strip`, `C_forever` | Uniform over the set of radii. For all radii use [LY_infinite_iff](LiYau/FormUniformLY.lean). The quadratic bound uses the square of the constant. |
-| D · `thm:local-characterizations` | `D` | Weak Harnack and Poisson, regular H and G, regular local LY. See [wbe_weak_local_LY](LiYau/FormWeakLocalLY.lean) for the space-time almost everywhere conclusion. |
+| C · `thm:elliptic-LY` | `C`, `C_essential`, `C_strip`, `C_forever` | Uniform over the set of radii. For all radii use [LY_infinite_iff](LiYau/FormUniformLY.lean). The quadratic bound uses the square of the constant. |
+| D · `thm:local-characterizations` | `D`, `D_essential`, `D_regular`, `D_weak` | Weak Harnack and Poisson, regular H and G, regular local LY. See [wbe_weak_local_LY](LiYau/FormWeakLocalLY.lean) for the space-time almost everywhere conclusion. |
 | E · `thm:intro-Li` | `E`, `E_carnot` | [GradientEstimate](LiYau/LieGroupGradient.lean) includes pointwise smooth compact data and almost everywhere estimates for the entire form domain. The Carnot constant only uses homogeneous dimension. |
 
 The compact result [compact_abstract](LiYau/FormSharpDecay.lean) proves optimality of the first eigenvalue.
@@ -1142,6 +1146,11 @@ recovering each heat-kernel integral. The initial measure may have infinite mass
 
 ## Paper labels and additional Lean names
 
+This historical cross-reference includes conditional results. In particular,
+entries using `LinkKernel` and unrestricted Poisson extensions should be read
+with [the interface restrictions](LiYau/PoissonCompatibility.lean). Use the
+[current index](docs/MANUSCRIPT.md#statement-index) for the release proofs.
+
 For A–E use the main theorem table above. This index also lists historical intermediate proofs. In particular, `LinkKernel` with `AcceptsRegular` is incompatible on nontrivial geodesic Borel spaces. The older `localChar_i_iff_a_form` and `localChar_i_iff_c_form` have this restriction.
 
 Labels of `tex version/Li_Yau_formalized.tex`, in order. The entries for Sections 7–8 and Appendix A specify the geometric and PDE inputs still used.
@@ -1294,6 +1303,6 @@ Run `lake build LiYau LiYau.Axioms` to include the axiom audit. The linters `unu
 
 ## Version control
 
-This review builds on `codex/compact-spectral-gap` at `9f88cc4`. The tag `v1.0-reference` marks the reference
-version: Theorems A–D of the paper, a warning-free build, and 319 audited declarations.
+The publication candidate builds on `codex/compact-spectral-gap` at `9f88cc4`
+and `codex/liyau-release-review` at `0bdbde6`. See the [release notes](docs/RELEASE.md).
 Build logs, `.lake/`, LaTeX auxiliary files and `_archive/` are not tracked.

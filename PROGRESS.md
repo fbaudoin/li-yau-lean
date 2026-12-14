@@ -1,6 +1,9 @@
 # Li–Yau formalization · 14 December 2026
 
-This review starts from [9f88cc4](https://github.com/fbaudoin/li-yau-lean/commit/9f88cc4997aaec56fad9b17e541c1ab0a55cbfbb).
+The [manuscript audit](docs/MANUSCRIPT.md) compares A–E clause by clause and
+indexes all 28 theorem, proposition and corollary statements in the reference TeX.
+The [proof blueprint](docs/BLUEPRINT.md) traces the implications and constants.
+Use the [release notes](docs/RELEASE.md) to reproduce the checks.
 The [earlier development notes](docs/history/through-9f88cc4.md) record the history of the proofs.
 
 ## What to read
@@ -33,7 +36,19 @@ new default, a `LinkKernel` cannot accept **all** regular solutions via
 Use the intrinsic form results above for the manuscript. The interval
 realizes the new default via `Interval.partIICKernel`.
 
-## Verification
+## Publication candidate
+
+[91c7fca](https://github.com/fbaudoin/li-yau-lean/commit/91c7fcadc726dd0ae3a4f379e7de7ad0108bb520)
+adds five statements to the previous 13. A_limsup gives the entropy bound.
+C_essential and D_essential express bounds on a.e. representatives.
+D_regular proves equivalence of the smooth patch and cutoff definitions.
+D_weak supplies the same constants for regular solutions and the weak extension.
+[ThreePages.lean](docs/ThreePages.lean) exercises the new public statements.
+All 4,972 previously audited names remain. Comparing their encoded types found
+only two binder name changes, including the compatibility alias described
+in the release notes.
+
+## Previous verification at 0bdbde6
 
 The [Lean sources at fc7619f](https://github.com/fbaudoin/li-yau-lean/commit/fc7619f955dcad398d73ac95778533abd36f69b2)
 were unchanged through the [audit tooling at 8541432](https://github.com/fbaudoin/li-yau-lean/commit/854143238e383ef595efc860921cec02b5a0c9fd).
