@@ -5,6 +5,14 @@ F. Baudoin and G. Yang, arXiv:2612.09973. The formalization follows `tex version
 
 Lean 4 (`leanprover/lean4:v4.37.0-rc2`) and Mathlib (master, pinned in `lake-manifest.json`).
 
+## Reading the release
+
+Start with [MainTheorems.lean](LiYau/MainTheorems.lean) for the statements of A–E and
+[PROGRESS.md](PROGRESS.md) for the verification record and remaining research.
+The form-based declarations below are the reference versions. The earlier conditional
+proofs remain available for comparison. [PoissonCompatibility](LiYau/PoissonCompatibility.lean)
+explains why some combinations of the old hypotheses cannot model a nontrivial space.
+
 ## Current proof routes
 
 | Goal | Start here | Inputs that matter |
@@ -300,13 +308,12 @@ proved on compact spaces and under the kernel Li–Yau estimate with δ > 0.
 
 ## Summary
 
-The abstract part of the paper (Sections 2–6) is formalized: Theorems A, B, C, D, Corollary
-`bounded-time-change`, Propositions `positive` and `compact-abstract`, and the abstract steps of
-Corollaries `BG-LY` and `BG-Poincare`. The smooth symbol proofs above also derive the semigroup estimate from generalized CD. The proofs are complete relative to explicit
-hypotheses (fields of interface structures) that state
-
-* **(A)** the results the paper quotes from the literature, and
-* **(B)** standard Dirichlet-form, Γ-calculus and semigroup facts ([FOT] and Lemma `kernel-L2`).
+Theorems A–D use the intrinsic form proofs listed in [MainTheorems](LiYau/MainTheorems.lean).
+The proof of E constructs the required gradient estimate on Lie groups.
+For the bounded time change, initial measure, compact decay and local weak estimates,
+see the [current proof routes](#current-proof-routes) and [theorem table](#main-theorems-lean-against-the-paper).
+The generalized CD application retains the two standing heat hypotheses
+unless one of the sufficient conditions above applies.
 
 [FormWBEReps](LiYau/FormWBEReps.lean) proves the same-ball (2,2)-Poincaré inequality directly from the intrinsic form, kernel, doubling and weak Bakry–Émery at a positive scale. [FormRowBound](LiYau/FormRowBound.lean) supplies the required row bounds without LY or PHI.
 
@@ -318,8 +325,8 @@ positive radius the doubling ratios are unbounded over centers. At each
 positive time even an arbitrary finite additive cost cannot give the kernel
 Li–Yau estimate for any nonnegative time derivative coefficient.
 
-[The axiom audit](LiYau/Axioms.lean) checks 4,955 named declarations.
-Four use no axioms. The others depend only on `propext`, `Classical.choice`
+[The axiom audit](LiYau/Axioms.lean) checks 4,972 named declarations.
+The allowed dependencies are `propext`, `Classical.choice`
 and `Quot.sound`. The hypotheses supplied through structures remain explicit.
 
 Run `python3 tools/audit.py` from the repository root with Python 3.9 or later and the pinned Lake dependencies available. This checks the direct imports in `LiYau.lean`, builds both targets, verifies the named output and runs the library-wide axiom check. Keep project imports on separate lines in the form `import LiYau.Name` for the dependency scan.
@@ -331,8 +338,13 @@ After building, run `lake env lean tools/CheckAxioms.lean` for a second check. I
 `Model.consistent` realizes the original interfaces together on the one-point
 space with Dirac measure, constant kernel 1 and zero energy. The model
 lies outside the paper's two-point setting. The interval exposes an obstruction
-to the original unrestricted Poisson extension law. The optional Borel
-scope addresses that obstruction while retaining the original default.
+to the original unrestricted Poisson extension law. The default Borel
+scope requires a measurable replacement. Use the explicit `.unrestricted` scope only for historical comparisons.
+Separately, `PoissonScope.noLinkAcceptsRegular` rules out combining
+`LinkKernel` with `FormData.AcceptsRegular` on any nontrivial geodesic Borel metric space,
+even after changing the default. Local regularity on the empty cylinder places no
+restriction on an extension, whereas the slice rule would make it globally measurable.
+[CheckRoutes](tools/CheckRoutes.lean) checks that the current A–E proofs avoid these interfaces.
 
 The direct weak-solution proofs are also instantiated on this space.
 [ModelForm](LiYau/ModelForm.lean) uses the complete domain ℝ and zero energy.
@@ -349,31 +361,25 @@ The Neumann interval realizes `CKernel`, `ScoreKernel` and the Borel
 `IICKernel` with the zero-trace semigroup. On relative open sets the
 [weak equation with zero trace](LiYau/IntervalPartIntegrated.lean)
 is equivalent to semigroup evolution. The full interval heat kernel
-satisfies `LY(A, Λ, δ)` exactly when A ≥ δ/2 for Λ ≥ 0 and δ ≥ 1. Theorem E and the polynomial-growth gradient estimate hold on all connected Lie groups under the bracket condition. The theorem table also covers nonsmooth examples and the local reductions in Appendix A.
+satisfies `LY(A, Λ, δ)` exactly when A ≥ δ/2 for Λ ≥ 0 and δ ≥ 1. Theorem E gives the first-power gradient estimate on connected groups of polynomial growth under the bracket condition. The separate theorem `thm:Lie-groups` treats the general connected case. The theorem table also covers nonsmooth examples and the local reductions in Appendix A.
 
 ## Main theorems: Lean against the paper
 
-| Paper | Lean | Comparison |
-|---|---|---|
-| Definition `def:LY` | `HeatKernelSpace.LY A Λ δ` | same; Lean allows `δ > 0`, and `δ ≥ 1` follows when `X` has two points (`one_le_delta_real`) |
-| Theorem A(a) | `GradientKernel.conservative` | same |
-| Theorem A(b) | `volume_growth'`, `volume_entropy` | explicit constant `4(1 + δR²/(4θr²))^{A/δ} e^{√Λ R + 1/2}`; (main-entropy): `log V(x,R) ≤ (√Λ + ε)R` for large `R` |
-| Theorem A(c), lower | `gaussian_lower_paper'` (also `gaussian_lower`, `gaussian_lower_paper`) | the paper's form, `c = (2θ)^{A/δ}e^{−A/(2δ)}/4`, `C = max(A/(2δ) + 1/δ, δ/2)` |
-| Theorem A(c), upper | `gaussian_upper_explicit`, `gaussian_upper_eps` | same, constant `CUeps A δ ε` |
-| Theorem A(d) | `poincare_A` (`Λr² ≤ 1`), `poincare_A_K` (`Λr² ≤ K²`) | `L^p` form, every `p ≥ 1`; needs only `f ∈ 𝓕_loc(B)` Borel and integrable on `B`; constant polynomial in `K` times `e^{cK}` |
-| Theorem B(a), (b) | `ScoreKernel.gradient_gaussian_main`, `TKernel.theoremB_main`, `DKernel.theoremB_F_main` | same, one constant `CBmain A δ θ ≥ 1` for both parts; per part `CGrad A δ θ` (`gradient_gaussian_explicit`), `CB A δ θ` (`theoremB`, `theoremB_F`) |
-| Theorem C (i) ⇔ (ii)–(vi), `R₀ < ∞` | `theoremC_i_iff_ii` … `theoremC_i_iff_vi`; `i_to_*_unif`, `*_to_i_unif` | same, with the paper's dependence of constants; (ii) for continuous `u` (the paper's continuous version), `[Nontrivial X]` |
-| Theorem C(v), (vi) | `LinkDKernel.theoremC_i_iff_vF`, `theoremC_i_iff_viF` (`QBEF`, `QBE2F`) | same, every `f ∈ 𝓕`, on `LinkDKernel`; for bounded Borel `g ∈ 𝓕` on `LinkKernel`: `theoremC_i_iff_v`, `theoremC_i_iff_vi` |
-| Theorem C, `R₀ = ∞` | `theoremC_scale_invariant(_gen)`, `theoremC_{iii,iv,v,vi}_scale_invariant`, `LinkDKernel.theoremC_{vF,viF}_scale_invariant` | same (`Λ = 0`) |
-| Theorem C, "moreover" and Proposition `positive` | `FormData.IsDirichlet.Kernel.regular_positive`, `positive_strip_iff`, `positive_forever_iff`, `positive_weak_LY`, `positive_weak_forever_LY` | Complete intrinsic form with heat kernel satisfying LY for A, δ > 0 and Λ ≥ 0. No global energy condition on solutions. |
-| Theorem D(a) | `LinkKernel.localChar_i_iff_a_form` (integrated equation), `localChar_i_iff_a_weak`, `localChar_a_scale_invariant_weak` (regular-solution form: `localChar_i_iff_a`, `localChar_a_scale_invariant`) | `r₀ ∈ (0,R₀]`, `C_PH, C_PE ≥ 1`; (PHI) for nonnegative weak solutions with essential sup/inf (`WeakSolData.PHIwn`), as in the paper; equivalent to (PHI) for positive weak solutions (`PHIwn_of_PHIw`) and for regular solutions (`PHIw_of_PHI`, `PHI_of_PHIw`) |
-| Theorem D(b) | `localChar_i_iff_b`, `localChar_b_scale_invariant` | same, with `b, C_H ≥ 1`, `C_Γ > 0`, `0 < η < 1` |
-| Theorem D(c) | `LinkKernel.localChar_i_iff_c_form` (integrated equation), `LinkKernel.local_weak_foundations` (forward), `localChar_i_iff_c`; weak solutions `SolClass.hub_weak_gen`, `weak_of_LY` | same, every `R ≤ R₀`; also available through `WeakSolData` |
-| Corollary `bounded-time-change` | `TimeChange.LY_transfer`, `LY_iff_scale_inv_gen` | same, `[Nontrivial X]` |
-| Proposition `compact-abstract` (a) | `TKernel.compact_abstract_a_of_short_time` | From the short-time inequality on a compact space, for `A, Λ, δ ≥ 0` and `t₀ > 0`. |
-| Proposition `compact-abstract` (b) | `CDKernel.compact_abstract`, `GradientKernel.compact_spectral_theorem` | On a nontrivial compact space, the first positive eigenvalue of −L is the greatest admissible gradient decay rate. The constant is uniform in time and in the function, with an a.e. conclusion for each pair. The proof allows `δ > 0`, `A, Λ ≥ 0`, `t₀ > 0`. |
+All names in the second column belong to [LiYau.Main](LiYau/MainTheorems.lean).
 
-## Hypotheses
+| Manuscript label | Lean | Scope |
+|---|---|---|
+| A · `thm:geometry` | `A_conservative`, `A_volume`, `A_entropy`, `A_gaussian`, `A_poincare` | The same ball occurs on both sides for every real exponent at least one. Its constant is independent of the exponent. |
+| B · `thm:main-semigroup-gradient` | `B_kernel`, `B_domain` | Both estimates use the same constant. The exceptional set can depend on the time and the datum. |
+| C · `thm:elliptic-LY` | `C`, `C_strip`, `C_forever` | Uniform over the set of radii. For all radii use [LY_infinite_iff](LiYau/FormUniformLY.lean). The quadratic bound uses the square of the constant. |
+| D · `thm:local-characterizations` | `D` | Weak Harnack and Poisson, regular H and G, regular local LY. See [wbe_weak_local_LY](LiYau/FormWeakLocalLY.lean) for the space-time almost everywhere conclusion. |
+| E · `thm:intro-Li` | `E`, `E_carnot` | [GradientEstimate](LiYau/LieGroupGradient.lean) includes pointwise smooth compact data and almost everywhere estimates for the entire form domain. The Carnot constant only uses homogeneous dimension. |
+
+The compact result [compact_abstract](LiYau/FormSharpDecay.lean) proves optimality of the first eigenvalue.
+[Weight.bounded_time_change](LiYau/WeightCorollary.lean) constructs the target kernel.
+[ThreePageTest](LiYau/ThreePageTest.lean) applies C and D at every scale with A = 10, Λ = 0 and δ = 4.
+
+## Hypotheses of the historical interface proofs
 
 The table below also records the older abstract interfaces. The direct proofs of Theorems A–D do not require supplying `LinkKernel`, `IIKernel` or `WeakSolData` instances.
 
@@ -681,7 +687,7 @@ form lifts and proves regularity on arbitrary positive-time sets.
 `borelClass` and `cyKernel` using stationary harmonic solutions.
 [IntervalGeometry](LiYau/IntervalGeometry.lean) proves doubling with
 constant 2, `poincare_all` and `cheng_yau_all` with scale-independent
-constants. It also proves `no_iiKernel`. On the empty open set,
+constants. It also proves `no_iiKernel` for `.unrestricted`. On the empty open set,
 `IIKernel.Poisson_const` and `Poisson_ae` would accept an arbitrary
 non-Borel function, contradicting `LinkKernel.Poisson_meas`.
 
@@ -720,8 +726,7 @@ representatives and the global generator equation. [IntervalNearDiagonal](LiYau/
 gives the all-scale lower bound with constant $e^{-4}/(2\sqrt\pi)$.
 [IntervalII](LiYau/IntervalII.lean) constructs `iiKernel` and `iicKernel`
 with `PoissonScope.borel`. This option requires local form membership on
-open sets and a measurable replacement in the extension law. The default
-remains unrestricted. Theorem C and the time change proofs handle both
+open sets and a measurable replacement in the extension law. This is now the default. Theorem C and the time change proofs handle both
 conventions. `ly_of_geometry` applies the compact reverse implication
 of `thm:elliptic-LY` to the interval. The geometric inputs here use the
 independently proved kernel estimate via weak Bakry–Émery.
@@ -1123,7 +1128,9 @@ recovering each heat-kernel integral. The initial measure may have infinite mass
 `LinkKernel.stripRep` supplies the older `PosSolRep` interface used by
 `EntropyKernel.positive_LY_weak` for this predicate.
 
-## Paper labels and Lean names
+## Paper labels and additional Lean names
+
+For A–E use the main theorem table above. This index also lists historical intermediate proofs. In particular, `LinkKernel` with `AcceptsRegular` is incompatible on nontrivial geodesic Borel spaces. The older `localChar_i_iff_a_form` and `localChar_i_iff_c_form` have this restriction.
 
 Labels of `tex version/Li_Yau_formalized.tex`, in order. The entries for Sections 7–8 and Appendix A specify the geometric and PDE inputs still used.
 
@@ -1186,6 +1193,7 @@ Labels of `tex version/Li_Yau_formalized.tex`, in order. The entries for Section
 | Proposition `prop:Hormander-local-LY` | [SmoothDensity.local_hormander](LiYau/VectorHormanderAll.lean) proves the estimate for positive classical solutions under bracket generation. [SmoothDensity.local_weak_hormander](LiYau/VectorOpenHormander.lean) covers positive integrated weak solutions on open rectangles. |
 | Theorem `thm:compact-LY` | [SmoothDensity.compact_hormander](LiYau/VectorHormanderAll.lean) proves both parts at arbitrary bracket length, including optimality of the gradient decay rate. |
 | Proposition `prop:homogeneous-LY` | [VectorForm.weighted_smooth_kernel](LiYau/VectorBracketJoint.lean) constructs the jointly smooth kernel. [weighted_all](LiYau/VectorWeightedAll.lean) proves both parts at arbitrary bracket length, including the global estimate for smooth representatives of positive weak solutions. |
+| Example `ex:Grushin` | [grushin_all](LiYau/VectorGrushin.lean) and [martinet_all](LiYau/VectorMartinet.lean) |
 | Theorem `thm:Lie-groups` | `Hormander.estimates` (a), `Hormander.entropy` (c). [Hormander.characterization](LiYau/LieCharacterization.lean) proves (b) for polynomial upper growth, including the smooth and weak converses. |
 | Proposition `prop:Carnot-LY` | `Stratification.local_cylinder` and `Stratification.estimates` directly from algebraic stratification |
 | Corollary `cor:poly-gradient` | `Hormander.gradient` (a), `Hormander.polynomial_gradient` (b), `Stratification.gradient` (c) for the full form domain and pointwise on smooth compact data |
@@ -1274,6 +1282,6 @@ Run `lake build LiYau LiYau.Axioms` to include the axiom audit. The linters `unu
 
 ## Version control
 
-The current development branch is `codex/compact-spectral-gap`. The tag `v1.0-reference` marks the reference
+This review builds on `codex/compact-spectral-gap` at `9f88cc4`. The tag `v1.0-reference` marks the reference
 version: Theorems A–D of the paper, a warning-free build, and 319 audited declarations.
 Build logs, `.lake/`, LaTeX auxiliary files and `_archive/` are not tracked.
