@@ -36,16 +36,23 @@ run_cmd do
           pending := pending.push ci.name
   for n in required do
     unless pending.contains n do throwError "Missing main theorem {n}"
-  let mut seen : NameSet := {}
-  while !pending.isEmpty do
-    let n := pending.back!
-    pending := pending.pop
-    if seen.contains n then continue
-    seen := seen.insert n
-    if [`LiYau.IIKernel, `LiYau.IICKernel, `LiYau.LinkKernel, `LiYau.PosSolRep,
-        `LiYau.FormData.AcceptsRegular, `LiYau.SolClass.WeakSolData].contains n then
-      throwError "Release proofs use legacy interface {n}"
-    let some ci := env.find? n | throwError "Missing declaration {n}"
-    for dep in ci.getUsedConstantsAsSet do
-      if project.contains dep then pending := pending.push dep
-  logInfo m!"Checked release proof dependencies across {seen.toList.length} project declarations"
+  let blocked := [`LiYau.IIKernel, `LiYau.IICKernel, `LiYau.LinkKernel,
+      `LiYau.PosSolRep, `LiYau.SolClass.WeakSolData]
+  -- FormSolClass proves AcceptsRegular for its own solutionClass. Forbid
+  -- assuming it in a statement. Forbid LinkKernel throughout the proof.
+  for statementsOnly in [true, false] do
+    let mut seen : NameSet := {}
+    let mut stack := pending
+    while !stack.isEmpty do
+      let n := stack.back!
+      stack := stack.pop
+      if seen.contains n then continue
+      seen := seen.insert n
+      if blocked.contains n || (statementsOnly && n == `LiYau.FormData.AcceptsRegular) then
+        throwError "Release proofs use legacy interface {n}"
+      let some ci := env.find? n | throwError "Missing declaration {n}"
+      let deps := if statementsOnly then ci.type.getUsedConstantsAsSet else ci.getUsedConstantsAsSet
+      for dep in deps do
+        if project.contains dep then stack := stack.push dep
+    let part := if statementsOnly then "statement" else "statement and proof"
+    logInfo m!"Checked {part} dependencies across {seen.toList.length} project declarations"
