@@ -1,3 +1,4 @@
+import LiYau.SymbolExhaustion
 import LiYau.SymbolProportional
 
 /-! # Generalized curvature-dimension with geometric assumptions at infinity
@@ -33,6 +34,22 @@ variable {Z : DiffusionSymbol I X} {ρ κ ρ₁ : ℝ}
   (j : (A.calculus s Z).Commutes) (cd : (A.calculus s Z).CD (-ρ₁) ρ κ N)
   (n : 0 < N) (y : 0 < ρ) (k : 0 ≤ κ)
 
+/- The spatial criterion supplies both heat assumptions with arbitrary coupling. -/
+include j cd n y k in
+example {C : ℝ} (u : 0 ≤ C) (h : CMDiff ∞ f)
+    (g : ∀ r : ℝ, IsCompact {x | f x ≤ r})
+    (w : ∀ x, 0 ≤ f x ∧ -(C*f x) ≤ A.operator s f x ∧ A.pair f f x ≤ C*(f x)^2) :
+    let b := dimensionFactor κ ρ
+    0 < BG.A b N ∧ 1 ≤ BG.delta b ∧
+      A.PointwiseLY p (BG.A b N) (BG.A b N * max 0 (-ρ₁)) (BG.delta b) := by
+  obtain ⟨b,mass⟩ := exhaustion_analytic s d q K j cd n y k u h g w
+  exact cd_li_yau s d q K mass j cd n y k b
+
+include n y in
+example (H : (A.calculus s Z).CD (-ρ₁) ρ 0 N) :
+    A.FourthData μ p ∧ Z.FourthData μ p :=
+  uncoupled_both_fourth s d q K n y H
+
 variable {D : Set X} (compact : IsCompact D) {C : ℝ} (pC : 0 ≤ C)
   (z : ∀ x ∉ D, ∀ f g : X → ℝ, Z.pair f g x = C * A.pair f g x)
 include compact pC z j cd n y k
@@ -64,6 +81,21 @@ example (jT : 0 < T) (v : letI := s.locallyFinite; (A.form μ).PositiveWeak T u)
       ∀ t ∈ Ioo 0 T, ∀ x, A.TwoAt Z U t ((2*ρ/3)*t)
         (BG.coeff b (-ρ₁) t) (BG.errorTerm b N (-ρ₁) t) x := by
   obtain ⟨w,mass⟩ := proportional_analytic s d q K j cd n y k compact pC z
+  exact cd_weak s d q K mass j cd n y k w jT v
+
+omit compact pC z in
+example (bumps : ∃ B, A.Bumps s B) (jT : 0 < T) (v : letI := s.locallyFinite; (A.form μ).PositiveWeak T u) :
+    letI := s.locallyFinite
+    letI := s.full
+    let b := dimensionFactor κ ρ
+    ∃ τ : Measure X, PositiveTrace μ p (Ioo 0 T) u τ ∧
+      (∀ η, PositiveTrace μ p (Ioo 0 T) u η → η = τ) ∧
+      let U := fun t x => ∫ y, p t x y ∂τ
+      (A.dirichlet s).SolutionLY (A.isClosure s).dominant T
+        (BG.A b N) (BG.A b N * max 0 (-ρ₁)) (BG.delta b) u U ∧
+      ∀ t ∈ Ioo 0 T, ∀ x, A.TwoAt Z U t ((2*ρ/3)*t)
+        (BG.coeff b (-ρ₁) t) (BG.errorTerm b N (-ρ₁) t) x := by
+  obtain ⟨w,mass⟩ := (analytic_iff_bumps s d q K j cd n y k).mpr bumps
   exact cd_weak s d q K mass j cd n y k w jT v
 
 omit compact pC z in

@@ -1,3 +1,17 @@
+import LiYau.SymbolExhaustion
+import LiYau.SymbolCompactTest
+import LiYau.SymbolCutoffAnalytic
+import LiYau.SymbolCutoffIff
+import LiYau.SymbolDoubleBern
+import LiYau.SymbolLYCut
+import LiYau.SymbolLinearTest
+import LiYau.SymbolLinearWindow
+import LiYau.SymbolNestedCut
+import LiYau.SymbolThreshold
+import LiYau.SymbolUnitSmooth
+import LiYau.SymbolWeightedCD
+import LiYau.SymbolWeightedLimit
+import LiYau.SymbolWeightedTime
 import LiYau.OUCore
 import LiYau.OUCounterexample
 import LiYau.OUDerivative
@@ -7735,3 +7749,38 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.OU.qbe
 #print axioms LiYau.OU.qbe2
 #print axioms LiYau.OU.counterexample
+
+-- Spatial cutoffs and the heat assumptions under generalized CD
+#print axioms LiYau.DiffusionSymbol.compact_symmetry
+#print axioms LiYau.DiffusionSymbol.compact_time
+#print axioms LiYau.DiffusionSymbol.weighted_scalar_cd
+#print axioms LiYau.DiffusionSymbol.flux_test
+#print axioms LiYau.DiffusionSymbol.weighted_cd
+#print axioms LiYau.DiffusionSymbol.weighted_time
+#print axioms LiYau.DiffusionSymbol.test_exhaustion
+#print axioms LiYau.DiffusionSymbol.vertical_cutoffs
+#print axioms LiYau.DiffusionSymbol.Comparison.soft_test
+#print axioms LiYau.DiffusionSymbol.Comparison.linear_comparison
+#print axioms LiYau.DiffusionSymbol.double_smooth
+#print axioms LiYau.DiffusionSymbol.double_sub
+#print axioms LiYau.DiffusionSymbol.cutoff_gradients
+#print axioms LiYau.DiffusionSymbol.cutoff_analytic
+#print axioms LiYau.DiffusionSymbol.cutoff_fourth
+#print axioms LiYau.DiffusionSymbol.Bumps.half
+#print axioms LiYau.DiffusionSymbol.Bumps.cutoffs
+#print axioms LiYau.DiffusionSymbol.op_compose
+#print axioms LiYau.DiffusionSymbol.threshold_bounds
+#print axioms LiYau.DiffusionSymbol.flat_unit
+#print axioms LiYau.DiffusionSymbol.unit_bounds
+#print axioms LiYau.DiffusionSymbol.ly_cutoffs
+#print axioms LiYau.DiffusionSymbol.analytic_iff_cutoffs
+#print axioms LiYau.DiffusionSymbol.fourth_iff_cutoffs
+#print axioms LiYau.DiffusionSymbol.analytic_iff_ly
+#print axioms LiYau.DiffusionSymbol.bakry_cutoffs
+#print axioms LiYau.DiffusionSymbol.analytic_of_bakry
+#print axioms LiYau.DiffusionSymbol.uncoupled_analytic
+#print axioms LiYau.DiffusionSymbol.uncoupled_both_fourth
+#print axioms LiYau.DiffusionSymbol.ly_bumps
+#print axioms LiYau.DiffusionSymbol.bumps_of_exhaustion
+#print axioms LiYau.DiffusionSymbol.analytic_iff_bumps
+#print axioms LiYau.DiffusionSymbol.exhaustion_analytic
