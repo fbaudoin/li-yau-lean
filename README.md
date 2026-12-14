@@ -106,6 +106,12 @@ Keep the complete polar metric, smooth density, smooth positive form kernel, com
 
 [SymbolExhaustion](LiYau/SymbolExhaustion.lean) proves `analytic_iff_bumps`. Under the hypotheses above, both heat assumptions hold exactly when there is a uniform B such that every compact set admits a smooth compactly supported cutoff g equal to 1 there, with 0 ≤ g ≤ 1, Lg ≤ B and Γ(g) ≤ B. Only an upper bound on Lg is needed. A sufficient condition is a smooth nonnegative function f with compact sublevel sets, Lf ≥ −Cf and Γ(f) ≤ Cf² for some C ≥ 0. No condition on the auxiliary derivatives of f is required.
 
+[SymbolShellGrowth](LiYau/SymbolShellGrowth.lean) proves `analytic_iff_height`. Equivalently, one smooth function f ≥ 1 with compact sublevel sets suffices, with Γ(f) bounded above and Lf bounded below. [SymbolStairs](LiYau/SymbolStairs.lean) constructs such an f from nested cutoffs. There are three further sufficient conditions for arbitrary coupling.
+
+* For nested smooth cutoffs χₙ covering the space, suppose Lχₙ ≤ C dₙ and Γ(χₙ) ≤ C dₙ² where dₙ > 0 and the partial sums of 1/dₙ are unbounded. Each later cutoff must equal 1 near every earlier support. The choice dₙ = n+1 gives `linear_shells_analytic`.
+* [SymbolRadialAnalytic](LiYau/SymbolRadialAnalytic.lean) uses finitely many smooth functions uᵢ with R = 1 + ∑ uᵢ² having compact sublevel sets. Outside a compact set it suffices that ∑ uᵢ Luᵢ ≥ −CR and ∑ Γ(uᵢ) ≤ CR. The constants in `radial_li_yau` are the original generalized CD constants.
+* [SymbolProjection](LiYau/SymbolProjection.lean) transfers the proper function along a smooth proper map φ to a base with such a function. Outside a compact set require L(g ∘ φ) = v · (L₀g ∘ φ) for all smooth g and a bounded nonnegative speed v. In `projection_bakry` the base satisfies ordinary finite-dimensional CD with complete polar metric and smooth positive form kernel. No comparison of auxiliary symbols is needed.
+
 [SymbolWeightedTime](LiYau/SymbolWeightedTime.lean) tests horizontal energy against g and auxiliary energy against g². [SymbolWeightedLimit](LiYau/SymbolWeightedLimit.lean) obtains integrated auxiliary energy from the resulting bound. [SymbolLinearWindow](LiYau/SymbolLinearWindow.lean) proves comparison with an L¹ bound on the positive part. [SymbolCutoffAnalytic](LiYau/SymbolCutoffAnalytic.lean) applies it to a two-gradient Bernstein quantity. Conversely, [SymbolLYCut](LiYau/SymbolLYCut.lean) constructs the cutoffs by evolving generator-domain cutoffs for one unit of time and applying a smooth threshold.
 
 [SymbolAnalyticIff](LiYau/SymbolAnalyticIff.lean) proves `analytic_iff_fourth`. The two standing heat assumptions together are equivalent to uniform bounds on the spatial integrals of Γ(Pₜf)² and Γᶻ(Pₜf)² on each closed positive-time interval for each smooth compactly supported f. Here Γᶻ denotes the auxiliary energy. No bound at time zero is required. With both pointwise gradient bounds given, conservation is equivalent to finite integrated auxiliary energy on those intervals. The general derivation of the fourth moments from generalized CD and commutation alone remains open in this formalization.
@@ -285,7 +291,7 @@ positive radius the doubling ratios are unbounded over centers. At each
 positive time even an arbitrary finite additive cost cannot give the kernel
 Li–Yau estimate for any nonnegative time derivative coefficient.
 
-[The axiom audit](LiYau/Axioms.lean) checks 4,766 named declarations.
+[The axiom audit](LiYau/Axioms.lean) checks 4,791 named declarations.
 Four use no axioms. The others depend only on `propext`, `Classical.choice`
 and `Quot.sound`. The hypotheses supplied through structures remain explicit.
 

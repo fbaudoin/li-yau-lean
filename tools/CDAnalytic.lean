@@ -1,4 +1,5 @@
-import LiYau.SymbolExhaustion
+import LiYau.SymbolProjection
+import LiYau.SymbolRadialAnalytic
 import LiYau.SymbolProportional
 
 /-! # Generalized curvature-dimension with geometric assumptions at infinity
@@ -49,6 +50,32 @@ include n y in
 example (H : (A.calculus s Z).CD (-ρ₁) ρ 0 N) :
     A.FourthData μ p ∧ Z.FourthData μ p :=
   uncoupled_both_fourth s d q K n y H
+
+/- A compact modification of the horizontal generator. No comparison of
+the auxiliary symbol with the horizontal one is needed. -/
+include j cd n y k in
+example {B : DiffusionSymbol I X} {p' : ℝ → X → X → ℝ}
+    (d' : B.SubunitDistance) (q' : SmoothKernel I p')
+    (K' : letI := s.locallyFinite; (B.dirichlet s).Kernel p')
+    {r N' : ℝ} (h : B.BakryEmery s r N') (v : 0 < N')
+    {D : Set X} (kD : IsCompact D) (e : ∀ x ∉ D, ∀ g : X → ℝ, CMDiff ∞ g →
+      A.operator s g x = B.operator s g x) :
+    A.FourthData μ p ∧ Z.FourthData μ p := by
+  apply (analytic_iff_fourth s d q K j cd n y k).mp
+  exact projection_bakry s s (φ:=id) contMDiff_id (fun _ i => i) kD
+    (speed:=fun _ => 1) (M:=1) (fun _ _ => ⟨zero_le_one,le_rfl⟩)
+    (fun x i g a => by simpa using e x i g a) d q K j cd n y k d' q' K' h v
+
+/- One proper coordinate, allowing a different sign on each end. -/
+include j cd n y k in
+example (c : CMDiff ∞ f) (h : ∀ r : ℝ, IsCompact {x | (f x)^2+1 ≤ r})
+    {D : Set X} (kD : IsCompact D) {C : ℝ} (v : 0 ≤ C)
+    (a : ∀ x ∉ D, -(C*((f x)^2+1)) ≤ f x * A.operator s f x)
+    (b : ∀ x ∉ D, A.pair f f x ≤ C*((f x)^2+1)) :
+    A.GradientBounds Z μ p ∧ (∀ t > 0, ∀ x, (∫ y, p t x y ∂μ) = 1) := by
+  apply radial_analytic s (u:=fun _ : Unit => f) (F:={Unit.unit}) (fun _ => c) _
+    kD v _ _ d q K j cd n y k
+  all_goals simp only [radiusSq,Finset.sum_singleton]; assumption
 
 variable {D : Set X} (compact : IsCompact D) {C : ℝ} (pC : 0 ≤ C)
   (z : ∀ x ∉ D, ∀ f g : X → ℝ, Z.pair f g x = C * A.pair f g x)

@@ -1,3 +1,9 @@
+import LiYau.SymbolProjection
+import LiYau.SymbolRadial
+import LiYau.SymbolRadialAnalytic
+import LiYau.SymbolShellGrowth
+import LiYau.SymbolShells
+import LiYau.SymbolStairs
 import LiYau.SymbolExhaustion
 import LiYau.SymbolCompactTest
 import LiYau.SymbolCutoffAnalytic
@@ -7784,3 +7790,30 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.DiffusionSymbol.bumps_of_exhaustion
 #print axioms LiYau.DiffusionSymbol.analytic_iff_bumps
 #print axioms LiYau.DiffusionSymbol.exhaustion_analytic
+
+-- Spatial criteria at infinity under generalized CD
+#print axioms LiYau.DiffusionSymbol.Shells.local_step
+#print axioms LiYau.DiffusionSymbol.Shells.partial_le
+#print axioms LiYau.DiffusionSymbol.Shells.one_le
+#print axioms LiYau.DiffusionSymbol.Shells.proper
+#print axioms LiYau.DiffusionSymbol.Shells.smooth
+#print axioms LiYau.DiffusionSymbol.Shells.height
+#print axioms LiYau.DiffusionSymbol.Bumps.height
+#print axioms LiYau.DiffusionSymbol.HasHeight.bumps
+#print axioms LiYau.DiffusionSymbol.height_of_shells
+#print axioms LiYau.DiffusionSymbol.analytic_iff_height
+#print axioms LiYau.DiffusionSymbol.linear_shells_analytic
+#print axioms LiYau.DiffusionSymbol.height_outside
+#print axioms LiYau.DiffusionSymbol.projection_energy
+#print axioms LiYau.DiffusionSymbol.projection_height
+#print axioms LiYau.DiffusionSymbol.projection_analytic
+#print axioms LiYau.DiffusionSymbol.projection_bakry
+#print axioms LiYau.DiffusionSymbol.radius_smooth
+#print axioms LiYau.DiffusionSymbol.radius_pos
+#print axioms LiYau.DiffusionSymbol.radius_pair
+#print axioms LiYau.DiffusionSymbol.radius_energy
+#print axioms LiYau.DiffusionSymbol.radius_operator
+#print axioms LiYau.DiffusionSymbol.exterior_exhaustion
+#print axioms LiYau.DiffusionSymbol.radial_bumps
+#print axioms LiYau.DiffusionSymbol.radial_analytic
+#print axioms LiYau.DiffusionSymbol.radial_li_yau
