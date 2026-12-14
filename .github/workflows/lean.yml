@@ -1,0 +1,62 @@
+name: Lean verification
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      replay:
+        description: Run the independent kernel checker
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lean-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      LEAN_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y elan zstd
+          elan toolchain install "$(cat lean-toolchain)"
+          lean --version
+      - name: Prepare dependencies
+        run: |
+          lake exe cache get
+          git diff --exit-code -- lake-manifest.json
+          df -h .
+      - name: Build and verify
+        env:
+          REPLAY: ${{ inputs.replay }}
+        run: |
+          set -eo pipefail
+          args=()
+          if [[ "$REPLAY" == true ]]; then args+=(--replay); fi
+          {
+            git rev-parse HEAD
+            lean --version
+            lake build LiYau LiYau.Axioms
+            python3 -u tools/audit.py "${args[@]}"
+            lake env lean LiYau/Basic.lean
+            lake env lean tools/BakryPoincare.lean
+            lake env lean tools/CDAnalytic.lean
+          } 2>&1 | tee verification.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lean-${{ github.sha }}
+          path: verification.log
+          if-no-files-found: warn
