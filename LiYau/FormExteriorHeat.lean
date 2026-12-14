@@ -12,7 +12,6 @@ variable {X F : Type*} [MetricSpace X] [MeasurableSpace X] {μ : Measure X}
 variable [SigmaFinite μ] (d : h.EnergyDominant)
 
 variable (m : h.Intrinsic d) [CompleteSpace X] [μ.IsOpenPosMeasure]
-  {p : ℝ → X → X → ℝ} (K : h.Kernel p) {s t : ℝ} {f : X → ℝ}
 
 open Real Metric
 variable {R S T ε : ℝ} {a : F} {v : Lp ℝ 2 μ} {χ : X → ℝ} {U V : Set X}
@@ -21,7 +20,7 @@ omit [CompleteSpace X]
 
 omit [μ.IsOpenPosMeasure] [BorelSpace X] [LocallyCompactSpace X]
     [SecondCountableTopology X] [μ.Regular] [SigmaFinite μ] in
-theorem heat_test_bound (ht : 0 < t) (v : Lp ℝ 2 μ) (w : F) :
+theorem heat_test_bound {t : ℝ} (ht : 0 < t) (v : Lp ℝ 2 μ) (w : F) :
     D.energy (h.heatLift v t) w ≤ ‖v‖ / t * ‖D.j w‖ := by
   obtain ⟨g,⟨u,i,j⟩,_,k⟩ := h.heat_equation ht v
   rw [h.injective ((h.j_heatLift _ ht).trans i.symm),j]
@@ -29,8 +28,11 @@ theorem heat_test_bound (ht : 0 < t) (v : Lp ℝ 2 μ) (w : F) :
   apply (abs_real_inner_le_norm _ _).trans
   exact mul_le_mul_of_nonneg_right ((le_div_iff₀ ht).mpr (by rwa [mul_comm])) (norm_nonneg _)
 
-include K m in
-theorem exterior_heat (o : X) (p : 0 < R)
+-- Keep the kernel argument for callers of the original estimate.
+include m in
+@[deprecated_arg K _K (since := "2026-12-14")]
+theorem exterior_heat {p : ℝ → X → X → ℝ} (_K : h.Kernel p)
+    {t : ℝ} {f : X → ℝ} {R T ε : ℝ} {v : Lp ℝ 2 μ} (o : X) (p : 0 < R)
     (j : ∀ᵐ x ∂μ, x ∉ ball o R → v x = 0)
     (hs : 0 < ε) (l : ε ≤ t) (r : t ≤ T) (e : ⇑(h.heat t v) =ᵐ[μ] f) (c : Continuous f) :
     (∫ x in (ball o (2*R+1))ᶜ, h.localGamma d f x ∂μ) ≤

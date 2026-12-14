@@ -105,6 +105,120 @@ theorem C_forever [Nonempty X] {v : ℝ → X → ℝ}
     ∃ w, ∀ T > 0, h.SolutionLY d T A Λ δ v w :=
   K.positive_weak_forever_LY h d m hA hΛ (zero_lt_one.trans_le hδ) L hw hu
 
+/-- The limsup formulation in (A.b), using the actual volume entropy. -/
+theorem A_limsup (hA : 0 < A) (hΛ : 0 ≤ Λ) (hδ : 0 < δ)
+    (L : h.HasLY d p A Λ δ) (x : X) : entropyRate μ x ≤ √Λ :=
+  Real.le_sqrt_of_sq_le (K.entropy_sq h d m hA hΛ hδ L x).2
+
+/-- The essential-bound formulation of (C.iii), for any L² datum. -/
+theorem C_essential (S : Set ℝ) :
+    h.UniformLY d p S ↔
+    ∃ B ≥ 1, ∀ R ∈ S, 0 < R → VolumeBound μ R B ∧
+      ∀ t > 0, t ≤ R^2 → ∀ (u : Lp ℝ 2 μ) (M : ℝ), 0 ≤ M →
+        (∀ᵐ x ∂μ, |u x| ≤ M) →
+        ∀ᵐ x ∂μ, √(h.formGamma d (h.heatLift u t) x) ≤ B/√t*M := by
+  let : ProperSpace X := h.intrinsic_proper d m
+  constructor
+  · intro L
+    obtain ⟨B,hB,g⟩ := (K.LY_iff_wbe h d m).mp L
+    refine ⟨B,hB,fun R i hr => ⟨(g R i hr).1,?_⟩⟩
+    intro t ht j u M a b
+    rcases isEmpty_or_nonempty X with e|e
+    · exact ae_of_all _ isEmptyElim
+    exact K.wbe_L2 d (g R i hr).2 ht j b a
+  rintro ⟨B,hB,w⟩
+  apply (K.LY_iff_wbe h d m).mpr
+  refine ⟨B,hB,fun R i hr => ⟨(w R i hr).1,?_⟩⟩
+  intro t ht j g b M l k
+  rcases isEmpty_or_nonempty X with e|ne
+  · exact ae_of_all _ isEmptyElim
+  have a := Kernel.mem_compact (μ := μ) b ⟨M,l⟩ k
+  have z : ∀ᵐ y ∂μ, |a.toLp g y| ≤ M := a.coeFn_toLp.mono fun y hy => hy.symm ▸ l y
+  filter_upwards [(w R i hr).2 t ht j _ M ((abs_nonneg _).trans (l (Classical.choice ne))) z,
+    h.localGamma_global d (K.lift_version a.coeFn_toLp ht)] with y hy he
+  rwa [← he] at hy
+
+omit K [CompleteSpace X] in
+/-- The patch and cutoff definitions of regular solution agree. -/
+theorem D_regular {I : Set ℝ} {U : Set X} {v vt : ℝ → X → ℝ}
+    (hi : IsOpen I) (ho : IsOpen U) :
+    𝓔.ClassicalOn I U v vt ↔ 𝓔.RegularOn I U v vt := by
+  refine ⟨fun q => ⟨q.weak hi ho,q.1,?_⟩,fun a => a.classical h hi ho⟩
+  intro χ k l s i
+  obtain ⟨V,o,j,w,c⟩ := exists_open_between_and_isCompact_closure
+    (show IsCompact (tsupport χ) from s) ho i
+  obtain ⟨f,hf⟩ := q.2 V o c w
+  obtain ⟨B,hB⟩ := s.exists_bound_of_continuous l.continuous
+  obtain ⟨T,e,_⟩ := (h.intrinsic_compatible d m).multiplier h l
+    (M := B) (fun x => by simpa using hB x)
+  refine ⟨T ∘ f,T.contDiff.comp_contDiffOn hf.smooth,?_⟩
+  intro t ht
+  filter_upwards [e (f t),(ae_restrict_iff' o.measurableSet).mp (hf.matches_on t ht)] with x a b
+  refine a.trans ?_
+  by_cases hx : x ∈ V
+  · exact congrArg (χ x * ·) (b hx)
+  · have z := image_eq_zero_of_notMem_tsupport (f := χ) (mt (@j x) hx)
+    simp [z]
+
+open FormData.IsDirichlet.Kernel
+
+/-- D(a) with essential bounds on both the function and the source. -/
+theorem D_essential (S : Set ℝ) :
+    h.UniformLY d p S ↔
+      ∃ α H E : ℝ, 0 < α ∧ α ≤ 1 ∧ 1 ≤ H ∧ 1 ≤ E ∧
+      ∀ R ∈ S, 0 < R → 𝓔.WeakPHI (α*R) H ∧
+      ∀ (z : X) (r : ℝ), 0 < r → r ≤ α*R → ∀ (f g : X → ℝ) (M N : ℝ),
+        𝓔.WeakPoisson (ball z (2*r)) f g → 0 ≤ M → 0 ≤ N →
+        (∀ᵐ y ∂μ, y ∈ ball z (2*r) → |f y| ≤ M) →
+        (∀ᵐ y ∂μ, y ∈ ball z (2*r) → |g y| ≤ N) →
+        ∀ᵐ y ∂μ.restrict (ball z r), √(h.localGamma d f y) ≤ E * (M/r+r*N) := by
+  let : ProperSpace X := h.intrinsic_proper d m
+  constructor
+  · intro L
+    obtain ⟨B,j,w⟩ := (K.LY_iff_wbe h d m).mp L
+    have b := zero_le_one.trans j
+    refine ⟨1,max 1 (phiCost j b),max 1 (4*interiorCost B B),one_pos,le_rfl,
+      le_max_left _ _,le_max_left _ _,?_⟩
+    intro R i hr
+    rw [one_mul]
+    refine ⟨K.wbe_weak_phi h d m j (w R i hr).1 b (w R i hr).2 hr,?_⟩
+    intro z r u k f g M N q a c l n
+    exact (K.wbe_poisson_ae h d m j (w R i hr).1 b (w R i hr).2 hr z u k q a c l n).mono
+      fun _ e => e.trans (mul_le_mul_of_nonneg_right (le_max_right _ _) (by positivity))
+  rintro ⟨α,H,E,a,b,c,e,w⟩
+  apply (K.LY_iff_hub h d m).mpr
+  refine ⟨α,H,E,a,b,c,e,fun R i hr => ⟨(w R i hr).1,?_⟩⟩
+  intro z r u k f g M N q l n
+  have hz := mem_ball_self (x := z) (by positivity : 0 < 2*r)
+  exact (w R i hr).2 z r u k f g M N q ((abs_nonneg _).trans (l z hz))
+    ((abs_nonneg _).trans (n z hz)) (ae_of_all _ l) (ae_of_all _ n)
+
+/-- D(c) and the weak-solution conclusion with the very same constants. -/
+theorem D_weak {S : Set ℝ} (L : h.UniformLY d p S) :
+    letI : ProperSpace X := h.intrinsic_proper d m
+    ∃ A δ : ℝ, 0 < A ∧ 1 ≤ δ ∧ ∀ R ∈ S, 0 < R →
+    (h.solutionClass d).LocLY R A δ ∧
+    ∀ (s : ℝ) (o : X) (r : ℝ), 0 < r → r ≤ R → ∀ u, 𝓔.Cylinder s o r u →
+    ∃ (v : ℝ → X → ℝ) (w g : ℝ × X → ℝ),
+      𝓔.Weak (Ioo (s-r^2) s) (ball o r) v ∧
+      (∀ᵐ q ∂((volume : Measure ℝ).prod μ).restrict (ocyl s o r), u q.1 q.2 = v q.1 q.2) ∧
+      ContinuousOn (fun q : ℝ × X => v q.1 q.2) (ocyl s o r) ∧
+      (∀ q ∈ ocyl s o r, 0 < v q.1 q.2) ∧
+      ContinuousOn w (ocyl s o r) ∧
+      (∀ q ∈ ocyl s o r, HasDerivAt (fun t => v t q.2) (w q) q.1) ∧
+      Measurable g ∧ FormData.LogVersion (h.intrinsicEnergy d m) (Ioo (s-r^2) s) (ball o r) v g ∧
+      (∀ J ⊆ ocyl s o r, IsCompact J → IntegrableOn g J ((volume : Measure ℝ).prod μ)) ∧
+      ∀ᵐ q ∂((volume : Measure ℝ).prod μ).restrict (ocyl s o (r/4)),
+        g q - δ * (w q / v q.1 q.2) ≤ A/r^2 := by
+  let : ProperSpace X := h.intrinsic_proper d m
+  obtain ⟨B,j,w⟩ := (K.LY_iff_wbe h d m).mp L
+  have b := zero_le_one.trans j
+  refine ⟨reverseCost j b,reverseDelta j b,reverseCost_pos j b,le_max_left _ _,?_⟩
+  intro R i hr
+  obtain ⟨v,q⟩ := w R i hr
+  exact ⟨K.wbe_locLY h d m j v b q hr,fun _ _ _ a k _ u =>
+    K.wbe_weak_local_LY h d m j v b q hr a k u⟩
+
 end
 open scoped Manifold ContDiff
 open Horizontal

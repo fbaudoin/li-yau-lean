@@ -24,7 +24,10 @@ theorem zero_earlier (hs : 0 < s) (j : s ≤ t) (e : P.kernel t x y = 0) :
   rw [add_sub_cancel,e] at q
   exact lt_irrefl _ q
 
-theorem zero_later (ht : 0 < t) (e : P.kernel t x y = 0) :
+-- Keep the original instance argument in the public signature.
+omit nz [BorelSpace X] in
+theorem zero_later [BorelSpace X] (nz : ∀ t > 0, ∀ x, P.row t x ≠ 0)
+    (ht : 0 < t) (e : P.kernel t x y = 0) :
     P.kernel (101/100*t) x y = 0 := by
   let a := t/4
   let b := 49/100*t

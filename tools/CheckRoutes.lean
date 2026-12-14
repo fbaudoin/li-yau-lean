@@ -21,6 +21,11 @@ run_cmd do
     `LiYau.Main.C_strip,
     `LiYau.Main.C_forever,
     `LiYau.Main.E,
+    `LiYau.Main.A_limsup,
+    `LiYau.Main.C_essential,
+    `LiYau.Main.D_regular,
+    `LiYau.Main.D_essential,
+    `LiYau.Main.D_weak,
     `LiYau.Main.E_carnot]
   let mut pending : Array Name := #[
     `LiYau.FormData.IsDirichlet.Kernel.wbe_weak_local_LY,

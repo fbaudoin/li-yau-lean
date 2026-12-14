@@ -8054,6 +8054,11 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Main.C_strip
 #print axioms LiYau.Main.C_forever
 #print axioms LiYau.Main.E
+#print axioms LiYau.Main.A_limsup
+#print axioms LiYau.Main.C_essential
+#print axioms LiYau.Main.D_regular
+#print axioms LiYau.Main.D_essential
+#print axioms LiYau.Main.D_weak
 #print axioms LiYau.Main.E_carnot
 #print axioms LiYau.Book.threePageTest
 #print axioms LiYau.PoissonScope.nonBorel
