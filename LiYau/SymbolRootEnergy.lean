@@ -30,14 +30,15 @@ variable {u : ℝ → X → ℝ} {a B t : ℝ}
   (b : Smooth I (Ioi 0) u)
 include b
 
-theorem bern_dual (i : 0 < t) (x : X) (v : |u t x| ≤ B)
-    (a : ℝ) (d : CMDiff ∞ g) :
+omit h in
+theorem bern_dual_at (i : 0 < t) (x : X) (v : |u t x| ≤ B)
+    (a : ℝ) (d : CMDiff ∞ g) (H₀ : A.BakryAt s ρ₁ N x) :
     G g (A.bern a B u t) x ≤
       (t-a)^2 * (L (G (u t) (u t)) x / 2 - G (u t) (L (u t)) x - ρ₁ * G (u t) (u t) x) +
         G (u t) (u t) x / 4 + A.bern a B u t x * G g g x := by
   have c := b.slice (show t ∈ Ioi 0 from i)
   have D : CMDiff ∞ ((t-a)^2 • G (u t) (u t)) := contMDiff_const.mul (A.pair_reg c c)
-  have E := A.bochner_dual s h n c d x
+  have E := A.bochner_dual_at s n c d x H₀
   have P := A.bern_cross c d x
   have J := sq_le_sq.mpr (v.trans (le_abs_self B))
   have U : G g (A.bern a B u t) x =
@@ -52,7 +53,15 @@ theorem bern_dual (i : 0 < t) (x : X) (v : |u t x| ≤ B)
     mul_le_mul_of_nonneg_right J (A.pair_nonneg g x),
     mul_nonneg (sq_nonneg (u t x)) (A.pair_nonneg g x),A.pair_nonneg g x]
 
-theorem root_energy (i : 0 < t) (x : X) (v : |u t x| ≤ B) (a : ℝ) :
+theorem bern_dual (i : 0 < t) (x : X) (v : |u t x| ≤ B)
+    (a : ℝ) (d : CMDiff ∞ g) :
+    G g (A.bern a B u t) x ≤
+      (t-a)^2 * (L (G (u t) (u t)) x / 2 - G (u t) (L (u t)) x - ρ₁ * G (u t) (u t) x) +
+        G (u t) (u t) x / 4 + A.bern a B u t x * G g g x :=
+  A.bern_dual_at s n b i x v a d (fun f c => h f c x)
+
+omit h in
+theorem root_energy_at (i : 0 < t) (x : X) (v : |u t x| ≤ B) (a : ℝ) (H₀ : A.BakryAt s ρ₁ N x) :
     G (A.root a B u t) (A.root a B u t) x ≤
       (t-a)^2 * (L (G (u t) (u t)) x / 2 - G (u t) (L (u t)) x - ρ₁ * G (u t) (u t) x) +
         G (u t) (u t) x / 4 := by
@@ -61,7 +70,7 @@ theorem root_energy (i : 0 < t) (x : X) (v : |u t x| ≤ B) (a : ℝ) :
   have p : 0 < F x := Real.sqrt_pos.mpr (A.bern_pos _ _ _ _ _)
   let r := (F x)⁻¹
   have d : CMDiff ∞ (r • F) := contMDiff_const.mul c
-  have E := A.bern_dual s h n b i x v a d
+  have E := A.bern_dual_at s n b i x v a d H₀
   rw [← A.root_sq, A.pair_leibniz d c c,A.pair_scale d c r] at E
   have z : G (r • F) F x = r * G F F x := by rw [A.pair_comm,A.pair_scale c c]
   have y : F x * (r * G F F x) = G F F x := by unfold r;rw [mul_inv_cancel_left₀ p.ne']
@@ -71,6 +80,12 @@ theorem root_energy (i : 0 < t) (x : X) (v : |u t x| ≤ B) (a : ℝ) :
     field_simp
   rw [z,y,w] at E
   linarith only [E]
+theorem root_energy (i : 0 < t) (x : X) (v : |u t x| ≤ B) (a : ℝ) :
+    G (A.root a B u t) (A.root a B u t) x ≤
+      (t-a)^2 * (L (G (u t) (u t)) x / 2 - G (u t) (L (u t)) x - ρ₁ * G (u t) (u t) x) +
+        G (u t) (u t) x / 4 :=
+  A.root_energy_at s n b i x v a (fun f c => h f c x)
+
 end DiffusionSymbol
 end
 end LiYau

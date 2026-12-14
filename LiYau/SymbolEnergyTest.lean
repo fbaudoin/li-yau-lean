@@ -21,9 +21,9 @@ namespace Comparison
 variable {w v : X → ℝ} {M B : ℝ} {u : ℝ → X → ℝ} {a t r : ℝ} {J : Set ℝ}
 include s
 
-theorem energy_test (c : CMDiff ∞ f) (d : CMDiff ∞ g) (k : HasCompactSupport g)
+theorem energy_test_positive (c : CMDiff ∞ f) (d : CMDiff ∞ g) (k : HasCompactSupport g)
     (b : Continuous w) (i : ∀ x, f x ≤ w x) (q : Continuous v)
-    (l : ∀ x, v x ≤ A.operator s f x) :
+    (l : ∀ x, 0 < f x → v x ≤ A.operator s f x) :
     (∫ x, v x * (ramp (f x) * g x ^ 2) ∂μ) ≤
       ∫ x, w x ^ 2 * A.pair g g x ∂μ := by
   let z := (ramp ∘ f)*(g*g)
@@ -42,8 +42,18 @@ theorem energy_test (c : CMDiff ∞ f) (d : CMDiff ∞ g) (k : HasCompactSupport
   refine le_trans ?_ h
   apply integral_mono ((q.mul e.continuous).integrable_of_hasCompactSupport a.mul_left)
     (((A.op_smooth s c).continuous.mul e.continuous).integrable_of_hasCompactSupport a.mul_left)
-  exact fun x => mul_le_mul_of_nonneg_right (l x)
-    (mul_nonneg (ramp_nonneg _) (mul_self_nonneg _))
+  intro x
+  by_cases h : 0 < f x
+  · exact mul_le_mul_of_nonneg_right (l x h)
+      (mul_nonneg (ramp_nonneg _) (mul_self_nonneg _))
+  simp [z,ramp_zero (le_of_not_gt h)]
+
+theorem energy_test (c : CMDiff ∞ f) (d : CMDiff ∞ g) (k : HasCompactSupport g)
+    (b : Continuous w) (i : ∀ x, f x ≤ w x) (q : Continuous v)
+    (l : ∀ x, v x ≤ A.operator s f x) :
+    (∫ x, v x * (ramp (f x) * g x ^ 2) ∂μ) ≤
+      ∫ x, w x ^ 2 * A.pair g g x ∂μ :=
+  energy_test_positive A s c d k b i q (fun x _ => l x)
 
 end Comparison
 end DiffusionSymbol

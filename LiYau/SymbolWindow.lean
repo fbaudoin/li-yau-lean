@@ -23,9 +23,9 @@ variable {w v : X → ℝ} {M B : ℝ} {u : ℝ → X → ℝ} {a t r : ℝ} {J 
 include s
 open Curvature
 
-theorem window (o : IsOpen J) (c : Smooth I J u) (j : Icc a t ⊆ J)
+theorem window_positive (o : IsOpen J) (c : Smooth I J u) (j : Icc a t ⊆ J)
     (p : a ≤ t) (z : ∀ x, u a x ≤ 0)
-    (l : ∀ r ∈ Icc a t, ∀ x, timeD u r x ≤ A.operator s (u r) x)
+    (l : ∀ r ∈ Icc a t, ∀ x, 0 < u r x → timeD u r x ≤ A.operator s (u r) x)
     (d : CMDiff ∞ g) (k : HasCompactSupport g)
     (b : ∀ r ∈ Icc a t, ∃ w : X → ℝ, Continuous w ∧ (∀ x, u r x ≤ w x) ∧
       (∫ x, w x ^ 2 * A.pair g g x ∂μ) ≤ B) :
@@ -42,12 +42,21 @@ theorem window (o : IsOpen J) (c : Smooth I J u) (j : Icc a t ⊆ J)
     intro r hr
     have i := interior_subset hr
     obtain ⟨w,h,v,y⟩ := b r i
-    exact sub_nonpos.mpr ((energy_test A s (c.slice (j i)) d k h v
+    exact sub_nonpos.mpr ((energy_test_positive A s (c.slice (j i)) d k h v
       (c.time.slice (j i)).continuous (l _ i)).trans y)
   have y := m (left_mem_Icc.mpr p) (right_mem_Icc.mpr p) p
   have h : F a = 0 := by simp [F,potential_zero (z _)]
   rw [h] at y
   exact sub_nonpos.mp y
+
+theorem window (o : IsOpen J) (c : Smooth I J u) (j : Icc a t ⊆ J)
+    (p : a ≤ t) (z : ∀ x, u a x ≤ 0)
+    (l : ∀ r ∈ Icc a t, ∀ x, timeD u r x ≤ A.operator s (u r) x)
+    (d : CMDiff ∞ g) (k : HasCompactSupport g)
+    (b : ∀ r ∈ Icc a t, ∃ w : X → ℝ, Continuous w ∧ (∀ x, u r x ≤ w x) ∧
+      (∫ x, w x ^ 2 * A.pair g g x ∂μ) ≤ B) :
+    (∫ x, potential (u t x) * g x ^ 2 ∂μ) ≤ B * (t-a) :=
+  window_positive A s o c j p z (fun r hr x _ => l r hr x) d k b
 
 end Comparison
 end DiffusionSymbol

@@ -29,9 +29,12 @@ variable {u : ℝ → X → ℝ} {a t : ℝ} {J : Set ℝ}
   (l : ∀ r ∈ Icc a t, ∀ x, timeD u r x ≤ A.operator s (u r) x)
   (b : ∀ r ∈ Icc a t, Integrable (fun x => (max (u r x) 0)^2) μ ∧
     (∫ x, (max (u r x) 0)^2 ∂μ) ≤ B)
-include o c j p z l b
+include o c j p z b
 
-theorem square_comparison (x : X) : u t x ≤ 0 := by
+include l
+
+omit l in
+theorem square_comparison_positive (l : ∀ r ∈ Icc a t, ∀ x, 0 < u r x → timeD u r x ≤ A.operator s (u r) x) (x : X) : u t x ≤ 0 := by
   have := s.full
   have e := A.isClosure s
   let := (A.dirichlet s).intrinsic_proper e.dominant (e.intrinsic s d)
@@ -44,13 +47,16 @@ theorem square_comparison (x : X) : u t x ≤ 0 := by
         (x:=0) (s:=Ioi 0) |>.tendsto
     apply ge_of_tendsto H
     filter_upwards [self_mem_nhdsWithin] with r hr
-    exact square_window s d o c j p z l b x hr
+    exact square_window_positive s d o c j p z b l x hr
   have i : IntegrableOn φ (ball x 1) μ :=
     (h.continuousOn.integrableOn_compact (isCompact_closedBall _ _)).mono_set ball_subset_closedBall
   have q := (integral_eq_zero_iff_of_nonneg y i).mp (le_antisymm r (integral_nonneg y))
   have a' : φ x = 0 := Measure.eqOn_of_ae_eq q h.continuousOn continuousOn_const
     (by rw [isOpen_ball.interior_eq]; exact subset_closure) (mem_ball_self one_pos)
   exact le_of_not_gt fun j => (potential_pos j).ne' a'
+theorem square_comparison (x : X) : u t x ≤ 0 :=
+  square_comparison_positive s d o c j p z b (fun r hr y _ => l r hr y) x
+
 end DiffusionSymbol
 end
 end LiYau

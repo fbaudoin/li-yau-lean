@@ -30,9 +30,12 @@ variable {u : ℝ → X → ℝ} {a t : ℝ} {J : Set ℝ}
   (l : ∀ r ∈ Icc a t, ∀ x, timeD u r x ≤ A.operator s (u r) x)
   (b : ∀ r ∈ Icc a t, Integrable (fun x => (max (u r x) 0)^2) μ ∧
     (∫ x, (max (u r x) 0)^2 ∂μ) ≤ B)
-include o c j p z l b
+include o c j p z b
 
-theorem square_window (x : X) (r : 0 < R) :
+include l
+
+omit l in
+theorem square_window_positive (l : ∀ r ∈ Icc a t, ∀ x, 0 < u r x → timeD u r x ≤ A.operator s (u r) x) (x : X) (r : 0 < R) :
     (∫ y in ball x 1, potential (u t y) ∂μ) ≤ 2*(2*B*R^2*(t-a)) := by
   obtain ⟨v,U,w,k,h,e,i,L⟩ := cutoff_seq s d x r
   let G := (A.dirichlet s).formSlope (A.isClosure s).dominant
@@ -59,7 +62,7 @@ theorem square_window (x : X) (r : 0 < R) :
   have T := local_potential (w n') v e φ y (fun _ => potential_nonneg _) (abs_nonneg N)
     (fun z hz => (le_abs_self _).trans ((n z (ball_subset_closedBall hz)).trans (le_abs_self _)))
   refine T.trans (add_le_add (mul_le_mul_of_nonneg_left ?_ (by norm_num)) le_rfl)
-  apply window A s o c j p z l (w n').smooth (w n').compact
+  apply window_positive A s o c j p z l (w n').smooth (w n').compact
   intro r hr
   have D := (c.slice (j hr)).continuous.max (continuous_const (y:=(0:ℝ)))
   refine ⟨_,D,fun _ => le_max_left _ _,?_⟩
@@ -68,6 +71,10 @@ theorem square_window (x : X) (r : 0 < R) :
       (le_abs_self _))) (abs_nonneg _)
   simpa only [sq_abs] using local_weight s (w n') v i _ D
     (fun _ => le_max_right _ _) (abs_nonneg M) Q (b _ hr).1 (b _ hr).2
+theorem square_window (x : X) (r : 0 < R) :
+    (∫ y in ball x 1, potential (u t y) ∂μ) ≤ 2*(2*B*R^2*(t-a)) :=
+  square_window_positive s d o c j p z b (fun r hr y _ => l r hr y) x r
+
 end DiffusionSymbol
 end
 end LiYau

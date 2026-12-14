@@ -1,3 +1,18 @@
+import LiYau.SymbolFourthSquare
+import LiYau.SymbolFourthWindow
+import LiYau.SymbolFourthEstimate
+import LiYau.SymbolFourthShift
+import LiYau.SymbolFourthMass
+import LiYau.SymbolFourthGradient
+import LiYau.SymbolSquareGraph
+import LiYau.SymbolGraphAnalytic
+import LiYau.SymbolUncoupled
+import LiYau.SymbolVerticalPositive
+import LiYau.SymbolVerticalSigned
+import LiYau.SymbolAnalyticIff
+import LiYau.SymbolExteriorGradient
+import LiYau.SymbolExteriorAnalytic
+import LiYau.SymbolProportional
 import LiYau.LieForever
 import LiYau.LiePositiveStrips
 import LiYau.LiePotentialEstimate
@@ -7622,3 +7637,42 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.Horizontal.Hormander.forever_iff
 #print axioms LiYau.Horizontal.Hormander.polynomial_forever
 #print axioms LiYau.Horizontal.Hormander.entropy_forever
+#print axioms LiYau.DiffusionSymbol.fourth_square
+#print axioms LiYau.DiffusionSymbol.Fourth.scaled
+#print axioms LiYau.DiffusionSymbol.fourth_window
+#print axioms LiYau.DiffusionSymbol.fourth_estimate
+#print axioms LiYau.DiffusionSymbol.fourth_shift
+#print axioms LiYau.DiffusionSymbol.fourth_positive
+#print axioms LiYau.DiffusionSymbol.fourth_classical
+#print axioms LiYau.DiffusionSymbol.fourth_conservative
+#print axioms LiYau.DiffusionSymbol.fourth_gradients
+#print axioms LiYau.DiffusionSymbol.evolve_size
+#print axioms LiYau.DiffusionSymbol.evolve_graph
+#print axioms LiYau.DiffusionSymbol.fourth_of_graph
+#print axioms LiYau.DiffusionSymbol.graph_analytic
+#print axioms LiYau.DiffusionSymbol.uncoupled_bakry
+#print axioms LiYau.DiffusionSymbol.uncoupled_conservative
+#print axioms LiYau.DiffusionSymbol.uncoupled_gradient
+#print axioms LiYau.DiffusionSymbol.uncoupled_fourth
+#print axioms LiYau.DiffusionSymbol.uncoupled_kernel
+#print axioms LiYau.DiffusionSymbol.vertical_positive
+#print axioms LiYau.DiffusionSymbol.vertical_of_bounds
+#print axioms LiYau.DiffusionSymbol.fourth_of_energy
+#print axioms LiYau.DiffusionSymbol.analytic_iff_fourth
+#print axioms LiYau.DiffusionSymbol.mass_iff_vertical
+#print axioms LiYau.DiffusionSymbol.exterior_bernstein
+#print axioms LiYau.DiffusionSymbol.exterior_gradient
+#print axioms LiYau.DiffusionSymbol.exterior_bounds
+#print axioms LiYau.DiffusionSymbol.exterior_analytic
+#print axioms LiYau.DiffusionSymbol.proportional_bakry
+#print axioms LiYau.DiffusionSymbol.proportional_analytic
+#print axioms LiYau.DiffusionSymbol.proportional_li_yau
+#print axioms LiYau.DiffusionSymbol.Comparison.energy_test_positive
+#print axioms LiYau.DiffusionSymbol.Comparison.window_positive
+#print axioms LiYau.DiffusionSymbol.square_window_positive
+#print axioms LiYau.DiffusionSymbol.square_comparison_positive
+#print axioms LiYau.DiffusionSymbol.bochner_product_at
+#print axioms LiYau.DiffusionSymbol.bochner_dual_at
+#print axioms LiYau.DiffusionSymbol.bern_dual_at
+#print axioms LiYau.DiffusionSymbol.root_energy_at
+#print axioms LiYau.DiffusionSymbol.root_sub_at

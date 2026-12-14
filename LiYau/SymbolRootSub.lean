@@ -50,8 +50,9 @@ theorem bern_evolution (a B : ℝ) (i : 0 < t) (x : X) :
   norm_num
   ring
 
-theorem root_sub (i : 0 < t) (x : X) (v : |u t x| ≤ B)
-    (j : 2*(t-a) - 2*ρ₁*(t-a)^2 ≤ 1) :
+omit h in
+theorem root_sub_at (i : 0 < t) (x : X) (v : |u t x| ≤ B)
+    (j : 2*(t-a) - 2*ρ₁*(t-a)^2 ≤ 1) (H₀ : A.BakryAt s ρ₁ N x) :
     timeD (A.root a B u) t x ≤ L (A.root a B u t) x := by
   let F := A.root a B u
   have c : CMDiff ∞ (F t) := (A.root_smooth a B b).slice i
@@ -62,11 +63,16 @@ theorem root_sub (i : 0 < t) (x : X) (v : |u t x| ≤ B)
     exact (D.mul D).deriv
   have E := A.bern_evolution s b e a B i x
   rw [y,← A.root_sq,A.op_product s c c] at E
-  have z := A.root_energy s h n b i x v a
+  have z := A.root_energy_at s n b i x v a H₀
   have P : 0 < F t x := Real.sqrt_pos.mpr (A.bern_pos _ _ _ _ _)
   apply le_of_mul_le_mul_left _ P
   unfold F at *
   linarith only [E,z,mul_le_mul_of_nonneg_right j (A.pair_nonneg (u t) x),A.pair_nonneg (u t) x]
+theorem root_sub (i : 0 < t) (x : X) (v : |u t x| ≤ B)
+    (j : 2*(t-a) - 2*ρ₁*(t-a)^2 ≤ 1) :
+    timeD (A.root a B u) t x ≤ L (A.root a B u t) x :=
+  A.root_sub_at s n b e i x v j (fun f c => h f c x)
+
 end DiffusionSymbol
 end
 end LiYau
