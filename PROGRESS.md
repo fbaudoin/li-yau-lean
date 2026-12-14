@@ -1,10 +1,12 @@
-# Li–Yau formalization | 13 December 2026
+# Li–Yau formalization | 14 December 2026
 
 The sharp compact-space proof builds on local commit `04618ac` in
 [fbaudoin/li-yau-lean](https://github.com/fbaudoin/li-yau-lean).
 The current manuscript is `tex version/Li_Yau_formalized.tex`.
 
 ## Current status
+
+* [LiePositiveStrips](LiYau/LiePositiveStrips.lean) identifies the smooth representative of a positive weak solution on a finite or infinite strip. [LieForever](LiYau/LieForever.lean) proves `Horizontal.Hormander.forever_iff`, `polynomial_forever` and `entropy_forever`. Testing on solutions defined for all positive times suffices for the same constants, the zero-defect characterization and the entropy lower bound on the defect.
 
 * [SymbolBakry](LiYau/SymbolBakry.lean) gives conservation of mass from ordinary finite-dimensional Bakry–Émery CD on a complete polar space with smooth positive density and a smooth strictly positive form heat kernel. No heat-gradient bound is assumed. When the curvature lower bound is nonnegative, the coefficient of the logarithmic time derivative is 1 and the cost is N/(2t). This holds for the kernel, positive classical solutions and the continuous representatives of positive weak solutions, with the form inequality almost everywhere in space.
 * [SymbolMetric](LiYau/SymbolMetric.lean) proves `prop:intrinsic-id`. [SymbolCorollaries](LiYau/SymbolCorollaries.lean) proves `cor:BG-LY` and `cor:BG-Poincare` directly from generalized CD, commutation and the standing analytic hypotheses. [SymbolCDWeak](LiYau/SymbolCDWeak.lean) gives the two-gradient estimate along flows for the unique heat-potential representative. The general two-symbol argument uses gradient bounds for compact smooth data on closed positive-time windows and conservation of mass. [SymbolConservative](LiYau/SymbolConservative.lean) can supply conservation given bounded integrated vertical energy on those windows.
@@ -2666,3 +2668,8 @@ The run started from `cbc1db4` on `codex/compact-spectral-gap`. The top of this 
 * [FormInfiniteTest](LiYau/FormInfiniteTest.lean) proves `FormData.IsDirichlet.Kernel.forever_iff`. On complete intrinsic spaces the same constants work for the kernel if and only if they work for positive weak solutions defined for all positive times, using a single representative on all finite substrips.
 * [LiePotentialEstimate](LiYau/LiePotentialEstimate.lean) proves the heat potential of the unique initial measure is smooth and satisfies the pointwise estimate, including on the one-point group. [LiePositiveStrips](LiYau/LiePositiveStrips.lean) proves `Horizontal.Hormander.positive_strips` and `polynomial_strips`. The measurable representative is tested on its entire finite or infinite strip. [LieForever](LiYau/LieForever.lean) proves the same-constant equivalence, growth characterization and entropy obstruction when only solutions on the infinite strip are tested.
 * Both Lake targets passed (22,237 jobs). CheckAxioms checked 18,957 constants including 11,917 theorems. Clean trust-zero compilation and replay passed through `4b6c23c`. Next recheck all new results and verify the import and axiom audit counts.
+
+### Reproducible project checks
+
+* [tools/audit.py](tools/audit.py) checks imports, both Lake targets, named axiom dependencies and the library-wide audit. The optional flags `--trust-zero` and `--replay` check the project against the pinned compiled dependencies. Removed two unused section assumptions from `LocalComparison.positive` in [VectorPathPositive](LiYau/VectorPathPositive.lean).
+* `python3 tools/audit.py` passed with 4,655 named checks, four axiom-free. The library-wide audit covered 18,957 constants in 1,893 modules. Next finish the extended checks on the final Lean sources.

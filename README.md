@@ -119,6 +119,8 @@ The large-scale proof goes through the adjoint representation. [LieAdBound](LiYa
 
 [HaarSmooth](LiYau/HaarSmooth.lean) constructs the smooth positive Haar density. [LieInvariantKernel](LiYau/LieInvariantKernel.lean) applies parabolic regularity to the invariant fields and proves that every kernel section solves the classical equation. [LieSmoothIff](LiYau/LieSmoothIff.lean) proves equivalence of the smooth and kernel inequalities with identical constants. [LieCharacterization](LiYau/LieCharacterization.lean) gives polynomial growth equivalently for the kernel, positive weak solutions and positive smooth solutions.
 
+[FormInfiniteTest](LiYau/FormInfiniteTest.lean) proves that testing only positive weak solutions defined for all positive times recovers the kernel inequality with the same constants on complete intrinsic spaces. On connected Lie groups with bracket-generating fields, [LiePotentialEstimate](LiYau/LiePotentialEstimate.lean) and [LiePositiveStrips](LiYau/LiePositiveStrips.lean) identify one smooth heat potential on the entire finite or infinite strip. [LieForever](LiYau/LieForever.lean) proves that zero defect for either weak or smooth solutions on the infinite strip characterizes polynomial growth.
+
 [LieFrame](LiYau/LieFrame.lean) derives local accessibility when the fields span the tangent space at the identity. [LieAdSpan](LiYau/LieAdSpan.lean) handles the span of conjugates by arbitrarily short paths, or a single bounded budget for a graded group.
 
 [LieDuration](LiYau/LieDuration.lean) constructs a compatible control metric on a connected group from arbitrarily small local travel times. The travel infimum equals the smooth dual distance. [LieGradedAccess](LiYau/LieGradedAccess.lean) obtains local accessibility from a single full-rank endpoint map or a countable closed cover with bounded travel on each piece.
@@ -256,9 +258,13 @@ hypotheses (fields of interface structures) that state
 
 [FormWBEReps](LiYau/FormWBEReps.lean) proves the same-ball (2,2)-Poincaré inequality directly from the intrinsic form, kernel, doubling and weak Bakry–Émery at a positive scale. [FormRowBound](LiYau/FormRowBound.lean) supplies the required row bounds without LY or PHI.
 
-[The axiom audit](LiYau/Axioms.lean) checks 4,644 named declarations.
+[The axiom audit](LiYau/Axioms.lean) checks 4,655 named declarations.
 Four use no axioms. The others depend only on `propext`, `Classical.choice`
 and `Quot.sound`. The hypotheses supplied through structures remain explicit.
+
+Run `python3 tools/audit.py` from the repository root with Python 3.9 or later and the pinned Lake dependencies available. This checks the direct imports in `LiYau.lean`, builds both targets, verifies the named output and runs the library-wide axiom check. Keep project imports on separate lines in the form `import LiYau.Name` for the dependency scan.
+
+Two optional checks can each take over an hour. `--trust-zero` recompiles every project source into a temporary directory with `--trust=0` and asynchronous elaboration disabled, then checks axioms again. `--replay` runs the pinned toolchain’s `leanchecker-paranoid` on the Lake-built LiYau modules against their imports. Both reuse compiled dependencies. Passing both flags runs the checks sequentially.
 
 After building, run `lake env lean tools/CheckAxioms.lean` for a second check. It fails on any dependency outside those three axioms across the constants in every LiYau module imported by the library root. The named audit also guards against removal or renaming of a listed result.
 

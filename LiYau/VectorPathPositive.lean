@@ -25,6 +25,7 @@ theorem hit_positive (a : FormData.Positive μ D u) (o : IsOpen D) {U : Set (ℝ
   obtain ⟨z,i,j⟩ := (Measure.dense_of_ae a).inter_open_nonempty _ (o.inter p) l
   exact ⟨z,i,j i.1⟩
 
+omit [BorelSpace X] [SecondCountableTopology X] in
 theorem LocalComparison.positive (b : LocalComparison V A) (c : Caloric V A u D)
     (a : FormData.Positive μ D u) (o : IsOpen D) :
     ∀ z ∈ D, 0 < u z.1 z.2 := by
