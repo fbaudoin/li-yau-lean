@@ -48,28 +48,30 @@ All 4,972 previously audited names remain. Comparing their encoded types found
 only two binder name changes, including the compatibility alias described
 in the release notes.
 
-## Previous verification at 0bdbde6
+### Verification on 14 December 2026
 
-The [Lean sources at fc7619f](https://github.com/fbaudoin/li-yau-lean/commit/fc7619f955dcad398d73ac95778533abd36f69b2)
-were unchanged through the [audit tooling at 8541432](https://github.com/fbaudoin/li-yau-lean/commit/854143238e383ef595efc860921cec02b5a0c9fd).
-Lean 4.37.0-rc2 and all ten dependency checkouts matched the pinned versions.
-The following checks passed locally on 14 December 2026.
+[GitHub Actions run 49323216874](https://github.com/fbaudoin/li-yau-lean/actions/runs/49323216874)
+passed on the publication branch with the pinned Lean sources. The workflow
+used Lean 4.37.0-rc2 and the dependencies in `lake-manifest.json`.
 
 | Check | Result |
 |---|---|
-| `lake build LiYau LiYau.Axioms` | 22,465 jobs. A second checkout rebuilt all project modules with the same pinned dependencies. |
-| `python3 tools/audit.py` | 4,972 named checks, four axiom-free. The library check covered 19,671 constants in 2,007 modules. Only `propext`, `Classical.choice` and `Quot.sound` appeared. |
-| Proof dependencies | Checked the 13 A–E statements and five related results across 5,308 declarations. Adding either incompatibility theorem to the checked set triggered the guard. |
-| Trust-zero rebuild | All 2,009 project sources, including the smoke test and named audit, compiled with asynchronous elaboration disabled. All 4,972 statement encodings matched the Lake build. |
-| Kernel replay | Both Lake builds passed for 2,008 modules, including the named audit. The trust-zero output passed for all 2,009 modules. A separate replay passed for the 34 compiled DirichletForms modules. |
-| Standalone tests | `LiYau/Basic.lean`, `tools/BakryPoincare.lean` and `tools/CDAnalytic.lean` passed. |
+| `lake build LiYau LiYau.Axioms` | 22,465 jobs passed locally and on GitHub. Both former project linter warnings were resolved. Dependencies have their own warnings. |
+| `python3 tools/audit.py` | 4,977 named checks, four axiom-free. The library scan covered 19,676 constants including 12,503 theorems in 2,007 modules. Only `propext`, `Classical.choice` and `Quot.sound` appeared. |
+| Proof dependencies | 18 main statements and five related results. The check traversed 123 declarations for types and 5,315 for types and proofs combined. |
+| Trust-zero rebuild | 2,009 project sources compiled with asynchronous elaboration disabled. The axiom and route checks passed. All 4,977 named statement encodings matched the Lake build. |
+| Kernel replay | `python3 tools/audit.py --replay` checked 2,008 Lake modules including the named audit. The standalone Basic test is separate. |
+| Examples | `docs/ThreePages.lean`, `LiYau/Basic.lean`, `tools/BakryPoincare.lean` and `tools/CDAnalytic.lean` passed locally with warnings treated as errors. |
+| Manuscript inventory | `python3 docs/check_index.py` matched 28 labeled results and all 18 main declarations. |
 
-The trust-zero build generated fewer auxiliary declarations (19,565 library
-constants in total). Its axiom and route checks also passed. The two existing
-unused-variable warnings in `FormExteriorHeat.lean` and `ContinuousPositive.lean`
-remain. The verification step of the GitHub workflow ran locally with replay
-enabled. This record covers the project and the stated dependency checks.
-The Mathlib binaries were reused.
+The trust-zero build generated 19,570 library constants. Generated helpers
+vary with elaboration mode. Both checks reuse compiled dependencies, including
+Mathlib. The [previous verification](https://github.com/fbaudoin/li-yau-lean/blob/0bdbde6124209626e83474182d98cea263f14cef/PROGRESS.md)
+also covered a separate replay of 34 DirichletForms modules.
+
+The next publication step is external mathematical review, particularly
+the quantitative dependencies and regularity conventions in the
+[referee checklist](docs/MANUSCRIPT.md#checks-for-an-external-referee).
 
 ### Reproducing the checks
 
