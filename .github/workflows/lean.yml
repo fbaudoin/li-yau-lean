@@ -43,6 +43,19 @@ jobs:
           REPLAY: ${{ inputs.replay }}
         run: |
           set -eo pipefail
+          # A completed module's trace is written after Lean consumes its setup file.
+          while true; do
+            for setup in .lake/build/ir/LiYau/*.setup.json; do
+              name=${setup##*/}
+              trace=".lake/build/lib/lean/LiYau/${name%.setup.json}.trace"
+              if [[ -f "$setup" && "$trace" -nt "$setup" ]]; then
+                rm -f -- "$setup"
+              fi
+            done
+            sleep 60
+          done &
+          cleanup_pid=$!
+          trap 'kill "$cleanup_pid" 2>/dev/null || true' EXIT
           args=()
           if [[ "$REPLAY" == true ]]; then args+=(--replay); fi
           {
