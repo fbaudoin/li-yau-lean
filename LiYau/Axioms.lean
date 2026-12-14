@@ -1,3 +1,21 @@
+import LiYau.OUCore
+import LiYau.OUCounterexample
+import LiYau.OUDerivative
+import LiYau.OUDoubling
+import LiYau.OUFailure
+import LiYau.OUForm
+import LiYau.OUHeat
+import LiYau.OUKernel
+import LiYau.OULift
+import LiYau.OUMehler
+import LiYau.OUMetric
+import LiYau.OUOperator
+import LiYau.OUPDE
+import LiYau.OUSemigroup
+import LiYau.OUSlope
+import LiYau.OUSmoothing
+import LiYau.OUSobolev
+import LiYau.OUWeak
 import LiYau.SymbolFourthSquare
 import LiYau.SymbolFourthWindow
 import LiYau.SymbolFourthEstimate
@@ -7676,3 +7694,44 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.DiffusionSymbol.bern_dual_at
 #print axioms LiYau.DiffusionSymbol.root_energy_at
 #print axioms LiYau.DiffusionSymbol.root_sub_at
+
+-- Ornstein–Uhlenbeck example following Theorem C
+#print axioms LiYau.OU.symmetric
+#print axioms LiYau.OU.transition
+#print axioms LiYau.OU.mass
+#print axioms LiYau.OU.space_deriv
+#print axioms LiYau.OU.time_deriv
+#print axioms LiYau.OU.no_bound
+#print axioms LiYau.OU.no_li_yau
+#print axioms LiYau.OU.differentiate
+#print axioms LiYau.OU.weak_BE
+#print axioms LiYau.OU.invariant
+#print axioms LiYau.OU.semigroup
+#print axioms LiYau.OU.core
+#print axioms LiYau.OU.jensen
+#print axioms LiYau.OU.commute
+#print axioms LiYau.OU.quasi_BE
+#print axioms LiYau.OU.quadratic_BE
+#print axioms LiYau.OU.adjoint
+#print axioms LiYau.OU.dir
+#print axioms LiYau.OU.energy_density
+#print axioms LiYau.OU.sobolev
+#print axioms LiYau.OU.lift
+#print axioms LiYau.OU.operator
+#print axioms LiYau.OU.pde
+#print axioms LiYau.OU.initial
+#print axioms LiYau.OU.smooth
+#print axioms LiYau.OU.heat_core
+#print axioms LiYau.OU.represents
+#print axioms LiYau.OU.ck
+#print axioms LiYau.OU.mehler
+#print axioms LiYau.OU.intrinsic
+#print axioms LiYau.OU.fails
+#print axioms LiYau.OU.volume_ratio
+#print axioms LiYau.OU.no_doubling
+#print axioms LiYau.OU.slope_all
+#print axioms LiYau.OU.slope_rep
+#print axioms LiYau.OU.wbe
+#print axioms LiYau.OU.qbe
+#print axioms LiYau.OU.qbe2
+#print axioms LiYau.OU.counterexample

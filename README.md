@@ -273,7 +273,15 @@ hypotheses (fields of interface structures) that state
 
 [FormWBEReps](LiYau/FormWBEReps.lean) proves the same-ball (2,2)-Poincaré inequality directly from the intrinsic form, kernel, doubling and weak Bakry–Émery at a positive scale. [FormRowBound](LiYau/FormRowBound.lean) supplies the required row bounds without LY or PHI.
 
-[The axiom audit](LiYau/Axioms.lean) checks 4,694 named declarations.
+[OUCounterexample](LiYau/OUCounterexample.lean) proves the remark after Theorem C.
+For the standard Gaussian line with generator `f'' − x f'`, the Mehler kernel
+represents the form heat flow on all of L². The weak, quasi and quadratic
+Bakry–Émery estimates hold with constant 1 at every scale. At each fixed
+positive radius the doubling ratios are unbounded over centers. At each
+positive time even an arbitrary finite additive cost cannot give the kernel
+Li–Yau estimate for any nonnegative time derivative coefficient.
+
+[The axiom audit](LiYau/Axioms.lean) checks 4,733 named declarations.
 Four use no axioms. The others depend only on `propext`, `Classical.choice`
 and `Quot.sound`. The hypotheses supplied through structures remain explicit.
 
@@ -1088,6 +1096,7 @@ Labels of `tex version/Li_Yau_formalized.tex`, in order. The entries for Section
 | Theorem `thm:geometry` | (a) `GradientKernel.conservative`; (b) `volume_growth'`, `volume_entropy`; (c) `gaussian_lower_paper'`, `gaussian_lower`, `GaussianKernel.gaussian_upper_explicit`, `gaussian_upper_eps`; (d) `PoincareKernel.poincare_A`, `poincare_A_K` |
 | Theorem `thm:main-semigroup-gradient` | (a), (b) with one constant: `gradient_gaussian_main`, `theoremB_main`, `theoremB_F_main`; (a) `ScoreKernel.gradient_gaussian_explicit`, `gradient_gaussian`; (b) `TKernel.theoremB` (bounded Borel `f ∈ 𝓕_loc`), `DKernel.theoremB_F` (all `f ∈ 𝓕`) |
 | Theorem `thm:elliptic-LY` | `theoremC_i_iff_ii` (`IIKernel`), `theoremC_i_iff_iii`, `theoremC_i_iff_iv`, `theoremC_i_iff_v`, `theoremC_i_iff_vi` (`LinkKernel`), `LinkDKernel.theoremC_i_iff_vF`, `theoremC_i_iff_viF` (every `f ∈ 𝓕`); `*_unif`, `*_scale_invariant` |
+| Ornstein–Uhlenbeck remark after `thm:elliptic-LY` | `LiYau.OU.counterexample`, `OU.no_bound`, `OU.volume_ratio` |
 | Definition `def:hub` | `FormData.WeakPHI` (integrated equation), `SolClass.PHI` (regular solutions), `SolClass.WeakSolData.PHIwn` (nonnegative weak solutions), `PHIw` (positive weak solutions), `SolClass.PE` |
 | Theorem `thm:local-characterizations` | `LinkKernel.localChar_a_scale_invariant`, `LinkKernel.localChar_b_scale_invariant`, `LinkKernel.localChar_i_iff_a`, `localChar_i_iff_a_weak`, `localChar_a_scale_invariant_weak`, `LinkKernel.localChar_i_iff_b`, `LinkKernel.localChar_i_iff_c`, `LinkKernel.localChar_i_iff_c_form`, `LinkKernel.locLY_of_form`, `SolClass.HG_locLY`, `locLY_kernel`, `LinkKernel.locLY_to_i` |
 | Theorem `thm:intro-Li` | `Stratification.gradient` with dimension-only constant for Carnot groups, `Hormander.nilpotent_gradient` for connected nilpotent groups, `Hormander.gradient_global` under global doubling. [Hormander.polynomial_gradient](LiYau/LiePolynomial.lean) for every connected Lie group of polynomial growth. |
