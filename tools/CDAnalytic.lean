@@ -1,3 +1,4 @@
+import LiYau.SymbolSplitCorollaries
 import LiYau.SymbolProjection
 import LiYau.SymbolRadialAnalytic
 import LiYau.SymbolProportional
@@ -34,6 +35,44 @@ include K d q
 variable {Z : DiffusionSymbol I X} {ρ κ ρ₁ : ℝ}
   (j : (A.calculus s Z).Commutes) (cd : (A.calculus s Z).CD (-ρ₁) ρ κ N)
   (n : 0 < N) (y : 0 < ρ) (k : 0 ≤ κ)
+
+/- Rank jumps are allowed off the dense set. -/
+include j cd n y k in
+example (t : Dense {x | Disjoint (LinearMap.range (A.map x).toLinearMap)
+    (LinearMap.range (Z.map x).toLinearMap)}) :
+    let b := dimensionFactor κ ρ
+    0 < BG.A b N ∧ 1 ≤ BG.delta b ∧
+      A.PointwiseLY p (BG.A b N) (BG.A b N * max 0 (-ρ₁)) (BG.delta b) :=
+  split_li_yau s d q K j cd n y k ((common_of_dense_disjoint t).bounded le_rfl) le_rfl
+
+/- Uniform domination suffices without an ordinary Bakry–Émery estimate. -/
+include j cd n y k in
+example {C : ℝ} (l : 0 ≤ C)
+    (h : ∀ (x : X) (g : X → ℝ), CMDiff ∞ g → Z.pair g g x ≤ C * A.pair g g x) :
+    A.HasHeight s :=
+  split_height s d q K j cd n y k (overlap_of_domination h) l
+
+/- A bounded horizontal component plus a transverse remainder. The latter
+can be unbounded. No curvature condition on the remainder is used. -/
+include j cd n y k in
+example {C : ℝ} (l : 0 ≤ C) (B : DiffusionSymbol I X) (t : A.Transverse B)
+    (a : X → ℝ) (u : ∀ x, a x ≤ C)
+    (e : ∀ (x : X) (ξ : TangentSpace I x →L[ℝ] ℝ),
+      Z.map x ξ = B.map x ξ + a x • A.map x ξ) :
+    A.GradientBounds Z μ p ∧ (∀ t > 0, ∀ x, (∫ y, p t x y ∂μ) = 1) := by
+  apply common_analytic s d q K j cd n y k l
+  intro x
+  apply subset_closure
+  intro ξ η h
+  have P : B.map x ξ = 0 := by
+    apply Submodule.disjoint_def.mp (t x) _ _ ⟨ξ,rfl⟩
+    refine ⟨η - a x • ξ,?_⟩
+    change A.map x (η - a x • ξ) = B.map x ξ
+    rw [map_sub,map_smul,← h,e,add_sub_cancel_right]
+  have V : A.map x η = a x • A.map x ξ := by rw [← h,e,P,zero_add]
+  calc
+    _ = a x * ξ (Z.map x ξ) := by rw [V,map_smul,A.symm,h]; rfl
+    _ ≤ _ := mul_le_mul_of_nonneg_right (u x) (Z.nonneg x ξ)
 
 /- The spatial criterion supplies both heat assumptions with arbitrary coupling. -/
 include j cd n y k in

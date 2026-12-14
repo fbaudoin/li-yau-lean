@@ -1,3 +1,19 @@
+import LiYau.SymbolCommonRange
+import LiYau.SymbolFirstCut
+import LiYau.SymbolFirstTest
+import LiYau.SymbolFirstWindow
+import LiYau.SymbolMixedVariation
+import LiYau.SymbolSplitAnalytic
+import LiYau.SymbolSplitBern
+import LiYau.SymbolSplitCD
+import LiYau.SymbolSplitCorollaries
+import LiYau.SymbolSplitCost
+import LiYau.SymbolSplitDual
+import LiYau.SymbolSplitMix
+import LiYau.SymbolSplitProbe
+import LiYau.SymbolSplitScalar
+import LiYau.SymbolSplitTime
+import LiYau.SymbolSplitVertical
 import LiYau.SymbolProjection
 import LiYau.SymbolRadial
 import LiYau.SymbolRadialAnalytic
@@ -7817,3 +7833,49 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.DiffusionSymbol.radial_bumps
 #print axioms LiYau.DiffusionSymbol.radial_analytic
 #print axioms LiYau.DiffusionSymbol.radial_li_yau
+#print axioms LiYau.DiffusionSymbol.common_lift
+#print axioms LiYau.DiffusionSymbol.CommonBound.bounded
+#print axioms LiYau.DiffusionSymbol.transition_energy
+#print axioms LiYau.DiffusionSymbol.first_cut
+#print axioms LiYau.DiffusionSymbol.Comparison.first_test
+#print axioms LiYau.DiffusionSymbol.Comparison.first_comparison
+#print axioms LiYau.DiffusionSymbol.cubic_expand
+#print axioms LiYau.DiffusionSymbol.polarized_commutes
+#print axioms LiYau.DiffusionSymbol.op_mixed_energy
+#print axioms LiYau.DiffusionSymbol.pair_mixed_op
+#print axioms LiYau.DiffusionSymbol.split_gradients
+#print axioms LiYau.DiffusionSymbol.split_analytic
+#print axioms LiYau.DiffusionSymbol.split_fourth
+#print axioms LiYau.DiffusionSymbol.cross_cost
+#print axioms LiYau.DiffusionSymbol.split_sub
+#print axioms LiYau.DiffusionSymbol.firstFlux_test
+#print axioms LiYau.DiffusionSymbol.split_cd
+#print axioms LiYau.DiffusionSymbol.transverse_analytic
+#print axioms LiYau.DiffusionSymbol.dominated_analytic
+#print axioms LiYau.DiffusionSymbol.common_analytic
+#print axioms LiYau.DiffusionSymbol.split_height
+#print axioms LiYau.DiffusionSymbol.split_li_yau
+#print axioms LiYau.DiffusionSymbol.split_poincare
+#print axioms LiYau.DiffusionSymbol.split_uniform
+#print axioms LiYau.DiffusionSymbol.split_weak
+#print axioms LiYau.DiffusionSymbol.split_weak_nonnegative
+#print axioms LiYau.DiffusionSymbol.pair_direction
+#print axioms LiYau.DiffusionSymbol.pair_cost
+#print axioms LiYau.DiffusionSymbol.direction_cost
+#print axioms LiYau.DiffusionSymbol.dual_normal
+#print axioms LiYau.DiffusionSymbol.dual_direction
+#print axioms LiYau.DiffusionSymbol.split_direction
+#print axioms LiYau.DiffusionSymbol.split_mix
+#print axioms LiYau.DiffusionSymbol.split_probe
+#print axioms LiYau.DiffusionSymbol.Transverse.bounded
+#print axioms LiYau.DiffusionSymbol.overlap_of_domination
+#print axioms LiYau.DiffusionSymbol.overlap_probe
+#print axioms LiYau.DiffusionSymbol.split_scalar
+#print axioms LiYau.DiffusionSymbol.split_time
+#print axioms LiYau.DiffusionSymbol.compact_energy
+#print axioms LiYau.DiffusionSymbol.split_vertical
+#print axioms LiYau.DiffusionSymbol.cutoff_seq_radius
+#print axioms LiYau.DiffusionSymbol.BoundedOverlap.common
+#print axioms LiYau.DiffusionSymbol.overlap_iff_common
+#print axioms LiYau.DiffusionSymbol.common_of_dense_disjoint
+#print axioms LiYau.DiffusionSymbol.split_transfer

@@ -99,10 +99,19 @@ For smooth global fields and a smooth positive density on a nontrivial compact c
 
 Keep the complete polar metric, smooth density, smooth positive form kernel, commutation and generalized CD with ρ₂ > 0, κ ≥ 0 and 0 < N < ∞. The following results give ways to apply `cd_li_yau`, `cd_poincare` and `cd_weak` without separately proving conservation and pointwise heat-gradient estimates.
 
+* [SymbolSplitAnalytic](LiYau/SymbolSplitAnalytic.lean) proves both heat assumptions for arbitrary κ ≥ 0 if the two symbols satisfy a uniform comparison on their common range on a dense set. This includes disjoint ranges and the case Γᶻ ≤ C Γ. The latter requires no ordinary Bakry–Émery bound. [SymbolSplitCorollaries](LiYau/SymbolSplitCorollaries.lean) gives the kernel estimate, ball Poincaré inequality and weak-solution theorem with the original constants.
 * [SymbolProportional](LiYau/SymbolProportional.lean) needs only that the auxiliary symbol equals a fixed nonnegative multiple C of the horizontal one outside some compact set. There, taking parameter 1 in generalized CD gives ordinary CD with curvature (ρ₁ − κ + ρ₂ C)/(1 + C) and dimension N(1 + C). The final Li–Yau constants are still the original generalized CD constants. On a compact manifold the exterior condition is vacuous.
 * [SymbolExteriorAnalytic](LiYau/SymbolExteriorAnalytic.lean) also works under ordinary finite-dimensional CD outside a compact set if the auxiliary energy is bounded there by a constant times the horizontal energy. [SymbolExteriorGradient](LiYau/SymbolExteriorGradient.lean) uses a comparison theorem requiring the differential inequality only where the excess is positive. The Bernstein threshold absorbs the compact region.
 * [SymbolGraphAnalytic](LiYau/SymbolGraphAnalytic.lean) gives a separate sufficient condition on spatial operators. For smooth u with u, Lu and L²u uniformly bounded in both L² and L∞, require uniform L² bounds on the horizontal and auxiliary divergence operators applied to u and u². See `SquareGraph` in [SymbolSquareGraph](LiYau/SymbolSquareGraph.lean). This condition is an additional hypothesis.
 * With κ = 0, [SymbolUncoupled](LiYau/SymbolUncoupled.lean) derives conservation and the horizontal gradient bound directly by sending the CD parameter to zero. This also gives the sharp N/(2t) kernel estimate for ρ₁ ≥ 0. [SymbolCutoffIff](LiYau/SymbolCutoffIff.lean) completes the auxiliary estimate. `uncoupled_analytic` and `uncoupled_both_fourth` give both gradient bounds, conservation and both fourth moments, even without commutation. For arbitrary κ, `analytic_of_bakry` gives the same gradient and conservation conclusions if the horizontal operator also satisfies ordinary finite-dimensional CD.
+
+#### Comparing the common directions
+
+Write A and Z for the maps from covectors to tangent vectors. [CommonBound](LiYau/SymbolCommonRange.lean) asks for one C ≥ 0 such that, on a dense set of points, every pair of covectors with Aη = Zξ = v satisfies η(v) ≤ C ξ(v). This compares squared lengths only for vectors belonging to both ranges. If the intersection is zero, C = 0 works. No constant rank, smooth choice of projections or uniform angle is required. For example, Z = B + a(x)A works for transverse B and a uniformly bounded nonnegative coefficient a. The transverse part may be unbounded. `overlap_iff_common` identifies this condition with `BoundedOverlap`, the lifting condition used in the proof.
+
+[SymbolSplitMix](LiYau/SymbolSplitMix.lean) combines the curvature inequalities at 4ν and ν/2. Pointwise corrections cancel the auxiliary derivatives of the cutoff. [SymbolFirstCut](LiYau/SymbolFirstCut.lean) approximates intrinsic cutoffs with a weighted error small uniformly in time. Testing with g² for the horizontal energy and g⁴ for the auxiliary energy gives [integrated auxiliary energy](LiYau/SymbolSplitVertical.lean). A second test with g² for both terms gives the pointwise bounds. Neither step requires an estimate on Lg. The resulting smooth proper function depends only on the horizontal geometry in its defining bounds. Thus `split_transfer` can use one admissible auxiliary symbol to prove both heat properties for another commuting CD symbol with the same horizontal operator.
+
+#### Spatial criteria
 
 [SymbolExhaustion](LiYau/SymbolExhaustion.lean) proves `analytic_iff_bumps`. Under the hypotheses above, both heat assumptions hold exactly when there is a uniform B such that every compact set admits a smooth compactly supported cutoff g equal to 1 there, with 0 ≤ g ≤ 1, Lg ≤ B and Γ(g) ≤ B. Only an upper bound on Lg is needed. A sufficient condition is a smooth nonnegative function f with compact sublevel sets, Lf ≥ −Cf and Γ(f) ≤ Cf² for some C ≥ 0. No condition on the auxiliary derivatives of f is required.
 
@@ -116,7 +125,7 @@ Keep the complete polar metric, smooth density, smooth positive form kernel, com
 
 [SymbolAnalyticIff](LiYau/SymbolAnalyticIff.lean) proves `analytic_iff_fourth`. The two standing heat assumptions together are equivalent to uniform bounds on the spatial integrals of Γ(Pₜf)² and Γᶻ(Pₜf)² on each closed positive-time interval for each smooth compactly supported f. Here Γᶻ denotes the auxiliary energy. No bound at time zero is required. With both pointwise gradient bounds given, conservation is equivalent to finite integrated auxiliary energy on those intervals. The general derivation of the fourth moments from generalized CD and commutation alone remains open in this formalization.
 
-Run `lake env lean tools/CDAnalytic.lean` for the exhaustion, zero-coupling, Poincaré, positive weak solution and compact examples.
+Run `lake env lean tools/CDAnalytic.lean` for the dense disjointness, domination, partial overlap, exhaustion, zero-coupling, Poincaré, positive weak solution and compact examples.
 
 ### Ordinary curvature-dimension bounds
 
@@ -291,7 +300,7 @@ positive radius the doubling ratios are unbounded over centers. At each
 positive time even an arbitrary finite additive cost cannot give the kernel
 Li–Yau estimate for any nonnegative time derivative coefficient.
 
-[The axiom audit](LiYau/Axioms.lean) checks 4,791 named declarations.
+[The axiom audit](LiYau/Axioms.lean) checks 4,837 named declarations.
 Four use no axioms. The others depend only on `propext`, `Classical.choice`
 and `Quot.sound`. The hypotheses supplied through structures remain explicit.
 

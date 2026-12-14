@@ -24,12 +24,12 @@ open Comparison
 variable [I.Boundaryless] (d : A.SubunitDistance) {R B M : ℝ}
 include d
 
-theorem cutoff_seq (x : X) (r : 0 < R) :
+theorem cutoff_seq_radius (x : X) {b : ℝ} (hb : 0 < b) (r : 0 < R) :
     let H := A.dirichlet s
     let e := (A.isClosure s).dominant
     ∃ (a : A.Space μ) (U : Set X) (v : ℕ → A.Test μ),
       IsCompact (closure U) ∧ (∀ n, tsupport (v n).val ⊆ U) ∧
-      ⇑((A.form μ).j a) =ᵐ[μ] LiYau.cutoff x 1 R⁻¹ ∧
+      ⇑((A.form μ).j a) =ᵐ[μ] LiYau.cutoff x b R⁻¹ ∧
       (∀ᵐ z ∂μ, H.formGamma e a z ≤ R^2) ∧
       Tendsto (fun n => (v n : A.Space μ)) atTop (𝓝 a) := by
   have := s.full
@@ -37,11 +37,11 @@ theorem cutoff_seq (x : X) (r : 0 < R) :
   have p := A.isClosure s
   have m := p.intrinsic s d
   let := h.intrinsic_proper p.dominant m
-  let f := LiYau.cutoff x 1 R⁻¹
+  let f := LiYau.cutoff x b R⁻¹
   have l : LipschitzWith (Real.toNNReal R) f := by
-    simpa [f] using (cutoff_lip (o:=x) (r:=1) (inv_pos.mpr r))
+    simpa [f] using (cutoff_lip (o:=x) (r:=b) (inv_pos.mpr r))
   have k : HasCompactSupport f := (isCompact_closedBall _ _).of_isClosed_subset
-    (isClosed_tsupport _) (tsupport_cutoff one_pos (inv_pos.mpr r))
+    (isClosed_tsupport _) (tsupport_cutoff hb (inv_pos.mpr r))
   obtain ⟨u,i⟩ := h.intrinsic_rademacher p.dominant m isOpen_univ l.lipschitzOnWith
   rw [Measure.restrict_univ,Real.coe_toNNReal _ r.le] at i
   obtain ⟨a,e⟩ := h.compact_support_lift u l.continuous k (subset_univ _)
@@ -53,6 +53,16 @@ theorem cutoff_seq (x : X) (r : 0 < R) :
   refine ⟨a,U,v,b,q,e,?_,t⟩
   filter_upwards [h.localGamma_global p.dominant e,i] with z hz hy
   exact hz.symm.trans_le hy
+
+theorem cutoff_seq (x : X) (r : 0 < R) :
+    let H := A.dirichlet s
+    let e := (A.isClosure s).dominant
+    ∃ (a : A.Space μ) (U : Set X) (v : ℕ → A.Test μ),
+      IsCompact (closure U) ∧ (∀ n, tsupport (v n).val ⊆ U) ∧
+      ⇑((A.form μ).j a) =ᵐ[μ] LiYau.cutoff x 1 R⁻¹ ∧
+      (∀ᵐ z ∂μ, H.formGamma e a z ≤ R^2) ∧
+      Tendsto (fun n => (v n : A.Space μ)) atTop (𝓝 a) :=
+  cutoff_seq_radius s d x one_pos r
 end DiffusionSymbol
 end
 end LiYau
