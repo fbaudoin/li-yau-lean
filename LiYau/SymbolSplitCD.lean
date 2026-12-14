@@ -49,19 +49,19 @@ def splitWeight (A Z : DiffusionSymbol I X) (T c : ℝ) (f : X → ℝ) (x : X) 
 
 include s
 set_option maxHeartbeats 900000 in
-theorem split_cd {Λ : ℝ} (tr : A.BoundedOverlap Z Λ) (lΛ : 0 ≤ Λ) (co : (A.calculus s Z).Commutes)
+theorem cost_cd {Φ : X → ℝ} (tr : A.LiftControl Z g (c*T) Φ) (co : (A.calculus s Z).Commutes)
     (cd : (A.calculus s Z).CD (-R) ρ κ N)
     (n : 0 < N) (K : 0 ≤ κ) (p : 0 < c) (h : 0 < r) (t : r ≤ T)
-    (C : c*(2+1000*T) ≤ 2*ρ) (MΛ : c*T*Λ ≤ 1) (j : CMDiff ∞ f) (d : CMDiff ∞ g) (k : HasCompactSupport g)
+    (C : c*(2+1000*T) ≤ 2*ρ) (j : CMDiff ∞ f) (d : CMDiff ∞ g) (k : HasCompactSupport g)
     (w : ∀ x, g x ^ 2 ≤ 1) {E : X → ℝ} (mE : Integrable E μ)
-    (e : ∀ x, splitWeight A Z T c f x * max (A.pair g g x - 1) 0 ≤ E x)
-    (i : Integrable (A.pair f f) μ) :
+    (e : ∀ x, splitWeight A Z T c f x * max (Φ x - 1) 0 ≤ E x)
+    {S : Set X} (sub : ∀ x ∉ S, g x = 0) (i : Integrable (S.indicator (A.pair f f)) μ) :
     let v := g*g
     let G := fun B : DiffusionSymbol I X => B.pair f f
     let V := fun (B : DiffusionSymbol I X) x => 2 * B.pair f (A.operator s f) x
     (∫ x, G A x * v x ∂μ) + r*(∫ x, V A x * v x ∂μ) +
     2*c*r*(∫ x, G Z x * (v*v) x ∂μ) + c*r^2*(∫ x, V Z x * (v*v) x ∂μ) ≤
-      (1+1000*T+2*|R| *T+4*κ/c)*(∫ x, G A x ∂μ) + ∫ x, E x ∂μ := by
+      (1+1000*T+2*|R| *T+4*κ/c)*(∫ x, S.indicator (G A) x ∂μ) + ∫ x, E x ∂μ := by
   intro v G V
   have dv : CMDiff ∞ v := d.mul d
   have kv : HasCompactSupport v := k.mul_right
@@ -84,25 +84,46 @@ theorem split_cd {Λ : ℝ} (tr : A.BoundedOverlap Z Λ) (lΛ : 0 ≤ Λ) (co : 
   have J := Z.pair_nonneg f x
   have D := A.pair_nonneg g x
   have F := h.trans_le t
-  have U := split_scalar (b:=2) P J p h t (w x) D K C (Or.inr rfl) (mul_one _)
-    (fun _ hv hv₁ => split_mix s co cd n tr lΛ K j d x hv
-      ((mul_le_mul_of_nonneg_right hv₁ lΛ).trans MΛ) (g x) (Or.inr rfl))
+  have D₀ := D.trans (tr.2.1 x)
+  have U := split_scalar (b:=2) P J p h t (w x) D₀ K C (Or.inr rfl) (mul_one _)
+    (fun _ hv hv₁ => cost_mix s co cd n tr K j d x hv hv₁ (g x) (Or.inr rfl))
   have L₁ : (if g x ^ 2 = 1 then g x ^ 2 else (1:ℝ)) = 1 := by split <;> simp_all only
   rw [L₁] at U
   have Q := e x
   unfold splitWeight at Q
   change G A x * v x + r * firstFlux A s (G A) (V A) v x +
     2*c*r*(G Z x*(v*v) x) + c*r^2 * firstFlux A s (G Z) (V Z) (v*v) x ≤
-    _ * G A x + E x
+    _ * S.indicator (G A) x + E x
   simp only [firstFlux,G,V,A.pair_leibniz (Z.pair_reg j j) dv dv,v,
     A.pair_leibniz (A.pair_reg j j) d d,A.pair_leibniz (Z.pair_reg j j) d d,
     A.pair_comm (A.pair f f) g,A.pair_comm (Z.pair f f) g,Pi.mul_apply]
-  linarith only [U,Q,mul_le_mul_of_nonneg_left (w x)
+  by_cases hx : x ∈ S
+  · rw [indicator_of_mem hx]
+    linarith only [U,Q,mul_le_mul_of_nonneg_left (w x)
       (show 0 ≤ (1+2*|R| *T)*A.pair f f x by positivity),
-    mul_le_mul_of_nonneg_left (le_max_left (A.pair g g x - 1) 0)
+    mul_le_mul_of_nonneg_left (le_max_left (Φ x - 1) 0)
       (show 0 ≤ 1000*T*A.pair f f x by positivity),
     mul_le_mul_of_nonneg_left (w x)
-      (show 0 ≤ 1000*c*T^2*Z.pair f f x*max (A.pair g g x - 1) 0 by positivity)]
+      (show 0 ≤ 1000*c*T^2*Z.pair f f x*max (Φ x - 1) 0 by positivity)]
+  simp only [indicator_of_notMem hx,sub x hx,mul_zero,zero_mul,sub_zero,add_zero,zero_add]
+  exact le_trans (by positivity) Q
+
+theorem split_cd {Λ : ℝ} (tr : A.BoundedOverlap Z Λ) (lΛ : 0 ≤ Λ) (co : (A.calculus s Z).Commutes)
+    (cd : (A.calculus s Z).CD (-R) ρ κ N)
+    (n : 0 < N) (K : 0 ≤ κ) (p : 0 < c) (h : 0 < r) (t : r ≤ T)
+    (C : c*(2+1000*T) ≤ 2*ρ) (MΛ : c*T*Λ ≤ 1) (j : CMDiff ∞ f) (d : CMDiff ∞ g) (k : HasCompactSupport g)
+    (w : ∀ x, g x ^ 2 ≤ 1) {E : X → ℝ} (mE : Integrable E μ)
+    (e : ∀ x, splitWeight A Z T c f x * max (A.pair g g x - 1) 0 ≤ E x)
+    (i : Integrable (A.pair f f) μ) :
+    let v := g*g
+    let G := fun B : DiffusionSymbol I X => B.pair f f
+    let V := fun (B : DiffusionSymbol I X) x => 2 * B.pair f (A.operator s f) x
+    (∫ x, G A x * v x ∂μ) + r*(∫ x, V A x * v x ∂μ) +
+    2*c*r*(∫ x, G Z x * (v*v) x ∂μ) + c*r^2*(∫ x, V Z x * (v*v) x ∂μ) ≤
+      (1+1000*T+2*|R| *T+4*κ/c)*(∫ x, G A x ∂μ) + ∫ x, E x ∂μ := by
+  simpa only [indicator_univ,one_mul] using
+    cost_cd s ((tr.testCost lΛ d MΛ).control d) co cd n K p h t C j d k w mE
+      (by simpa only [one_mul] using e) (S:=univ) (by simp) (by simpa using i)
 end DiffusionSymbol
 end
 end LiYau

@@ -20,7 +20,7 @@ def CommonBound (C : ℝ) : Prop :=
 
 variable [FiniteDimensional ℝ E] [LocallyCompactSpace X] [SecondCountableTopology X]
   [I.Boundaryless]
-private theorem realize (ξ : TangentSpace I x →L[ℝ] ℝ) :
+theorem realize_covector (ξ : TangentSpace I x →L[ℝ] ℝ) :
     ∃ f : X → ℝ, CMDiff ∞ f ∧ mvfderiv I f x = ξ := by
   obtain ⟨f,c,j⟩ := chart_probe I x ξ
   refine ⟨f,c,?_⟩
@@ -32,8 +32,8 @@ private theorem null_vector (ξ : TangentSpace I x →L[ℝ] ℝ)
     (h : ξ (A.map x ξ) = 0) : A.map x ξ = 0 := by
   apply (Module.forall_dual_apply_eq_zero_iff ℝ _).mp
   intro η
-  obtain ⟨f,_,a⟩ := realize ξ
-  obtain ⟨g,_,b⟩ := realize (x:=x) (LinearMap.toContinuousLinearMap η)
+  obtain ⟨f,_,a⟩ := realize_covector ξ
+  obtain ⟨g,_,b⟩ := realize_covector (x:=x) (LinearMap.toContinuousLinearMap η)
   have H := A.mixed_square f g x
   unfold pair at H
   rw [a,b,h,zero_mul] at H
@@ -65,12 +65,13 @@ theorem common_lift (ξ : TangentSpace I x →L[ℝ] ℝ) :
 
 variable {A Z} {C : ℝ}
 
-theorem CommonBound.bounded (h : A.CommonBound Z C) (k : 0 ≤ C) : A.BoundedOverlap Z C := by
-  apply h.mono
-  intro x hx g _
+theorem overlapAt_of_common (k : 0 ≤ C)
+    (hx : ∀ (ξ η : TangentSpace I x →L[ℝ] ℝ), Z.map x ξ = A.map x η →
+      η (A.map x η) ≤ C * ξ (Z.map x ξ)) : A.OverlapAt Z C x := by
+  intro g _
   obtain ⟨ξ,η,u,v⟩ := common_lift A Z (mvfderiv I g x)
-  obtain ⟨w,d,l⟩ := realize ξ
-  obtain ⟨y,_,m⟩ := realize η
+  obtain ⟨w,d,l⟩ := realize_covector ξ
+  obtain ⟨y,_,m⟩ := realize_covector η
   refine ⟨w,d,fun b => by rw [pair,pair,l,u],?_,?_⟩
   · have W := A.mixed_square w y x
     have H := hx ξ η v
@@ -88,11 +89,15 @@ theorem CommonBound.bounded (h : A.CommonBound Z C) (k : 0 ≤ C) : A.BoundedOve
     linarith only [T]
   intro b _ i
   rw [pair,l,v,A.symm,null_vector A _ i,map_zero]
+
+theorem CommonBound.bounded (h : A.CommonBound Z C) (k : 0 ≤ C) : A.BoundedOverlap Z C := by
+  exact h.mono (fun _ hx => overlapAt_of_common k hx)
+
 theorem BoundedOverlap.common (c : 0 ≤ C) (h : A.BoundedOverlap Z C) : A.CommonBound Z C := by
   apply h.mono
   intro x hx ξ η e
-  obtain ⟨f,_,i⟩ := realize ξ
-  obtain ⟨g,b,j⟩ := realize η
+  obtain ⟨f,_,i⟩ := realize_covector ξ
+  obtain ⟨g,b,j⟩ := realize_covector η
   obtain ⟨w,_,v,k,_⟩ := hx g b
   have P : Z.pair f w x = A.pair g g x := by
     rw [pair,i,e,← j]

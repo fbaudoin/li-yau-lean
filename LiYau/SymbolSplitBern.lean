@@ -37,16 +37,16 @@ def splitCost (A Z : DiffusionSymbol I X) (T c M : ℝ) (f : X → ℝ) (x : X) 
 
 include s
 set_option maxHeartbeats 1500000 in
-theorem split_sub {Λ : ℝ} (tr : A.BoundedOverlap Z Λ) (lΛ : 0 ≤ Λ) (co : (A.calculus s Z).Commutes)
+theorem cost_sub {Φ : X → ℝ} (tr : A.LiftControl Z g (c*T) Φ) (co : (A.calculus s Z).Commutes)
     (cd : (A.calculus s Z).CD (-R) ρ κ N)
-    (n : 0 < N) (K : 0 ≤ κ) (p : 0 < c) (C : c*(2+1000*T) ≤ 2*ρ) (MΛ : c*T*Λ ≤ 1)
+    (n : 0 < N) (K : 0 ≤ κ) (p : 0 < c) (C : c*(2+1000*T) ≤ 2*ρ)
     (j : Smooth I (Ioi 0) u) (e : ∀ t > 0, timeD u t = A.operator s (u t))
     (i : 0 < a) (l : a < t) (w : t ≤ T)
     (m : M = 1+2*|R| *T+4*κ/c) (B : ℝ) (d : CMDiff ∞ g) (y : ∀ x, g x ^ 2 ≤ 1) (x : X) :
     g x ^ 2 * (
     timeD (A.doubleBern Z u a c M B) t x - A.operator s (A.doubleBern Z u a c M B t) x) -
       A.pair (A.doubleBern Z u a c M B t) (g*g) x ≤
-      splitCost A Z T c M (u t) x * A.pair g g x := by
+      splitCost A Z T c M (u t) x * (Φ x) := by
   have P := i.trans l
   have q := j.slice P
   have H := timeD_has (j t P x)
@@ -77,21 +77,35 @@ theorem split_sub {Λ : ℝ} (tr : A.BoundedOverlap Z Λ) (lΛ : 0 ≤ Λ) (co :
   have P₁ := P.trans_le w
   have U : 0 ≤ M := by rw [m]; positivity
   have D := A.pair_nonneg g x
+  have D₀ := D.trans (tr.2.1 x)
   have Y := split_scalar (b:=1) J (Z.pair_nonneg (u t) x) p (sub_pos.mpr l)
-    ((sub_le_self t i.le).trans w) (y x) D K C (Or.inl rfl) (one_mul _)
-    (fun _ hv hv₁ => split_mix s co cd n tr lΛ K q d x hv
-      ((mul_le_mul_of_nonneg_right hv₁ lΛ).trans MΛ) (g x) (Or.inl rfl))
+    ((sub_le_self t i.le).trans w) (y x) D₀ K C (Or.inl rfl) (one_mul _)
+    (fun _ hv hv₁ => cost_mix s co cd n tr K q d x hv hv₁ (g x) (Or.inl rfl))
   rw [ite_eq_left rfl] at Y
   have V := cross_cost (g:=g x) (f:=u t x) J D (A.mixed_square g (u t) x |>.trans
     (le_of_eq (mul_comm _ _)))
-  have L₁ : max (A.pair g g x - g x ^ 2) 0 ≤ A.pair g g x :=
-    max_le (sub_le_self _ (sq_nonneg _)) D
+  have L₁ : max (Φ x - g x ^ 2) 0 ≤ Φ x :=
+    max_le (sub_le_self _ (sq_nonneg _)) D₀
   unfold splitCost splitWeight
   have Y₁ := mul_le_mul_of_nonneg_left L₁ (show 0 ≤ 1000*c*T^2*Z.pair (u t) (u t) x from
     mul_nonneg (by positivity) (Z.pair_nonneg _ _))
   have V₁ := mul_le_mul_of_nonneg_left V U
-  rw [m] at V₁ ⊢
-  linarith only [V₁,Y,Y₁]
+  have V₂ := mul_le_mul_of_nonneg_left (tr.2.1 x)
+    (mul_nonneg U (sq_nonneg (u t x)))
+  rw [m] at V₁ V₂ ⊢
+  linarith only [V₁,V₂,Y,Y₁]
+
+theorem split_sub {Λ : ℝ} (tr : A.BoundedOverlap Z Λ) (lΛ : 0 ≤ Λ) (co : (A.calculus s Z).Commutes)
+    (cd : (A.calculus s Z).CD (-R) ρ κ N)
+    (n : 0 < N) (K : 0 ≤ κ) (p : 0 < c) (C : c*(2+1000*T) ≤ 2*ρ) (MΛ : c*T*Λ ≤ 1)
+    (j : Smooth I (Ioi 0) u) (e : ∀ t > 0, timeD u t = A.operator s (u t))
+    (i : 0 < a) (l : a < t) (w : t ≤ T)
+    (m : M = 1+2*|R| *T+4*κ/c) (B : ℝ) (d : CMDiff ∞ g) (y : ∀ x, g x ^ 2 ≤ 1) (x : X) :
+    g x ^ 2 * (
+    timeD (A.doubleBern Z u a c M B) t x - A.operator s (A.doubleBern Z u a c M B t) x) -
+      A.pair (A.doubleBern Z u a c M B t) (g*g) x ≤
+      splitCost A Z T c M (u t) x * A.pair g g x := by
+  simpa only [one_mul] using cost_sub s ((tr.testCost lΛ d MΛ).control d) co cd n K p C j e i l w m B d y x
 end DiffusionSymbol
 end
 end LiYau

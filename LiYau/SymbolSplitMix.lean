@@ -1,4 +1,4 @@
-import LiYau.SymbolSplitCost
+import LiYau.SymbolLiftCost
 
 /-! # Mixing the two curvature parameters for first-order localization -/
 open Set Filter Topology MeasureTheory Metric Real
@@ -47,23 +47,18 @@ theorem split_direction (c : CMDiff ∞ f) (d : CMDiff ∞ g) (x : X)
   apply U.trans
   exact le_of_eq (by field_simp)
 
-variable {C : ℝ} (t : A.BoundedOverlap Z C) (k₀ : 0 ≤ C)
-include t k₀
 set_option maxHeartbeats 2000000 in
-/-- Localize both iterated energies without differentiating a cutoff twice.
-The coefficient b is 1 for the common squared cutoff and 2 when the
-auxiliary term has a fourth power. Only the small parameters vC ≤ 1
-are needed. The numerical constant 500 is a uniform upper bound. -/
-theorem split_mix (k : 0 ≤ κ) (c : CMDiff ∞ f) (d : CMDiff ∞ g) (x : X)
-    {v : ℝ} (p : 0 < v) (l : v*C ≤ 1) (a : ℝ) {b : ℝ} (i : b = 1 ∨ b = 2) :
+/-- Mixing two CD parameters for the differential of a single test. -/
+theorem cost_mix {V₀ : ℝ} {Φ : X → ℝ} (t : A.LiftControl Z g V₀ Φ) (k : 0 ≤ κ) (c : CMDiff ∞ f) (d : CMDiff ∞ g) (x : X)
+    {v : ℝ} (p : 0 < v) (l : v ≤ V₀) (a : ℝ) {b : ℝ} (i : b = 1 ∨ b = 2) :
     a^2*((R-2*κ/v)*G f f x + ρ*V f f x) ≤
       a^2*(L (G f f) x / 2 - G f (L f) x) + a*G g (G f f) x +
       v * (a^2*(L (V f f) x / 2 - V f (L f) x) + b*a*G g (V f f) x) +
-      500*(G f f x + v*V f f x)*G g g x := by
+      500*(G f f x + v*V f f x)*(Φ x) := by
   let lhs₀ := fun x => a^2*((R-2*κ/v)*G f f x + ρ*V f f x)
   let rhs₀ := fun x => a^2*(L (G f f) x / 2 - G f (L f) x) + a*G g (G f f) x +
       v * (a^2*(L (V f f) x / 2 - V f (L f) x) + b*a*G g (V f f) x) +
-      500*(G f f x + v*V f f x)*G g g x
+      500*(G f f x + v*V f f x)*(Φ x)
   have P₀ : Continuous lhs₀ := by
     have := (A.pair_reg c c).continuous
     have := (Z.pair_reg c c).continuous
@@ -79,23 +74,20 @@ theorem split_mix (k : 0 ≤ κ) (c : CMDiff ∞ f) (d : CMDiff ∞ g) (x : X)
     have := (Z.pair_reg c (A.op_smooth s c)).continuous
     have := (A.pair_reg d (A.pair_reg c c)).continuous
     have := (A.pair_reg d (Z.pair_reg c c)).continuous
+    have := t.1
     unfold rhs₀
     fun_prop
   -- Neither the minimizing lift nor the correction has to vary smoothly.
   -- All terms that survive the pointwise calculation are continuous.
-  refine closure_minimal (s:={x | A.OverlapAt Z C x}) ?_ (isClosed_le P₀ Q₀) (t x)
+  refine closure_minimal (s:={x | ∀ z, 0 < z → z ≤ V₀ → A.LiftCost Z g x z (Φ x)}) ?_ (isClosed_le P₀ Q₀) (t.2.2 x)
   intro x hx
   change lhs₀ x ≤ rhs₀ x
   unfold lhs₀ rhs₀
-  obtain ⟨w,y,dw,dy,E₁,E₂,E₃,E₄,E₅,E₆⟩ := overlap_probe (show A.OverlapAt Z C x from hx) d
+  obtain ⟨_,w,y,dw,dy,E₁,E₂,E₃,E₄,E₅,E₆⟩ := hx v p l
   have P := A.pair_nonneg f x
   have H := Z.pair_nonneg f x
-  have D := A.pair_nonneg g x
-  have U₁ : v*V w w x ≤ G g g x := by
-    linarith only [mul_le_mul_of_nonneg_left E₄ p.le,mul_le_mul_of_nonneg_right l D]
-  have U₂ : v*V y y x ≤ C ^ 2 * G g g x := by
-    linarith only [mul_le_mul_of_nonneg_left E₆ p.le,
-      mul_le_mul_of_nonneg_right l (A.pair_nonneg y x),E₅]
+  have D := (A.pair_nonneg g x).trans (t.2.1 x)
+  let D₀ := Φ x
   have B (n' : ℝ) (h : 0 < n') (o : n' ≤ 4*v) (r q : ℝ)
       (R₁ : r^2 ≤ 16) (Q₁ : q^2 ≤ 4) :
       a^2*((R-κ/n')*G f f x + ρ*V f f x) ≤
@@ -104,22 +96,27 @@ theorem split_mix (k : 0 ≤ κ) (c : CMDiff ∞ f) (d : CMDiff ∞ g) (x : X)
         n'*(a^2*(L (V f f) x / 2 - V f (L f) x) +
           a*(r*G g (V f f) x + q*v*V w (V f f) x) +
           a*(r*V w (G f f) x + q*v*V y (G f f) x)) +
-        500*(G f f x + v*V f f x)*G g g x := by
+        500*(G f f x + v*V f f x)*(Φ x) := by
     let u := r • w + (q*v) • y
     have du : CMDiff ∞ u := (contMDiff_const.mul dw).add (contMDiff_const.mul dy)
-    have DA : G u u x ≤ 40*G g g x :=
-      direction_cost p k₀ l R₁ Q₁ D E₃.le E₅ (A.pair_cost dw dy _ _ x)
-    have DZ : v*V u u x ≤ 40*G g g x :=
-      direction_cost p k₀ l R₁ Q₁ D U₁ U₂ (by
-        unfold u
-        linarith only [mul_le_mul_of_nonneg_left (Z.pair_cost dw dy r (q*v) x) p.le])
+    have DA : G u u x ≤ 40*D₀ :=
+      direction_cost one_pos zero_le_one (by norm_num) R₁ Q₁ D E₃
+        (Y:=v^2*G y y x) (by simpa using E₅) (by
+          unfold u
+          linarith only [A.pair_cost dw dy r (q*v) x])
+    have DZ : v*V u u x ≤ 40*D₀ :=
+      direction_cost one_pos zero_le_one (by norm_num) R₁ Q₁ D E₄
+        (Y:=v^3*V y y x) (by simpa using E₆) (by
+          unfold u
+          linarith only [mul_le_mul_of_nonneg_left (Z.pair_cost dw dy r (q*v) x) p.le])
+    unfold D₀ at DA DZ
     have S := split_direction s j cd n c du x h a
     unfold u at S
     rw [A.pair_direction dw dy _ _ (A.pair_reg c c),A.pair_direction dw dy _ _ (Z.pair_reg c c),
       Z.pair_direction dw dy _ _ (A.pair_reg c c),E₁,E₁,E₂,E₂] at S
-    have Y₁ : n'*G u u x ≤ 160*v*G g g x := by
+    have Y₁ : n'*G u u x ≤ 160*v*(Φ x) := by
       linarith only [mul_le_mul o DA (A.pair_nonneg _ _) (by positivity)]
-    have Y₂ : n'*V u u x ≤ 160*G g g x := by
+    have Y₂ : n'*V u u x ≤ 160*(Φ x) := by
       linarith only [mul_le_mul_of_nonneg_right o (Z.pair_nonneg u x),DZ]
     unfold u at DA Y₁ Y₂
     linarith only [S,mul_le_mul_of_nonneg_left Y₁ H,mul_le_mul_of_nonneg_left Y₂ P,
@@ -132,15 +129,27 @@ theorem split_mix (k : 0 ≤ κ) (c : CMDiff ∞ f) (d : CMDiff ∞ g) (x : X)
   have Q := B (4*v) (by positivity) le_rfl
   have W := B (v/2) (half_pos p) (by linarith)
   have F : 0 ≤ a^2*(κ/v)*G f f x := by positivity
-  have E : 0 ≤ G f f x * G g g x := by positivity
-  have Y : 0 ≤ v*V f f x * G g g x := by positivity
   have M : κ/(4*v) = (κ/v)/4 := by ring
   have U : κ/(v/2) = 2*(κ/v) := by ring
   have T : 2*κ/v = 2*(κ/v) := by ring
   simp only [M,U,T] at Q W ⊢
   rcases i with rfl|rfl
-  · linarith only [Q (3/2) (1/2) (by norm_num) (by norm_num),W (1/3) (-2/3) (by norm_num) (by norm_num),F,E,Y]
-  linarith only [Q (7/2) 1 (by norm_num) (by norm_num),W 0 (-4/3) (by norm_num) (by norm_num),F,E,Y]
+  · linarith only [Q (3/2) (1/2) (by norm_num) (by norm_num),W (1/3) (-2/3) (by norm_num) (by norm_num),F]
+  linarith only [Q (7/2) 1 (by norm_num) (by norm_num),W 0 (-4/3) (by norm_num) (by norm_num),F]
+variable {C : ℝ} (t : A.BoundedOverlap Z C) (k₀ : 0 ≤ C)
+include t k₀
+set_option maxHeartbeats 2000000 in
+/-- Localize both iterated energies without differentiating a cutoff twice.
+The coefficient b is 1 for the common squared cutoff and 2 when the
+auxiliary term has a fourth power. Only the small parameters vC ≤ 1
+are needed. The numerical constant 500 is a uniform upper bound. -/
+theorem split_mix (k : 0 ≤ κ) (c : CMDiff ∞ f) (d : CMDiff ∞ g) (x : X)
+    {v : ℝ} (p : 0 < v) (l : v*C ≤ 1) (a : ℝ) {b : ℝ} (i : b = 1 ∨ b = 2) :
+    a^2*((R-2*κ/v)*G f f x + ρ*V f f x) ≤
+      a^2*(L (G f f) x / 2 - G f (L f) x) + a*G g (G f f) x +
+      v * (a^2*(L (V f f) x / 2 - V f (L f) x) + b*a*G g (V f f) x) +
+      500*(G f f x + v*V f f x)*G g g x := by
+  simpa only [one_mul] using cost_mix s j cd n ((t.testCost k₀ d l).control d) k c d x p le_rfl a i
 end DiffusionSymbol
 end
 end LiYau

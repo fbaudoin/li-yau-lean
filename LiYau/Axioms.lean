@@ -1,3 +1,45 @@
+import LiYau.SymbolEffectiveCD
+import LiYau.SymbolLineAnalytic
+import LiYau.SymbolLinePoincare
+import LiYau.SymbolLineWeak
+import LiYau.SymbolRankOne
+import LiYau.SymbolDenseScalar
+import LiYau.SymbolExteriorScalar
+import LiYau.SymbolLocalContact
+import LiYau.SymbolNoEscape
+import LiYau.SymbolPolarPoint
+import LiYau.SymbolScalarAnalytic
+import LiYau.SymbolScalarContact
+import LiYau.SymbolScalarOverlap
+import LiYau.SymbolScalarRatio
+import LiYau.SymbolScalarRigidity
+import LiYau.SymbolBandAnalytic
+import LiYau.SymbolBandConsequences
+import LiYau.SymbolBandCost
+import LiYau.SymbolBandTests
+import LiYau.SymbolBandVertical
+import LiYau.SymbolBands
+import LiYau.SymbolCollarCut
+import LiYau.SymbolCollarSeq
+import LiYau.SymbolDirectional
+import LiYau.SymbolEnergyLower
+import LiYau.SymbolEnergyPass
+import LiYau.SymbolGaussianOverlap
+import LiYau.SymbolHeatTail
+import LiYau.SymbolInitialHeat
+import LiYau.SymbolLiftAnalytic
+import LiYau.SymbolLiftBand
+import LiYau.SymbolLiftCost
+import LiYau.SymbolLiftCubic
+import LiYau.SymbolLiftHeight
+import LiYau.SymbolLiftLayers
+import LiYau.SymbolLiftScale
+import LiYau.SymbolLiftTests
+import LiYau.SymbolRestart
+import LiYau.SymbolRestartBounds
+import LiYau.SymbolTestComparison
+import LiYau.SymbolWideCollar
+import LiYau.SymbolWindowTests
 import LiYau.SymbolCommonRange
 import LiYau.SymbolFirstCut
 import LiYau.SymbolFirstTest
@@ -7879,3 +7921,121 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.DiffusionSymbol.overlap_iff_common
 #print axioms LiYau.DiffusionSymbol.common_of_dense_disjoint
 #print axioms LiYau.DiffusionSymbol.split_transfer
+#print axioms LiYau.DiffusionSymbol.BandAt.windows
+#print axioms LiYau.DiffusionSymbol.band_short
+#print axioms LiYau.DiffusionSymbol.band_estimates
+#print axioms LiYau.DiffusionSymbol.band_analytic
+#print axioms LiYau.DiffusionSymbol.band_height
+#print axioms LiYau.DiffusionSymbol.band_li_yau
+#print axioms LiYau.DiffusionSymbol.gaussian_analytic
+#print axioms LiYau.DiffusionSymbol.gaussian_height
+#print axioms LiYau.DiffusionSymbol.gaussian_transfer
+#print axioms LiYau.DiffusionSymbol.gaussian_li_yau
+#print axioms LiYau.DiffusionSymbol.gaussian_poincare
+#print axioms LiYau.DiffusionSymbol.gaussian_uniform
+#print axioms LiYau.DiffusionSymbol.gaussian_weak
+#print axioms LiYau.DiffusionSymbol.gaussian_weak_nonnegative
+#print axioms LiYau.DiffusionSymbol.splitCost_nonneg
+#print axioms LiYau.DiffusionSymbol.band_cost
+#print axioms LiYau.DiffusionSymbol.band_test
+#print axioms LiYau.DiffusionSymbol.OverlapOn.test
+#print axioms LiYau.DiffusionSymbol.CollarTests.local_test
+#print axioms LiYau.DiffusionSymbol.CollarTests.global_test
+#print axioms LiYau.DiffusionSymbol.tested_vertical
+#print axioms LiYau.DiffusionSymbol.splitWeight_continuous
+#print axioms LiYau.DiffusionSymbol.vertical_scaling
+#print axioms LiYau.DiffusionSymbol.band_vertical
+#print axioms LiYau.DiffusionSymbol.two_collars
+#print axioms LiYau.DiffusionSymbol.collar_tests
+#print axioms LiYau.DiffusionSymbol.collar_seq
+#print axioms LiYau.DiffusionSymbol.cubic_of_eigen
+#print axioms LiYau.DiffusionSymbol.directional_analytic
+#print axioms LiYau.DiffusionSymbol.eigen_analytic
+#print axioms LiYau.DiffusionSymbol.layers_analytic
+#print axioms LiYau.DiffusionSymbol.weightedDiv_regular
+#print axioms LiYau.DiffusionSymbol.weightedDiv_parts
+#print axioms LiYau.DiffusionSymbol.weighted_energy_limit
+#print axioms LiYau.DiffusionSymbol.point_energy_limit
+#print axioms LiYau.DiffusionSymbol.total_energy_limit
+#print axioms LiYau.DiffusionSymbol.GaussianOverlap.band
+#print axioms LiYau.DiffusionSymbol.gaussian_of_common
+#print axioms LiYau.DiffusionSymbol.heat_tail
+#print axioms LiYau.DiffusionSymbol.horizontal_smoothing
+#print axioms LiYau.DiffusionSymbol.LiftTests.windows
+#print axioms LiYau.DiffusionSymbol.lift_analytic
+#print axioms LiYau.DiffusionSymbol.lift_height
+#print axioms LiYau.DiffusionSymbol.lift_band
+#print axioms LiYau.DiffusionSymbol.OverlapAt.cost
+#print axioms LiYau.DiffusionSymbol.liftCost_flat
+#print axioms LiYau.DiffusionSymbol.BoundedOverlap.testCost
+#print axioms LiYau.DiffusionSymbol.TestCost.control
+#print axioms LiYau.DiffusionSymbol.middle_cost
+#print axioms LiYau.DiffusionSymbol.cubic_iff_lift
+#print axioms LiYau.DiffusionSymbol.LiftCost.mono
+#print axioms LiYau.DiffusionSymbol.LiftHeight.tests
+#print axioms LiYau.DiffusionSymbol.Shells.liftHeight
+#print axioms LiYau.DiffusionSymbol.lift_of_layers
+#print axioms LiYau.DiffusionSymbol.lift_of_quadratic
+#print axioms LiYau.DiffusionSymbol.pair_rescale
+#print axioms LiYau.DiffusionSymbol.energy_rescale
+#print axioms LiYau.DiffusionSymbol.scalar_differential
+#print axioms LiYau.DiffusionSymbol.scaled_differential
+#print axioms LiYau.DiffusionSymbol.LiftCost.rescale
+#print axioms LiYau.DiffusionSymbol.LiftCost.lower
+#print axioms LiYau.DiffusionSymbol.LiftTests.control
+#print axioms LiYau.DiffusionSymbol.LiftTests.unit_test
+#print axioms LiYau.DiffusionSymbol.LiftTests.small_test
+#print axioms LiYau.DiffusionSymbol.evolve_add
+#print axioms LiYau.DiffusionSymbol.restart_sequence
+#print axioms LiYau.DiffusionSymbol.restart_bounds
+#print axioms LiYau.DiffusionSymbol.ShortBounds.global
+#print axioms LiYau.DiffusionSymbol.Comparison.tested_comparison
+#print axioms LiYau.DiffusionSymbol.wide_collars
+#print axioms LiYau.DiffusionSymbol.window_short
+#print axioms LiYau.DiffusionSymbol.window_estimates
+#print axioms LiYau.DiffusionSymbol.window_analytic
+#print axioms LiYau.DiffusionSymbol.realize_covector
+#print axioms LiYau.DiffusionSymbol.overlapAt_of_common
+#print axioms LiYau.DiffusionSymbol.cost_sub
+#print axioms LiYau.DiffusionSymbol.cost_mix
+#print axioms LiYau.DiffusionSymbol.cost_cd
+#print axioms LiYau.DiffusionSymbol.varying_time
+#print axioms LiYau.DiffusionSymbol.cost_time
+#print axioms LiYau.DiffusionSymbol.scaled_vertical
+#print axioms LiYau.DiffusionSymbol.dense_sum_analytic
+#print axioms LiYau.DiffusionSymbol.dense_proportional_analytic
+#print axioms LiYau.DiffusionSymbol.gaussian_exterior
+#print axioms LiYau.DiffusionSymbol.scalar_exterior_overlap
+#print axioms LiYau.DiffusionSymbol.ACPath.local_zero
+#print axioms LiYau.DiffusionSymbol.ACPath.scalar_ac
+#print axioms LiYau.DiffusionSymbol.ACPath.no_escape
+#print axioms LiYau.DiffusionSymbol.zero_patch
+#print axioms LiYau.DiffusionSymbol.SubunitDistance.active
+#print axioms LiYau.DiffusionSymbol.scalar_analytic
+#print axioms LiYau.DiffusionSymbol.scalar_sum_analytic
+#print axioms LiYau.DiffusionSymbol.scalar_touch
+#print axioms LiYau.DiffusionSymbol.ScalarAt.lower
+#print axioms LiYau.DiffusionSymbol.ScalarAt.common
+#print axioms LiYau.DiffusionSymbol.scalar_at_transverse
+#print axioms LiYau.DiffusionSymbol.sum_of_quadratic
+#print axioms LiYau.DiffusionSymbol.SubunitDistance.ratio
+#print axioms LiYau.DiffusionSymbol.scalar_bound
+#print axioms LiYau.DiffusionSymbol.ScalarOverlap.constant
+#print axioms LiYau.DiffusionSymbol.effective_lower
+#print axioms LiYau.DiffusionSymbol.effective_bakry
+#print axioms LiYau.DiffusionSymbol.line_effective
+#print axioms LiYau.DiffusionSymbol.line_kernel
+#print axioms LiYau.DiffusionSymbol.line_lower
+#print axioms LiYau.DiffusionSymbol.line_signed
+#print axioms LiYau.DiffusionSymbol.proportional_bakry_family
+#print axioms LiYau.DiffusionSymbol.line_bakry
+#print axioms LiYau.DiffusionSymbol.line_analytic
+#print axioms LiYau.DiffusionSymbol.line_li_yau
+#print axioms LiYau.DiffusionSymbol.line_bakry_kernel
+#print axioms LiYau.DiffusionSymbol.line_poincare
+#print axioms LiYau.DiffusionSymbol.line_uniform
+#print axioms LiYau.DiffusionSymbol.line_weak
+#print axioms LiYau.DiffusionSymbol.line_weak_nonnegative
+#print axioms LiYau.DiffusionSymbol.SubunitDistance.line_ratio
+#print axioms LiYau.DiffusionSymbol.proportional_constant
+#print axioms LiYau.DiffusionSymbol.line_constant

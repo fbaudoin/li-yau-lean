@@ -99,6 +99,8 @@ For smooth global fields and a smooth positive density on a nontrivial compact c
 
 Keep the complete polar metric, smooth density, smooth positive form kernel, commutation and generalized CD with ρ₂ > 0, κ ≥ 0 and 0 < N < ∞. The following results give ways to apply `cd_li_yau`, `cd_poincare` and `cd_weak` without separately proving conservation and pointwise heat-gradient estimates.
 
+* In model dimension one, [SymbolLineAnalytic](LiYau/SymbolLineAnalytic.lean) proves both heat assumptions for arbitrary coupling. [SymbolEffectiveCD](LiYau/SymbolEffectiveCD.lean) gives an ordinary curvature-dimension bound with effective dimension M = N(1 + κ/ρ₂) on nontrivial spaces. When ρ₁ ≥ 0 this gives the kernel estimate with M/(2t) and time derivative coefficient one. [SymbolLineWeak](LiYau/SymbolLineWeak.lean) gives this estimate and the two-symbol estimate for the same heat potential with unique initial trace. [SymbolLinePoincare](LiYau/SymbolLinePoincare.lean) gives the same-ball inequality at all radii.
+* In higher dimensions, [SymbolBandConsequences](LiYau/SymbolBandConsequences.lean) proves the heat assumptions and both manuscript corollaries under Gaussian growth on selected annuli. [SymbolDirectional](LiYau/SymbolDirectional.lean) gives a separate criterion using just one exhaustion differential. The unrestricted higher-dimensional implication for κ > 0 remains open.
 * [SymbolSplitAnalytic](LiYau/SymbolSplitAnalytic.lean) proves both heat assumptions for arbitrary κ ≥ 0 if the two symbols satisfy a uniform comparison on their common range on a dense set. This includes disjoint ranges and the case Γᶻ ≤ C Γ. The latter requires no ordinary Bakry–Émery bound. [SymbolSplitCorollaries](LiYau/SymbolSplitCorollaries.lean) gives the kernel estimate, ball Poincaré inequality and weak-solution theorem with the original constants.
 * [SymbolProportional](LiYau/SymbolProportional.lean) needs only that the auxiliary symbol equals a fixed nonnegative multiple C of the horizontal one outside some compact set. There, taking parameter 1 in generalized CD gives ordinary CD with curvature (ρ₁ − κ + ρ₂ C)/(1 + C) and dimension N(1 + C). The final Li–Yau constants are still the original generalized CD constants. On a compact manifold the exterior condition is vacuous.
 * [SymbolExteriorAnalytic](LiYau/SymbolExteriorAnalytic.lean) also works under ordinary finite-dimensional CD outside a compact set if the auxiliary energy is bounded there by a constant times the horizontal energy. [SymbolExteriorGradient](LiYau/SymbolExteriorGradient.lean) uses a comparison theorem requiring the differential inequality only where the excess is positive. The Bernstein threshold absorbs the compact region.
@@ -110,6 +112,22 @@ Keep the complete polar metric, smooth density, smooth positive form kernel, com
 Write A and Z for the maps from covectors to tangent vectors. [CommonBound](LiYau/SymbolCommonRange.lean) asks for one C ≥ 0 such that, on a dense set of points, every pair of covectors with Aη = Zξ = v satisfies η(v) ≤ C ξ(v). This compares squared lengths only for vectors belonging to both ranges. If the intersection is zero, C = 0 works. No constant rank, smooth choice of projections or uniform angle is required. For example, Z = B + a(x)A works for transverse B and a uniformly bounded nonnegative coefficient a. The transverse part may be unbounded. `overlap_iff_common` identifies this condition with `BoundedOverlap`, the lifting condition used in the proof.
 
 [SymbolSplitMix](LiYau/SymbolSplitMix.lean) combines the curvature inequalities at 4ν and ν/2. Pointwise corrections cancel the auxiliary derivatives of the cutoff. [SymbolFirstCut](LiYau/SymbolFirstCut.lean) approximates intrinsic cutoffs with a weighted error small uniformly in time. Testing with g² for the horizontal energy and g⁴ for the auxiliary energy gives [integrated auxiliary energy](LiYau/SymbolSplitVertical.lean). A second test with g² for both terms gives the pointwise bounds. Neither step requires an estimate on Lg. The resulting smooth proper function depends only on the horizontal geometry in its defining bounds. Thus `split_transfer` can use one admissible auxiliary symbol to prove both heat properties for another commuting CD symbol with the same horizontal operator.
+
+#### Growth on distant annuli
+
+[GaussianOverlap](LiYau/SymbolGaussianOverlap.lean) fixes a pole o and B ≥ 0. For arbitrarily large R, require the common-direction comparison above with C = exp(BR²) on a dense subset of the annulus
+
+    2R + 1 < dist(x,o) < 2R + 1 + exp(−BR²).
+
+There is no comparison requirement between the selected annuli. The global bound exp(B(1 + dist(x,o)²)) on a dense set suffices by `gaussian_of_common`. The pole and growth rate do not enter the final Li–Yau constants. See `gaussian_li_yau`, `gaussian_poincare`, `gaussian_uniform`, `gaussian_weak` and `gaussian_weak_nonnegative`.
+
+[SymbolHeatTail](LiYau/SymbolHeatTail.lean) controls the squared solution and its horizontal energy outside the inner radius for smooth compactly supported data. [SymbolBandCost](LiYau/SymbolBandCost.lean) bounds the integrated cutoff error by a multiple of C¹¹ exp(−R²/(4T)) for bands of width proportional to 1/C. Enlarging the exponent from B to B + 1 allows the required width. A short enough T absorbs that growth. [SymbolRestartBounds](LiYau/SymbolRestartBounds.lean) extends the estimates to later times by restarting with truncated data and passing to the limit.
+
+#### Rigidity and directional tests
+
+* [SymbolDenseScalar](LiYau/SymbolDenseScalar.lean) allows Z = B₀ + aA on a dense subset outside a compact set, where the smooth nonnegative symbol B₀ is transverse to A everywhere outside that set. It suffices to have the equality of quadratic energies for every smooth function at each such point. No factor is prescribed. [SymbolPolarPoint](LiYau/SymbolPolarPoint.lean) proves A is nonzero at every point of a nontrivial space with finite subunit distances. This recovers the factor locally as a continuous ratio. [SymbolScalarRigidity](LiYau/SymbolScalarRigidity.lean) uses contact tests and commutation to bound it at infinity. With global proportionality on a dense set, `proportional_constant` gives one nonnegative constant.
+* [SymbolLiftCubic](LiYau/SymbolLiftCubic.lean) tests a covector ξ using representatives w, y with Aw = Aξ and Zw = Ay. It bounds just ξ(Aξ) and y(Zy). For a smooth positive f with compact sublevel sets, `directional_analytic` asks that both costs for ξ = df be at most C f² on a dense set. For example, Z df = 0 and Γ(f) ≤ C f² suffice. No bound on Lf enters this criterion.
+* In `layers_analytic`, use separated open level bands (aᵢ, aᵢ + Wᵢ) with the sublevels at aᵢ covering the space. The endpoint costs can be as large as Dᵢ² on a dense subset of each band if the partial sums of Wᵢ/Dᵢ are unbounded. [SymbolLiftHeight](LiYau/SymbolLiftHeight.lean) assembles the cutoffs without intersecting the dense sets.
 
 #### Spatial criteria
 
@@ -125,7 +143,7 @@ Write A and Z for the maps from covectors to tangent vectors. [CommonBound](LiYa
 
 [SymbolAnalyticIff](LiYau/SymbolAnalyticIff.lean) proves `analytic_iff_fourth`. The two standing heat assumptions together are equivalent to uniform bounds on the spatial integrals of Γ(Pₜf)² and Γᶻ(Pₜf)² on each closed positive-time interval for each smooth compactly supported f. Here Γᶻ denotes the auxiliary energy. No bound at time zero is required. With both pointwise gradient bounds given, conservation is equivalent to finite integrated auxiliary energy on those intervals. The general derivation of the fourth moments from generalized CD and commutation alone remains open in this formalization.
 
-Run `lake env lean tools/CDAnalytic.lean` for the dense disjointness, domination, partial overlap, exhaustion, zero-coupling, Poincaré, positive weak solution and compact examples.
+Run `lake env lean tools/CDAnalytic.lean` for checked examples including dimension one, Gaussian growth, exterior scalar sums, first-order exhaustion tests and positive weak solutions.
 
 ### Ordinary curvature-dimension bounds
 
@@ -300,7 +318,7 @@ positive radius the doubling ratios are unbounded over centers. At each
 positive time even an arbitrary finite additive cost cannot give the kernel
 Li–Yau estimate for any nonnegative time derivative coefficient.
 
-[The axiom audit](LiYau/Axioms.lean) checks 4,837 named declarations.
+[The axiom audit](LiYau/Axioms.lean) checks 4,955 named declarations.
 Four use no axioms. The others depend only on `propext`, `Classical.choice`
 and `Quot.sound`. The hypotheses supplied through structures remain explicit.
 

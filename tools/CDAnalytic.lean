@@ -1,3 +1,7 @@
+import LiYau.SymbolLineWeak
+import LiYau.SymbolLinePoincare
+import LiYau.SymbolDirectional
+import LiYau.SymbolDenseScalar
 import LiYau.SymbolSplitCorollaries
 import LiYau.SymbolProjection
 import LiYau.SymbolRadialAnalytic
@@ -35,6 +39,66 @@ include K d q
 variable {Z : DiffusionSymbol I X} {ρ κ ρ₁ : ℝ}
   (j : (A.calculus s Z).Commutes) (cd : (A.calculus s Z).CD (-ρ₁) ρ κ N)
   (n : 0 < N) (y : 0 < ρ) (k : 0 ≤ κ)
+
+/- No auxiliary comparison in dimension one. In nonnegative curvature
+the ordinary inequality has time derivative coefficient one. -/
+include j cd n y k in
+example [Nontrivial X] (m : Module.finrank ℝ E = 1) (r : 0 ≤ ρ₁) :
+    A.PointwiseLY p (N*(1+κ/ρ)/2) 0 1 :=
+  line_kernel s d q K j cd n y k m r
+
+include j cd n y k in
+example (m : Module.finrank ℝ E = 1) :
+    A.GradientBounds Z μ p ∧ (∀ t > 0, ∀ x, (∫ y, p t x y ∂μ) = 1) :=
+  line_analytic s d q K j cd n y k m
+
+/- The common-length ratio can have Gaussian growth. -/
+include j cd n y k in
+example {B : ℝ} (b : 0 ≤ B) (o : X)
+    (h : Dense {x : X | ∀ ξ η : TangentSpace I x →L[ℝ] ℝ, Z.map x ξ = A.map x η →
+      η (A.map x η) ≤ exp (B*(1+dist x o ^ 2))*ξ (Z.map x ξ)}) :
+    let b := dimensionFactor κ ρ
+    0 < BG.A b N ∧ 1 ≤ BG.delta b ∧
+      A.PointwiseLY p (BG.A b N) (BG.A b N * max 0 (-ρ₁)) (BG.delta b) :=
+  gaussian_li_yau s d q K j cd n y k (gaussian_of_common b h)
+
+/- A proper function annihilated by Z, with no bound on its Laplacian.
+There is no comparison assumption in the remaining directions. -/
+include j cd n y k in
+example {C : ℝ} (h : CMDiff ∞ f) (p₀ : ∀ x, 0 < f x)
+    (l : ∀ r : ℝ, IsCompact {x | f x ≤ r})
+    (b : ∀ x, A.pair f f x ≤ C*f x^2) (z : ∀ x, Z.map x (mvfderiv I f x) = 0) :
+    A.GradientBounds Z μ p ∧ (∀ t > 0, ∀ x, (∫ y, p t x y ∂μ) = 1) := by
+  apply eigen_analytic s d q K j cd n y k h p₀ l (C:=C)
+  intro x
+  apply subset_closure
+  exact ⟨0,by rw [z,zero_smul],b x,by simpa using (A.pair_nonneg f x).trans (b x)⟩
+
+/- Pointwise proportionality on a dense part of the exterior.
+There is no chosen scalar function. -/
+include j cd n y k in
+example {D : Set X} (m : IsCompact D) (B : DiffusionSymbol I X) (t : A.Transverse B)
+    (h : Dᶜ ⊆ closure {x | ∃ r : ℝ, ∀ f : X → ℝ, CMDiff ∞ f →
+      Z.pair f f x = B.pair f f x + r*A.pair f f x}) :
+    A.HasHeight s :=
+  (analytic_iff_height s d q K j cd n y k).mp
+    (dense_sum_analytic s d q K j cd n y k B m (fun x _ => t x) h)
+
+/- The comparison on thin annuli suffices for positive weak solutions. -/
+include j cd n y k in
+example [Nonempty X] {u : ℝ → X → ℝ} {T : ℝ} {o : X} (h : A.GaussianOverlap Z o)
+    (jT : 0 < T) (v : letI := s.locallyFinite; (A.form μ).PositiveWeak T u) :
+    letI := s.locallyFinite
+    letI := s.full
+    let b := dimensionFactor κ ρ
+    ∃ τ : Measure X, PositiveTrace μ p (Ioo 0 T) u τ ∧
+      (∀ η, PositiveTrace μ p (Ioo 0 T) u η → η = τ) ∧
+      let U := fun t x => ∫ y, p t x y ∂τ
+      (A.dirichlet s).SolutionLY (A.isClosure s).dominant T
+        (BG.A b N) (BG.A b N * max 0 (-ρ₁)) (BG.delta b) u U ∧
+      ∀ t ∈ Ioo 0 T, ∀ x, A.TwoAt Z U t ((2*ρ/3)*t)
+        (BG.coeff b (-ρ₁) t) (BG.errorTerm b N (-ρ₁) t) x :=
+  gaussian_weak s d q K j cd n y k h jT v
 
 /- Rank jumps are allowed off the dense set. -/
 include j cd n y k in
