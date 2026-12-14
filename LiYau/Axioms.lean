@@ -1,3 +1,6 @@
+import LiYau.MainTheorems
+import LiYau.ThreePageTest
+import LiYau.PoissonCompatibility
 import LiYau.SymbolEffectiveCD
 import LiYau.SymbolLineAnalytic
 import LiYau.SymbolLinePoincare
@@ -8039,3 +8042,20 @@ should appear; all paper-specific inputs are hypotheses (fields of `EnergyStruct
 #print axioms LiYau.DiffusionSymbol.SubunitDistance.line_ratio
 #print axioms LiYau.DiffusionSymbol.proportional_constant
 #print axioms LiYau.DiffusionSymbol.line_constant
+#print axioms LiYau.Main.A_conservative
+#print axioms LiYau.Main.A_volume
+#print axioms LiYau.Main.A_entropy
+#print axioms LiYau.Main.A_gaussian
+#print axioms LiYau.Main.A_poincare
+#print axioms LiYau.Main.B_kernel
+#print axioms LiYau.Main.B_domain
+#print axioms LiYau.Main.C
+#print axioms LiYau.Main.D
+#print axioms LiYau.Main.C_strip
+#print axioms LiYau.Main.C_forever
+#print axioms LiYau.Main.E
+#print axioms LiYau.Main.E_carnot
+#print axioms LiYau.Book.threePageTest
+#print axioms LiYau.PoissonScope.nonBorel
+#print axioms LiYau.PoissonScope.noUnrestricted
+#print axioms LiYau.PoissonScope.noLinkAcceptsRegular

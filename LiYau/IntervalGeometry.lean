@@ -50,7 +50,7 @@ theorem cheng_yau_all (R : ℝ) (hr : 0 < R) :
 
 /-- The extension axiom of the original IIKernel forces every function
 to be Borel, already by taking the empty open set. -/
-theorem no_iiKernel (G : IIKernel X) : False := by
+theorem no_iiKernel (G : IIKernel X .unrestricted) : False := by
   obtain ⟨f,hf⟩ := exists_nonborel
   have h := G.Poisson_ae ∅ _ f _ isOpen_empty (G.Poisson_const ∅ isOpen_empty 0)
     (ae_of_all _ fun _ hx => False.elim hx)

@@ -91,7 +91,7 @@ end IIKernel
 
 /-- `IIKernel` with the two facts of Step 6 of Proposition `local-poisson` on a compact space. -/
 structure IICKernel (X : Type*) [MetricSpace X] [MeasurableSpace X]
-    (scope : PoissonScope := .unrestricted) extends IIKernel X scope where
+    (scope : PoissonScope := .borel) extends IIKernel X scope where
   /-- On a compact space, a bounded weak solution of `Lf = g` on `X` lies in `Dom(L)`
   (`1 ∈ 𝓕`, `𝓕_loc(X) = 𝓕`, and the weak equation holds against all of `𝓕`). -/
   poisson_dom : IsCompact (univ : Set X) → ∀ (f g : X → ℝ) (M M' : ℝ), S.Poisson univ f g →

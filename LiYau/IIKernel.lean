@@ -166,7 +166,7 @@ lemma PoissonScope.apply {scope : PoissonScope} {P Q : Prop}
 
 /-- `CYKernel` with the facts used in Section 6.5, `sec:rev-ii`. -/
 structure IIKernel (X : Type*) [MetricSpace X] [MeasurableSpace X]
-    (scope : PoissonScope := .unrestricted) extends CYKernel X where
+    (scope : PoissonScope := .borel) extends CYKernel X where
   Poisson_Floc : ∀ U f g, S.Poisson U f g → scope.require (IsOpen U) (Floc U f)
   Poisson_lin : ∀ U f g f' g', ∀ a b : ℝ, S.Poisson U f g → S.Poisson U f' g' →
     S.Poisson U (fun x => a * f x + b * f' x) (fun x => a * g x + b * g' x)

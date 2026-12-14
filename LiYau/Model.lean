@@ -87,7 +87,7 @@ noncomputable abbrev S1 : SolClass Unit where
   chain_log := fun _ _ _ _ _ _ => ae_of_all _ fun _ => by simp
 
 /-- The kernel interface up to `IICKernel` on the one-point space. -/
-noncomputable abbrev M : IICKernel Unit where
+noncomputable abbrev M : IICKernel Unit .unrestricted where
   μ := Measure.dirac ()
   isOpenPosMeasure := ⟨fun U _ hne => by
     obtain ⟨y, hy⟩ := hne; cases y; rw [Measure.dirac_apply_of_mem hy]; exact one_ne_zero⟩
@@ -427,7 +427,7 @@ noncomputable def T1 : TimeChange M.toIIKernel M.toIIKernel where
 
 /-- Summary: all interface structures are inhabited (on the one-point space). -/
 theorem consistent :
-    Nonempty (IICKernel Unit) ∧ Nonempty (CDKernel Unit) ∧ Nonempty (ScoreKernel Unit) ∧
+    Nonempty (IICKernel Unit .unrestricted) ∧ Nonempty (CDKernel Unit) ∧ Nonempty (ScoreKernel Unit) ∧
     Nonempty (TimeChange M.toIIKernel M.toIIKernel) ∧
     Nonempty (SolClass.WeakSolData M.toLinkKernel.S) :=
   ⟨⟨M⟩, ⟨MCD⟩, ⟨M.toLinkKernel.toScoreKernel⟩, ⟨T1⟩, ⟨MW⟩⟩
