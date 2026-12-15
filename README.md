@@ -95,6 +95,20 @@ The preprint by Fabrice Baudoin and Guang Yang is listed as
 For the formalization, use the [software citation](CITATION.cff) and include
 the tag or commit you used.
 
+## Funding
+
+![Funded by the European Union — European Research Council](docs/assets/eu-erc.svg)
+
+This work is supported by the European Research Council (ERC) through the
+[RanGe project](https://cordis.europa.eu/project/id/101199772)
+(*Random dynamics and Geometric analysis*, grant agreement No. 101199772)
+under the European Union’s Horizon Europe programme.
+
+Funded by the European Union. Views and opinions expressed are however those
+of the author(s) only and do not necessarily reflect those of the European
+Union or the European Research Council Executive Agency. Neither the European
+Union nor the granting authority can be held responsible for them.
+
 ## License
 
 The Lean formalization and supporting scripts are licensed under the
