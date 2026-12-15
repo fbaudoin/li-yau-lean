@@ -1,4 +1,4 @@
-"""Audit the LiYau library from a checkout with the pinned Lake dependencies."""
+"""Check the manuscript index, build LiYau, audit its proofs and run the examples."""
 
 import argparse
 import filecmp
@@ -7,11 +7,14 @@ import os
 from pathlib import Path
 import re
 import subprocess
+import sys
 from tempfile import TemporaryDirectory
 
 
 ROOT = Path(__file__).resolve().parents[1]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
+EXAMPLES = ("LiYau/Basic.lean", "docs/ThreePages.lean",
+            "tools/BakryPoincare.lean", "tools/CDAnalytic.lean")
 
 
 def capture(args, env):
@@ -25,12 +28,15 @@ def capture(args, env):
 
 def sources():
     files = {"LiYau": Path("LiYau.lean")}
-    for path in Path("LiYau").rglob("*.lean"):
+    for path in sorted(Path("LiYau").rglob("*.lean")):
         files[".".join(path.with_suffix("").parts)] = path
     deps = {}
     for name, path in files.items():
-        deps[name] = set(re.findall(r"^(?:public )?import (LiYau\.\w+(?:\.\w+)*)$",
-                                    path.read_text(), re.M))
+        deps[name] = set(re.findall(r"^(?:public )?import (LiYau(?:\.\w+)*)[ \t]*$",
+                                    path.read_text(encoding="utf-8"), re.M))
+        unknown = deps[name] - files.keys()
+        if unknown:
+            raise SystemExit(f"{path} imports missing modules: {sorted(unknown)}")
     # Basic is the standalone smoke test. Axioms is the other Lake target.
     missing = set(files) - deps["LiYau"] - {"LiYau", "LiYau.Basic", "LiYau.Axioms"}
     if missing:
@@ -39,7 +45,8 @@ def sources():
 
 
 def named_checks(output):
-    expected = re.findall(r"^#print axioms (\S+)", Path("LiYau/Axioms.lean").read_text(), re.M)
+    expected = re.findall(r"^#print axioms (\S+)",
+                          Path("LiYau/Axioms.lean").read_text(encoding="utf-8"), re.M)
     found = re.findall(r"^'(.+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])",
                        output, re.M)
     if not expected or sorted(expected) != sorted(name for name, _ in found):
@@ -77,9 +84,13 @@ def rebuild(files, env, target):
         log = capture([*cmd, "-o", output, path], env)
         if name == "LiYau.Axioms":
             named_checks(log)
-    subprocess.run([*cmd, "tools/CheckAxioms.lean"], env=env, check=True)
-    subprocess.run([*cmd, "tools/CheckRoutes.lean"], env=env, check=True)
+    check_library(cmd, env)
     compare_statements(lake_env, env, target)
+
+
+def check_library(cmd, env):
+    for check in ("tools/CheckAxioms.lean", "tools/CheckRoutes.lean"):
+        subprocess.run([*cmd, check], env=env, check=True)
 
 
 def replay(files, env):
@@ -102,15 +113,20 @@ def main():
                         help="also replay the Lake-built project modules against their imports")
     args = parser.parse_args()
     os.chdir(ROOT)
+    subprocess.run([sys.executable, "docs/check_index.py"], check=True)
     files = sources()
-    env = dict(os.environ, LEAN_NUM_THREADS="1")
-    print("Building LiYau and LiYau.Axioms", flush=True)
-    capture(["lake", "build", "LiYau", "LiYau.Axioms"], env)
-    env["LEAN_PATH"] = capture(["lake", "env", "printenv", "LEAN_PATH"], env).strip()
+    print(f"Checked imports for {len(files)} source files. Building LiYau and LiYau.Axioms.",
+          flush=True)
+    # Stream Lake's progress during a cold build. Use a single thread for the checks.
+    subprocess.run(["lake", "build", "LiYau", "LiYau.Axioms"], check=True)
+    lean_path = capture(["lake", "env", "printenv", "LEAN_PATH"], os.environ).strip()
+    env = dict(os.environ, LEAN_NUM_THREADS="1", LEAN_PATH=lean_path)
     named_checks(capture(["lean", "-DautoImplicit=false", "-DrelaxedAutoImplicit=false",
                           "LiYau/Axioms.lean"], env))
-    subprocess.run(["lean", "tools/CheckAxioms.lean"], env=env, check=True)
-    subprocess.run(["lean", "tools/CheckRoutes.lean"], env=env, check=True)
+    check_library(["lean"], env)
+    for path in EXAMPLES:
+        print(f"Checking {path}", flush=True)
+        subprocess.run(["lean", "-DwarningAsError=true", path], env=env, check=True)
     if args.trust_zero:
         with TemporaryDirectory(prefix="liyau-audit-") as tmp:
             rebuild(files, env, Path(tmp).resolve())

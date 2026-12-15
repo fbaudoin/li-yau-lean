@@ -13,7 +13,7 @@ rev = "1af15f2b531d92aedd656300658bf097bbc2c473"
 [[require]]
 name = "mathlib"
 scope = "leanprover-community"
-rev = "master"
+rev = "2496be756e832a232c402216f47759001af550f5"
 
 [[lean_lib]]
 name = "LiYau"

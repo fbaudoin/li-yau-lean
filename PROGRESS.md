@@ -1,85 +1,81 @@
-# Li–Yau formalization · 14 December 2026
+# Li–Yau verification record
 
-The [manuscript audit](docs/MANUSCRIPT.md) compares A–E clause by clause and
-indexes all 28 theorem, proposition and corollary statements in the reference TeX.
-The [proof blueprint](docs/BLUEPRINT.md) traces the implications and constants.
-Use the [release notes](docs/RELEASE.md) to reproduce the checks.
-The [earlier development notes](docs/history/through-9f88cc4.md) record the history of the proofs.
+See the [main theorem table](README.md#main-theorems), [paper comparison](docs/MANUSCRIPT.md),
+[proof guide](docs/BLUEPRINT.md) and [verification commands](docs/RELEASE.md).
 
-## What to read
+## Current manuscript
 
-Compare [the manuscript](tex%20version/Li_Yau_formalized.tex) with
-[MainTheorems](LiYau/MainTheorems.lean) and the [theorem table](README.md#main-theorems-lean-against-the-paper).
-A and B use the complete intrinsic form, its heat kernel and the stated Li–Yau estimate.
-C and D compare conditions uniformly over a set of radii. C also gives a single
-representative for positive weak solutions on the infinite strip. E uses a
-bracket-generating family and polynomial growth. Its Carnot case gives a
-dimension-only constant.
+The numbered statements follow the [bundled TeX](tex%20version/Li_Yau_formalized.tex).
+[MainTheorems](LiYau/MainTheorems.lean) contains the 18 fixed-space declarations.
+[AcrossSpaces](LiYau/AcrossSpaces.lean) adds `Main.CD_family` and `Main.hub_costs`.
+[CompactCylinder](LiYau/CompactCylinder.lean) derives Proposition 5.3 using
+only subcylinders of the given compact cylinder. The [four books](LiYau/BookFamily.lean)
+supply an example in which the least common time coefficient is 4.
 
-[ThreePageTest](LiYau/ThreePageTest.lean) specializes the equivalences to three
-Euclidean half-planes glued at their boundary. The explicit estimate with
-(A, Λ, δ) = (10, 0, 4) yields all five other conditions of C and all three
-conditions of D at every radius.
+[Kernel.kernel_gradient_version](LiYau/KernelGradientVersion.lean) makes
+all of Lemma 2.5(a) explicit. At fixed positive time, the nonnegative
+Borel function works for every pole. Fubini gives uniqueness modulo the
+product measure. This supplements `slope_version` and preserves the
+existing API. The index distinguishes this conclusion from the weaker
+property required by the historical kernel interface.
 
-## Interface changes
+[Kernel.score_bound](LiYau/FormScore.lean) gives Corollary 4.6 on
+the intrinsic form. The proof takes the logarithmic estimate in
+[EntropyKernel.score](LiYau/LogTimeUpper.lean#L695), bounds
+2 log(1 + √(Λt)) by 1 + Λt and takes square roots. The same constant
+works for all positive times, all poles and all Λ ≥ 0 at fixed A and δ.
 
-The default for both `IIKernel` and `IICKernel` is now `.borel`. When migrating
-existing proofs, provide measurability for a replacement representative and
-openness for local form membership. The historical one-point model explicitly
-selects `.unrestricted`.
+### Local verification of the revised manuscript
 
-[PoissonCompatibility](LiYau/PoissonCompatibility.lean) proves two separate
-obstructions on any nontrivial geodesic Borel metric space. The unrestricted
-extension law forces every real function to be measurable. Even with the
-new default, a `LinkKernel` cannot accept **all** regular solutions via
-`FormData.AcceptsRegular`. Both contradictions use the empty open set.
-Use the intrinsic form results above for the manuscript. The interval
-realizes the new default via `Interval.partIICKernel`.
-
-## Publication candidate
-
-[91c7fca](https://github.com/fbaudoin/li-yau-lean/commit/91c7fcadc726dd0ae3a4f379e7de7ad0108bb520)
-adds five statements to the previous 13. A_limsup gives the entropy bound.
-C_essential and D_essential express bounds on a.e. representatives.
-D_regular proves equivalence of the smooth patch and cutoff definitions.
-D_weak supplies the same constants for regular solutions and the weak extension.
-[ThreePages.lean](docs/ThreePages.lean) exercises the new public statements.
-All 4,972 previously audited names remain. Comparing their encoded types found
-only two binder name changes, including the compatibility alias described
-in the release notes.
-
-### Verification on 14 December 2026
-
-[GitHub Actions run 49323216874](https://github.com/fbaudoin/li-yau-lean/actions/runs/49323216874)
-passed on the publication branch with the pinned Lean sources. The workflow
-used Lean 4.37.0-rc2 and the dependencies in `lake-manifest.json`.
+After `lake exe cache get`, the [default audit](tools/audit.py)
+(`python3 -u tools/audit.py`) passed on Linux with Lean 4.37.0-rc2.
 
 | Check | Result |
 |---|---|
-| `lake build LiYau LiYau.Axioms` | 22,465 jobs passed locally and on GitHub. Both former project linter warnings were resolved. Dependencies have their own warnings. |
-| `python3 tools/audit.py` | 4,977 named checks, four axiom-free. The library scan covered 19,676 constants including 12,503 theorems in 2,007 modules. Only `propext`, `Classical.choice` and `Quot.sound` appeared. |
-| Proof dependencies | 18 main statements and five related results. The check traversed 123 declarations for types and 5,315 for types and proofs combined. |
-| Trust-zero rebuild | 2,009 project sources compiled with asynchronous elaboration disabled. The axiom and route checks passed. All 4,977 named statement encodings matched the Lake build. |
-| Kernel replay | `python3 tools/audit.py --replay` checked 2,008 Lake modules including the named audit. The standalone Basic test is separate. |
-| Examples | `docs/ThreePages.lean`, `LiYau/Basic.lean`, `tools/BakryPoincare.lean` and `tools/CDAnalytic.lean` passed locally with warnings treated as errors. |
-| Manuscript inventory | `python3 docs/check_index.py` matched 28 labeled results and all 18 main declarations. |
+| [Manuscript index](docs/MANUSCRIPT.md#statement-index) | 28 results and 20 main declarations. Lean confirmed all 28 primary source links. The numbering matched the LaTeX labels. A second PDF build reproduced the text and word positions on all 73 pages. |
+| `lake build LiYau LiYau.Axioms` | 22,475 jobs. Only the upstream DirichletForms package emitted linter warnings. |
+| [Named checks](LiYau/Axioms.lean) | 4,993 checks, including four with no axiom dependencies. |
+| [Library scan](tools/CheckAxioms.lean) | 19,801 constants including 12,583 theorems across 2,012 modules. Only `propext`, `Classical.choice` and `Quot.sound` occurred as axioms. |
+| [Dependency checks](tools/CheckRoutes.lean) | 308 declarations through types and 8,147 through types and proofs. No forbidden dependencies. |
+| Examples | All four files passed with warnings treated as errors, including the [uniform estimate for four books](docs/ThreePages.lean). |
 
-The trust-zero build generated 19,570 library constants. Generated helpers
-vary with elaboration mode. Both checks reuse compiled dependencies, including
-Mathlib. The [previous verification](https://github.com/fbaudoin/li-yau-lean/blob/0bdbde6124209626e83474182d98cea263f14cef/PROGRESS.md)
-also covered a separate replay of 34 DirichletForms modules.
+[RecordStatements](tools/RecordStatements.lean) gave identical types and
+universe parameters for all 4,990 entries previously checked at `7634bff`.
+The three new checks cover the two results above and the existing
+[Tree.Atlas.all_radii](LiYau/TreeAhlfors.lean).
 
-The next publication step is external mathematical review, particularly
-the quantitative dependencies and regularity conventions in the
-[referee checklist](docs/MANUSCRIPT.md#checks-for-an-external-referee).
+An additional `--trust=0` check with asynchronous elaboration disabled
+rebuilt 44 files, including all 21 modules defining the indexed results,
+both new modules, the library root and the named audit. It reused the
+other Lake outputs. All 4,993 named types and universe parameters matched
+the normal build. The library scan passed with 19,800 constants. Differences
+in names were confined to generated `_simp` and `_proof` helpers. The net
+difference of one theorem came from [LogTimeUpper](LiYau/LogTimeUpper.lean).
 
-### Reproducing the checks
+The pinned `leanchecker-paranoid` also replayed 43 Lake modules, covering
+the same selection except for the root import file. The optional
+[library-wide trust-zero rebuild and replay](docs/RELEASE.md#optional-checks)
+were not repeated in full on this revision.
 
-Run `lake exe cache get`, then `python3 tools/audit.py`. The latter builds
-both Lake targets, checks the named results and the full library for unexpected
-axioms, and checks proof dependencies with [CheckRoutes](tools/CheckRoutes.lean).
-The optional flags `--trust-zero` and `--replay` run the two longer checks.
-The [workflow](.github/workflows/lean.yml) retains logs as artifacts.
+### Earlier verification
+
+| Revision | Scope |
+|---|---|
+| [7634bff](https://github.com/fbaudoin/li-yau-lean/commit/7634bfff133b7760e8d1184945c86b6b11c03b89) | [GitHub Actions](https://github.com/fbaudoin/li-yau-lean/actions/runs/49386152262) passed 22,471 build jobs, 4,990 named checks and the scan of 19,795 constants in 2,010 modules. The dependency check reached 291 declarations through types and 8,105 through types and proofs. This predates the new kernel-gradient statement. |
+| [v1.0.0-rc.1](https://github.com/fbaudoin/li-yau-lean/tree/v1.0.0-rc.1) | The [earlier record](https://github.com/fbaudoin/li-yau-lean/blob/06351a0455f380793dbad201a45b9fec0836eb88/PROGRESS.md) documents a trust-zero comparison of 4,977 named statements and replay of 2,008 modules. This predates the uniform theorems. |
+
+The [development history](docs/history/through-9f88cc4.md) records earlier
+experiments. For the limits of the older interfaces, see
+[PoissonCompatibility](LiYau/PoissonCompatibility.lean) and the
+[historical field audit](docs/INTERFACES.md#field-audit).
+
+## Mathematical review
+
+The [referee checklist](docs/MANUSCRIPT.md#checks-for-an-external-referee)
+identifies the remaining interpretation questions. In particular, review
+the normalization of the Lie group metric, the regularity of weak solutions
+and the quantitative implications in C and D. The proof of the generalized
+curvature-dimension application retains its standing analytic assumptions.
 
 ## Next mathematical question
 

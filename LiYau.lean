@@ -1558,6 +1558,7 @@ import LiYau.FormSlopeHeat
 import LiYau.FormIntrinsicB
 import LiYau.FormTKernel
 import LiYau.FormKernelSlope
+import LiYau.KernelGradientVersion
 import LiYau.FormDominated
 import LiYau.FormPatchClosed
 import LiYau.FormPatchLimit
@@ -1579,6 +1580,7 @@ import LiYau.FormOrbitConverse
 import LiYau.FormInitialData
 import LiYau.FormInitial
 import LiYau.FormEntropyKernel
+import LiYau.FormScore
 import LiYau.FormEntropyPair
 import LiYau.FormEntropyEstimate
 import LiYau.FormEntropyLift

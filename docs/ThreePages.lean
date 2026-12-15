@@ -1,9 +1,9 @@
-import LiYau.BookTheorem
+import LiYau.BookFamily
 import LiYau.MainTheorems
 
 /-! Run with `lake env lean docs/ThreePages.lean` after building the library.
 The book has three half-planes, so d = 1 is the dimension along the spine.
-Use the optimal coefficient δ = 4. -/
+Use the optimal coefficient δ = 4. The last example varies the book and the scale. -/
 
 open Set MeasureTheory Metric LiYau LiYau.FormData.IsDirichlet
 namespace LiYau.Book
@@ -43,5 +43,12 @@ example (S : Set ℝ) :
   have ly := (Main.D_essential h d m K S).mpr phi
   obtain ⟨B,Δ,c,e,w⟩ := Main.D_weak h d m K ly
   exact ⟨(Main.C h d m K S).1.mp ly,B,Δ,c,e,fun R i hr => (w R i hr).1⟩
+
+-- A single doubling and Gaussian gradient constant works for all four books
+-- (two or three pages, each a ray or a half-plane) and every positive radius.
+example : ScaleTest.WithDoubling sample ScaleTest.Gaussian := by
+  have ly : ScaleTest.LY sample := ⟨10, 4, by norm_num, by norm_num, sample_bound⟩
+  obtain ⟨_, _, _, gaussian, _⟩ := Main.CD_family sample
+  exact gaussian.mp ly
 
 end LiYau.Book

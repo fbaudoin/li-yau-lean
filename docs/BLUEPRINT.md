@@ -1,7 +1,8 @@
 # How the Li–Yau proofs fit together
 
-Start with the [18 statements](../LiYau/MainTheorems.lean) and the
-[manuscript audit](MANUSCRIPT.md). This guide explains the main implications.
+Start with the [18 fixed-space statements](../LiYau/MainTheorems.lean),
+the [two uniform results](../LiYau/AcrossSpaces.lean#L352) and the
+[manuscript comparison](MANUSCRIPT.md). This guide explains the main implications.
 The arrows show mathematical dependencies. They omit many intermediate lemmas.
 
 ```mermaid
@@ -64,6 +65,9 @@ both types and proof terms within the project.
   same-ball Poincaré statement. This includes the endpoint q = 1.
 * The [logarithmic derivative estimate](../LiYau/LogTimeUpper.lean) and
   [gradient estimate](../LiYau/GradientGaussian.lean) lead to B(a).
+  For Corollary 4.6, [FormScore](../LiYau/FormScore.lean) converts the
+  logarithmic bound to the paper's square-root estimate. For the gradient
+  in Lemma 2.5(a), see [KernelGradientVersion](../LiYau/KernelGradientVersion.lean).
   The proof of B(b) uses a weighted estimate and extends from bounded
   core data to the full domain. Inspect the approximation and subsequence
   argument in [FormIntrinsicBF](../LiYau/FormIntrinsicBF.lean). The input
@@ -73,6 +77,15 @@ both types and proof terms within the project.
 
 Fix one positive R. In the forward direction take Λ = A/R². In each
 uniform statement the same constants must work for all R in the family.
+
+For the dependence on the space, [ScaleTest](../LiYau/AcrossSpaces.lean)
+packages a space, form, kernel and positive radius. Fix input constants
+and collect every test that satisfies the chosen hypothesis with those
+constants. [CD_family](../LiYau/AcrossSpaces.lean#L358) chooses output
+constants for that entire set. In particular the Gaussian-to-smoothing
+implication uses the same [annular sum](../LiYau/RevVol.lean) for all tests
+with the same input bound. In the reverse direction from D(a), a radius
+loss α contributes the factor 1/α² to the defect.
 
 | Implication | How to check quantitative dependence |
 |---|---|
@@ -94,10 +107,15 @@ has gradient control but lacks uniform local doubling.
 
 For local solutions, [FormClassLift](../LiYau/FormClassLift.lean) uses a
 cutoff equal to one on a smaller patch. D_regular proves the other direction
-by composing a smooth form lift with a continuous linear multiplier. Combining
-the temporal and spatial estimates first gives the regular bound. The
+by composing a smooth form lift with a continuous linear multiplier.
+[CompactCylinder](../LiYau/CompactCylinder.lean#L109) proves Proposition 5.3
+on one compact cylinder. The hypotheses on subcylinders apply to both the
+solution and the shifted derivative. The compact window supplies the form
+lifts for the time integral without assuming completeness of the space. The
 [weak transfer](../LiYau/FormWeakLocalLY.lean) produces a measurable logarithmic
-density. D_weak explicitly chooses one pair of constants before both conclusions.
+density. D_weak chooses one pair of constants before both conclusions.
+[hub_costs](../LiYau/AcrossSpaces.lean#L374) uses one pair for these bounds
+and the kernel estimate in Proposition 5.5.
 
 For a positive strip solution, [FormPositiveTrace](../LiYau/FormPositiveTrace.lean)
 provides a unique initial measure. [FormTraceRegular](../LiYau/FormTraceRegular.lean)
@@ -123,6 +141,12 @@ in [LieCharacterization](../LiYau/LieCharacterization.lean).
 book construction. The pages are two-dimensional. The optimal coefficient is
 (3−1)² = 4. At A = 10 and Λ = 0 the same example satisfies the five other
 conditions of C and all three of D at every radius.
+
+[BookFamily](../LiYau/BookFamily.lean) varies the number of pages (two or
+three), the dimension of each page (one or two) and the positive radius.
+`sample_bound` supplies the common pair (10, 4). To see optimality,
+`sample_optimal` restricts to three half-planes and lets the radius vary
+over all scales. The resulting zero-defect bound forces δ ≥ 4.
 
 [PoissonCompatibility](../LiYau/PoissonCompatibility.lean) proves two
 obstructions using the empty open set. Arbitrary replacement there conflicts

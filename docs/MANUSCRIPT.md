@@ -1,11 +1,17 @@
-# Mathematical audit of the December manuscript
+# Comparing the paper with Lean
 
-The reference is [Li_Yau_formalized.tex](../tex%20version/Li_Yau_formalized.tex).
-This is a source comparison by the coding assistant. An external referee has yet to review it.
-The detailed comparison covers the five main theorems. The [index](#statement-index)
-also identifies the proof routes and qualifications for the other 23 theorem,
-proposition and corollary environments. Individual lemmas, historical arguments,
-literature attributions and explanatory remarks have not all been independently checked.
+The [source](../tex%20version/Li_Yau_formalized.tex) and
+[PDF](../tex%20version/Li_Yau_formalized.pdf) of *Li–Yau inequalities on
+Dirichlet spaces* determine the labels and numbering below. The
+[index](#statement-index) links the 28 main theorem, theorem, proposition
+and corollary environments to Lean. The comparisons for [A and B](#a-and-b),
+[C and D](#c-and-d) and [E](#e) give more detail about quantifiers and hypotheses.
+
+This is an AI-assisted comparison of sources. Lean checks the formal statements.
+Whether those statements capture the intended mathematics calls for mathematical
+review. The index does not claim independent proofs of every intermediate
+lemma, citation or remark. See [specific qualifications](#intermediate-results)
+and the [referee checklist](#checks-for-an-external-referee).
 
 ## What is assumed
 
@@ -93,9 +99,12 @@ each test leaves the constants unchanged.
 * **C, final sentence.** `C_strip` and `C_forever` use the same A, Λ and δ as
   the kernel. Substitute Λ = A/R₀² or 0 respectively for finite or infinite
   **spatial** scale. The **time** horizon is independent. A single representative
-  works on the infinite strip. Agreement is almost everywhere, while the
-  inequality for that representative holds at each positive time before the
-  horizon, almost everywhere in space.
+  works on the infinite strip. [SolutionLY](../LiYau/FormIntrinsicLY.lean#L20)
+  requires strict positivity and joint continuity of all time derivatives,
+  including orders zero and one. Agreement with the input holds almost
+  everywhere. For this version the inequality holds at **each** positive
+  time before the horizon, almost everywhere in space. The exceptional
+  spatial set may depend on the time.
 * **D(a).** `D_essential` retains one 0 < α ≤ 1 and two constants across scales.
   [WeakPHI](../LiYau/FormHarnack.lean) compares almost every early point with
   almost every late point, the essential sup/inf formulation. The Poisson estimate
@@ -116,21 +125,23 @@ each test leaves the constants unchanged.
   density for almost every time and then almost every point. The estimate
   is product almost everywhere. Omitting the top slice has zero product measure.
 
-**Dependence across spaces.** [Main.CD_family](../LiYau/AcrossSpaces.lean)
+**Dependence across spaces.** [Main.CD_family](../LiYau/AcrossSpaces.lean#L358)
 puts each existential choice before every member of an arbitrary family of
 spaces, forms, kernels and radii. To fix input parameters, take the set of
 all tests satisfying the input inequalities with those parameters. The same
 output witnesses then work for the entire set. This argument also covers an
 empty family. [BookFamily](../LiYau/BookFamily.lean) supplies a nonempty family
 and proves its optimal common time coefficient. The older C and D statements
-remain useful for a fixed space. The [blueprint](BLUEPRINT.md) traces the costs.
+remain useful for a fixed space. [Main.hub_costs](../LiYau/AcrossSpaces.lean#L374)
+chooses C and δ from the Harnack and essential Poisson bounds before the
+space, kernel and radius. It gives the same pair for both cylinder conclusions
+and the kernel bound C(4/t + 1/R²). The [proof guide](BLUEPRINT.md) traces the costs.
 
 ## E
 
 The bracket condition is explicit in [Hormander](../LiYau/LieHormander.lean).
-The paragraph immediately preceding Theorem E defines the horizontal gradient
-using left-invariant fields generating the Lie algebra. The Lean statement
-makes this context explicit via the Lie span of a finite family. The group is preconnected and has an
+Theorem E explicitly requires left-invariant fields generating the Lie
+algebra. Lean uses the Lie span of a finite family. The group is preconnected and has an
 identity, hence connected. Growth is tested for R ≥ 1 at the identity with
 the generated metric and left Haar volume. `E` gives a time-independent C ≥ 1.
 [GradientEstimate](../LiYau/LieGroupGradient.lean) gives every point for smooth
@@ -140,42 +151,79 @@ from zero, whose first layer is spanned by the chosen family. The cost uses
 only the weighted dimension. An orthonormal basis of the first layer is a
 special case. The finite-defect connected-group theorem is a separate result.
 
+## Intermediate results
+
+* **Lemma 2.5(a), kernel gradients.** [Kernel.kernel_gradient_version](../LiYau/KernelGradientVersion.lean)
+  supplies one nonnegative Borel function at each positive time. Its section
+  agrees with the gradient norm for **every** pole, almost everywhere in the
+  other variable. The exceptional set can depend on the pole. The proof uses
+  [slope_version](../LiYau/FormKernelSlope.lean#L45) and
+  [parametric_L2_version](../LiYau/L2Version.lean#L36), then proves uniqueness
+  up to a product-null set by Fubini. The [adapter](../LiYau/FormTKernel.lean)
+  passes only the weaker almost-every-pole property to `TKernel.Gk_version`.
+  For parts (b) and (c), [grad_rep_cpt](../LiYau/TheoremB.lean#L740)
+  bounds the gradient by an extended integral for compactly supported data.
+  [grad_rep](../LiYau/TheoremB.lean#L770) uses integrable domination on
+  a bounded open set to give a real integral for bounded data.
+* **Lemma 4.1, interpolation.** The paper treats a general twice continuously
+  differentiable Φ whose second derivative has one sign. The Lean proofs use
+  [quadratic variance](../LiYau/Variance.lean) and
+  [regularized entropy](../LiYau/LogTimeUpper.lean). These supply the cases
+  used in the arguments. There is no claim here of a single theorem for
+  general Φ. The measurable choice for continuous L² paths is available
+  independently in [L2Version](../LiYau/L2Version.lean).
+* **Lemma 6.2(c), harmonic functions.** The pointwise comparison concerns
+  the continuous representative. [stationary_positive](../LiYau/FormStationary.lean)
+  supplies that version from weak Harnack. [wbe_cheng_yau](../LiYau/FormChengYau.lean)
+  uses it locally and transfers the almost-everywhere bound to the given function.
+* **Corollaries 7.2–7.3.** In [SymbolCorollaries](../LiYau/SymbolCorollaries.lean),
+  N is a positive real number. The hypotheses include conservation, commutation,
+  gradient bounds and a smooth form kernel. The curvature argument of `CD`
+  is −ρ₁, giving the defect A max(0, −ρ₁). The introduction now states the
+  standing hypotheses and finite dimension explicitly.
+* **Theorem 8.2, finite diameter.** [all_radii](../LiYau/TreeAhlfors.lean)
+  extends the linear upper bound beyond the diameter using the finite measure
+  of a compact ball containing the space and the positive distance between
+  two distinct points. This is the step needed to apply `scale_iff` to a
+  bounded real tree.
+
 ## Statement index
 
 Each row names one primary audited declaration and relevant supporting results
 under `LiYau`. A row can use a combination of lemmas. The index distinguishes
-mathematical consequences from the manuscript's choice of proof.
+mathematical consequences from the manuscript's choice of proof. The first column uses the PDF numbering.
+The links open the corresponding declarations in the source files.
 
-| Paper label | Primary declaration | Scope and supporting route |
-|---|---|---|
-| `thm:geometry` | `Main.A_volume` | A(a–d) above, including the limsup. |
-| `thm:main-semigroup-gradient` | `Main.B_domain` | Pair with B_kernel for the common constant. |
-| `thm:elliptic-LY` | `Main.C` | Six conditions. See C_essential, C_strip and C_forever for the representative issues. |
-| `thm:local-characterizations` | `Main.D` | See D_regular, D_essential and D_weak above. |
-| `thm:intro-Li` | `Main.E` | See E_carnot for dimension dependence. |
-| `cor:kernel-Harnack` | `HeatKernelSpace.LY_iff_kernel_harnack` | Use intrinsicHeat and intrinsicHeat_LY_iff. Symmetry interchanges variables. |
-| `cor:SD-LY` | `TKernel.smoothing` | The stated square root of Λ+A/t multiplies any pointwise bound. For a bounded Borel function clip on a null set at its essential supremum. The heat integrals are unchanged. |
-| `prop:ana-moment` | `GradientKernel.moment` | First distance moment. Conservation is also exposed in A_conservative. |
-| `cor:score` | `EntropyKernel.score` | Explicit squared estimate with logarithms. To recover the displayed order, use log(1+u) ≤ u ≤ (1+u²)/2 for u = √(Λt), then take square roots. |
-| `prop:positive` | `Main.C_strip` | Also C_forever and the unique initial measure in Kernel.positive_trace. |
-| `prop:compact-abstract` | `FormData.IsDirichlet.Kernel.compact_abstract` | Compact nontrivial space, short times including t₀. Same δ at zero defect and a least positive spectral value equal to the greatest decay rate. |
-| `prop:local-mechanism` | `FormData.IsDirichlet.compact_mechanism` | H and G on subcylinders of one compact cylinder. The proof derives the integral estimate and chain rule. No completeness assumption on X. |
-| `prop:hub-LY` | `Main.hub_costs` | One pair works for regular and weak solutions and the kernel with factor 4/t + 1/R². The constants precede the space and radius. |
-| `prop:semigroup-PI` | `FormData.IsDirichlet.Kernel.wbe_poincare` | Doubling and weak smoothing at the original scale, with no Gaussian input. |
-| `prop:smoothing-poisson` | `FormData.IsDirichlet.Kernel.wbe_poisson_ae` | Set r = ρ/2. Absorb the numerical factor 2 into the estimate. Both input bounds are essential. |
-| `prop:local-poisson` | `FormData.IsDirichlet.Kernel.elliptic_to_wbe` | Compose with wbe_poisson_ae. This avoids the historical unrestricted replacement axiom. |
-| `cor:bounded-time-change` | `Weight.bounded_time_change` | The constructed kernel works at aR₀. The costs use b/a. See bounded_time_change_global and scale_invariant_iff. |
-| `prop:intrinsic-id` | `DiffusionSymbol.intrinsic` | Smooth density, finite polar distance inducing the topology. The vector-field version is separate. |
-| `cor:BG-LY` | `DiffusionSymbol.cd_li_yau` | Includes conservation, commutation and gradient bounds. The cost is A max(0,−ρ₁). Check the curvature sign convention in SymbolCorollaries. |
-| `cor:BG-Poincare` | `DiffusionSymbol.cd_poincare` | Smooth near the closed ball. See cd_uniform for nonnegative curvature. |
-| `prop:Hormander-local-LY` | `VectorForm.SmoothDensity.local_hormander` | Compact sets with full bracket rank. LocalInterior and LocalEstimate use the classical solution convention. |
-| `thm:compact-LY` | `VectorForm.SmoothDensity.compact_hormander` | Compact case, smooth kernel and sharp decay via the form theorem. |
-| `prop:homogeneous-LY` | `VectorForm.weighted_all` | Positive integer weights, degree one and full bracket rank at zero. AllScales and Estimates encode the two conclusions. |
-| `thm:Lie-groups` | `Horizontal.Hormander.characterization` | Pair with estimates for finite defect and entropy for the lower bound on defect. Polynomial growth is a polynomial upper bound. |
-| `prop:Carnot-LY` | `Horizontal.Stratification.local_cylinder` | Classical positive solutions. See estimates for the kernel with coefficient 4 times the local cost. |
-| `cor:poly-gradient` | `Horizontal.Hormander.gradient` | General time-dependent bound. See Main.E and E_carnot for the two constant bounds. |
-| `thm:tree-linear` | `Tree.Atlas.li_yau` | A local tree admits a countable segment atlas. LinearGrowth tests up to 2R₀. The converse and scale_iff require the real-tree four-point condition. |
-| `prop:euclidean-books` | `Book.euclidean_books` | The formal result includes N = 2 as well as N ≥ 3. Page dimension is d+1. The least time coefficient is (N−1)² for both kernel and weak estimates. |
+| Paper | TeX label | Primary declaration | Scope and supporting results |
+|---|---|---|---|
+| A | `thm:geometry` | [`Main.A_volume`](../LiYau/MainTheorems.lean#L36) | A(a–d) above, including the limsup. |
+| B | `thm:main-semigroup-gradient` | [`Main.B_domain`](../LiYau/MainTheorems.lean#L74) | Pair with B_kernel for the common constant. |
+| C | `thm:elliptic-LY` | [`Main.C`](../LiYau/MainTheorems.lean#L81) | Six conditions. See C_essential, C_strip and C_forever for representatives and CD_family for uniformity across spaces. |
+| D | `thm:local-characterizations` | [`Main.D`](../LiYau/MainTheorems.lean#L89) | See D_regular, D_essential and D_weak above. |
+| E | `thm:intro-Li` | [`Main.E`](../LiYau/MainTheorems.lean#L237) | See E_carnot for dimension dependence. |
+| 2.8 | `cor:kernel-Harnack` | [`HeatKernelSpace.LY_iff_kernel_harnack`](../LiYau/HeatKernel.lean#L93) | Use intrinsicHeat and intrinsicHeat_LY_iff. Positivity identifies the logarithmic inequality with the displayed bound. Symmetry interchanges variables. |
+| 3.2 | `cor:SD-LY` | [`TKernel.smoothing`](../LiYau/ThmC.lean#L116) | The stated square root of Λ+A/t multiplies any pointwise bound. For a bounded Borel function clip on a null set at its essential supremum. The heat integrals are unchanged. |
+| 3.4 | `prop:ana-moment` | [`GradientKernel.moment`](../LiYau/Moment.lean#L213) | First distance moment. Conservation is also exposed in A_conservative. |
+| 4.6 | `cor:score` | [`FormData.IsDirichlet.Kernel.score_bound`](../LiYau/FormScore.lean#L25) | Square-root bound for every t > 0 and x, then almost every y. The constant depends only on A and δ. The proof uses [EntropyKernel.score](../LiYau/LogTimeUpper.lean#L695) with θ = thetaA A. Symmetry gives the other variable. |
+| 4.9 | `prop:positive` | [`Main.C_strip`](../LiYau/MainTheorems.lean#L96) | Also C_forever and the unique initial measure in Kernel.positive_trace. |
+| 4.10 | `prop:compact-abstract` | [`FormData.IsDirichlet.Kernel.compact_abstract`](../LiYau/FormSharpDecay.lean#L59) | Compact nontrivial space, short times including t₀. Same δ at zero defect and a least positive spectral value equal to the greatest decay rate. |
+| 5.3 | `prop:local-mechanism` | [`FormData.IsDirichlet.compact_mechanism`](../LiYau/CompactCylinder.lean#L109) | H and G on subcylinders of one compact cylinder. The proof derives the integral estimate and chain rule. No completeness assumption on X. |
+| 5.5 | `prop:hub-LY` | [`Main.hub_costs`](../LiYau/AcrossSpaces.lean#L374) | One pair works for regular and weak solutions and the kernel with factor 4/t + 1/R². The constants precede the space and radius. |
+| 6.5 | `prop:semigroup-PI` | [`FormData.IsDirichlet.Kernel.wbe_poincare`](../LiYau/FormWBEReps.lean#L27) | Doubling and weak smoothing at the original scale, with no Gaussian input. |
+| 6.7 | `prop:smoothing-poisson` | [`FormData.IsDirichlet.Kernel.wbe_poisson_ae`](../LiYau/FormWBEPE.lean#L28) | Set r = ρ/2. Absorb the numerical factor 2 into the estimate. Both input bounds are essential. |
+| 6.8 | `prop:local-poisson` | [`FormData.IsDirichlet.Kernel.elliptic_to_wbe`](../LiYau/FormEllipticWBE.lean#L74) | Compose with wbe_poisson_ae. This avoids the historical unrestricted replacement axiom. |
+| 6.9 | `cor:bounded-time-change` | [`Weight.bounded_time_change`](../LiYau/WeightCorollary.lean#L28) | The constructed kernel works at aR₀. The costs use b/a. See bounded_time_change_global and scale_invariant_iff. |
+| 7.1 | `prop:intrinsic-id` | [`DiffusionSymbol.intrinsic`](../LiYau/SymbolMetric.lean#L45) | Smooth density, finite polar distance inducing the topology. The vector-field version is separate. |
+| 7.2 | `cor:BG-LY` | [`DiffusionSymbol.cd_li_yau`](../LiYau/SymbolCorollaries.lean#L35) | Assumes conservation, commutation and gradient bounds. The defect is A max(0, −ρ₁). |
+| 7.3 | `cor:BG-Poincare` | [`DiffusionSymbol.cd_poincare`](../LiYau/SymbolCorollaries.lean#L42) | Smooth near the closed ball. See cd_uniform for nonnegative curvature. |
+| 7.5 | `prop:Hormander-local-LY` | [`VectorForm.SmoothDensity.local_hormander`](../LiYau/VectorHormanderAll.lean#L29) | LocalEstimate uses classical solutions. [local_weak_hormander](../LiYau/VectorOpenHormander.lean) treats weak solutions on open products, with a continuous representative. |
+| 7.6 | `thm:compact-LY` | [`VectorForm.SmoothDensity.compact_hormander`](../LiYau/VectorHormanderAll.lean#L50) | Compact case, smooth kernel and sharp decay via the form theorem. |
+| 7.7 | `prop:homogeneous-LY` | [`VectorForm.weighted_all`](../LiYau/VectorWeightedAll.lean#L15) | Positive integer weights, degree one and full bracket rank at zero. AllScales and Estimates encode the two conclusions. |
+| 7.10 | `thm:Lie-groups` | [`Horizontal.Hormander.characterization`](../LiYau/LieCharacterization.lean#L36) | Pair with estimates for finite defect and entropy for the lower bound on defect. Polynomial growth is a polynomial upper bound. |
+| 7.12 | `prop:Carnot-LY` | [`Horizontal.Stratification.local_cylinder`](../LiYau/CarnotTheorem.lean#L30) | Classical positive solutions. See estimates for the kernel with coefficient 4 times the local cost. |
+| 7.13 | `cor:poly-gradient` | [`Horizontal.Hormander.gradient`](../LiYau/LieGroupGradient.lean#L50) | General time-dependent bound. See Main.E and E_carnot for the two constant bounds. |
+| 8.2 | `thm:tree-linear` | [`Tree.Atlas.li_yau`](../LiYau/TreeLinear.lean#L36) | A local tree admits a countable segment atlas. LinearGrowth tests up to 2R₀. The converse and scale_iff require the real-tree four-point condition. |
+| 8.5 | `prop:euclidean-books` | [`Book.euclidean_books`](../LiYau/BookTheorem.lean#L36) | The formal result includes N = 2 as well as N ≥ 3. Page dimension is d+1. The least time coefficient is (N−1)² for both kernel and weak estimates. |
 
 ## Checks for an external referee
 
@@ -185,7 +233,7 @@ mathematical consequences from the manuscript's choice of proof.
    “depending only on”, including the radius loss α in D(a).
 3. Review the compact-support and representative conventions for weak solutions
    and the regularity used to pass from weak to classical solutions in the smooth
-   applications. The latter passage should be read with the regularity theorems,
-   rather than inferred from the classical cylinder statement alone.
+   applications. Read the classical cylinder statement alongside the regularity
+   theorems that justify this passage.
 4. Distinguish the BG standing assumptions from a possible future theorem
    deriving them in full generality. The latter is outside this release.

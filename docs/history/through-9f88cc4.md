@@ -735,23 +735,6 @@ For integrable data `partGreen_L1` gives a continuous potential with
 zero exterior values, supremum bound and Hölder constant at most the
 L¹ norm. The variational identity above is proved for L² data.
 
-## Resuming on another computer
-
-For a first checkout with GitHub access and Elan installed, run
-
-```sh
-git clone https://github.com/fbaudoin/li-yau-lean.git
-cd li-yau-lean
-lake exe cache get
-lake build LiYau LiYau.Axioms
-```
-
-Open the cloned folder in Codex and read [AGENTS.md](../../AGENTS.md).
-The original university checkout has no GitHub remote. Use a fresh clone for
-synchronized work there as well, preserving the original checkout and its local history.
-Before switching computers, commit and push the intended changes. On the other
-computer, check for local edits before running `git pull --ff-only` on a clean tracking branch.
-
 ## Verified status
 
 On the cloud Linux checkout, `lake build LiYau LiYau.Axioms` succeeded with Lean
@@ -761,7 +744,7 @@ Analytic hypotheses passed as arguments or structure fields remain assumptions.
 
 The abstract results of Sections 2–6 include Theorems A–D, the bounded time
 change result, the sharp compact-space proposition and the positive weak-solution proposition.
-See the [theorem table](../../README.md#main-theorems-lean-against-the-paper) for the
+See the [theorem table](../../README.md#main-theorems) for the
 precise variants. The one-point model in [Model.lean](../../LiYau/Model.lean) checks
 compatibility of the interfaces. It does not instantiate the nontrivial-space results.
 

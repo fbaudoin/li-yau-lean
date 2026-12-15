@@ -31,15 +31,14 @@ The last two results use local compactness, second countability, a Borel
 measurable space and a regular measure. These hypotheses enter through
 the upstream normal-contraction theorem. The variational result avoids them.
 
-## Recommendation
+## What LiYau proves separately
 
-Keep the existing weak-solution API. Use the adapter for positive resolvents
-and the sub-Markov property. Next, identify the scaled resolvent approximation
-with the semigroup used by LiYau. The upstream convergence theorem concerns
-resolvent energies. It does not by itself construct the heat kernel.
+[FormRecovery](../../LiYau/FormRecovery.lean) proves convergence of the
+scaled resolvents in the graph norm. [FormHeatEquation](../../LiYau/FormHeatEquation.lean)
+establishes the evolution equation and [FormHeatWeak](../../LiYau/FormHeatWeak.lean)
+gives the weak solution. For the construction of the heat kernel, see the
+[library guide](../../docs/LIBRARY.md#constructing-the-heat-kernel).
 
-The tested library does not discharge [FormData.Compatible](../../LiYau/FormProduct.lean).
-Identifying the local domain, recovering energy by integration of Γ,
-and lifting compactly supported local functions require separate arguments.
-Energy dominance with respect to the reference measure requires justification.
-Strong locality and regularity alone do not ensure it.
+Energy dominance is a standing hypothesis. The local domain, identification
+of energy by integration of Γ and compactly supported lifts enter the
+[intrinsic compatibility proof](../../LiYau/FormIntrinsicEnergy.lean).

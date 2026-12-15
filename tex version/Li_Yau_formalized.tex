@@ -216,7 +216,7 @@ Suppose that Assumption~\ref{ass:analytic} holds, and let $0<R_0\le\infty$. The 
 \item[\textup{(v)}] There is $C\ge1$ such that~\eqref{eq:iii-doubling} and~\eqref{eq:subcommutation-R0} hold.
 \item[\textup{(vi)}] There is $C\ge1$ such that~\eqref{eq:iii-doubling} and~\eqref{eq:quadratic-R0} hold.
 \end{enumerate}
-The constants in~\textup{(ii)}--\textup{(vi)} can be chosen depending only on $A$ and $\delta$. Conversely, the constants $A$ and $\delta$ in~\textup{(i)} can be chosen depending only on the parameters in any one of the conditions~\textup{(ii)}--\textup{(vi)}. Moreover, under~\textup{(i)}, the same differential inequality holds, with the same constants and at each positive time, for every positive weak solution of the heat equation on $(0,T)\times X$, $0<T\le\infty$.
+The constants in~\textup{(ii)}--\textup{(vi)} can be chosen depending only on $A$ and $\delta$. Conversely, the constants $A$ and $\delta$ in~\textup{(i)} can be chosen depending only on the parameters in any one of the conditions~\textup{(ii)}--\textup{(vi)}. Moreover, under~\textup{(i)}, every positive weak solution of the heat equation on~$(0,T)\times X$, $0<T\le\infty$, has a strictly positive continuous version with continuous time derivative. For this version the same differential inequality holds, with the same constants, for each~$t\in(0,T)$ and~$\mu$-almost every spatial point.
 \end{mainthm}
 
 We note that the Ornstein--Uhlenbeck semigroup satisfies the weak and the quasi Bakry--\'Emery estimates~\eqref{eq:iii-gradient} and~\eqref{eq:subcommutation-R0}, hence also the quadratic estimate~\eqref{eq:quadratic-R0}, at all times but no kernel Li--Yau inequality. Thus volume doubling cannot be removed from~\textup{(iii)}, from~\textup{(v)} or from~\textup{(vi)}. The estimate~\eqref{eq:subcommutation-R0} implies~\eqref{eq:quadratic-R0} by the Cauchy--Schwarz inequality, without volume doubling; the converse implication, from~\textup{(vi)} to~\textup{(v)}, is the self-improvement of the quadratic estimate discussed after Theorem~\ref{thm:main-semigroup-gradient}.   Note that the conditions in~\textup{(ii)} are stable under bounded changes of the reference measure, since such a change preserves the weakly harmonic functions. Consequently, if $h$ is a Borel function with $0<a\le h\le b<\infty$, then the heat kernel of the time-changed operator $h^{-2}L$ on $L^2(X,h^2\mu)$ satisfies the Li--Yau inequality at the scale $aR_0$, with constants depending only on $A$, $\delta$ and $b/a$ (Corollary~\ref{cor:bounded-time-change}). Condition~\textup{(i)} with the constants $A$ and $\delta$ is $\mathrm{LY}(A,A/R_0^2,\delta)$. Conversely, $\mathrm{LY}(A,\Lambda,\delta)$ with $\Lambda>0$ gives~\textup{(i)} with $R_0=\Lambda^{-1/2}$ and with $\max\{A,1\}$ in place of $A$, and the case $R_0=\infty$ is the scale-invariant inequality. Thus Theorem~\ref{thm:elliptic-LY} characterizes the kernel Li--Yau inequality in general. The scale in~\textup{(ii)}--\textup{(vi)} is uniform over the whole space. Iterating~\eqref{eq:subcommutation-R0} as in Step~4 of Section~\ref{sec:proof-B} gives $\sqrt{\Gamma(P_tf)}\le C\exp\bigl((\log C)t/R_0^2\bigr)P_t\sqrt{\Gamma(f)}$ for every $f\in\mathcal F$ and $t>0$. 
@@ -229,7 +229,7 @@ Gaussian bound for the spatial gradient of the heat kernel
 Coulhon, Jiang, Koskela and Sikora~\cite[Corollary~1.3 and Lemma~2.3]{CJKS20}.  In the same circle of ideas, Gao and Yang~\cite[Theorem~2.1]{GY26} prove a H\"older analogue of this equivalence on unbounded strongly recurrent spaces, under volume regularity and heat kernel upper bound assumptions which allow sub-Gaussian scaling.
  In our Theorem~\ref{thm:elliptic-LY}, doubling and weak smoothing give the $(2,2)$-Poincar\'e inequality without assuming a Gaussian upper bound (Proposition~\ref{prop:semigroup-PI}). The equivalence is quantitative at a fixed scale and includes the differential inequality with $\partial_t\log p_t$.  The estimates~\eqref{eq:iii-gradient} and~\eqref{eq:subcommutation-R0} are the finite-scale forms of the weak and the quasi Bakry--\'Emery estimates of~\cite[Definitions~2.13 and~2.15]{ARB20}. See also~\cite{AB21}. In particular, Theorems~\ref{thm:elliptic-LY} and~\ref{thm:geometry}\textup{(d)} give the same-ball $(1,1)$-Poincar\'e inequality at scale $R_0$ from doubling and weak Bakry--\'Emery  estimate under Assumption~\ref{ass:analytic}. This settles, in the present setting, a point left open in~\cite{ARB20}. In the introduction to that paper and in the discussion after its Example~2.14, the validity of the $(1,1)$-Poincar\'e inequality is stated to be unknown in examples where volume doubling, the $(2,2)$-Poincar\'e inequality and the weak Bakry--\'Emery estimate hold.
 
-The Li--Yau inequality at the scale $R_0$ is also characterized by uniform local conditions on the solutions of the heat equation on cylinder, which are stronger than the parabolic Harnack inequality.  For $t\in\mathbb R$, $x\in X$ and $R>0$ we write
+The Li--Yau inequality at the scale $R_0$ is also characterized by uniform local conditions on the solutions of the heat equation on cylinders, which are stronger than the parabolic Harnack inequality.  For $t\in\mathbb R$, $x\in X$ and $R>0$ we write
 \begin{equation*}
 Q_R(t,x)=(t-R^2,t]\times B(x,R)\,,\qquad\overline Q_R(t,x)=[t-R^2,t]\times\overline B(x,R)\,.
 \end{equation*}
@@ -273,7 +273,7 @@ Under any of these conditions, every positive weak solution $u$ on $\overline Q_
 \end{mainthm}
 \subsection{Examples}\label{sec:intro-examples}
 
- Thanks to ~\cite{GM14,Jiang15}, the theory readily applies to finite-dimensional $\mathrm{RCD}^*(K,N)$ spaces, hence complete Riemannian manifolds with lower Ricci curvature lower bounds. To illustrate our results beyond the $\mathrm{RCD}^*(K,N)$ we choose two classes of examples: hypoelliptic operators on smooth manifolds and some branching metric spaces like trees or metric graphs. For hypoelliptic H\"ormander operators we verify the two estimates in Theorem~\ref{thm:local-characterizations}\textup{(b)} on cylinders centered in a compact set.  For trees with linear volume growth we deduce the Li--Yau inequality from volume doubling, the $(2,2)$-Poincar\'e
+ Thanks to ~\cite{GM14,Jiang15}, the theory readily applies to finite-dimensional $\mathrm{RCD}^*(K,N)$ spaces, hence complete Riemannian manifolds with lower Ricci curvature bounds. To illustrate our results beyond the $\mathrm{RCD}^*(K,N)$ we choose two classes of examples: hypoelliptic operators on smooth manifolds and some branching metric spaces like trees or metric graphs. For hypoelliptic H\"ormander operators we verify the two estimates in Theorem~\ref{thm:local-characterizations}\textup{(b)} on cylinders centered in a compact set.  For trees with linear volume growth we deduce the Li--Yau inequality from volume doubling, the $(2,2)$-Poincar\'e
 inequality, and the Cheng--Yau estimate by Theorem~\ref{thm:elliptic-LY}\textup{(ii)}.
 
 \paragraph{Subelliptic operators.}
@@ -282,7 +282,7 @@ Section~\ref{sec:Hormander} applies the theory to smooth, symmetric, locally sub
 \item On a compact manifold, the heat  kernel satisfies the scale-invariant Li--Yau inequality, and the quasi Bakry--\'Emery estimate $\sqrt{\Gamma(P_tf)}\le Ce^{-\lambda_1t}P_t\sqrt{\Gamma(f)}$ holds, where $\lambda_1$ is the first positive eigenvalue of $-L$ (Theorem~\ref{thm:compact-LY}).
 \item For sums of squares on $\mathbb R^n$ which are homogeneous with respect to a family of dilations, such as the Grushin operators $\partial_x^2+x^{2k}\partial_y^2$, the kernel satisfies the scale-invariant inequality (Proposition~\ref{prop:homogeneous-LY}).
 \item On a connected Lie group, every left-invariant sub-Laplacian satisfies $\mathrm{LY}(A,\Lambda,\delta)$ for some constants. One can take $\Lambda=0$ if and only if the group has polynomial volume growth, and every admissible $\Lambda$ is at least the square of the exponential volume growth rate (Theorem~\ref{thm:Lie-groups}).
-\item Under the generalized curvature-dimension inequality $\mathrm{CD}(\rho_1,\rho_2,\kappa,N)$ of Baudoin and Garofalo~\cite{BG17}, the heat kernel satisfies the Li--Yau inequality. If $\rho_1\ge0$, the same-ball $(1,1)$-Poincar\'e inequality holds at all radii (Corollaries~\ref{cor:BG-LY} and~\ref{cor:BG-Poincare}).
+\item Under the standing hypotheses of Baudoin and Garofalo~\cite{BG17} and the generalized curvature-dimension inequality~$\mathrm{CD}(\rho_1,\rho_2,\kappa,N)$ with~$N<\infty$, the heat kernel satisfies the Li--Yau inequality. If $\rho_1\ge0$, the same-ball $(1,1)$-Poincar\'e inequality holds at all radii (Corollaries~\ref{cor:BG-LY} and~\ref{cor:BG-Poincare}).
 \end{itemize}
 
 
@@ -301,7 +301,7 @@ Gluing $N\ge3$ Euclidean half-spaces of dimension $n$ along their common boundar
 On Lie groups, Theorem~\ref{thm:main-semigroup-gradient}\textup{(b)} gives the following gradient bound, which is part of Corollary~\ref{cor:poly-gradient}. We emphasize this application explicitly since this gradient bound in specific settings has been the object of several works in the literature. For left-invariant vector fields $X_1,\ldots,X_m$ which generate the Lie algebra of a Lie group $G$, we write $\nabla_{\mathcal H}f=(X_1f,\ldots,X_mf)$.
 
 \begin{mainthm}[H.-Q.~Li inequality]\label{thm:intro-Li}
-Let $G$ be a connected Lie group of polynomial volume growth, with a left Haar measure, and let $P_t$ be the heat semigroup of the sub-Laplacian $L=-\sum_{j=1}^mX_j^*X_j$. There is a constant $C\ge1$ such that, for every $f\in C_c^\infty(G)$ and every $t>0$,
+Let $G$ be a connected Lie group of polynomial volume growth, with a left Haar measure. Let~$X_1,\ldots,X_m$ be left-invariant vector fields generating the Lie algebra of~$G$, and let~$P_t$ be the heat semigroup of the sub-Laplacian $L=-\sum_{j=1}^mX_j^*X_j$. There is a constant $C\ge1$ such that, for every $f\in C_c^\infty(G)$ and every $t>0$,
 \begin{equation*}
  |\nabla_{\mathcal H}P_tf|\le C\,P_t|\nabla_{\mathcal H}f|\,.
 \end{equation*}
@@ -516,7 +516,7 @@ We shall differentiate $P_tg(z)=\int_Xp_t(z,y)g(y)\,d\mu(y)$ under the integral 
 \begin{lemma}\label{lem:kernel-gradient}
 Fix $t>0$.
 \begin{enumerate}
-\item[\textup{(a)}] There is a Borel function $G_t\ge0$ on $X\times X$ such that, for almost every $y\in X$, the function $G_t(\cdot,y)$ is a version of $\sqrt{\Gamma(p_t(\cdot,y))}$. It is unique up to a $\mu\otimes\mu$-null set. We write $\sqrt{\Gamma_z(p_t(z,y))}=G_t(z,y)$.
+\item[\textup{(a)}] There is a Borel function $G_t\ge0$ on $X\times X$ such that, for every~$y\in X$, the function $G_t(\cdot,y)$ is a version of $\sqrt{\Gamma(p_t(\cdot,y))}$. It is unique up to a $\mu\otimes\mu$-null set. We write $\sqrt{\Gamma_z(p_t(z,y))}=G_t(z,y)$.
 \item[\textup{(b)}] If $g$ is a bounded Borel function with compact support, then
 \begin{equation}\label{eq:kernel-gradient}
 \sqrt{\Gamma(P_tg)}(z)\le\int_X |g(y)|\sqrt{\Gamma_z(p_t(z,y))}\,d\mu(y)
@@ -544,7 +544,7 @@ By the second inequality in~\eqref{eq:Gamma-calculus}, for $y\in K_{n,i}\cap K_{
 \begin{equation*}
 \int_X\bigl|G^{(n)}(z,y)-G^{(m)}(z,y)\bigr|^2\,d\mu(z)\le\mathcal E\bigl(p_t(\cdot,y_{n,i})-p_t(\cdot,y_{m,j}),\,p_t(\cdot,y_{n,i})-p_t(\cdot,y_{m,j})\bigr)\,,
 \end{equation*}
-which tends to zero uniformly in $y\in K$ as $n,m\to\infty$, by the uniform continuity of $y\mapsto p_t(\cdot,y)$ from $K$ into $\mathcal F$. Hence $(G^{(n)})$ converges in $L^2(X\times K,\mu\otimes\mu)$ to a function $G$. The same estimate shows that $G^{(n)}(\cdot,y)\to\sqrt{\Gamma(p_t(\cdot,y))}$ in $L^2(X,\mu)$ for every $y\in K$. By Fubini's theorem, $G(\cdot,y)$ is therefore a version of $\sqrt{\Gamma(p_t(\cdot,y))}$ for almost every $y\in K$. An exhaustion of $X$ by compact sets gives~\textup{(a)}.
+which tends to zero uniformly in $y\in K$ as $n,m\to\infty$, by the uniform continuity of $y\mapsto p_t(\cdot,y)$ from $K$ into $\mathcal F$. Hence $(G^{(n)})$ converges in $L^2(X\times K,\mu\otimes\mu)$ to a function $G$. The same estimate shows that $G^{(n)}(\cdot,y)\to\sqrt{\Gamma(p_t(\cdot,y))}$ in $L^2(X,\mu)$ for every $y\in K$. Choose a subsequence for which the successive differences have~$L^2(X,\mu)$ norms at most~$2^{-j}$ at step~$j$, uniformly in~$y\in K$. For each~$y\in K$ the sum of their absolute values belongs to~$L^2(X,\mu)$, so the subsequence converges almost everywhere in~$z$. Taking the absolute value of the pointwise limit where it exists and zero elsewhere gives a Borel version of~$G$ with the required property for every~$y\in K$. Patching these choices along a compact exhaustion of~$X$ gives~\textup{(a)}.
 
 The third inequality in~\eqref{eq:Gamma-calculus} gives, almost everywhere in $z$,
 \begin{equation*}
@@ -1025,6 +1025,8 @@ Suppose that Assumption~\ref{ass:analytic} holds. Let $\Phi$ be twice continuous
 
 \begin{proof}
 In the conservative case choose a compact interval $[a,b]\subset I$ containing the values of $f$. If $\mu(X)=\infty$, then $f-c\in L^2$ forces $c\in[a,b]$. For finite $\mu$ we can choose $c\in[a,b]$. Thus $v_s=c+P_{t-s}(f-c)$ takes values in $[a,b]$. In the quadratic case use $\Phi(v)=v^2$ on $\mathbb R$, take $c=0$ and choose $[a,b]$ containing $0$ and the range of $f$. Then $v_s\in[a,b]$ by the sub-Markov property. In either case $v_s-c\in\operatorname{Dom}(L)$ for $0<s<t$. The functions $\Phi(v_s)-\Phi(c)$ and $\Phi'(v_s)-\Phi'(c)$ are bounded elements of $\mathcal F$ by the chain rule.
+
+By spectral calculus, $s\mapsto v_s-c$ is continuous from~$(0,t)$ into~$\mathcal F$. Thus~$s\mapsto\sqrt{\Gamma(v_s)}$ is continuous into~$L^2(X,\mu)$ by~\eqref{eq:Gamma-calculus}. On compact subintervals of~$(0,t)$, the step function approximation in the proof of Lemma~\ref{lem:kernel-gradient}\textup{(a)} therefore gives a jointly measurable version of~$\sqrt{\Gamma(v_s)}$ for every~$s$. By exhaustion we obtain such a version on~$(0,t)\times X$ and use its square for~$\Gamma(v_s)$ below.
 
 Fix a bounded nonnegative Borel function $h$ with compact support. Both $P_sh$ and $P_sh\,\Phi'(v_s)$ belong to $\mathcal F$. To differentiate $\langle P_sh,\Phi(v_s)-\Phi(c)\rangle$, expand $\Phi(v_{s'})$ at $v_s$. After pairing with $P_{s'}h$, the absolute value of the Taylor remainder is at most
 $\tfrac12\|h\|_\infty\sup_{[a,b]}|\Phi''|\,\|v_{s'}-v_s\|_2^2$.
@@ -1587,7 +1589,7 @@ Hence $N\le\theta_0:=\lambda\,b^2\,(1-\tau)^{-2}\,(1-\lambda/\tau^2)^{-1}$, whic
 
 \subsection{The differential inequality}\label{sec:local-mechanism}
 
-We now turn to a core ingredient. Let $u$ be a positive regular solution on $\overline Q_R(t_0,x_0)$. By Lemma~\ref{lem:temporal}, the function $w=\partial_tu+\theta u$ is a nonnegative regular solution on a smaller cylinder, where $\theta$ is a fixed multiple of $R^{-2}$. Since $\partial_\sigma\bigl(e^{-\theta\sigma}u(s-\sigma)\bigr)=-e^{-\theta\sigma}w(s-\sigma)$, the function $u(s)$ is the sum of $e^{-\theta h}u(s-h)$ and of an integral of $w(s-\sigma)$ over $0<\sigma<h$. Applying~\eqref{eq:local-inputs} to $u$ and to $w$, we obtain $\sqrt{\Gamma(\log u(s))}\le C_\Gamma\bigl(h^{-1/2}+2E\sqrt h\bigr)$ with $E=\partial_t\log u(s)+\theta$, for all steps $0<h\le h_1$, where $h_1$ is a fixed multiple of $R^2$. The choice $h=(E+h_1^{-1})^{-1}$ gives a Li--Yau nequality.
+We now turn to a core ingredient. Let $u$ be a positive regular solution on $\overline Q_R(t_0,x_0)$. By Lemma~\ref{lem:temporal}, the function $w=\partial_tu+\theta u$ is a nonnegative regular solution on a smaller cylinder, where $\theta$ is a fixed multiple of $R^{-2}$. Since $\partial_\sigma\bigl(e^{-\theta\sigma}u(s-\sigma)\bigr)=-e^{-\theta\sigma}w(s-\sigma)$, the function $u(s)$ is the sum of $e^{-\theta h}u(s-h)$ and of an integral of $w(s-\sigma)$ over $0<\sigma<h$. Applying~\eqref{eq:local-inputs} to $u$ and to $w$, we obtain $\sqrt{\Gamma(\log u(s))}\le C_\Gamma\bigl(h^{-1/2}+2E\sqrt h\bigr)$ with $E=\partial_t\log u(s)+\theta$, for all steps $0<h\le h_1$, where $h_1$ is a fixed multiple of $R^2$. The choice $h=(E+h_1^{-1})^{-1}$ gives a Li--Yau inequality.
 
 \begin{proposition}\label{prop:local-mechanism}
 Let $b\ge1$, $C_{\mathrm H}\ge1$, $C_\Gamma>0$ and $0<\eta<1$. Suppose that~\eqref{eq:same-point-Harnack} and~\eqref{eq:local-inputs} hold for every nonnegative regular solution on every subcylinder $\overline Q_{b\sqrt h}(s,z)\subset\overline Q_R(t_0,x_0)$. Let $\theta_0=\theta_0(b,C_{\mathrm H})$ be the constant of Lemma~\ref{lem:temporal} and let $\delta=\max\{1,9C_\Gamma^2\}$. Then every positive regular solution $u$ on $\overline Q_R(t_0,x_0)$ satisfies, for every $s\in(t_0-R^2/16,t_0]$,
@@ -1773,7 +1775,7 @@ Suppose that~\eqref{eq:iii-doubling} and~\eqref{eq:P-R0} hold. There are constan
 \begin{equation}\label{eq:rev-ndl}
  p_{s^2}(z,w)\ge\frac c{V(z,s)}\,.
 \end{equation}
-\item[\textup{(c)}] For $0<s\le cR_0/2$, every positive weakly harmonic function $u$ on a neighborhood of $\overline B(w,4s)$ satisfies $\sup_{B(w,2s)}u\le C\inf_{B(w,2s)}u$.
+\item[\textup{(c)}] For $0<s\le cR_0/2$, every positive weakly harmonic function $u$ on a neighborhood of $\overline B(w,4s)$ satisfies~$\sup_{B(w,2s)}u\le C\inf_{B(w,2s)}u$ for its continuous version.
 \end{enumerate}
 \end{lemma}
 
@@ -2546,7 +2548,7 @@ Countably many balls $B(z,s/2)$ cover $B(o,r)$, and~\eqref{eq:elliptic-CY} follo
 \end{equation*}
 This proves~\eqref{eq:tree-linear} for $r\le\min\{R_0,\operatorname{diam}X\}$. Volume doubling extends it to $r\le2R_0$; if $\operatorname{diam}X<R_0$, one uses $V(o,2\operatorname{diam}X)\le C\,V(o,\operatorname{diam}X)$ for the radii larger than $\operatorname{diam}X$.
 
-\emph{The last assertion.} For $r\le\operatorname{diam}X$, a geodesic segment starting at $o$ gives $V(o,r)\ge r/2$. Together with~\textup{(a)} and~\textup{(b)} for $R_0=\infty$, this proves the equivalence.
+\emph{The last assertion.} For $r\le\operatorname{diam}X$, a geodesic segment starting at $o$ gives $V(o,r)\ge r/2$. If~$D=\operatorname{diam}X<\infty$, then~$D>0$ and~$X$ is compact by properness. Hence~$\mu(X)<\infty$ and~$V(o,r)\le (\mu(X)/D)r$ for~$r>D$. Together with~\textup{(a)} and~\textup{(b)} for $R_0=\infty$, this proves the equivalence.
 \end{proof}
 
 \begin{example}[Metric graphs with finitely many edges]\label{ex:finite-graphs}
