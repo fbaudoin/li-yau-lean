@@ -30,7 +30,7 @@ theorem ggb_short_bound (hC : 0 < C) (Q : h.HasGGB d p R C)
     apply (((hasDerivAt_id' r).neg.exp.const_mul M).neg).congr_deriv; simp [L]
   have c : Continuous (p t y) :=
     (K.spatial t ht).comp (continuous_const.prodMk continuous_id)
-  have v := Q t ht j y
+  have v := (Q t ht j y).2
   rw [show (fun w => p t w y) = p t y from funext fun w => K.symm _ ht w y] at v
   have g : ∀ᵐ x ∂μ.restrict univ, h.localGamma d (p t y) x ≤ (L (dist y x))^2 := by
     rw [Measure.restrict_univ]
@@ -87,7 +87,7 @@ theorem ggb_to_wbe (hc : 1 ≤ c) (hC : 0 < C) :
     apply q R hR Dbl _ t ht j g i M b k
     intro s hs w
     apply G.GGB_Gk hs
-    have e := Q s hs w
+    have e := fun y => (Q s hs w y).2
     rw [← K.intrinsicHeat_pos_eq h d m hs] at e
     exact e
   exact ⟨0,le_rfl,fun r hr _ l => (a ⟨r,hr,l⟩).elim⟩

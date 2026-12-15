@@ -26,12 +26,19 @@ The declarations below belong to `LiYau.Main`. Start with
 
 | Paper | Mathematical content | Lean declarations |
 |---|---|---|
+| Lemma 2.11 | The short-time inequality forces δ ≥ 1 on every space with two distinct points | `one_le_delta_of_short_time`, `one_le_delta`, `subsingleton_of_delta_lt_one` |
 | A | Conservation, volume growth and entropy, Gaussian bounds and same-ball Poincaré inequalities for all real $p \geq 1$ with one constant | `A_conservative`, `A_volume`, `A_entropy`, `A_limsup`, `A_gaussian`, `A_poincare` |
-| B | Gaussian gradient bound for the kernel and the quasi Bakry–Émery estimate on the whole form domain | `B_kernel`, `B_domain` |
+| B | Gaussian gradient bound for the kernel and the quasi Bakry–Émery estimate on the whole form domain | `B_kernel_with_domain`, `B_semigroup_with_domain` (also `B_kernel`, `B_domain`) |
 | C | Six equivalent conditions at a given scale and the estimate on each positive time slice of a weak solution | `C`, `C_essential`, `C_strip`, `C_forever` |
 | D | Local Harnack, Poisson and gradient criteria, regular solutions and the space-time almost everywhere estimate for weak solutions | `D`, `D_essential`, `D_regular`, `D_weak` |
 | C and D | Common constants over a family of spaces and scales, including the local-to-kernel estimate | `CD_family`, `hub_costs` |
 | E | The H.-Q. Li inequality on connected Lie groups of polynomial growth, with a dimension-only constant on Carnot groups | `E`, `E_carnot` |
+
+The two B statements with domain conclusions certify local membership of
+the kernel column, the original datum and its heat average. In C(ii),
+[HasCY](LiYau/FormChengYau.lean#L26) gives $\log u \in \mathcal F_{\mathrm{loc}}(2B)$
+and the Cheng–Yau estimate on $B$. In C(iv), [HasGGB](LiYau/FormIntrinsicC.lean#L20)
+includes membership of each kernel column on the entire space.
 
 A and B assume the kernel inequality. C and D characterize it under the
 standing form, metric and kernel assumptions. The family theorem chooses
@@ -55,7 +62,7 @@ and Zstandard. Use the versions in [lean-toolchain](lean-toolchain) and
 git clone https://github.com/fbaudoin/li-yau-lean.git
 cd li-yau-lean
 lake exe cache get
-lake build LiYau.MainTheorems LiYau.BookFamily
+lake build LiYau.Main LiYau.BookFamily
 lake env lean docs/ThreePages.lean
 ```
 
@@ -66,11 +73,20 @@ uses `CD_family` to obtain a common Gaussian gradient bound on
 [four books](LiYau/BookFamily.lean) at all positive scales. No smaller common
 $\delta$ works for that family.
 
-For the full build, axiom checks, proof dependencies and examples, run
+## Choose what to verify
 
-```bash
-python3 -u tools/audit.py
-```
+After obtaining the dependency cache, choose one command. Each audit checks
+the axioms and proof dependencies within its scope.
+
+| Scope | Lean import | Verification command |
+|---|---|---|
+| A–E and uniformity across spaces | [LiYau.Main](LiYau/Main.lean) | `python3 -u tools/audit.py --scope main` |
+| All 28 indexed results and supporting proofs | [LiYau.Paper](LiYau/Paper.lean) | `python3 -u tools/audit.py --scope paper` |
+| Complete library, extensions, historical interfaces and examples | [LiYau](LiYau.lean) | `python3 -u tools/audit.py` |
+
+For a referee checking the entire manuscript, **use the paper scope**.
+The main scope reaches 15 of the 28 indexed declarations. Add `--list-modules`
+to print the exact source list without building.
 
 The [verification guide](docs/RELEASE.md) explains the optional kernel
 replay and trust-zero rebuild. [PROGRESS.md](PROGRESS.md) records which

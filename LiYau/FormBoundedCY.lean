@@ -13,7 +13,7 @@ variable {M N R C A δ c : ℝ} {p : ℝ → X → X → ℝ}
 variable {r s t : ℝ} {a : F} {o : X}
 
 
-theorem bounded_cy (Y : h.HasCY d R C) (hr : 0 < r) (j : r ≤ R)
+theorem bounded_cy (Y : h.HasCYBound d R C) (hr : 0 < r) (j : r ≤ R)
     (p : 0 < M) (b : ∀ᵐ x ∂μ.restrict (ball o (2*r)), |D.j a x| ≤ M)
     (e : ∀ φ, D.Test (ball o (2*r)) φ → D.energy a φ = 0) :
     ∀ᵐ x ∂μ.restrict (ball o r), √(h.formGamma d a x) ≤ 3*M*(C/r) := by

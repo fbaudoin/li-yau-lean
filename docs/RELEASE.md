@@ -21,7 +21,6 @@ elan toolchain install "$(cat lean-toolchain)"
 lean --version
 lake exe cache get
 git diff --exit-code -- lake-manifest.json
-python3 -u tools/audit.py
 ```
 
 [Lean](../lean-toolchain) is pinned to 4.37.0-rc2. The two direct dependencies
@@ -36,6 +35,31 @@ products under `.lake/`. On a memory-constrained machine, set
 `LEAN_NUM_THREADS=2` as in [GitHub Actions](../.github/workflows/lean.yml).
 The workflow saves the verification log and reclaims temporary Lean setup
 files after the corresponding modules finish.
+
+## Choose a verification scope
+
+For a review of the entire manuscript, run `python3 -u tools/audit.py --scope paper`.
+For a build without the additional audits, pass the corresponding module to
+`lake build`. The two shorter imports share the original proofs and namespaces.
+
+| Command | Project sources in v1.0.1 | Coverage |
+|---|---:|---|
+| `python3 -u tools/audit.py --scope main` | 801 | [LiYau.Main](../LiYau/Main.lean) contains all 25 main statements. Its imports reach 15 of the 28 indexed results. |
+| `python3 -u tools/audit.py --scope paper` | 1,565 | [LiYau.Paper](../LiYau/Paper.lean) covers all 28 entries and the supporting declarations checked by the proof audit, including the tree and book applications. It runs the three-page book example. |
+| `python3 -u tools/audit.py` | 2,016 | [LiYau](../LiYau.lean), the named axiom audit and the standalone smoke test. All examples run. |
+
+These are transitive source counts including the entry modules. They exclude
+external dependencies. To list exact imports in build order without compiling,
+run `python3 tools/audit.py --scope paper --list-modules`. Omit `--scope paper`
+for the complete list. Files in an import closure can contain additional
+declarations that no indexed proof uses.
+
+Every scope checks the bundled manuscript hashes and index, the axioms of
+every imported project declaration, the required main statements, and
+[examples of the domain and δ conclusions](../tools/CheckDomains.lean).
+The main audit checks Lean source locations and proof dependencies for the
+entries it imports. The paper and full audits require every indexed result
+and all supporting declarations, using only the paper import for this step.
 
 ## What the default audit checks
 
@@ -57,10 +81,14 @@ files after the corresponding modules finish.
    Its starting points include every primary result in the manuscript index.
    It rejects dependencies on the listed legacy interfaces, and rejects
    `FormData.AcceptsRegular` as a statement assumption.
-5. The smoke test and examples run with warnings treated as errors.
+5. [CheckDomains](../tools/CheckDomains.lean) verifies that the logarithm
+   belongs to the domain on 2B, the kernel and semigroup terms belong locally
+   on X, and δ < 1 forces a subsingleton. It imports only `LiYau.Main`.
+   The smoke test and examples run with warnings treated as errors.
    To repeat them individually after a build, use
 
 ```bash
+lake env lean -DwarningAsError=true tools/CheckDomains.lean
 lake env lean -DwarningAsError=true LiYau/Basic.lean
 lake env lean -DwarningAsError=true docs/ThreePages.lean
 lake env lean -DwarningAsError=true tools/BakryPoincare.lean
@@ -73,17 +101,21 @@ lake env lean -DwarningAsError=true tools/CDAnalytic.lean
 python3 -u tools/audit.py --trust-zero --replay
 ```
 
-Either flag can be used separately. These checks can take hours and reuse
-compiled dependencies, including the Mathlib cache.
+Either flag works independently with any scope. For instance,
+`python3 -u tools/audit.py --scope paper --replay` replays the paper modules
+even in a checkout with the full library already built. Both checks can take
+hours and reuse compiled external dependencies, including the Mathlib cache.
 
-* `--trust-zero` recompiles each project source into a temporary directory
+* `--trust-zero` recompiles each selected project source into a temporary directory
   with `--trust=0` and asynchronous elaboration disabled. It repeats the
   axiom and dependency checks and [compares the types](../tools/RecordStatements.lean)
-  and universe parameters of the named declarations with the Lake build.
+  and universe parameters of the named declarations in scope with the Lake build.
   Generated helpers can vary between elaboration modes.
 * `--replay` runs the pinned toolchain's `leanchecker-paranoid` against the
-  Lake outputs. It checks coverage of the library, its root and the named
-  audit. The standalone Basic smoke test runs separately.
+  Lake outputs. For a smaller scope the script temporarily hard-links only
+  those outputs into a separate directory under `.lake/build`. The full
+  scope includes the library root and the named audit. The standalone Basic
+  smoke test runs separately.
 
 ## Updating the reference paper
 
@@ -103,6 +135,14 @@ The PDF hash identifies the specific reviewed file. Build timestamps and
 different TeX distributions can change its bytes.
 
 ## Compatibility
+
+In v1.0.1, an application of `HasCY` or `HasGGB` returns a pair. Use `.1`
+for local membership and `.2` for the previous estimate. `HasCY.bound` gives
+the entire former condition, now called `HasCYBound`. With doubling and
+Poincaré, [hasCY_iff_bound](../LiYau/FormEllipticWBE.lean#L89) recovers the
+strengthened condition with the same constant. The original `Main.B_kernel`
+and `Main.B_domain` retain their types. The statements `Main.B_kernel_with_domain`
+and `Main.B_semigroup_with_domain` include the domain conclusions.
 
 The historical `IIKernel` and `IICKernel` default to `.borel`. Supply
 measurability of a replacement and openness for local form membership.

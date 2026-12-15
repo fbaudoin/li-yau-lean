@@ -22,7 +22,7 @@ include hc Dbl hC P
 open ShortTimeKernel
 variable {v : Lp ℝ 2 μ} (l : D.HasOperator (D.j a) v)
 include l
-variable (Y : h.HasCY d R C)
+variable (Y : h.HasCYBound d R C)
 include Y
 
 def cyStart (H C M N r : ℝ) := 3*(M+H*r^2*N)*(C/(r/4))

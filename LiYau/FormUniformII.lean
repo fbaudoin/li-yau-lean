@@ -45,9 +45,7 @@ theorem wbe_to_elliptic (u : UniformGradient μ S (h.HasWBE d p)) :
     exact (K.wbe_poincare h d m j Dbl b W hr h₀ k hv).trans
       (mul_le_mul_of_nonneg_right (ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right g
         (sq_nonneg _))) zero_le)
-  intro z r h₀ k v hv n
-  exact (K.wbe_cheng_yau h d m j Dbl b W hr z r h₀ k v hv n).mono fun _ hx =>
-    hx.trans (div_le_div_of_nonneg_right f h₀.le)
+  exact (K.wbe_cheng_yau h d m j Dbl b W hr).mono h d f
 
 theorem LY_uniform_elliptic (L : h.UniformLY d p S) : h.UniformElliptic d S :=
   K.wbe_to_elliptic h d m ((K.LY_iff_wbe h d m).mp L)

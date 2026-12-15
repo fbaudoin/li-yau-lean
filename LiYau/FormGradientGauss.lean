@@ -104,6 +104,7 @@ theorem gradientCost_pos (hc : 1 ≤ c) (hC : 0 ≤ C) : 0 < gradientCost hc hC 
 
 theorem wbe_to_ggb : h.HasGGB d p R (gradientCost hc hC) := by
   intro t ht j x
+  refine ⟨.of_global (K.column_rep h ht x), ?_⟩
   have e : (fun y => p t y x) = p t x := funext fun y => K.symm _ ht y x
   rw [e]
   filter_upwards [K.wbe_spatial_gaussian h d m hc Dbl hC W hR ht j x] with y hy

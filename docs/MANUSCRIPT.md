@@ -44,13 +44,20 @@ Read [MainTheorems](../LiYau/MainTheorems.lean) with the following dictionary.
   derivative bound or Poincaré inequality is supplied here.
 * **Definition of LY.** [HasLY](../LiYau/FormIntrinsicLY.lean) fixes t > 0 and x
   before the exceptional set in y. It uses ∂ₜp/p, which is ∂ₜ log p by positivity
-  and positive-time differentiability. The inequalities in A and B accept δ > 0,
-  covering the required δ ≥ 1. C and D retain δ ≥ 1 in the existential statements.
+  and positive-time differentiability. The implications in A and B require δ > 0.
+  [Lemma 2.11](../LiYau/MainTheorems.lean#L36) forces δ ≥ 1 on every space with
+  two distinct points, even when the estimate holds only for 0 < t < T.
+  [Main.one_le_delta](../LiYau/MainTheorems.lean#L57) applies this to `HasLY`.
+  [Main.subsingleton_of_delta_lt_one](../LiYau/MainTheorems.lean#L65) handles
+  spaces of arbitrary cardinality. C and D quantify over δ ≥ 1.
 * **Local data.** [LocalDomain](../LiYau/FormLocalDomain.lean) asks for a form lift
   almost everywhere on an open neighborhood of each point. The union gives an
   open neighborhood of a compact set. Compactly supported cutoffs allow patching
   over relatively compact open subsets. A real function outside that neighborhood
-  can be extended arbitrarily. All density comparisons are local and almost everywhere.
+  can be extended arbitrarily. [localGamma](../LiYau/FormLocalGamma.lean#L17)
+  extends the density by zero outside the union of open patches with a form
+  representative up to an additive constant. A gradient upper bound alone
+  therefore cannot certify membership. See the [domain tests](../tools/CheckDomains.lean).
 * **Weak solutions.** In [Weak](../LiYau/FormWeak.lean), measurability is imposed
   on the zero extension of the cylinder restriction. L² form lifts are needed only
   locally. Extending a lift by zero off its compact time interval gives the global
@@ -68,8 +75,8 @@ Read [MainTheorems](../LiYau/MainTheorems.lean) with the following dictionary.
 | A(b) | `A_volume` uses 0 < r ≤ R, exponent 2A/δ and exponential exp(√Λ R). `A_entropy` gives the eventual bound for every ε > 0. `A_limsup` gives the literal limsup via [entropy_sq](../LiYau/FormEntropyRate.lean). |
 | A(c) | `A_gaussian` gives both pointwise estimates using the geometric mean of the √t ball volumes. The lower exponent has a negative defect term. The upper exponent has εΛt and denominator (4+ε)t. Only the upper prefactor uses ε. |
 | A(d) | `A_poincare` has the same open ball and normalization on each side, for real 1 ≤ q < ∞. The function is local on the closure. The constant `ballConstant` is independent of q. Extended integrals also allow infinite right sides. The paper imposes finiteness. |
-| B(a) | `B_kernel` fixes t and y before almost every x. The volume is centered at y. The prefactor includes 1/√t. |
-| B(b) | `B_domain` accepts every representative of the L² image of a form element. The integral of the square root is on the right, with C exp(CΛt). The exceptional set can depend on t and the datum. The [domain extension](../LiYau/FormIntrinsicBF.lean) uses graph-norm approximation. |
+| B(a) | [B_kernel_with_domain](../LiYau/MainTheorems.lean#L120) gives membership of each column in the local domain on X and fixes t and y before almost every x. The volume is centered at y. The prefactor includes 1/√t. |
+| B(b) | [B_semigroup_with_domain](../LiYau/MainTheorems.lean#L129) gives local membership on X for every representative of the L² image of a form element and for its heat average. The integral of the square root is on the right, with C exp(CΛt). The exceptional set can depend on t and the datum. The [domain extension](../LiYau/FormIntrinsicBF.lean) uses graph-norm approximation. |
 
 Both clauses of B use the same `CBmain A δ (thetaA A)`, bounded below by
 one in [MainForms](../LiYau/MainForms.lean). For A the various upper constants
@@ -85,14 +92,20 @@ radius or time fits into a sufficiently large R. Choosing R separately for
 each test leaves the constants unchanged.
 
 * **C(ii).** [UniformElliptic](../LiYau/FormUniformII.lean) includes doubling,
-  the same-ball squared Poincaré inequality and the [log-gradient bound](../LiYau/FormChengYau.lean)
-  on B for a positive weakly harmonic function on 2B.
+  the same-ball squared Poincaré inequality and [HasCY](../LiYau/FormChengYau.lean#L26).
+  For u weakly harmonic and positive almost everywhere on 2B, the conclusion
+  gives both log u ∈ 𝓕_loc(2B) and the gradient bound on B. The proof obtains
+  [weak Harnack](../LiYau/FormWBEElliptic.lean#L48) from condition (iii).
+  [hasCY_iff_bound](../LiYau/FormEllipticWBE.lean#L89) shows that the previous
+  bound-only formulation is equivalent at the same constant under the other
+  hypotheses of C(ii). This argument does not require the separate theorem
+  deriving weak Harnack from doubling and Poincaré alone.
 * **C(iii).** The compact Borel tests in `HasWBE` use a pointwise bound M.
   `C_essential` proves equivalence with the essential-bound version for bounded
   L² inputs. Bounded compactly supported data are in L². The converse in that
   theorem returns to the compact tests. Doubling stays in both formulations.
 * **C(iv–vi).** [Gradient predicates](../LiYau/FormIntrinsicC.lean) use 0 < t ≤ R².
-  The Gaussian bound uses the pole volume. The first-power and squared estimates
+  The Gaussian bound includes local membership of each column on X and uses the pole volume. The first-power and squared estimates
   use the whole form domain. The squared coefficient is C². For a common constant
   C ≥ 1 this is interchangeable with the paper's C by enlarging the constant,
   including the doubling constant. No implication drops doubling.
@@ -125,14 +138,14 @@ each test leaves the constants unchanged.
   density for almost every time and then almost every point. The estimate
   is product almost everywhere. Omitting the top slice has zero product measure.
 
-**Dependence across spaces.** [Main.CD_family](../LiYau/AcrossSpaces.lean#L358)
+**Dependence across spaces.** [Main.CD_family](../LiYau/AcrossSpaces.lean#L357)
 puts each existential choice before every member of an arbitrary family of
 spaces, forms, kernels and radii. To fix input parameters, take the set of
 all tests satisfying the input inequalities with those parameters. The same
 output witnesses then work for the entire set. This argument also covers an
 empty family. [BookFamily](../LiYau/BookFamily.lean) supplies a nonempty family
 and proves its optimal common time coefficient. The older C and D statements
-remain useful for a fixed space. [Main.hub_costs](../LiYau/AcrossSpaces.lean#L374)
+remain useful for a fixed space. [Main.hub_costs](../LiYau/AcrossSpaces.lean#L373)
 chooses C and δ from the Harnack and essential Poisson bounds before the
 space, kernel and radius. It gives the same pair for both cylinder conclusions
 and the kernel bound C(4/t + 1/R²). The [proof guide](BLUEPRINT.md) traces the costs.
@@ -176,6 +189,8 @@ special case. The finite-defect connected-group theorem is a separate result.
   the continuous representative. [stationary_positive](../LiYau/FormStationary.lean)
   supplies that version from weak Harnack. [wbe_cheng_yau](../LiYau/FormChengYau.lean)
   uses it locally and transfers the almost-everywhere bound to the given function.
+  [harmonic_log_local](../LiYau/FormChengYau.lean#L46) transfers logarithmic
+  domain membership on the entire open set using the local chain rule.
 * **Corollaries 7.2–7.3.** In [SymbolCorollaries](../LiYau/SymbolCorollaries.lean),
   N is a positive real number. The hypotheses include conservation, commutation,
   gradient bounds and a smooth form kernel. The curvature argument of `CD`
@@ -196,19 +211,19 @@ The links open the corresponding declarations in the source files.
 
 | Paper | TeX label | Primary declaration | Scope and supporting results |
 |---|---|---|---|
-| A | `thm:geometry` | [`Main.A_volume`](../LiYau/MainTheorems.lean#L36) | A(a–d) above, including the limsup. |
-| B | `thm:main-semigroup-gradient` | [`Main.B_domain`](../LiYau/MainTheorems.lean#L74) | Pair with B_kernel for the common constant. |
-| C | `thm:elliptic-LY` | [`Main.C`](../LiYau/MainTheorems.lean#L81) | Six conditions. See C_essential, C_strip and C_forever for representatives and CD_family for uniformity across spaces. |
-| D | `thm:local-characterizations` | [`Main.D`](../LiYau/MainTheorems.lean#L89) | See D_regular, D_essential and D_weak above. |
-| E | `thm:intro-Li` | [`Main.E`](../LiYau/MainTheorems.lean#L237) | See E_carnot for dimension dependence. |
+| A | `thm:geometry` | [`Main.A_volume`](../LiYau/MainTheorems.lean#L74) | A(a–d) above, including the limsup. |
+| B | `thm:main-semigroup-gradient` | [`Main.B_semigroup_with_domain`](../LiYau/MainTheorems.lean#L129) | Pair with B_kernel_with_domain for the common constant. Both include domain membership. |
+| C | `thm:elliptic-LY` | [`Main.C`](../LiYau/MainTheorems.lean#L140) | Six conditions. See C_essential, C_strip and C_forever for representatives and CD_family for uniformity across spaces. |
+| D | `thm:local-characterizations` | [`Main.D`](../LiYau/MainTheorems.lean#L148) | See D_regular, D_essential and D_weak above. |
+| E | `thm:intro-Li` | [`Main.E`](../LiYau/MainTheorems.lean#L296) | See E_carnot for dimension dependence. |
 | 2.8 | `cor:kernel-Harnack` | [`HeatKernelSpace.LY_iff_kernel_harnack`](../LiYau/HeatKernel.lean#L93) | Use intrinsicHeat and intrinsicHeat_LY_iff. Positivity identifies the logarithmic inequality with the displayed bound. Symmetry interchanges variables. |
 | 3.2 | `cor:SD-LY` | [`TKernel.smoothing`](../LiYau/ThmC.lean#L116) | The stated square root of Λ+A/t multiplies any pointwise bound. For a bounded Borel function clip on a null set at its essential supremum. The heat integrals are unchanged. |
 | 3.4 | `prop:ana-moment` | [`GradientKernel.moment`](../LiYau/Moment.lean#L213) | First distance moment. Conservation is also exposed in A_conservative. |
 | 4.6 | `cor:score` | [`FormData.IsDirichlet.Kernel.score_bound`](../LiYau/FormScore.lean#L25) | Square-root bound for every t > 0 and x, then almost every y. The constant depends only on A and δ. The proof uses [EntropyKernel.score](../LiYau/LogTimeUpper.lean#L695) with θ = thetaA A. Symmetry gives the other variable. |
-| 4.9 | `prop:positive` | [`Main.C_strip`](../LiYau/MainTheorems.lean#L96) | Also C_forever and the unique initial measure in Kernel.positive_trace. |
+| 4.9 | `prop:positive` | [`Main.C_strip`](../LiYau/MainTheorems.lean#L155) | Also C_forever and the unique initial measure in Kernel.positive_trace. |
 | 4.10 | `prop:compact-abstract` | [`FormData.IsDirichlet.Kernel.compact_abstract`](../LiYau/FormSharpDecay.lean#L59) | Compact nontrivial space, short times including t₀. Same δ at zero defect and a least positive spectral value equal to the greatest decay rate. |
 | 5.3 | `prop:local-mechanism` | [`FormData.IsDirichlet.compact_mechanism`](../LiYau/CompactCylinder.lean#L109) | H and G on subcylinders of one compact cylinder. The proof derives the integral estimate and chain rule. No completeness assumption on X. |
-| 5.5 | `prop:hub-LY` | [`Main.hub_costs`](../LiYau/AcrossSpaces.lean#L374) | One pair works for regular and weak solutions and the kernel with factor 4/t + 1/R². The constants precede the space and radius. |
+| 5.5 | `prop:hub-LY` | [`Main.hub_costs`](../LiYau/AcrossSpaces.lean#L373) | One pair works for regular and weak solutions and the kernel with factor 4/t + 1/R². The constants precede the space and radius. |
 | 6.5 | `prop:semigroup-PI` | [`FormData.IsDirichlet.Kernel.wbe_poincare`](../LiYau/FormWBEReps.lean#L27) | Doubling and weak smoothing at the original scale, with no Gaussian input. |
 | 6.7 | `prop:smoothing-poisson` | [`FormData.IsDirichlet.Kernel.wbe_poisson_ae`](../LiYau/FormWBEPE.lean#L28) | Set r = ρ/2. Absorb the numerical factor 2 into the estimate. Both input bounds are essential. |
 | 6.8 | `prop:local-poisson` | [`FormData.IsDirichlet.Kernel.elliptic_to_wbe`](../LiYau/FormEllipticWBE.lean#L74) | Compose with wbe_poisson_ae. This avoids the historical unrestricted replacement axiom. |
@@ -226,6 +241,9 @@ The links open the corresponding declarations in the source files.
 | 8.5 | `prop:euclidean-books` | [`Book.euclidean_books`](../LiYau/BookTheorem.lean#L36) | The formal result includes N = 2 as well as N ≥ 3. Page dimension is d+1. The least time coefficient is (N−1)² for both kernel and weak estimates. |
 
 ## Checks for an external referee
+
+Use [the paper audit](RELEASE.md#choose-a-verification-scope) for every row of
+the index. The smaller main audit covers A–E and their dependencies.
 
 1. Check the generated-metric and Haar-volume conventions at E against the
    intended polynomial growth condition, including the Carnot normalization.

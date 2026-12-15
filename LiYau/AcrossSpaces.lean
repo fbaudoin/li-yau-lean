@@ -74,7 +74,7 @@ theorem gaussian_smoothing {C : ℝ} (j : 1 ≤ C) (v : q.Double C) (g : q.Gauss
   apply G.iv_to_wBE_cost geo_step j b q.R q.pos v _ t ht r f i M l k
   intro s hs w
   apply G.GGB_Gk hs
-  have e := g s hs w
+  have e := fun y => (g s hs w y).2
   rw [← q.K.intrinsicHeat_pos_eq q.h q.d q.m hs] at e
   exact e
 
@@ -88,6 +88,7 @@ theorem gaussian_of_LY {A δ : ℝ} (ha : 0 < A) (hd : 1 ≤ δ) (L : q.AtLY A �
   have hC : C ≤ C * exp (C*A) := le_mul_of_one_le_right hc.le (one_le_exp (by positivity))
   change q.h.HasGGB q.d q.p q.R (C * exp (C*A))
   intro t ht i y
+  refine ⟨.of_global (q.K.column_rep q.h ht y), ?_⟩
   filter_upwards [q.K.gradient_gaussian q.h q.d q.m ha (by positivity : 0 ≤ A/q.R^2)
     (zero_lt_one.trans_le hd) L ht y] with x hx
   refine hx.trans ?_
@@ -134,16 +135,14 @@ theorem elliptic : LY S ↔ WithDoubling S Elliptic := by
       exact (q.K.wbe_poincare q.h q.d q.m j v b w q.pos h₀ k hu).trans
         (mul_le_mul_of_nonneg_right (ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right f
           (sq_nonneg _))) zero_le)
-    intro z r h₀ k u hu n
-    exact (q.K.wbe_cheng_yau q.h q.d q.m j v b w q.pos z r h₀ k u hu n).mono fun _ hx =>
-      hx.trans (div_le_div_of_nonneg_right e h₀.le)
+    exact (q.K.wbe_cheng_yau q.h q.d q.m j v b w q.pos).mono q.h q.d e
   rintro ⟨C,j,g⟩
   have b := zero_le_one.trans j
   refine ⟨max C (ellipticCost j b),j.trans (le_max_left _ _),?_⟩
   intro q i
   obtain ⟨v,P,Y⟩ := g q i
   exact ⟨VolumeBound.mono v (le_max_left _ _),
-    (q.K.elliptic_to_wbe q.h q.d q.m j v b P Y q.pos).mono q.h q.d (le_max_right _ _)⟩
+    (q.K.elliptic_to_wbe q.h q.d q.m j v b P (Y.bound q.h q.d) q.pos).mono q.h q.d (le_max_right _ _)⟩
 
 theorem gaussian : LY S ↔ WithDoubling S Gaussian := by
   constructor

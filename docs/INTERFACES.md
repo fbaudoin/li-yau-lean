@@ -257,7 +257,7 @@ Labels of `tex version/Li_Yau_formalized.tex`, in order. The entries for Section
 | Lemma `lem:Harnack-form` | `LiYau.harnack_of_LY`, `LiYau.LY_of_harnack`, `LiYau.LY_iff_harnack`, `HeatKernelSpace.positive_LY` |
 | Corollary `cor:kernel-Harnack` | `HeatKernelSpace.LY_iff_kernel_harnack`, `kernel_harnack_of_LY`, `EntropyKernel.time_gauss`, `deriv_dom`, `dom`, `positive_regular` |
 | Remark `rem:small-times` | `HeatKernelSpace.LY_of_small_times`, `harnack_shift`, `LY_shift` |
-| Lemma `lem:LY-delta-lower-bound` | `ShortTimeKernel.one_le_delta`, `one_le_delta_real`, `comparison`, `inner_le` |
+| Lemma `lem:LY-delta-lower-bound` | [Main.one_le_delta_of_short_time](../LiYau/MainTheorems.lean#L36), `Main.one_le_delta`, `Main.subsingleton_of_delta_lt_one`. The underlying kernel results include `ShortTimeKernel.one_le_delta_real`, `comparison` and `inner_le`. |
 | Lemma `lem:ana-gradients` | `GradientKernel.fisher`, `GradientKernel.Hk_integral`, `GradientKernel.KT`, `KT_symm`, `KT_lintegral` |
 | Corollary `cor:SD-LY` | `TKernel.smoothing`, `Gk_le_Hk` |
 | Lemma `lem:first-variation` | `GradientKernel.tendsto_zero`, `cauchy_bound`, `GradientKernel.first_variation`, `PoincareKernel.first_variation_F` |

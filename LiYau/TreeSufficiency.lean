@@ -41,7 +41,7 @@ theorem Radial.condition (a : μ = μH[1]) (b : 0 ≤ K) :
         (sq_nonneg _))) zero_le)
   intro o t ht i f l n
   have c : 4*logCost K ≤ treeCost K := (le_max_right _ _).trans (le_max_right _ _)
-  exact (P.cheng_yau m L b o t ht i f l n).mono fun _ e =>
+  exact (P.cheng_yau m L b o t ht i f l n).2.mono fun _ e =>
     e.trans (div_le_div_of_nonneg_right c ht.le)
 
 include L m in

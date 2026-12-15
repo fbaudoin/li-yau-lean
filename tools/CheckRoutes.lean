@@ -1,4 +1,4 @@
-import LiYau
+import LiYau.Paper
 
 /-! Reject a regression to the legacy kernel interfaces in the release theorems.
 We traverse project constants in both statement and proof, including helpers.
@@ -7,8 +7,17 @@ open Lean
 set_option maxHeartbeats 0 in
 run_cmd do
   let env ← getEnv
+  unless env.header.moduleNames.contains `LiYau.Main do throwError "Missing LiYau.Main"
+  -- The focused main audit checks all required names and any additional
+  -- indexed declarations present. The paper and full audits require all 28.
+  let mainOnly := !env.header.moduleNames.contains `LiYau.Paper
   let mut project : NameSet := {}
   let required : Array Name := #[
+    `LiYau.Main.one_le_delta_of_short_time,
+    `LiYau.Main.one_le_delta,
+    `LiYau.Main.subsingleton_of_delta_lt_one,
+    `LiYau.Main.B_kernel_with_domain,
+    `LiYau.Main.B_semigroup_with_domain,
     `LiYau.Main.A_conservative,
     `LiYau.Main.A_volume,
     `LiYau.Main.A_entropy,
@@ -32,7 +41,7 @@ run_cmd do
   -- The TeX labels are checked against docs/MANUSCRIPT.md by docs/check_index.py.
   let primary : Array Name := #[
     `LiYau.Main.A_volume, -- thm:geometry
-    `LiYau.Main.B_domain, -- thm:main-semigroup-gradient
+    `LiYau.Main.B_semigroup_with_domain, -- thm:main-semigroup-gradient
     `LiYau.Main.C, -- thm:elliptic-LY
     `LiYau.Main.D, -- thm:local-characterizations
     `LiYau.Main.E, -- thm:intro-Li
@@ -62,6 +71,7 @@ run_cmd do
   ]
   -- Compare the links with Lean's own locations, including the defining
   -- module. Several declarations have the same unqualified name.
+  let primary := if mainOnly then primary.filter env.contains else primary
   let index ← IO.FS.readFile "docs/MANUSCRIPT.md"
   for n in primary do
     let some idx := env.getModuleIdxFor? n | throwError "No module for {n}"
@@ -73,6 +83,10 @@ run_cmd do
   logInfo m!"Verified {primary.size} manuscript links against Lean source locations"
   -- Additional results used in the comparison.
   let mut pending := primary ++ #[
+    `LiYau.FormData.IsDirichlet.harmonic_log_local,
+    `LiYau.FormData.IsDirichlet.HasCY.bound,
+    `LiYau.FormData.IsDirichlet.HasCY.mono,
+    `LiYau.FormData.IsDirichlet.Kernel.hasCY_iff_bound,
     `LiYau.TKernel.grad_rep_cpt,
     `LiYau.TKernel.grad_rep,
     `LiYau.local_mechanism,
@@ -95,6 +109,7 @@ run_cmd do
     `LiYau.FormData.stationary_positive,
     `LiYau.VectorForm.SmoothDensity.local_weak_hormander,
     `LiYau.Tree.Atlas.all_radii]
+  if mainOnly then pending := pending.filter env.contains
   let mut main : NameSet := {}
   for mod in env.header.moduleNames, data in env.header.moduleData do
     if (`LiYau).isPrefixOf mod then
@@ -106,6 +121,7 @@ run_cmd do
           pending := pending.push ci.name
   for n in required do
     unless main.contains n do throwError "Missing main theorem {n}"
+  logInfo m!"Verified {required.size} required main statements"
   for n in pending do
     unless project.contains n do throwError "Missing project declaration {n}"
   let blocked := [`LiYau.IIKernel, `LiYau.IICKernel, `LiYau.LinkKernel,

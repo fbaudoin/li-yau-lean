@@ -14,7 +14,7 @@ variable {r s t : ℝ} {a : F} {o : X}
 
 variable {b w : F} {H L : ℝ}
 
-theorem cy_difference (Y : h.HasCY d R C) (hr : 0 < r) (j : r ≤ R)
+theorem cy_difference (Y : h.HasCYBound d R C) (hr : 0 < r) (j : r ≤ R)
     (p : 0 < M+N)
     (i : ∀ᵐ x ∂μ.restrict (ball o (r/2)), |D.j a x| ≤ M)
     (k : ∀ᵐ x ∂μ.restrict (ball o (r/2)), |D.j b x| ≤ N)
@@ -29,7 +29,7 @@ theorem cy_difference (Y : h.HasCY d R C) (hr : 0 < r) (j : r ≤ R)
   intro φ hφ
   simp [e φ hφ]
 
-variable (hC : 0 ≤ C) (Y : h.HasCY d R C)
+variable (hC : 0 ≤ C) (Y : h.HasCYBound d R C)
 include hC Y
 theorem cy_step (hs : 0 < s) (j : s ≤ R) (p : 0 < H) (q : 0 < N)
     (i : ∀ᵐ x ∂μ.restrict (ball o s), |D.j w x| ≤ H*s^2*N)

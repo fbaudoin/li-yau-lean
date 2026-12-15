@@ -6065,6 +6065,15 @@ including declarations outside the list below.
 #print axioms LiYau.DiffusionSymbol.SubunitDistance.line_ratio
 #print axioms LiYau.DiffusionSymbol.proportional_constant
 #print axioms LiYau.DiffusionSymbol.line_constant
+#print axioms LiYau.FormData.IsDirichlet.harmonic_log_local
+#print axioms LiYau.FormData.IsDirichlet.HasCY.bound
+#print axioms LiYau.FormData.IsDirichlet.HasCY.mono
+#print axioms LiYau.FormData.IsDirichlet.Kernel.hasCY_iff_bound
+#print axioms LiYau.Main.one_le_delta_of_short_time
+#print axioms LiYau.Main.one_le_delta
+#print axioms LiYau.Main.subsingleton_of_delta_lt_one
+#print axioms LiYau.Main.B_kernel_with_domain
+#print axioms LiYau.Main.B_semigroup_with_domain
 #print axioms LiYau.Main.A_conservative
 #print axioms LiYau.Main.A_volume
 #print axioms LiYau.Main.A_entropy

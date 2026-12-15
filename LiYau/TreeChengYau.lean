@@ -27,6 +27,42 @@ include P L m hK
 
 theorem Radial.cheng_yau : h.HasCY d R (4 * logCost K) := by
   intro o r hr j u g n
+  -- Extend from the positivity set of the continuous version. On the whole
+  -- patch this extension agrees almost everywhere with the requested logarithm.
+  have patch (z : X) (s : ℝ) (p : 0 < s) (l : 3*s ≤ 2*R)
+      (b : closure (ball z (3*s)) ⊆ ball o (2*r)) :
+      D.LocalDomain (ball z (s/4)) (log ∘ u) ∧
+      ∀ᵐ x ∂μ.restrict (ball z (s/4)), √(h.localGamma d (log ∘ u) x) ≤ logCost K / s := by
+    obtain ⟨f,a,c,v,e,t,k⟩ := P.harmonic g n b (by positivity)
+    obtain ⟨w,lip,eq⟩ := (P.log_lip m L hK c v e t p l).extend_real
+    have i : ball z (s/4) ⊆ ball z (3*s) := ball_subset_ball (by linarith)
+    have E : w =ᵐ[μ.restrict (ball z (s/4))] (log ∘ u) := by
+      filter_upwards [ae_restrict_mem measurableSet_ball,
+        ae_restrict_of_ae_restrict_of_subset i k,ae_restrict_of_ae n] with x hx he hn
+      have pos := (hn (b (subset_closure (i hx)))).trans_eq he.symm
+      exact (eq ⟨hx,pos⟩).symm.trans (congrArg log he)
+    obtain ⟨dom,q⟩ := h.intrinsic_rademacher d m (isOpen_ball (x:=z) (ε:=s/4)) lip.lipschitzOnWith
+    have H := h.localGamma_local d (f:=w) (g:=log ∘ u) (c:=0)
+      (isOpen_ball (x:=z) (ε:=s/4)) (by
+        simpa only [add_zero] using (ae_restrict_iff' measurableSet_ball).mp E)
+    refine ⟨dom.congr_open isOpen_ball E, ?_⟩
+    filter_upwards [q,H] with x hx he
+    rw [← he]
+    refine (sqrt_le_sqrt hx).trans_eq ?_
+    have h₀ : 0 ≤ logCost K / s := by unfold logCost; positivity
+    rw [Real.coe_toNNReal _ h₀,sqrt_sq h₀]
+  constructor
+  · intro z hz
+    let s := (2*r - dist z o)/4
+    have p : 0 < s := by unfold s; linarith [mem_ball.mp hz]
+    have l : 3*s ≤ 2*R := by unfold s; linarith [dist_nonneg (x:=z) (y:=o)]
+    have b : closure (ball z (3*s)) ⊆ ball o (2*r) := by
+      intro x hx
+      have a := mem_closedBall.mp (closure_ball_subset_closedBall hx)
+      apply mem_ball.mpr
+      unfold s at *
+      linarith [dist_triangle x z o]
+    exact (patch z s p l b).1 z (mem_ball_self (by positivity))
   apply patch_ae
   intro z hz
   let s := r/4
@@ -38,33 +74,9 @@ theorem Radial.cheng_yau : h.HasCY d R (4 * logCost K) := by
     apply mem_ball.mpr
     unfold s at *
     linarith [mem_ball.mp hz,dist_triangle x z o]
-  obtain ⟨f,a,c,v,e,t,k⟩ := P.harmonic g n b (by positivity)
-  have w := P.log_lip m L hK c v e t p l
-  let W := ball z (s/4)
-  let V := W ∩ {y | 0 < f y}
-  have oV : IsOpen V := isOpen_ball.inter (isOpen_lt continuous_const c)
-  have i : W ⊆ ball z (3*s) := ball_subset_ball (by linarith)
-  have q := (h.intrinsic_rademacher d m oV w).2
-  have y : log ∘ f =ᵐ[μ.restrict V] (fun x => log (u x)) := by
-    filter_upwards [ae_restrict_of_ae_restrict_of_subset
-      (show V ⊆ ball z (3*s) from inter_subset_left.trans i) k] with x hx
-    exact congrArg log hx
-  have E : h.localGamma d (log ∘ f) =ᵐ[μ.restrict V]
-      h.localGamma d (fun x => log (u x)) := by
-    apply h.localGamma_local d oV (c := 0)
-    simpa only [add_zero] using (ae_restrict_iff' oV.measurableSet).mp y
-  refine ⟨W,isOpen_ball,mem_ball_self (by positivity),?_⟩
-  filter_upwards [ae_restrict_mem (show IsOpen W from isOpen_ball).measurableSet,
-    ae_restrict_of_ae_restrict_of_subset i k,ae_restrict_of_ae n,
-    ae_restrict_of_ae ((ae_restrict_iff' oV.measurableSet).mp q),
-    ae_restrict_of_ae ((ae_restrict_iff' oV.measurableSet).mp E)] with x hx he hn hq hE
-  have a₁ : x ∈ V := ⟨hx,(hn (b (subset_closure (i hx)))).trans_eq he.symm⟩
-  rw [← hE a₁]
-  refine (sqrt_le_sqrt (hq a₁)).trans_eq ?_
-  have h₀ : 0 ≤ logCost K / s := by unfold logCost; positivity
-  rw [Real.coe_toNNReal _ h₀,sqrt_sq h₀]
-  unfold s
-  ring
+  refine ⟨ball z (s/4),isOpen_ball,mem_ball_self (by positivity),?_⟩
+  filter_upwards [(patch z s p l b).2] with x hx
+  exact hx.trans_eq (by unfold s; ring)
 
 end Tree
 end

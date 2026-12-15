@@ -1,3 +1,4 @@
+import LiYau.DeltaNeg
 import LiYau.FormTheoremCD
 import LiYau.FormTraceRegular
 import LiYau.LiePolynomial
@@ -6,8 +7,10 @@ import LiYau.CarnotTheorem
 /-! # Theorems A–E of Li_Yau_formalized.tex
 
 The metric, form domain, density and heat kernel below implement Assumption 1.1.
-The explicit factors in A and B have no dependence on the space. The
-positive parameter δ may even be smaller than one in the implications.
+The explicit factors in A and B have no dependence on the space.
+Their proofs require δ > 0. On a space with two distinct points, even the
+short-time Li–Yau inequality forces δ ≥ 1 (one_le_delta_of_short_time).
+The B statements with suffix _with_domain exhibit the domain of every density.
 For C and D use S = {R₀} at finite scale and S = univ at infinite scale.
 The positive weak extension in C uses one version on the entire strip.
 -/
@@ -28,6 +31,41 @@ variable (m : h.Intrinsic d) [CompleteSpace X] [μ.IsOpenPosMeasure]
 
 variable {A Λ δ ε r R q : ℝ} {a : F} {o : X}
 include K m
+
+/-- Lemma LY-delta-lower-bound on the intrinsic form. The estimate is needed only for 0 < t < T. -/
+theorem one_le_delta_of_short_time [Nontrivial X] {T : ℝ} (hA : 0 ≤ A) (hΛ : 0 ≤ Λ)
+    (hT : 0 < T)
+    (L : ∀ t > 0, t < T → ∀ x : X, ∀ᵐ y ∂μ, h.localGamma d (fun z => Real.log (p t x z)) y ≤
+      δ * (deriv (fun s => p s x y) t / p t x y) + Λ + A / t) : 1 ≤ δ := by
+  obtain ⟨x₀,y₀,ne⟩ := exists_pair_ne X
+  let : GeodesicSpace X := h.intrinsic_geodesic d m
+  apply (K.intrinsicShort h d m).one_le_delta_real hA hΛ hT _ ne
+  intro t ht lt x
+  let G := K.intrinsicHeat h d m
+  have i : G.p t = p t := K.intrinsicHeat_pos_eq h d m ht
+  have j (y : X) : G.p' t x y = deriv (fun s => p s x y) t :=
+    congrFun (iteratedDeriv_one (f := fun s => p s x y)) t
+  have q : G.logp x t = fun y => log (p t x y) := by
+    unfold HeatKernelSpace.logp
+    rw [i]
+  change G.Floc univ (G.logp x t) ∧
+    ∀ᵐ y ∂G.μ, G.Γ (G.logp x t) y ≤ δ * G.logp' x t y + Λ + A / t
+  simp only [q,HeatKernelSpace.logp',i,j]
+  exact ⟨K.log_local h d ht x,L t ht lt x⟩
+
+/-- The intrinsic Li–Yau inequality forces δ ≥ 1 on every nontrivial space. -/
+theorem one_le_delta [Nontrivial X] (L : h.HasLY d p A Λ δ) : 1 ≤ δ := by
+  apply one_le_delta_of_short_time h d m K (le_max_left 0 A) (le_max_left 0 Λ) one_pos
+  intro t ht _ x
+  filter_upwards [L t ht x] with y hy
+  exact hy.trans (add_le_add (add_le_add le_rfl (le_max_right _ _))
+    (div_le_div_of_nonneg_right (le_max_right _ _) ht.le))
+
+/-- Without a two-point assumption this says that any δ < 1 forces at most one point. -/
+theorem subsingleton_of_delta_lt_one (L : h.HasLY d p A Λ δ) (hlt : δ < 1) : Subsingleton X := by
+  refine ⟨fun x y => by_contra fun ne => ?_⟩
+  let : Nontrivial X := ⟨x,y,ne⟩
+  exact (not_le_of_gt hlt) (one_le_delta h d m K L)
 
 theorem A_conservative (hA : 0 < A) (hΛ : 0 ≤ Λ) (hδ : 0 < δ)
     (L : h.HasLY d p A Λ δ) (ht : 0 < t) (x : X) : ∫ y, p t x y ∂μ = 1 :=
@@ -78,6 +116,27 @@ theorem B_domain (hA : 0 < A) (hΛ : 0 ≤ Λ) (hδ : 0 < δ)
         ∫⁻ y, ENNReal.ofReal (p t x y) * ENNReal.ofReal (Real.sqrt (h.localGamma d f y)) ∂μ :=
   K.gradient_domain h d m hA hΛ hδ L ht e
 
+/-- B(a), including the local form domain of the column for every pole. -/
+theorem B_kernel_with_domain (hA : 0 < A) (hΛ : 0 ≤ Λ) (hδ : 0 < δ)
+    (L : h.HasLY d p A Λ δ) (ht : 0 < t) (y : X) :
+    𝓔.LocalDomain univ (fun w => p t w y) ∧
+    ∀ᵐ x ∂μ, Real.sqrt (h.localGamma d (fun w => p t w y) x) ≤
+      CBmain A δ (thetaA A) / (Real.sqrt t * (μ (Metric.ball y (Real.sqrt t))).toReal) *
+        Real.exp (CBmain A δ (thetaA A) * Λ * t - dist x y ^ 2 / (CBmain A δ (thetaA A) * t)) :=
+  ⟨.of_global (K.column_rep h ht y), B_kernel h d m K hA hΛ hδ L ht y⟩
+
+/-- B(b), including local membership for both the datum and its heat average. -/
+theorem B_semigroup_with_domain (hA : 0 < A) (hΛ : 0 ≤ Λ) (hδ : 0 < δ)
+    (L : h.HasLY d p A Λ δ) (ht : 0 < t) (e : ⇑(𝓔.j a) =ᵐ[μ] f) :
+    𝓔.LocalDomain univ f ∧
+    𝓔.LocalDomain univ (fun z => ∫ y, p t z y * f y ∂μ) ∧
+    ∀ᵐ x ∂μ, ENNReal.ofReal (Real.sqrt (h.localGamma d (fun z => ∫ y, p t z y * f y ∂μ) x)) ≤
+      ENNReal.ofReal (CBmain A δ (thetaA A) * Real.exp (CBmain A δ (thetaA A) * (Λ*t))) *
+        ∫⁻ y, ENNReal.ofReal (p t x y) * ENNReal.ofReal (Real.sqrt (h.localGamma d f y)) ∂μ :=
+  ⟨.of_global e, .of_global (K.lift_version e ht), B_domain h d m K hA hΛ hδ L ht e⟩
+
+/-- Theorem C. In (ii) HasCY includes local membership of log u on 2B.
+In (iv) HasGGB includes local membership of the heat kernel column on X. -/
 theorem C (S : Set ℝ) :
     (h.UniformLY d p S ↔ h.UniformElliptic d S) ∧
     (h.UniformLY d p S ↔ UniformGradient μ S (h.HasWBE d p)) ∧

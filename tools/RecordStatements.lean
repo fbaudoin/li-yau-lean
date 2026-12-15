@@ -31,6 +31,7 @@ partial def encodeType (e : Expr) : StateM Nodes Nat := do
 set_option maxHeartbeats 0 in
 run_cmd do
   let env ← getEnv
+  let full := env.header.moduleNames.contains `LiYau
   let audit ← IO.FS.readFile "LiYau/Axioms.lean"
   let mut count : Nat := 0
   let some path ← IO.getEnv "LIYAU_STATEMENTS" |
@@ -40,6 +41,8 @@ run_cmd do
   for line in audit.splitOn "\n" do
     if line.startsWith marker then
       let n := (line.drop marker.length).toString.trimAscii.toString.toName
+      -- Focused builds omit named results outside the selected import closure.
+      if !full && !env.contains n then continue
       let some ci := env.find? n | throwError "Missing declaration {n}"
       let (id,(_,rows)) := (encodeType ci.type).run ({},#[])
       out.putStrLn s!"@{n} {ci.levelParams} {id}"

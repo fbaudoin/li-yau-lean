@@ -45,9 +45,7 @@ theorem speed_of_LY (hA : 0 < A) (hδ : 0 < δ) (hr : 0 < R)
     exact (K.wbe_PI h d m j Dbl b W hr o r a l V op i y p e k).trans
       (mul_le_mul_of_nonneg_right (ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right g
         (sq_nonneg _))) zero_le)
-  intro z r a l y p e
-  exact (K.wbe_cheng_yau h d m j Dbl b W hr z r a l y p e).mono fun _ hx =>
-    hx.trans (div_le_div_of_nonneg_right f a.le)
+  exact ((K.wbe_cheng_yau h d m j Dbl b W hr).mono h d f).bound h d
 
 def outputCost (hc : 1 ≤ c) := max c (ellipticCost hc (zero_le_one.trans hc))
 

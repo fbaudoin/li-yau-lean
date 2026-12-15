@@ -1,7 +1,7 @@
 # How the Li–Yau proofs fit together
 
-Start with the [18 fixed-space statements](../LiYau/MainTheorems.lean),
-the [two uniform results](../LiYau/AcrossSpaces.lean#L352) and the
+Start with the [23 fixed-space statements](../LiYau/MainTheorems.lean),
+the [two uniform results](../LiYau/AcrossSpaces.lean#L351) and the
 [manuscript comparison](MANUSCRIPT.md). This guide explains the main implications.
 The arrows show mathematical dependencies. They omit many intermediate lemmas.
 
@@ -81,7 +81,7 @@ uniform statement the same constants must work for all R in the family.
 For the dependence on the space, [ScaleTest](../LiYau/AcrossSpaces.lean)
 packages a space, form, kernel and positive radius. Fix input constants
 and collect every test that satisfies the chosen hypothesis with those
-constants. [CD_family](../LiYau/AcrossSpaces.lean#L358) chooses output
+constants. [CD_family](../LiYau/AcrossSpaces.lean#L357) chooses output
 constants for that entire set. In particular the Gaussian-to-smoothing
 implication uses the same [annular sum](../LiYau/RevVol.lean) for all tests
 with the same input bound. In the reverse direction from D(a), a radius
@@ -99,6 +99,15 @@ loss α contributes the factor 1/α² to the defect.
 | D(b) → D(c) | [HG_locLY](../LiYau/TheoremD.lean) uses δ = max(1,9G²) and A = δ(4 theta0(b,H) + 16b²). The parameter η supplies a positive interior radius. |
 | D(c) → C(i) | [local_to_LY](../LiYau/FormUniformD.lean) applies the cylinder inequality to kernel sections and takes 4A. Starting from D(a) at αR uses 4A/α² at R, as in [FormUniformHub](../LiYau/FormUniformHub.lean). |
 
+For C(ii), [harmonic_log_local](../LiYau/FormChengYau.lean#L46) applies weak
+Harnack on patches throughout 2B. On each patch the logarithm of the strictly
+positive continuous representative is in the local domain by the chain rule.
+Agreement almost everywhere transfers this fact to the original representative.
+The estimate on B follows separately. In the converse,
+[elliptic_to_wbe](../LiYau/FormEllipticWBE.lean#L74) uses just the gradient
+bound. This gives [the equivalence at fixed cost](../LiYau/FormEllipticWBE.lean#L89)
+between the two formulations under doubling and Poincaré.
+
 This cycle also explains why using conditions (iii)–(vi) without their
 volume hypothesis is dangerous. The [Gaussian line](../LiYau/OUCounterexample.lean)
 has gradient control but lacks uniform local doubling.
@@ -114,7 +123,7 @@ solution and the shifted derivative. The compact window supplies the form
 lifts for the time integral without assuming completeness of the space. The
 [weak transfer](../LiYau/FormWeakLocalLY.lean) produces a measurable logarithmic
 density. D_weak chooses one pair of constants before both conclusions.
-[hub_costs](../LiYau/AcrossSpaces.lean#L374) uses one pair for these bounds
+[hub_costs](../LiYau/AcrossSpaces.lean#L373) uses one pair for these bounds
 and the kernel estimate in Proposition 5.5.
 
 For a positive strip solution, [FormPositiveTrace](../LiYau/FormPositiveTrace.lean)

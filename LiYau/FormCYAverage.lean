@@ -21,7 +21,7 @@ include hc Dbl hC P
 open ShortTimeKernel
 variable {v : Lp ℝ 2 μ} (l : D.HasOperator (D.j a) v)
 include l
-variable (Y : h.HasCY d R C)
+variable (Y : h.HasCYBound d R C)
 include Y
 
 omit l Y hC P in

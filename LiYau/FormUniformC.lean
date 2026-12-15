@@ -18,7 +18,9 @@ theorem HasGGB.mono (u : h.HasGGB d p R c) (l : 0 < c) (j : c ≤ C) :
     h.HasGGB d p R C := by
   intro t ht i y
   have hC := l.trans_le j
-  filter_upwards [u t ht i y] with x hx
+  obtain ⟨dom, bound⟩ := u t ht i y
+  refine ⟨dom, ?_⟩
+  filter_upwards [bound] with x hx
   refine hx.trans (mul_le_mul (div_le_div_of_nonneg_right j (by positivity)) ?_
     (exp_pos _).le (by positivity))
   rw [exp_le_exp,neg_le_neg_iff]

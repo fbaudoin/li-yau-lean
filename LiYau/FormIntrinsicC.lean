@@ -16,8 +16,10 @@ variable [LocallyCompactSpace X] [SecondCountableTopology X] [BorelSpace X]
 variable {M N R C A δ c : ℝ} {p : ℝ → X → X → ℝ}
 variable (m : h.Intrinsic d) [CompleteSpace X] [μ.IsOpenPosMeasure]
 
+/-- Condition C(iv). Each positive-time column has a local form representative on all of X. -/
 def HasGGB (p : ℝ → X → X → ℝ) (R C : ℝ) : Prop :=
-  ∀ t > 0, t ≤ R^2 → ∀ y, ∀ᵐ x ∂μ, √(h.localGamma d (fun w => p t w y) x) ≤
+  ∀ t > 0, t ≤ R^2 → ∀ y, D.LocalDomain univ (fun w => p t w y) ∧
+    ∀ᵐ x ∂μ, √(h.localGamma d (fun w => p t w y) x) ≤
     C / (√t * (μ (ball y (√t))).toReal) * exp (-(dist x y ^ 2 / (C*t)))
 
 def HasQBE (p : ℝ → X → X → ℝ) (R C : ℝ) : Prop :=
@@ -98,6 +100,7 @@ theorem LY_to_ggb (hA : 0 < A) (hδ : 0 < δ) :
     obtain ⟨B,hB,q⟩ := G.i_to_GGB_unif hA hδ i j k
     refine ⟨B,hB,?_⟩
     intro R hr l t ht w y
+    refine ⟨.of_global (K.column_rep h ht y), ?_⟩
     rw [← K.intrinsicHeat_pos_eq h d m ht]
     exact q R hr ((K.intrinsicHeat_LY_iff h d m ..).mpr l) t ht w y
   exact ⟨1,one_pos,fun r hr l => (a ⟨r,hr,l⟩).elim⟩

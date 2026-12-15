@@ -3,6 +3,33 @@
 See the [main theorem table](README.md#main-theorems), [paper comparison](docs/MANUSCRIPT.md),
 [proof guide](docs/BLUEPRINT.md) and [verification commands](docs/RELEASE.md).
 
+## Version 1.0.1
+
+The [main statements](LiYau/MainTheorems.lean) include Lemma 2.11 on the
+intrinsic form, its consequences for `HasLY`, and both parts of Theorem B
+with explicit domain membership. The earlier B declarations remain available.
+The [Cheng–Yau conclusion](LiYau/FormChengYau.lean#L26) now contains membership
+of log u on 2B. [The converse](LiYau/FormEllipticWBE.lean#L74) uses just the
+bound and proves equivalence at fixed cost. The Gaussian estimate in C(iv)
+includes local membership of each kernel column. The paper and the dependency
+pins are unchanged from v1.0.0.
+
+The focused checks ran with separate project import paths. Both passed
+[CheckAxioms](tools/CheckAxioms.lean), [CheckRoutes](tools/CheckRoutes.lean)
+and [CheckDomains](tools/CheckDomains.lean). The latter checks the public
+implications of C(i) for C(ii) and C(iv) with the conclusions written out.
+The paper scope also passed the [three-page example](docs/ThreePages.lean).
+
+| Import | Project modules | Main statements | Indexed results | Declarations reached through types and proofs |
+|---|---:|---:|---:|---:|
+| `LiYau.Main` | 801 | 25 | 15 | 4,492 |
+| `LiYau.Paper` | 1,565 | 25 | 28 | 8,167 |
+
+Run `python3 -u tools/audit.py --scope paper` for the whole manuscript.
+See the [verification guide](docs/RELEASE.md#choose-a-verification-scope)
+for the three scopes and the [v1.0.1 release](https://github.com/fbaudoin/li-yau-lean/releases/tag/v1.0.1)
+for checks on the tagged commit.
+
 ## Version 1.0.0
 
 The revised [TeX](tex%20version/Li_Yau_formalized.tex) and
@@ -21,7 +48,7 @@ for the formalization's AI disclosure.
 ## Current manuscript
 
 The numbered statements follow the [bundled TeX](tex%20version/Li_Yau_formalized.tex).
-[MainTheorems](LiYau/MainTheorems.lean) contains the 18 fixed-space declarations.
+[MainTheorems](LiYau/MainTheorems.lean) contains the 23 fixed-space declarations.
 [AcrossSpaces](LiYau/AcrossSpaces.lean) adds `Main.CD_family` and `Main.hub_costs`.
 [CompactCylinder](LiYau/CompactCylinder.lean) derives Proposition 5.3 using
 only subcylinders of the given compact cylinder. The [four books](LiYau/BookFamily.lean)

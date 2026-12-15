@@ -27,7 +27,7 @@ theorem uniform_elliptic_to_wbe (q : h.UniformElliptic d S) :
   intro R i hr
   obtain ⟨Dbl,P,Y⟩ := g R i hr
   exact ⟨Dbl.mono (le_max_left _ _),
-    (K.elliptic_to_wbe h d m j Dbl b P Y hr).mono h d (le_max_right _ _)⟩
+    (K.elliptic_to_wbe h d m j Dbl b P (Y.bound h d) hr).mono h d (le_max_right _ _)⟩
 
 theorem LY_iff_elliptic : h.UniformLY d p S ↔ h.UniformElliptic d S :=
   ⟨K.LY_uniform_elliptic h d m,fun q =>

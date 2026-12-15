@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 type: software
 title: "Li–Yau inequalities on Dirichlet spaces in Lean 4"
-version: "1.0.0"
+version: "1.0.1"
 message: >-
   Please cite this software and include the tag or commit you used.
   For the mathematical results, please also cite the paper listed below.

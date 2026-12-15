@@ -39,7 +39,7 @@ theorem cy_scale_end (ht : 0 < t) (M : ℝ) :
     ring
   simpa only [sq_sqrt ht.le] using e (√t) (sqrt_pos.mpr ht)
 
-theorem elliptic_pair (Y : h.HasCY d R C) (hR : 0 < R) (ht : 0 < t) (j : t ≤ R^2)
+theorem elliptic_pair (Y : h.HasCYBound d R C) (hR : 0 < R) (ht : 0 < t) (j : t ≤ R^2)
     {f : X → ℝ} (i : MemLp f 2 μ) (b : ∀ y, |f y| ≤ M) (hM : 0 < M) :
     ∀ᵐ x ∂μ, √(h.localGamma d (fun x => ∫ y, p t x y * f y ∂μ) x) ≤
       ellipticCost hc hC / √t * M := by
@@ -71,7 +71,7 @@ theorem elliptic_pair (Y : h.HasCY d R C) (hR : 0 < R) (ht : 0 < t) (j : t ≤ R
   filter_upwards [z',h.localGamma_global d r] with x hx hy
   rwa [hy]
 
-theorem elliptic_to_wbe (Y : h.HasCY d R C) (hR : 0 < R) :
+theorem elliptic_to_wbe (Y : h.HasCYBound d R C) (hR : 0 < R) :
     h.HasWBE d p R (ellipticCost hc hC) := by
   intro t ht j f i M b k
   by_cases a : 0 < M
@@ -82,6 +82,18 @@ theorem elliptic_to_wbe (Y : h.HasCY d R C) (hR : 0 < R) :
   rw [hx,sqrt_zero]
   have e := le_antisymm (not_lt.mp a) ((abs_nonneg _).trans (b x))
   rw [e,mul_zero]
+
+/-- Under doubling and Poincaré the estimate already implies the version with
+domain membership, at exactly the same radius and with the same constant.
+The reverse implication above used only the estimate. -/
+theorem hasCY_iff_bound (hR : 0 < R) : h.HasCY d R C ↔ h.HasCYBound d R C := by
+  refine ⟨fun Y => Y.bound h d, ?_⟩
+  intro Y z r a j u q n
+  have W := K.elliptic_to_wbe h d m hc Dbl hC P Y hR
+  have W' := W.mono h d (le_max_right 0 _)
+  have phi := K.wbe_weak_phi h d m hc Dbl (le_max_left 0 _) W' hR
+  exact ⟨h.harmonic_log_local d m phi hR (lt_of_lt_of_le one_pos (le_max_left _ _))
+    isOpen_ball q n, Y z r a j u q n⟩
 
 end Kernel
 end

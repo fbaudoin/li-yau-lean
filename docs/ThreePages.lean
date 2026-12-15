@@ -10,6 +10,7 @@ namespace LiYau.Book
 
 example (x : Point 3 1) {t : ℝ} (ht : 0 < t) :
     (∫ y, heat t x y ∂(μ 3 1)) = 1 ∧ entropyRate (μ 3 1) x ≤ 0 ∧
+    (form 3 1).LocalDomain univ (fun w => heat t w x) ∧
     ∀ᵐ z ∂(μ 3 1), Real.sqrt ((dirichlet 3 1).localGamma (dominant 3 1)
       (fun w => heat t w x) z) ≤
         CBmain 10 4 (thetaA 10) / (Real.sqrt t * ((μ 3 1) (ball x (Real.sqrt t))).toReal) *
@@ -23,7 +24,7 @@ example (x : Point 3 1) {t : ℝ} (ht : 0 < t) :
   refine ⟨Main.A_conservative h d m K (by norm_num) le_rfl (by norm_num) L ht x, ?_, ?_⟩
   · simpa only [Real.sqrt_zero] using Main.A_limsup h d m K (by norm_num) le_rfl (by norm_num) L x
   · simpa only [mul_zero,zero_mul,zero_sub] using
-      Main.B_kernel h d m K (by norm_num) le_rfl (by norm_num) L ht x
+      Main.B_kernel_with_domain h d m K (by norm_num) le_rfl (by norm_num) L ht x
 
 -- Recover uniform LY from the essential Poisson and Harnack estimates.
 -- The same argument works for a singleton family of positive radii.
