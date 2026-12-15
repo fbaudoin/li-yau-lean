@@ -3,6 +3,21 @@
 See the [main theorem table](README.md#main-theorems), [paper comparison](docs/MANUSCRIPT.md),
 [proof guide](docs/BLUEPRINT.md) and [verification commands](docs/RELEASE.md).
 
+## Version 1.0.0
+
+The revised [TeX](tex%20version/Li_Yau_formalized.tex) and
+[PDF](tex%20version/Li_Yau_formalized.pdf) preserve all 28 indexed statements,
+29 lemmas, four definitions and the standing assumption. Two builds agreed
+on the text and word positions of all 73 pages. `python3 docs/check_index.py`
+passed with the updated SHA-256 hashes, 28 indexed results and 20 main declarations.
+
+The Lean sources, hypotheses and pinned dependencies are unchanged from
+[450ce00](https://github.com/fbaudoin/li-yau-lean/commit/450ce0000911cbb3533a379f514c3ed43e91bbb6),
+which passed the [hosted audit](https://github.com/fbaudoin/li-yau-lean/actions/runs/49483761607).
+See the [release notes](https://github.com/fbaudoin/li-yau-lean/releases/tag/v1.0.0)
+for verification of the tagged revision and the [README](README.md#ai-disclosure)
+for the formalization's AI disclosure.
+
 ## Current manuscript
 
 The numbered statements follow the [bundled TeX](tex%20version/Li_Yau_formalized.tex).
@@ -25,7 +40,7 @@ the intrinsic form. The proof takes the logarithmic estimate in
 2 log(1 + √(Λt)) by 1 + Λt and takes square roots. The same constant
 works for all positive times, all poles and all Λ ≥ 0 at fixed A and δ.
 
-### Local verification of the revised manuscript
+### Local verification before the final manuscript update
 
 After `lake exe cache get`, the [default audit](tools/audit.py)
 (`python3 -u tools/audit.py`) passed on Linux with Lean 4.37.0-rc2.

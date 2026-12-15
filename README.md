@@ -95,6 +95,12 @@ The preprint by Fabrice Baudoin and Guang Yang is listed as
 For the formalization, use the [software citation](CITATION.cff) and include
 the tag or commit you used.
 
+## AI disclosure
+
+The AI models Fable 5.2 and Astra 6.3 carried out the Lean formalization
+under the supervision of Fabrice Baudoin. The [paper](tex%20version/Li_Yau_formalized.pdf)
+has a separate disclosure about the preparation of the manuscript.
+
 ## Funding
 
 ![Funded by the European Union — European Research Council](docs/assets/eu-erc.svg)

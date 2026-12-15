@@ -7,8 +7,8 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 PAPER = ROOT / "tex version/Li_Yau_formalized"
-TEX_SHA256 = "3dfef30d04eb814ebbe71d77185ac7f0e63ca1f4abf522aca50740a87a132afe"
-PDF_SHA256 = "488b53ce00ff927acc7691ce21340b9bda522f749192209694fb13e9e5d834ba"
+TEX_SHA256 = "280b574ef40ea96be1dc84573ea96e925b34c3b0757b6a9f9407b53072a513ee"
+PDF_SHA256 = "ab84568fe1d4a350b88455d7bfe9f4844e27e4789244cf57bcf817fe9f277b18"
 
 
 def read(path):

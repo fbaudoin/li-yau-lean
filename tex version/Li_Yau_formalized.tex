@@ -64,7 +64,7 @@ In place of the Bochner formula and curvature-dimension bounds, we derive the Li
 
 \subsection{Setting}\label{sec:intro-setting}
 
-Let $(\mathcal E,\mathcal F)$ be a regular, strongly local, symmetric Dirichlet form on $L^2(X,\mu)$, where $X$ is a connected, locally compact, separable metrizable space and $\mu$ is a Radon measure of full support. Throughout the paper we assume that $X$ contains at least two points. We write $L$ for its nonpositive generator, $P_t=e^{tL}$ for the heat semigroup, and $\boldsymbol\Gamma(f)$ for the energy measure of $f$, normalized by $\mathcal E(f,f)=\boldsymbol\Gamma(f)(X)$. Throughout the paper the energy measures are absolutely continuous with respect to $\mu$; this is part~\textup{(a)} of Assumption~\ref{ass:analytic} below. We write $\Gamma(f)=d\boldsymbol\Gamma(f)/d\mu$ for their densities, so that $\mathcal E(f,f)=\int_X\Gamma(f)\,d\mu$. For an open set $U\subset X$, the \emph{local form domain} $\mathcal F_{\rm loc}(U)$ consists of the functions on $U$ which, on every relatively compact open subset of $U$, agree almost everywhere with an element of $\mathcal F$. We write $\mathcal F_{\rm loc}=\mathcal F_{\rm loc}(X)$. By strong locality, the energy densities are defined for the functions of $\mathcal F_{\rm loc}(U)$. For a compact set $K\subset X$, we denote by $\mathcal F_{\rm loc}(K)=\bigcup_{U\supset K\ \text{open}}\mathcal F_{\rm loc}(U)$ 
+Let $(\mathcal E,\mathcal F)$ be a regular, strongly local, symmetric Dirichlet form on $L^2(X,\mu)$, where $X$ is a connected, locally compact, separable metrizable space and $\mu$ is a Radon measure of full support. Throughout the paper we assume that $X$ contains at least two points. We write $L$ for the nonpositive generator of $\mathcal E$,  $P_t=e^{tL}$ for the heat semigroup, and $\boldsymbol\Gamma(f)$ for the energy measure of $f$, normalized by $\mathcal E(f,f)=\boldsymbol\Gamma(f)(X)$. Throughout the paper the energy measures are absolutely continuous with respect to $\mu$; this is part~\textup{(a)} of Assumption~\ref{ass:analytic} below. We write $\Gamma(f)=d\boldsymbol\Gamma(f)/d\mu$ for their densities, so that $\mathcal E(f,f)=\int_X\Gamma(f)\,d\mu$. For an open set $U\subset X$, the \emph{local form domain} $\mathcal F_{\rm loc}(U)$ consists of the functions on $U$ which, on every relatively compact open subset of $U$, agree almost everywhere with an element of $\mathcal F$. We write $\mathcal F_{\rm loc}=\mathcal F_{\rm loc}(X)$. By strong locality, the energy densities are defined for the functions of $\mathcal F_{\rm loc}(U)$. For a compact set $K\subset X$, we denote by $\mathcal F_{\rm loc}(K)=\bigcup_{U\supset K\ \text{open}}\mathcal F_{\rm loc}(U)$ 
 the class of the functions which are defined on an open neighborhood of $K$ and belong to the local form domain of this neighborhood. The intrinsic distance is
 \begin{equation}\label{eq:intrinsic-distance}
 d(x,y)=\sup\{f(x)-f(y): f\in C(X)\cap\mathcal F_{\rm loc},\ \Gamma(f)\le1\ \mu\text{-almost everywhere}\}\,.
@@ -375,7 +375,7 @@ We keep the setting of Section~\ref{sec:intro-setting}: $(\mathcal E,\mathcal F)
 \begin{equation*}
 \|f\|_{\mathcal F}^2=\mathcal E(f,f)+\|f\|_2^2
 \end{equation*}
-for the form norm. Recall the local form domains $\mathcal F_{\rm loc}(U)$, for $U$ open, and $\mathcal F_{\rm loc}(K)$, for $K$ compact, of Section~\ref{sec:intro-setting}. A function belongs to $\mathcal F_{\rm loc}(K)$ if and only if it agrees almost everywhere on a neighborhood of $K$ with an element of $\mathcal F$. The $(p,p)$-Poincar\'e inequalities on a ball $B$ are stated for the functions of $\mathcal F_{\rm loc}(\overline B)$.
+for the form norm. Recall the local form domains $\mathcal F_{\rm loc}(U)$, for $U$ open, and $\mathcal F_{\rm loc}(K)$, for $K$ compact, of Section~\ref{sec:intro-setting}. A function belongs to $\mathcal F_{\rm loc}(K)$ if and only if it agrees almost everywhere on a neighborhood of $K$ with an element of $\mathcal F$.% The $(p,p)$-Poincar\'e inequalities on a ball $B$ are stated for the functions of $\mathcal F_{\rm loc}(\overline B)$.
 
 The energy measure $\boldsymbol\Gamma(f,g)$ of $f,g\in\mathcal F$ is the signed Radon measure determined, for bounded $f\in\mathcal F$ and $\phi\in\mathcal F\cap C_c(X)$, by
 \begin{equation*}
@@ -407,7 +407,8 @@ By the second inequality in~\eqref{eq:Gamma-calculus}, $f\mapsto\sqrt{\Gamma(f)}
 \begin{equation}\label{eq:IBP}
 \int_X (Lv)h\,d\mu=-\int_X\Gamma(v,h)\,d\mu\,,\qquad v\in\operatorname{Dom}(L),\quad h\in\mathcal F\,.
 \end{equation}
-The function $\sqrt{\Gamma(f)}$ is the pointwise norm of the differential of $f$ in the Hilbert space of square integrable one-forms~\cite[Section~2]{HRT13}; we shall only use the three inequalities~\eqref{eq:Gamma-calculus}. All bounds for $\sqrt\Gamma$ are understood almost everywhere in the differentiated variable. For a function of two variables we indicate this variable by a subscript: $\Gamma_x(p_t(x,y))$ denotes the value at $x$ of the energy density of $p_t(\cdot,y)$. A function of $\mathcal F_{\rm loc}(U)$ whose support is a compact subset of $U$ belongs to $\mathcal F$ when it is extended by zero.
+%The function $\sqrt{\Gamma(f)}$ is the pointwise norm of the differential of $f$ in the Hilbert space of square integrable one-forms~\cite[Section~2]{HRT13}; we shall only use the three inequalities~\eqref{eq:Gamma-calculus}. 
+All bounds for $\sqrt\Gamma$ are understood almost everywhere in the differentiated variable. For a function of two variables we indicate this variable by a subscript: $\Gamma_x(p_t(x,y))$ denotes the value at $x$ of the energy density of $p_t(\cdot,y)$. A function of $\mathcal F_{\rm loc}(U)$ whose support is a compact subset of $U$ belongs to $\mathcal F$ when it is extended by zero.
 
 \subsection{The intrinsic distance}\label{sec:intrinsic}
 
@@ -447,7 +448,7 @@ For a bounded Borel function $g$, or for $g\in L^2(X,\mu)$, we always denote by 
 \begin{equation*}
 P_tg(x)=\int_Xp_t(x,y)g(y)\,d\mu(y)\,,\qquad x\in X\,,
 \end{equation*}
-which is a version of the image of $g$ under the semigroup. It is classical that the integral converges for bounded $g$, since
+which is a version of the image of $g$ under the semigroup. The integral converges for bounded $g$, since
 \begin{equation}\label{eq:mass}
 m_x(t):=\int_X p_t(x,y)\,d\mu(y)\le1\,
 \end{equation}
@@ -577,7 +578,7 @@ Let $I\subset\mathbb R$ be an open interval and let $U\subset X$ be open. A \emp
 \end{enumerate}
 \end{definition}
 
-In~\textup{(b)}, $\mathcal E(u(s),\phi)$ is computed with any element of $\mathcal F$ which agrees with $u(s)$ on a neighborhood of the support of $\phi$; by strong locality the value does not depend on this choice. By density, \textup{(b)} extends to the test functions of the usual local weak formulation. Moreover, on a smaller cylinder $J\times O$, multiplying $u$ by a spatial cutoff function with bounded energy density gives a function whose time derivative belongs to $L^2(J;\mathcal F^*)$, by the product rule and the Cauchy--Schwarz inequality. Thus solutions in the sense of Definition~\ref{def:weak-solution} are the local weak solutions of~\cite[Section~2]{ESC14}. For every $x\in X$, the function $(t,y)\mapsto p_t(x,y)$ is a solution on $(0,\infty)\times X$, by Lemma~\ref{lem:kernel-L2}.
+In~\textup{(b)}, $\mathcal E(u(s),\phi)$ is computed with any element of $\mathcal F$ which agrees with $u(s)$ on a neighborhood of the support of $\phi$; by strong locality the value does not depend on this choice. By density, \textup{(b)} extends to the test functions of the usual local weak formulation. Moreover, on a smaller cylinder $J\times O$, multiplying $u$ by a spatial cutoff function with bounded energy density gives a function whose time derivative belongs to $L^2(J;\mathcal F^*)$, by the product rule and the Cauchy--Schwarz inequality. Thus solutions in the sense of Definition~\ref{def:weak-solution} are the local weak solutions of~\cite[Section~2]{ESC14}. Note that for every $x\in X$, the function $(t,y)\mapsto p_t(x,y)$ is a solution on $(0,\infty)\times X$, by Lemma~\ref{lem:kernel-L2}.
 
 \subsection{The space-time Harnack inequality}\label{sec:Harnack}
 
@@ -813,7 +814,7 @@ Recall the notation $m_x(t)$ from \eqref{eq:mass}. For $R>0$, the function $h(z)
 Both terms on the left-hand side are nonnegative. Letting $R\to\infty$ in the first one gives $m_x(t)=1$. Letting $R\to\infty$ in the second one gives~\eqref{eq:ana-moment}, by monotone convergence.
 \end{proof}
 
-This proves Theorem~\ref{thm:geometry}\textup{(a)}. The moment bound~\eqref{eq:ana-moment} shows that the heat kernel measure $p_t(x,\cdot)\,\mu$ keeps half of its mass in $B(x,r)$ up to a time of order $r^2/(1+\sqrt\Lambda\,r)$. This gives a lower bound for the kernel on the diagonal.
+This proves Theorem~\ref{thm:geometry}\textup{(a)}. The moment bound~\eqref{eq:ana-moment} shows that the heat kernel measure $p_t(x,\cdot)\,\mu$ keeps half of its mass in $B(x,r)$ up to a time of order $r^2/(1+\sqrt\Lambda\,r)$. As shown below, this gives a lower bound for the kernel on the diagonal.
 
 \begin{lemma}\label{lem:on-diagonal}
 Choose $0<\theta_A\le1/4$, depending only on $A$, such that $\theta_A+2\sqrt{A\theta_A}\le1/2$, and for $r>0$ put
@@ -853,14 +854,14 @@ Take $s=\delta R^2/[2(1+\sqrt\Lambda\,R)]$. Then
 This proves~\eqref{eq:main-doubling}. Taking the logarithm of~\eqref{eq:main-doubling}, dividing by $R$ and letting $R\to\infty$ gives~\eqref{eq:main-entropy}.
 \end{proof}
 
-In particular, for all $x\in X$ and $r>0$,
+Note that, in particular, we proved that for all $x\in X$ and $r>0$,
 \begin{equation}\label{eq:ana-doubling}
  V(x,2r)\le C e^{C\sqrt\Lambda\,r}\,V(x,r)\,.
 \end{equation}
 
 \subsection{Gaussian heat kernel estimates}\label{sec:Gaussian}
 
-The upper bound combines the Harnack inequality~\eqref{eq:kernel-Harnack} with the Davies--Gaffney estimate of Lemma~\ref{lem:Davies-Gaffney}.
+The heat kernel upper bound proof combines the Harnack inequality~\eqref{eq:kernel-Harnack} with the Davies--Gaffney estimate of Lemma~\ref{lem:Davies-Gaffney}.
 
 \begin{proof}[Proof of Theorem~\ref{thm:geometry}\textup{(c)}]
 \emph{The upper bound.} Let $E=B(x,\sqrt t)$, $F=B(y,\sqrt t)$ and $\eta>0$. For $z\in E$ and $w\in F$, apply~\eqref{eq:kernel-Harnack} in each variable of the kernel, with the time increment $\eta t$ each time. Since $d(x,z)^2<t$ and $d(y,w)^2<t$, this gives
@@ -875,7 +876,7 @@ We average over $(z,w)\in E\times F$ and use~\eqref{eq:ana-Davies-Gaffney}, with
 \end{equation*}
 Given $\varepsilon>0$, choose $0<\eta<\min\{\varepsilon/8,\varepsilon\delta/2\}$. Then $2\eta/\delta<\varepsilon$, and the function $a\mapsto a^2/(4+\varepsilon)-(a-2)_+^2/[4(1+2\eta)]$ is bounded from above on $[0,\infty)$. This proves the upper bound in~\eqref{eq:main-heat-bounds}.
 
-\emph{The lower bound.} Let $s=t_{\sqrt t}=\theta_A\,t/(1+\sqrt{\Lambda t})$, in the notation~\eqref{eq:retention-time}. Then $2s\le t/2$. By~\eqref{eq:ana-on-diagonal} and by~\eqref{eq:kernel-Harnack} between $(2s,x)$ and $(t,y)$,
+\emph{The lower bound.} Let $s=\theta_A\,t/(1+\sqrt{\Lambda t})$. Then $2s\le t/2$. By~\eqref{eq:ana-on-diagonal} and by~\eqref{eq:kernel-Harnack} between $(2s,x)$ and $(t,y)$, we have
 \begin{align*}
  p_t(x,y)&\ge p_{2s}(x,x)\Bigl(\frac{2s}t\Bigr)^{A/\delta}\exp\left(-\frac{\Lambda t}{\delta}-\frac{\delta\,d(x,y)^2}{2t}\right)\\
  &\ge\frac1{4\,V(x,\sqrt t)}
@@ -1024,13 +1025,13 @@ Suppose that Assumption~\ref{ass:analytic} holds. Let $\Phi$ be twice continuous
 \end{lemma}
 
 \begin{proof}
-In the conservative case choose a compact interval $[a,b]\subset I$ containing the values of $f$. If $\mu(X)=\infty$, then $f-c\in L^2$ forces $c\in[a,b]$. For finite $\mu$ we can choose $c\in[a,b]$. Thus $v_s=c+P_{t-s}(f-c)$ takes values in $[a,b]$. In the quadratic case use $\Phi(v)=v^2$ on $\mathbb R$, take $c=0$ and choose $[a,b]$ containing $0$ and the range of $f$. Then $v_s\in[a,b]$ by the sub-Markov property. In either case $v_s-c\in\operatorname{Dom}(L)$ for $0<s<t$. The functions $\Phi(v_s)-\Phi(c)$ and $\Phi'(v_s)-\Phi'(c)$ are bounded elements of $\mathcal F$ by the chain rule.
+In the conservative case choose a compact interval $[a,b]\subset I$ containing the values of $f$. If $\mu(X)=\infty$, then $f-c\in L^2$ forces $c\in[a,b]$. For finite $\mu$ we can choose $c\in[a,b]$. Thus $v_s=c+P_{t-s}(f-c)$ takes values in $[a,b]$. In the quadratic case  $\Phi(v)=v^2$ on $\mathbb R$, take $c=0$ and choose $[a,b]$ containing $0$ and the range of $f$. Then $v_s\in[a,b]$ by the sub-Markov property. In either case $v_s-c\in\operatorname{Dom}(L)$ for $0<s<t$. The functions $\Phi(v_s)-\Phi(c)$ and $\Phi'(v_s)-\Phi'(c)$ are bounded elements of $\mathcal F$ by the chain rule.
 
 By spectral calculus, $s\mapsto v_s-c$ is continuous from~$(0,t)$ into~$\mathcal F$. Thus~$s\mapsto\sqrt{\Gamma(v_s)}$ is continuous into~$L^2(X,\mu)$ by~\eqref{eq:Gamma-calculus}. On compact subintervals of~$(0,t)$, the step function approximation in the proof of Lemma~\ref{lem:kernel-gradient}\textup{(a)} therefore gives a jointly measurable version of~$\sqrt{\Gamma(v_s)}$ for every~$s$. By exhaustion we obtain such a version on~$(0,t)\times X$ and use its square for~$\Gamma(v_s)$ below.
 
-Fix a bounded nonnegative Borel function $h$ with compact support. Both $P_sh$ and $P_sh\,\Phi'(v_s)$ belong to $\mathcal F$. To differentiate $\langle P_sh,\Phi(v_s)-\Phi(c)\rangle$, expand $\Phi(v_{s'})$ at $v_s$. After pairing with $P_{s'}h$, the absolute value of the Taylor remainder is at most
+Fix now a bounded nonnegative Borel function $h$ with compact support. Both $P_sh$ and $P_sh\,\Phi'(v_s)$ belong to $\mathcal F$. To differentiate $\langle P_sh,\Phi(v_s)-\Phi(c)\rangle$, we expand $\Phi(v_{s'})$ at $v_s$. After pairing with $P_{s'}h$, the absolute value of the Taylor remainder is at most
 $\tfrac12\|h\|_\infty\sup_{[a,b]}|\Phi''|\,\|v_{s'}-v_s\|_2^2$.
-Since $P_sh$ and $v_s-c$ are differentiable into $L^2$ on $(0,t)$, we obtain
+Since $P_sh$ and $v_s-c$ are differentiable into $L^2$ on $(0,t)$, we obtain therefore
 \begin{align*}
  \frac{d}{ds}\langle P_sh,\Phi(v_s)-\Phi(c)\rangle
  &=\langle LP_sh,\Phi(v_s)-\Phi(c)\rangle
@@ -1175,7 +1176,7 @@ The first term on the right is at most $p_t(x,y)\log(S_x+\varepsilon)$. Since $P
 
 \subsection{The logarithmic time derivative}\label{sec:log-time}
 
-We are now ready to prove the crucial ingredient.
+We are now ready to prove the crucial ingredient to prove the heat kernel gradient bounds from the Li--Yau inequality.
 
 \begin{lemma}\label{lem:log-time-kernel}
 Suppose that the kernel satisfies $\mathrm{LY}(A,\Lambda,\delta)$. For all $x,y\in X$ and $t>0$,
@@ -1268,6 +1269,8 @@ By Young's inequality, $a\sqrt{\Lambda t}/2\le a^2/20+5\Lambda t/4$. Moreover $(
 \end{equation*}
 which is~\eqref{eq:gaussian-gradient}.
 \end{proof}
+
+Having concluded the proof of the heat kernel gradient estimate, we then turn to the next lemma which will be used in the proof of the quasi Bakry-\'Emery estimate.
 
 
 \begin{lemma}\label{lem:bounded-data}
@@ -1522,7 +1525,7 @@ If $v$ is a regular solution, then so is $\partial_tv$, and for every $s\in I$ t
 \end{equation}
 Indeed, by~\textup{(a)} and~\textup{(b)} both sides of the weak equation in Definition~\ref{def:weak-solution} are continuous in time. By Lemma~\ref{lem:kernel-L2} and Lemma~\ref{lem:Lipschitz-calculus}\textup{(b)}, the kernel sections $(t,y)\mapsto p_t(x,y)$ are regular solutions on $(0,\infty)\times X$.
 
-A regular solution is always identified with its continuous version, and for regular solutions nonnegativity and positivity are understood pointwise: a regular solution $v$ on a closed cylinder is \emph{nonnegative}, respectively \emph{positive}, if $v\ge0$, respectively $v>0$, at every point of the closed cylinder. A positive regular solution on a compact cylinder is therefore bounded from below by a positive constant; this is used in the proof of Lemma~\ref{lem:temporal}. Positivity almost everywhere does not give such a bound: on $\mathbb R^n$, the function equal to $(4\pi s)^{-n/2}e^{-|y|^2/(4s)}$ for $s>0$ and to $0$ for $s\le0$ is a smooth solution on $\mathbb R\times(\mathbb R^n\setminus\{0\})$, and on a cylinder $\overline Q_R(R^2,x)$ with $|x|>R$ it is positive except on the initial slice $\{0\}\times\overline B(x,R)$, where it vanishes.
+A regular solution is always identified with its continuous version, and for regular solutions nonnegativity and positivity are understood pointwise: a regular solution $v$ on a closed cylinder is \emph{nonnegative}, respectively \emph{positive}, if $v\ge0$, respectively $v>0$, at every point of the closed cylinder. A positive regular solution on a compact cylinder is therefore bounded from below by a positive constant; this is used in the proof of Lemma~\ref{lem:temporal}. Positivity almost everywhere does not give such a bound: for instance, on $\mathbb R^n$, the function equal to $(4\pi s)^{-n/2}e^{-|y|^2/(4s)}$ for $s>0$ and to $0$ for $s\le0$ is a smooth solution on $\mathbb R\times(\mathbb R^n\setminus\{0\})$, and on a cylinder $\overline Q_R(R^2,x)$ with $|x|>R$ it is positive except on the initial slice $\{0\}\times\overline B(x,R)$, where it vanishes.
 
 Fix a cylinder $\overline Q_R(t_0,x_0)$ and constants $b\ge1$, $C_{\mathrm H}\ge1$, $C_\Gamma>0$ and $0<\eta<1$. We consider two hypotheses on the nonnegative regular solutions $v$ on the subcylinders $\overline Q_{b\sqrt h}(s,z)\subset\overline Q_R(t_0,x_0)$, where $h>0$, namely the two estimates of Theorem~\ref{thm:local-characterizations}\textup{(b)}:
 \begin{equation}\tag{H}
@@ -1535,7 +1538,7 @@ Fix a cylinder $\overline Q_R(t_0,x_0)$ and constants $b\ge1$, $C_{\mathrm H}\ge
 Lemma~\ref{lem:temporal} uses~\eqref{eq:same-point-Harnack} to bound the logarithmic time derivative from below. Proposition~\ref{prop:local-mechanism} combines this bound with~\eqref{eq:local-inputs} to obtain the interior Li--Yau inequality.
 
 \paragraph{Hypotheses used.}
-Lemma~\ref{lem:temporal} and Proposition~\ref{prop:local-mechanism} are local statements, and their proofs use Assumption~\ref{ass:analytic} only through the following three facts.
+Lemma~\ref{lem:temporal} and Proposition~\ref{prop:local-mechanism} are local statements, and we point out that their proofs use Assumption~\ref{ass:analytic} only through the following three facts.
 \begin{enumerate}
 \item[\textup{(1)}] The measure $\mu$ is energy dominant, so that the calculus of Section~\ref{sec:form} is available. The proofs use the inequalities~\eqref{eq:Gamma-calculus}, the chain rule for $\log u$ and the locality of~$\Gamma$.
 \item[\textup{(2)}] The function $d$ is a length distance which induces the topology of $X$ (Section~\ref{sec:intrinsic}). It enters through the balls and the cylinders, through the inclusions between them, for which we use that the closure of an open ball is the closed ball of the same radius, and through the Lipschitz functions of Definition~\ref{def:regular-solution}\textup{(b)}.
@@ -1589,7 +1592,7 @@ Hence $N\le\theta_0:=\lambda\,b^2\,(1-\tau)^{-2}\,(1-\lambda/\tau^2)^{-1}$, whic
 
 \subsection{The differential inequality}\label{sec:local-mechanism}
 
-We now turn to a core ingredient. Let $u$ be a positive regular solution on $\overline Q_R(t_0,x_0)$. By Lemma~\ref{lem:temporal}, the function $w=\partial_tu+\theta u$ is a nonnegative regular solution on a smaller cylinder, where $\theta$ is a fixed multiple of $R^{-2}$. Since $\partial_\sigma\bigl(e^{-\theta\sigma}u(s-\sigma)\bigr)=-e^{-\theta\sigma}w(s-\sigma)$, the function $u(s)$ is the sum of $e^{-\theta h}u(s-h)$ and of an integral of $w(s-\sigma)$ over $0<\sigma<h$. Applying~\eqref{eq:local-inputs} to $u$ and to $w$, we obtain $\sqrt{\Gamma(\log u(s))}\le C_\Gamma\bigl(h^{-1/2}+2E\sqrt h\bigr)$ with $E=\partial_t\log u(s)+\theta$, for all steps $0<h\le h_1$, where $h_1$ is a fixed multiple of $R^2$. The choice $h=(E+h_1^{-1})^{-1}$ gives a Li--Yau inequality.
+We now turn to a core ingredient of the local approach. Let $u$ be a positive regular solution on $\overline Q_R(t_0,x_0)$. By Lemma~\ref{lem:temporal}, the function $w=\partial_tu+\theta u$ is a nonnegative regular solution on a smaller cylinder, where $\theta$ is a fixed multiple of $R^{-2}$. Since $\partial_\sigma\bigl(e^{-\theta\sigma}u(s-\sigma)\bigr)=-e^{-\theta\sigma}w(s-\sigma)$, the function $u(s)$ is the sum of $e^{-\theta h}u(s-h)$ and of an integral of $w(s-\sigma)$ over $0<\sigma<h$. Applying~\eqref{eq:local-inputs} to $u$ and to $w$, we obtain $\sqrt{\Gamma(\log u(s))}\le C_\Gamma\bigl(h^{-1/2}+2E\sqrt h\bigr)$ with $E=\partial_t\log u(s)+\theta$, for all steps $0<h\le h_1$, where $h_1$ is a fixed multiple of $R^2$. The choice $h=(E+h_1^{-1})^{-1}$ gives a Li--Yau inequality. More precisely:
 
 \begin{proposition}\label{prop:local-mechanism}
 Let $b\ge1$, $C_{\mathrm H}\ge1$, $C_\Gamma>0$ and $0<\eta<1$. Suppose that~\eqref{eq:same-point-Harnack} and~\eqref{eq:local-inputs} hold for every nonnegative regular solution on every subcylinder $\overline Q_{b\sqrt h}(s,z)\subset\overline Q_R(t_0,x_0)$. Let $\theta_0=\theta_0(b,C_{\mathrm H})$ be the constant of Lemma~\ref{lem:temporal} and let $\delta=\max\{1,9C_\Gamma^2\}$. Then every positive regular solution $u$ on $\overline Q_R(t_0,x_0)$ satisfies, for every $s\in(t_0-R^2/16,t_0]$,
@@ -1713,7 +1716,7 @@ For $\overline Q_{R'}(t_0',x_0)\subset Q^\circ$, apply the regular-solution esti
 
 \section{Characterizations of the Li--Yau inequality}\label{sec:elliptic}
 
-In this section we prove Theorems~\ref{thm:elliptic-LY} and~\ref{thm:local-characterizations}. Assumption~\ref{ass:analytic} holds throughout, and $0<R_0\le\infty$ is fixed, with $R_0^{-2}=0$ if $R_0=\infty$ as usual.
+In this section we prove Theorems~\ref{thm:elliptic-LY} and~\ref{thm:local-characterizations}. Assumption~\ref{ass:analytic} holds throughout, and $0<R_0\le\infty$ is fixed, with the convention $R_0^{-2}=0$ if $R_0=\infty$ as usual.
 
 \subsection{Scheme of the proof}\label{sec:scheme}
 
@@ -1874,7 +1877,7 @@ By~\eqref{eq:rev-vol}, the volume ratio is at most $C\varepsilon^{-\nu}e^{a(j+1)
 \end{equation*}
 \end{proof}
 
-The first-moment estimate gives cutoffs with bounded Laplacian. The construction uses heat smoothing followed by composition with a smooth truncation, as in~\cite[Theorem~2.37]{HondaSun26}. There the input is a Poincar\'e inequality and quantitative Lipschitz regularity of harmonic functions. Here we use instead doubling and weak Bakry--\'Emery smoothing before establishing the Poincar\'e inequality.
+The first-moment estimate gives cutoffs with bounded Laplacian. The construction uses heat smoothing followed by composition with a smooth truncation, as in~\cite[Theorem~2.37]{HondaSun26}. There the input is a Poincar\'e inequality and quantitative Lipschitz regularity of harmonic functions. Here we use instead doubling and the  weak Bakry--\'Emery estimate before establishing the Poincar\'e inequality.
 
 \begin{lemma}\label{lem:rev-cut}
 Assume~\textup{(iii)}. For every $z\in X$ and $0<r\le R_0$, there is a continuous function $\chi\in\operatorname{Dom}(L)$ with $0\le\chi\le1$ such that
@@ -2178,7 +2181,7 @@ Let $u$ be positive and weakly harmonic for the time-changed form on $B_h(x,2r)$
 \end{equation*}
 A countable subcover gives this bound on $B$. Theorem~\ref{thm:elliptic-LY}\textup{(ii)}$\Rightarrow$\textup{(i)} applies at scale $aR_0$. Applying the same argument to the reciprocal factor $h^{-1}$ gives the converse in the scale-invariant case.
 \end{proof}
-We remark that the use of time change is a powerful tool in the analysis of Dirichlet spaces. For instance,  Braun, Rigoni, Rose and Tewodrose construct a bounded time change under which a tamed space satisfies a classical Bakry--\'Emery bound and prove a differential Li--Yau inequality for the resulting diffusion~\cite[Theorem~3.6 and Proposition~4.2]{BRRT26}. They obtain volume doubling, Poincar\'e, parabolic Harnack and Gaussian bounds on the original space~\cite[Theorem~4.7]{BRRT26}. Corollary~\ref{cor:bounded-time-change} instead transfers an existing differential estimate under any change of speed bounded above and away from zero that keeps the energy form fixed. It does not address the question of proving the Li--Yau inequality on the original tamed space without constructing a time change~\cite[Remark~4.8]{BRRT26}.
+To put this stability property into context, we remark that the use of time change is a powerful tool in the analysis of Dirichlet spaces. For instance,  Braun, Rigoni, Rose and Tewodrose construct a bounded time change under which a tamed space satisfies a classical Bakry--\'Emery bound and prove a differential Li--Yau inequality for the resulting diffusion~\cite[Theorem~3.6 and Proposition~4.2]{BRRT26}. They obtain volume doubling, Poincar\'e, parabolic Harnack and Gaussian bounds on the original space~\cite[Theorem~4.7]{BRRT26}. Corollary~\ref{cor:bounded-time-change} instead transfers an existing differential estimate under any change of speed bounded above and away from zero that keeps the energy form fixed. It does not address the question of proving the Li--Yau inequality on the original tamed space without constructing a time change~\cite[Remark~4.8]{BRRT26}.
 
 
 \section{Locally subelliptic operators on manifolds}\label{sec:Hormander}
@@ -2205,7 +2208,7 @@ and the \emph{subunit distance} $d_L(x,y)$ is the infimum of $\int_0^1|\dot\gamm
 \end{itemize}
 These are hypotheses on the geometry and on the kernel. A bound for the logarithmic derivatives of the kernel is a further condition on $L$.
 
-The identification below is classical for Lipschitz vector fields; see, for instance,~\cite{GN98}. We give the short argument for the form defined by the local factorizations of~$\mathsf a$.
+The identification below is classical for Lipschitz vector fields; see, for instance,~\cite{GN98}. We give the short argument for the form defined by the local factorizations of~$\mathsf a$ needed for our generality.
 
 \begin{proposition}\label{prop:intrinsic-id}
 If~$d_L$ is finite and induces the topology of~$M$, then the intrinsic distance of~$(\mathcal E,\mathcal F)$ is~$d_L$.
@@ -2255,7 +2258,7 @@ Let $X_1,\ldots,X_m$ be smooth real vector fields on $M$ whose iterated brackets
 \end{equation}
 The subunit distance $d$ of $L$ is the control distance of the vector fields. It is finite and induces the topology of $M$~\cite{ABB,NSW85}. By the bracket condition, $L$ is subelliptic, and $L$ and $\partial_t-L$ are hypoelliptic~\cite{Hormander,JSC87}. The minimal heat kernel is smooth, by parabolic hypoellipticity, and strictly positive by the strong maximum principle for $L-\partial_t$ and accessibility along horizontal curves~\cite[Th\'eor\`emes~3.1--3.2]{Bony69}. See also~\cite{JSC86} for the local kernel estimates. Hence, if the control distance is complete, the assumptions of Section~\ref{sec:manifold-form} hold. In this subsection completeness is not assumed. Solutions of the heat equation $\partial_tu=Lu$ are smooth, and we use the cylinders $Q_R(t,x)$ and $\overline Q_R(t,x)$ of Section~\ref{sec:mechanism-setting}. A smooth solution $u$ on an open cylinder $I\times U$ is a regular solution in the sense of Definition~\ref{def:regular-solution}: if $\chi$ is Lipschitz for $d$ with compact support in $U$, then $\chi\in\mathcal F$ and $\Gamma(\chi)\le\operatorname{Lip}(\chi)^2$, by the argument given for $d_L(x,\cdot)$ in the proof of Proposition~\ref{prop:intrinsic-id}, so that $s\mapsto\chi\,u(s)$ is smooth from $I$ into $\mathcal F$ by~\eqref{eq:Minkowski}. Accordingly, nonnegativity and positivity of solutions on closed cylinders are understood pointwise, as in Section~\ref{sec:mechanism-setting}.
 
-We use the interior estimates for nonnegative solutions in~\cite[Theorem~1.1, p.~122]{DG08}, at spatial and temporal derivative orders $(s,k)=(0,0)$ and $(1,0)$. Appendix~\ref{app:DG} reduces the manifold case to their setting.
+We use the interior estimates for nonnegative solutions in~\cite[Theorem~1.1, p.~122]{DG08}, at spatial and temporal derivative orders $(s,k)=(0,0)$ and $(1,0)$. Appendix~\ref{app:DG} reduces the manifold case to their setting and gives the proof of the lemma below.
 
 \begin{lemma}\label{lem:DG-local}
 Let $b_0=4\sqrt2$. For every compact set $K'\subset M$ there are $r_1>0$ and $C\ge1$ such that, for all $y\in K'$, $t\in\mathbb R$ and $h>0$ with $b_0\sqrt h\le r_1$, the ball $\overline B(y,b_0\sqrt h)$ is compact and every nonnegative solution $v$ of the heat equation on $\overline Q_{b_0\sqrt h}(t,y)$ satisfies
@@ -2444,7 +2447,7 @@ Parts~\textup{(b)} and~\textup{(c)} of Corollary~\ref{cor:poly-gradient}, at eve
 
 \subsection{The energy form on a local tree}\label{sec:graph-tree}
 
-A \emph{real tree} is a geodesic space in which any two points are joined by a unique simple arc. A geodesic space is a \emph{local tree} if every point has a neighborhood which is isometric to an open subset of a real tree. Throughout Sections~\ref{sec:graph-tree} and~\ref{sec:tree-linear}, $X$ is a proper geodesic local tree, and $\mu=\mathcal H^1$ is the one-dimensional Hausdorff measure, which we assume to be locally finite. The \emph{skeleton} $\mathcal S$ of $X$ is the union of its open geodesic segments, and $\ell$ denotes the arclength measure on it, that is, the restriction of $\mathcal H^1$ to the skeleton. For a Lipschitz function $f$ with compact support we consider the energy
+A \emph{real tree} is a geodesic space in which any two points are joined by a unique simple arc. A geodesic space is a \emph{local tree} if every point has a neighborhood which is isometric to an open subset of a real tree. Throughout Sections~\ref{sec:graph-tree} and~\ref{sec:tree-linear}, $X$ is a proper geodesic local tree, and $\mu=\mathcal H^1$ is the one-dimensional Hausdorff measure, which we assume to be locally finite. The \emph{skeleton} $\mathcal S$ of $X$ is defined as the union of its open geodesic segments, and $\ell$ denotes the arclength measure on it, that is, the restriction of $\mathcal H^1$ to the skeleton. For a Lipschitz function $f$ with compact support we consider the energy
 \begin{equation}\label{eq:tree-energy}
  \mathcal E(f,f)=\int_{\mathcal S} |\partial f|^2\,d\ell\,.
 \end{equation}
@@ -2659,7 +2662,7 @@ Since $\sqrt{\Gamma(v)}\le\sum_{j=1}^m|X_jv|$, this gives~\eqref{eq:backward-loc
 
 \section*{AI disclosure}
 
-Generative AI tools have been used in the preparation of the manuscript. The model Astra 6.2 was used for mathematical exploration, the model Sol 6.2 was used for polishing and proofreading and the model Fable 5.2 was used for proof presentation using the skill \url{https://github.com/amelieloher/math-paper-skills}.
+The model Astra 6.2 was used for mathematical exploration, the model Sol 6.2 was used for polishing, bibliographical research and proofreading and the model Fable 5.2 was used for proof presentation using the skill \url{https://github.com/amelieloher/math-paper-skills}.
 
 \begin{thebibliography}{99}
 \small
