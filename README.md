@@ -92,5 +92,12 @@ checks ran on each revision.
 The bundled manuscript is *Li–Yau inequalities on Dirichlet spaces*.
 The preprint by Fabrice Baudoin and Guang Yang is listed as
 [*Li–Yau inequalities for heat kernels on Dirichlet spaces*](https://arxiv.org/abs/2612.09973).
-When citing the formalization, include the
-[repository](https://github.com/fbaudoin/li-yau-lean) and the tag or commit you used.
+For the formalization, use the [software citation](CITATION.cff) and include
+the tag or commit you used.
+
+## License
+
+The Lean formalization and supporting scripts are licensed under the
+[Apache License, Version 2.0](LICENSE). The [paper](tex%20version/Li_Yau_formalized.pdf)
+and its [TeX source](tex%20version/Li_Yau_formalized.tex) are excluded from
+this software license.
