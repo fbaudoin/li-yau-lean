@@ -52,10 +52,23 @@ describes the folders.
   This version of the paper is archived at
   [doi:10.5281/zenodo.25274134](https://doi.org/10.5281/zenodo.25274134).
 
-**Checks.** `python3 docs/check_index.py` passes, and
-`python3 tools/audit.py --list-modules` resolves every import for the three
-scopes (1,620, 1,565 and 801 sources). The Lean build and the audits for
-this version are those of the GitHub Actions run on the tagged commit.
+**Checks.** The [hosted audit](https://github.com/fbaudoin/li-yau-lean/actions/runs/49757005428)
+of commit [1d31a15](https://github.com/fbaudoin/li-yau-lean/commit/1d31a15b06e0b1b5ae0e5b209b6eaf36c2dfbcd1)
+passed. Later commits change only this file and the README.
+
+| Check | Result |
+|---|---|
+| `lake build LiYau LiYau.Axioms` | 21,689 jobs |
+| Named axiom checks | 3,929, of which 4 use no axiom |
+| Library scan for axioms | 16,485 constants, including 10,059 theorems, in 1,619 modules |
+| Manuscript links against Lean source locations | 28 |
+| Required main statements | 25 |
+| Statement dependencies | 318 project declarations |
+| Statement and proof dependencies | 8,167 project declarations |
+| `tools/CheckDomains.lean` and `docs/ThreePages.lean` | passed with warnings as errors |
+
+The statement and proof dependencies cover the same number of declarations
+as in v1.0.1.
 
 ## 1.0.1
 
