@@ -365,6 +365,14 @@ Appendix~\ref{app:DG} reduces the local estimates \eqref{eq:same-point-Harnack} 
 
 \paragraph{Conventions and  notations.} Unless otherwise indicated, $c$ and $C$ denote positive constants which may change from line to line; their dependence is stated in each section. Constants with a subscript keep their meaning. A \emph{solution} of the heat equation is a local weak solution  (Definition~\ref{def:weak-solution}). The conditions and hypotheses used in the proofs are listed in Table~\ref{tab:conditions}.
 
+\paragraph{Formalization.} The main results of this paper have been formalized in the proof assistant Lean~4~\cite{Lean4}, with its mathematical library Mathlib~\cite{Mathlib}. The archive~\cite{BaudoinLean} contains formal statements, with proofs checked by Lean, of the following results:
+\begin{itemize}
+\item Theorems~\ref{thm:geometry}, \ref{thm:main-semigroup-gradient}, \ref{thm:elliptic-LY}, \ref{thm:local-characterizations} and~\ref{thm:intro-Li}, and Lemma~\ref{lem:LY-delta-lower-bound};
+\item the $23$ theorems, propositions and corollaries of Sections~\ref{sec:preliminaries}--\ref{sec:nonsmooth-examples};
+\item Lemma~\ref{lem:kernel-from-VD-PI}, Examples~\ref{ex:Grushin} and~\ref{ex:finite-graphs}, and the statement on the Ornstein--Uhlenbeck semigroup which follows Theorem~\ref{thm:elliptic-LY}.
+\end{itemize}
+The formal proofs contain no unproved statement, and they depend on no axiom other than the three axioms of Lean which are used throughout Mathlib, namely propositional extensionality, quotient soundness and the axiom of choice. In Corollaries~\ref{cor:BG-LY} and~\ref{cor:BG-Poincare}, the standing hypotheses of~\cite{BG17} are assumptions of the formal statements. Lemma~\ref{lem:phi-interpolation} is formalized only for the functions $\Phi$ which are used in the proofs. The formal proof of Lemma~\ref{lem:kernel-from-VD-PI} does not use the results quoted in the proof given below. The archive contains tables which match each of these statements with its formal counterpart and record the points where the two formulations differ.
+
 \section{Preliminaries}\label{sec:preliminaries}
 
 In this section, we collect several basic facts about Dirichlet spaces and heat kernels.  Throughout this section, Assumption~\ref{ass:analytic} is in force. The kernel inequality $\mathrm{LY}(A,\Lambda,\delta)$ is assumed only where this is stated.
@@ -2662,7 +2670,7 @@ Since $\sqrt{\Gamma(v)}\le\sum_{j=1}^m|X_jv|$, this gives~\eqref{eq:backward-loc
 
 \section*{AI disclosure}
 
-The model Astra 6.2 was used for mathematical exploration, the model Sol 6.2 was used for polishing, bibliographical research and proofreading and the model Fable 5.2 was used for proof presentation using the skill \url{https://github.com/amelieloher/math-paper-skills}.
+The model Astra 6.2 was used for mathematical exploration, the model Sol 6.2 was used for polishing, bibliographical research and proofreading and the model Fable 5.2 was used for proof presentation using the skill \url{https://github.com/amelieloher/math-paper-skills}. The formalization~\cite{BaudoinLean} was carried out by the models Fable 5.2 and Astra 6.3 under the supervision of F.B.
 
 \begin{thebibliography}{99}
 \small
@@ -2719,6 +2727,11 @@ D.~Bakry and M.~Ledoux.
 M.~T.~Barlow and M.~Murugan.
 \newblock Stability of the elliptic Harnack inequality.
 \newblock \emph{Ann. of Math. (2)}, \textbf{187}(3):777--823, 2018.
+
+\bibitem{BaudoinLean}
+F.~Baudoin.
+\newblock Li--Yau inequalities on Dirichlet spaces in Lean~4.
+\newblock Zenodo, 2026. \url{https://doi.org/10.5281/zenodo.25274134}.
 
 \bibitem{BB09}
 F.~Baudoin and M.~Bonnefont.
@@ -3040,10 +3053,20 @@ S.-C.~Mao and Y.~Zhang.
 \newblock On gradient estimates of the heat semigroups on step-two Carnot groups.
 \newblock \emph{Potential Anal.}, \textbf{63}:1781--1810, 2025.
 
+\bibitem{Mathlib}
+The mathlib Community.
+\newblock The Lean mathematical library.
+\newblock In \emph{Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020)}, pages 367--381. ACM, 2020.
+
 \bibitem{Mel08}
 T.~Melcher.
 \newblock Hypoelliptic heat kernel inequalities on Lie groups.
 \newblock \emph{Stochastic Process. Appl.}, \textbf{118}(3):368--388, 2008.
+
+\bibitem{Lean4}
+L.~de Moura and S.~Ullrich.
+\newblock The Lean~4 theorem prover and programming language.
+\newblock In \emph{Automated Deduction -- CADE 28}, Lecture Notes in Comput. Sci., vol.~12699, pages 625--635. Springer, 2021.
 
 \bibitem{NSW85}
 A.~Nagel, E.~M.~Stein, and S.~Wainger.

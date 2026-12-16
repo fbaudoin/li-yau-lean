@@ -7,8 +7,8 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 PAPER = ROOT / "paper/li-yau"
-TEX_SHA256 = "280b574ef40ea96be1dc84573ea96e925b34c3b0757b6a9f9407b53072a513ee"
-PDF_SHA256 = "ab84568fe1d4a350b88455d7bfe9f4844e27e4789244cf57bcf817fe9f277b18"
+TEX_SHA256 = "0851621dbaf010d55f83edabee8105d512f0b2a121142a3358b32083fdfadecb"
+PDF_SHA256 = "f96efac63542e22c9f9f93181cf8e0eddb9d51b08e7ca0c3b1eb936c129735ba"
 
 
 def read(path):
@@ -49,11 +49,27 @@ def main_theorems(source):
     return {"Main." + name for name in re.findall(r"^theorem (\S+)", block[1], re.M)}
 
 
+def check_declarations(index, heading):
+    """Each named link in the given section must open a line declaring that name."""
+    section = index.partition(f"## {heading}\n")[2].partition("\n## ")[0]
+    links = re.findall(r"\[`([\w.']+)`\]\(\.\./(LiYau/[\w/]+\.lean)#L(\d+)\)", section)
+    if not links:
+        raise SystemExit(f"Missing section in MANUSCRIPT.md: {heading}")
+    for name, source, line in links:
+        lines = read(source).splitlines()
+        text = lines[int(line) - 1] if 1 <= int(line) <= len(lines) else ""
+        decl = re.match(r"^(?:noncomputable |protected )*(?:def|abbrev|structure|theorem|lemma) ([^\s:({\[]+)", text)
+        if not decl or decl[1].split(".")[-1] != name.split(".")[-1]:
+            raise SystemExit(f"Stale link: expected {name} at {source}:{line}")
+    return len(links)
+
+
 def check(tex, index, audit, main, family, routes):
     labels = list(paper_labels(tex))
+    table = index.partition("## Statement index\n")[2].partition("\n## ")[0]
     rows = re.findall(
         r"^\| (\S+) \| `([^`]+)` \| \[`([\w.]+)`\]\(\.\./(LiYau/[\w/]+\.lean)#L(\d+)\) \|",
-        index, re.M,
+        table, re.M,
     )
     if not labels or len({label for _, label in labels}) != len(labels):
         raise SystemExit("Missing or duplicate manuscript labels")
@@ -83,7 +99,10 @@ def check(tex, index, audit, main, family, routes):
         raise SystemExit(f"Missing named axiom checks: {sorted(missing)}")
     if hashlib.sha256(tex.encode()).hexdigest() != TEX_SHA256:
         raise SystemExit("The manuscript changed. Review the comparison before updating its hash.")
-    print(f"Checked {len(rows)} indexed results and {len(statements)} main statements.")
+    links = (check_declarations(index, "Definitions used in the main statements")
+             + check_declarations(index, "Further statements of the paper"))
+    print(f"Checked {len(rows)} indexed results, {len(statements)} main statements "
+          f"and {links} further declaration links.")
 
 
 if __name__ == "__main__":

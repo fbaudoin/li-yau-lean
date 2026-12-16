@@ -12,5 +12,5 @@ import LiYau.ThreePageTest
 /-! # All indexed manuscript results and supporting declarations
 
 The checks in `tools/CheckRoutes.lean` run with this import alone.
-Use `import LiYau` to include extensions and historical developments.
+Use `import LiYau` to add Lemma 2.4, Examples 7.9 and 8.4 and the remark after Theorem C.
 -/

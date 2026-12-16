@@ -144,7 +144,7 @@ smooth pointwise and form-domain almost-everywhere conclusions.
 homogeneous dimension of a stratification. The converse growth result is
 in [Lie.Characterization](../LiYau/Lie/Characterization.lean).
 
-## 6. Check a concrete case and the historical boundary
+## 6. Check a concrete case
 
 [ThreePageTest](../LiYau/ThreePageTest.lean) takes N = 3 and d = 1 in the
 book construction. The pages are two-dimensional. The optimal coefficient is
@@ -156,11 +156,3 @@ three), the dimension of each page (one or two) and the positive radius.
 `sample_bound` supplies the common pair (10, 4). To see optimality,
 `sample_optimal` restricts to three half-planes and lets the radius vary
 over all scales. The resulting zero-defect bound forces δ ≥ 4.
-
-[PoissonCompatibility](../LiYau/PoissonCompatibility.lean) proves two
-obstructions using the empty open set. Arbitrary replacement there conflicts
-with global Borel measurability on a nontrivial geodesic space. A separate
-conflict persists if a LinkKernel accepts every local regular extension.
-The Borel replacement rule resolves only the first conflict. The release
-uses the intrinsic form proofs, and the historical one-point model should
-never be used as evidence for the nontrivial case.

@@ -1,5 +1,7 @@
 # Li–Yau inequalities on Dirichlet spaces
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25274134.svg)](https://doi.org/10.5281/zenodo.25274134)
+
 This Lean 4 library formalizes results of Fabrice Baudoin and Guang Yang
 on the heat kernel of a strongly local symmetric Dirichlet form. The starting
 point is the differential inequality
@@ -80,36 +82,54 @@ the axioms and proof dependencies within its scope.
 
 | Scope | Lean import | Verification command |
 |---|---|---|
-| A–E and uniformity across spaces | [LiYau.Main](LiYau/Main.lean) | `python3 -u tools/audit.py --scope main` |
+| The whole library | [LiYau](LiYau.lean) | `python3 -u tools/audit.py` |
 | All 28 indexed results and supporting proofs | [LiYau.Paper](LiYau/Paper.lean) | `python3 -u tools/audit.py --scope paper` |
-| Complete library, extensions, historical interfaces and examples | [LiYau](LiYau.lean) | `python3 -u tools/audit.py` |
+| A–E and uniformity across spaces | [LiYau.Main](LiYau/Main.lean) | `python3 -u tools/audit.py --scope main` |
 
-For a referee checking the entire manuscript, **use the paper scope**.
-The main scope reaches 15 of the 28 indexed declarations. Add `--list-modules`
-to print the exact source list without building.
+For a referee checking the entire manuscript, **use the first command**.
+Beyond the paper scope it covers Lemma 2.4, Examples 7.9 and 8.4, the
+remark after Theorem C and the named axiom checks. The main scope reaches
+15 of the 28 indexed declarations. Add `--list-modules` to print the exact
+source list without building.
 
 The [verification guide](docs/RELEASE.md) explains the optional kernel
-replay and trust-zero rebuild. [PROGRESS.md](PROGRESS.md) records which
-checks ran on each revision.
+replay and trust-zero rebuild. The [changelog](CHANGELOG.md) records the
+checks run on each release.
 
 ## Explore the library
 
-* [Library guide](docs/LIBRARY.md) covers the construction of the heat kernel,
-  weak solutions, geometric applications and extensions beyond the paper.
-* [The reflecting interval](docs/INTERVAL.md) works through a concrete model.
-* [Historical interfaces](docs/INTERFACES.md) records older conditional proofs.
-  Some old assumptions are [incompatible on nontrivial spaces](LiYau/PoissonCompatibility.lean).
-  The release proofs use the intrinsic form construction.
+* [Paper comparison](docs/MANUSCRIPT.md) lists the
+  [definitions behind Theorems A–E](docs/MANUSCRIPT.md#definitions-used-in-the-main-statements)
+  with their source lines, the conventions for default values, the
+  index of the 28 results and the further statements that are formalized.
+* [Library guide](docs/LIBRARY.md) describes the [folders](docs/LIBRARY.md#layout)
+  and the supporting modules by topic.
+* [Proof guide](docs/BLUEPRINT.md) traces the constants through the proofs.
 * [DirichletForms integration](docs/DEPENDENCIES.md) explains how the
   project uses the upstream resolvent and normal-contraction results.
+
+## Scope and versions
+
+The library consists of the 1,565 modules in the import closure of the 28
+indexed results and 53 modules for the
+[further statements of the paper](docs/MANUSCRIPT.md#further-statements-of-the-paper),
+together with the library root and the named axiom checks. The version
+cited in the paper is archived at
+[doi:10.5281/zenodo.25274134](https://doi.org/10.5281/zenodo.25274134).
+Release [v1.0.1](https://github.com/fbaudoin/li-yau-lean/releases/tag/v1.0.1)
+also contains material beyond the paper: the reflecting interval, criteria for
+the standing assumptions of the generalized curvature-dimension application
+and earlier conditional interfaces. The [changelog](CHANGELOG.md) lists the
+differences.
 
 ## Citation
 
 The bundled manuscript is *Li–Yau inequalities on Dirichlet spaces*.
 The preprint by Fabrice Baudoin and Guang Yang is listed as
 [*Li–Yau inequalities for heat kernels on Dirichlet spaces*](https://arxiv.org/abs/2612.09973).
-For the formalization, use the [software citation](CITATION.cff) and include
-the tag or commit you used.
+For the formalization, cite the archived version
+[doi:10.5281/zenodo.25274134](https://doi.org/10.5281/zenodo.25274134), or use
+the [software citation](CITATION.cff) with the tag or commit you used.
 
 ## AI disclosure
 
