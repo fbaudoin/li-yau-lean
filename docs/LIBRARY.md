@@ -16,89 +16,89 @@ lists supporting modules and results that go beyond the paper.
 
 | Goal | Start here | Inputs that matter |
 |---|---|---|
-| Heat flow and weak solutions | [FormHeatWeak](../LiYau/FormHeatWeak.lean) | A complete Dirichlet form. The heat flow is constructed. |
-| Heat kernel and initial measures | [FormKernelExistence](../LiYau/FormKernelExistence.lean), [FormEllipticExistence](../LiYau/FormEllipticExistence.lean) | Local doubling and Poincaré give a unique positive-time kernel. Adding Cheng–Yau gives weak Li–Yau and representation with a unique initial measure. |
-| Positive solutions and unique initial measures | [FormPositiveIff](../LiYau/FormPositiveIff.lean), [FormTraceRegular](../LiYau/FormTraceRegular.lean) | Complete intrinsic space, standing kernel hypotheses and kernel Li–Yau. No global energy bound on the solution. |
-| Theorems A and B | [FormIntrinsicA](../LiYau/FormIntrinsicA.lean), [FormIntrinsicAP](../LiYau/FormIntrinsicAP.lean), [FormIntrinsicBF](../LiYau/FormIntrinsicBF.lean) | The intrinsic form, its kernel and the stated Li–Yau estimate. |
-| Theorems C and D | [FormTheoremCD](../LiYau/FormTheoremCD.lean) | Standing complete intrinsic form and kernel hypotheses. The equivalences are uniform over the chosen set of radii. |
-| Lie groups | [LieGroupTheorem](../LiYau/LieGroupTheorem.lean), [LieCharacterization](../LiYau/LieCharacterization.lean), [CarnotTheorem](../LiYau/CarnotTheorem.lean) | Bracket generation on a connected group gives finite defect. Zero defect is equivalent to polynomial growth. Stratification and simple connectivity give dimension-only constants. |
-| Smooth diffusion symbols | [SymbolMetric](../LiYau/SymbolMetric.lean), [SymbolCorollaries](../LiYau/SymbolCorollaries.lean), [SymbolCDWeak](../LiYau/SymbolCDWeak.lean) | Smooth positive density and finite polar metric inducing the topology for the intrinsic form. The generalized CD results use completeness, a smooth positive heat kernel, commutation and bounds on both gradients of heat evolutions of compact smooth data on closed positive-time windows. The two heat assumptions are equivalent to a condition on smooth cutoffs in [SymbolExhaustion](../LiYau/SymbolExhaustion.lean). They can also be supplied by [SymbolProportional](../LiYau/SymbolProportional.lean), [SymbolExteriorAnalytic](../LiYau/SymbolExteriorAnalytic.lean) or [SymbolGraphAnalytic](../LiYau/SymbolGraphAnalytic.lean) under the conditions below. |
+| Heat flow and weak solutions | [Form.HeatWeak](../LiYau/Form/HeatWeak.lean) | A complete Dirichlet form. The heat flow is constructed. |
+| Heat kernel and initial measures | [Form.KernelExistence](../LiYau/Form/KernelExistence.lean), [FormEllipticExistence](../LiYau/FormEllipticExistence.lean) | Local doubling and Poincaré give a unique positive-time kernel. Adding Cheng–Yau gives weak Li–Yau and representation with a unique initial measure. |
+| Positive solutions and unique initial measures | [Form.PositiveIff](../LiYau/Form/PositiveIff.lean), [Form.TraceRegular](../LiYau/Form/TraceRegular.lean) | Complete intrinsic space, standing kernel hypotheses and kernel Li–Yau. No global energy bound on the solution. |
+| Theorems A and B | [Form.IntrinsicA](../LiYau/Form/IntrinsicA.lean), [Form.IntrinsicAP](../LiYau/Form/IntrinsicAP.lean), [Form.IntrinsicBF](../LiYau/Form/IntrinsicBF.lean) | The intrinsic form, its kernel and the stated Li–Yau estimate. |
+| Theorems C and D | [Form.TheoremCD](../LiYau/Form/TheoremCD.lean) | Standing complete intrinsic form and kernel hypotheses. The equivalences are uniform over the chosen set of radii. |
+| Lie groups | [Lie.GroupTheorem](../LiYau/Lie/GroupTheorem.lean), [Lie.Characterization](../LiYau/Lie/Characterization.lean), [CarnotTheorem](../LiYau/CarnotTheorem.lean) | Bracket generation on a connected group gives finite defect. Zero defect is equivalent to polynomial growth. Stratification and simple connectivity give dimension-only constants. |
+| Smooth diffusion symbols | [Symbol.Metric](../LiYau/Symbol/Metric.lean), [Symbol.Corollaries](../LiYau/Symbol/Corollaries.lean), [SymbolCDWeak](../LiYau/SymbolCDWeak.lean) | Smooth positive density and finite polar metric inducing the topology for the intrinsic form. The generalized CD results use completeness, a smooth positive heat kernel, commutation and bounds on both gradients of heat evolutions of compact smooth data on closed positive-time windows. The two heat assumptions are equivalent to a condition on smooth cutoffs in [SymbolExhaustion](../LiYau/SymbolExhaustion.lean). They can also be supplied by [SymbolProportional](../LiYau/SymbolProportional.lean), [SymbolExteriorAnalytic](../LiYau/SymbolExteriorAnalytic.lean) or [SymbolGraphAnalytic](../LiYau/SymbolGraphAnalytic.lean) under the conditions below. |
 | Ordinary Bakry–Émery CD | [SymbolBakry](../LiYau/SymbolBakry.lean) | Smooth positive density, complete polar metric, smooth positive form heat kernel and finite-dimensional CD. Conservation and heat gradient bounds are derived. |
-| Smooth vector fields on manifolds | [VectorSmoothDensity](../LiYau/VectorSmoothDensity.lean), [VectorBracketJoint](../LiYau/VectorBracketJoint.lean) | Smooth positive density gives the form. Full bracket rank gives the intrinsic metric. [VectorOpenHormander](../LiYau/VectorOpenHormander.lean) gives a jointly smooth kernel when the control metric is complete. [ParabolicHormander](../LiYau/ParabolicHormander.lean) proves the required distributional regularity. |
-| General bracket-generating systems | [VectorHormanderAll](../LiYau/VectorHormanderAll.lean) | Smooth positive density and bracket generation give the local theorem and both all-time compact conclusions at arbitrary bracket length. |
-| Weighted homogeneous fields | [VectorWeightedAll](../LiYau/VectorWeightedAll.lean), [VectorBracketJoint](../LiYau/VectorBracketJoint.lean) | Positive integer weights, degree one and bracket generation at the origin give the control metric, jointly smooth kernel and all-scale Li–Yau estimates at arbitrary bracket length. |
-| Smooth flows and curvature | [CDFlowCalculus](../LiYau/CDFlowCalculus.lean), [CDKernel](../LiYau/CDKernel.lean), [BGPoincare](../LiYau/BGPoincare.lean) | Direct compact maximum principle or bounded comparison via heat barriers on complete conservative spaces. |
+| Smooth vector fields on manifolds | [Vector.SmoothDensity](../LiYau/Vector/SmoothDensity.lean), [Vector.BracketJoint](../LiYau/Vector/BracketJoint.lean) | Smooth positive density gives the form. Full bracket rank gives the intrinsic metric. [Vector.OpenHormander](../LiYau/Vector/OpenHormander.lean) gives a jointly smooth kernel when the control metric is complete. [Parabolic.Hormander](../LiYau/Parabolic/Hormander.lean) proves the required distributional regularity. |
+| General bracket-generating systems | [Vector.HormanderAll](../LiYau/Vector/HormanderAll.lean) | Smooth positive density and bracket generation give the local theorem and both all-time compact conclusions at arbitrary bracket length. |
+| Weighted homogeneous fields | [Vector.WeightedAll](../LiYau/Vector/WeightedAll.lean), [Vector.BracketJoint](../LiYau/Vector/BracketJoint.lean) | Positive integer weights, degree one and bracket generation at the origin give the control metric, jointly smooth kernel and all-scale Li–Yau estimates at arbitrary bracket length. |
+| Smooth flows and curvature | [CDFlowCalculus](../LiYau/CDFlowCalculus.lean), [CD.Kernel](../LiYau/CD/Kernel.lean), [BG.Poincare](../LiYau/BG/Poincare.lean) | Direct compact maximum principle or bounded comparison via heat barriers on complete conservative spaces. |
 
 ## Compact bracket-generating systems
 
 For smooth global fields and a smooth positive density on a nontrivial compact connected manifold without boundary, the following results use bracket generation at every point.
 
-* [ParabolicHormander](../LiYau/ParabolicHormander.lean) proves `VectorForm.hormander` for the homogeneous distributional equation in charts. [SubellipticInterior](../LiYau/SubellipticInterior.lean) obtains a smooth representative from local integrability, the test identity and space-time bracket rank.
-* [VectorBracketGap](../LiYau/VectorBracketGap.lean) identifies the first positive smooth eigenvalue λ₁ with the bottom of the positive form spectrum. [VectorGlobalL1](../LiYau/VectorGlobalL1.lean) proves a global L¹ Poincaré inequality by integrating along families of local flows.
+* [Parabolic.Hormander](../LiYau/Parabolic/Hormander.lean) proves `VectorForm.hormander` for the homogeneous distributional equation in charts. [Subelliptic.Interior](../LiYau/Subelliptic/Interior.lean) obtains a smooth representative from local integrability, the test identity and space-time bracket rank.
+* [Vector.BracketGap](../LiYau/Vector/BracketGap.lean) identifies the first positive smooth eigenvalue λ₁ with the bottom of the positive form spectrum. [VectorGlobalL1](../LiYau/VectorGlobalL1.lean) proves a global L¹ Poincaré inequality by integrating along families of local flows.
 * [VectorBracketTail](../LiYau/VectorBracketTail.lean) proves `SmoothDensity.compact_positive_time`. Fix any s > 0. For every t ≥ s the horizontal gradient of the heat evolution is bounded by C(s) exp(−λ₁t) times the heat evolution of the horizontal gradient norm. This holds pointwise for smooth data and almost everywhere for each form-domain function and time. No larger exponent works even if the constant depends on s.
 * For the same time range, [TailLY](../LiYau/VectorTailLY.lean) gives Γ(log u) − ∂ₜ log u ≤ M(s)/t pointwise for heat kernel rows, positive classical solutions and positive smooth representatives of positive weak solutions. M(s) is independent of the solution and the end of the strip.
 
-[VectorHormanderAll](../LiYau/VectorHormanderAll.lean) proves `SmoothDensity.compact_hormander`. It gives the kernel and solution bounds for all positive times with some δ ≥ 1 and zero defect, and the optimal gradient decay exponent λ₁. The same file proves the local result `SmoothDensity.local_hormander` without compactness. Neither theorem requires transverse symmetries or a uniform bound on bracket length as an input.
+[Vector.HormanderAll](../LiYau/Vector/HormanderAll.lean) proves `SmoothDensity.compact_hormander`. It gives the kernel and solution bounds for all positive times with some δ ≥ 1 and zero defect, and the optimal gradient decay exponent λ₁. The same file proves the local result `SmoothDensity.local_hormander` without compactness. Neither theorem requires transverse symmetries or a uniform bound on bracket length as an input.
 
-[VectorOpenHormander](../LiYau/VectorOpenHormander.lean) proves `SmoothDensity.local_weak_hormander` on a nontrivial connected manifold without boundary. The integrated weak equation on an open time set times an open spatial set gives a unique continuous representative there. For positive solutions this representative is smooth, strictly positive, regular in the form sense and satisfies pointwise Li–Yau at every admissible cylinder center. The constants and maximum radius can be chosen uniformly on a compact set of centers. Completeness is only needed for the separate global kernel construction `complete_smooth_kernel`.
+[Vector.OpenHormander](../LiYau/Vector/OpenHormander.lean) proves `SmoothDensity.local_weak_hormander` on a nontrivial connected manifold without boundary. The integrated weak equation on an open time set times an open spatial set gives a unique continuous representative there. For positive solutions this representative is smooth, strictly positive, regular in the form sense and satisfies pointwise Li–Yau at every admissible cylinder center. The constants and maximum radius can be chosen uniformly on a compact set of centers. Completeness is only needed for the separate global kernel construction `complete_smooth_kernel`.
 
 ### How the small-radius estimate works
 
-1. [VaryingParabolic](../LiYau/VaryingParabolic.lean) bounds every space-time derivative by local L¹ mass, uniformly over compact smooth families of operators. [VaryingHarnack](../LiYau/VaryingHarnack.lean) proves a comparison between earlier and later values on a fixed neighborhood. [VaryingSmoothDrift](../LiYau/VaryingSmoothDrift.lean) allows arbitrary smooth horizontal drift.
-2. [VaryingChow](../LiYau/VaryingChow.lean) gives a common neighborhood reachable in a prescribed positive time. [VaryingLimit](../LiYau/VaryingLimit.lean) transfers the comparison through a smooth family of scaled maps. It suffices to check bracket rank at the limiting center.
-3. [VaryingStepTwo](../LiYau/VaryingStepTwo.lean) constructs such maps at step-two points. [VectorStepOrders](../LiYau/VectorStepOrders.lean) proves both individual DG estimates on bounded domains when the system has step at most two everywhere. [VectorStepInterior](../LiYau/VectorStepInterior.lean) transfers the local bound through volume charts.
+1. [Varying.Parabolic](../LiYau/Varying/Parabolic.lean) bounds every space-time derivative by local L¹ mass, uniformly over compact smooth families of operators. [Varying.Harnack](../LiYau/Varying/Harnack.lean) proves a comparison between earlier and later values on a fixed neighborhood. [Varying.SmoothDrift](../LiYau/Varying/SmoothDrift.lean) allows arbitrary smooth horizontal drift.
+2. [Varying.Chow](../LiYau/Varying/Chow.lean) gives a common neighborhood reachable in a prescribed positive time. [Varying.Limit](../LiYau/Varying/Limit.lean) transfers the comparison through a smooth family of scaled maps. It suffices to check bracket rank at the limiting center.
+3. [Varying.StepTwo](../LiYau/Varying/StepTwo.lean) constructs such maps at step-two points. [VectorStepOrders](../LiYau/VectorStepOrders.lean) proves both individual DG estimates on bounded domains when the system has step at most two everywhere. [VectorStepInterior](../LiYau/VectorStepInterior.lean) transfers the local bound through volume charts.
 
-4. [VectorFiniteStep](../LiYau/VectorFiniteStep.lean) transfers the cubic construction to step-three manifolds. For arbitrary order, [SignatureModel](../LiYau/SignatureModel.lean) uses coordinates indexed by nonempty words up to a finite length. Differentiating a coordinate along a generator removes the matching initial letter.
+4. [VectorFiniteStep](../LiYau/VectorFiniteStep.lean) transfers the cubic construction to step-three manifolds. For arbitrary order, [Signature.Model](../LiYau/Signature/Model.lean) uses coordinates indexed by nonempty words up to a finite length. Differentiating a coordinate along a generator removes the matching initial letter.
 
-5. [SignatureInduction](../LiYau/SignatureInduction.lean) proves that evaluation at the projected point agrees to the required order with a finite series of iterated derivatives. [VaryingApproximate](../LiYau/VaryingApproximate.lean) corrects the error in an extra copy of the target space. [SignatureInterior](../LiYau/SignatureInterior.lean) proves `Signature.dg08` for smooth bracket-generating fields with smooth horizontal drift.
+5. [Signature.Induction](../LiYau/Signature/Induction.lean) proves that evaluation at the projected point agrees to the required order with a finite series of iterated derivatives. [Varying.Approximate](../LiYau/Varying/Approximate.lean) corrects the error in an extra copy of the target space. [Signature.Interior](../LiYau/Signature/Interior.lean) proves `Signature.dg08` for smooth bracket-generating fields with smooth horizontal drift.
 
 ### Weighted homogeneous systems
 
-[VectorWeightedAll](../LiYau/VectorWeightedAll.lean) proves `VectorForm.weighted_all` for smooth fields on a nonempty finite coordinate space with positive integer weights. Its proof uses a graded basis of bracket fields and scaled maps. The constants work at every center and every positive radius. [VectorGrushin](../LiYau/VectorGrushin.lean) and [VectorMartinet](../LiYau/VectorMartinet.lean) check the hypotheses in explicit families.
+[Vector.WeightedAll](../LiYau/Vector/WeightedAll.lean) proves `VectorForm.weighted_all` for smooth fields on a nonempty finite coordinate space with positive integer weights. Its proof uses a graded basis of bracket fields and scaled maps. The constants work at every center and every positive radius. [Vector.Grushin](../LiYau/Vector/Grushin.lean) and [Vector.Martinet](../LiYau/Vector/Martinet.lean) check the hypotheses in explicit families.
 
 ## Constructing the heat kernel
 
-[FormKernelExistence](../LiYau/FormKernelExistence.lean) proves `lem:kernel-from-VD-PI` from local doubling and the same-ball (2,2)-Poincaré inequality on a single positive range of radii. It constructs a strictly positive symmetric kernel representing the heat semigroup at every positive time, with joint continuity and pointwise Chapman–Kolmogorov.
+[Form.KernelExistence](../LiYau/Form/KernelExistence.lean) proves `lem:kernel-from-VD-PI` from local doubling and the same-ball (2,2)-Poincaré inequality on a single positive range of radii. It constructs a strictly positive symmetric kernel representing the heat semigroup at every positive time, with joint continuity and pointwise Chapman–Kolmogorov.
 
-[RegularHeat](../LiYau/RegularHeat.lean) obtains local bounds from the Nash iteration before a kernel is available. [RegularSmall](../LiYau/RegularSmall.lean) and [RegularRaise](../LiYau/RegularRaise.lean) use a De Giorgi sublevel iteration and a logarithmic test to raise the essential infimum. [RegularDecay](../LiYau/RegularDecay.lean) controls oscillations uniformly for initial data in the unit ball of L². [RegularEvaluation](../LiYau/RegularEvaluation.lean) constructs continuous evaluation rows and [RegularBarrier](../LiYau/RegularBarrier.lean) excludes zero rows by applying the sublevel estimate to resolvents of ball indicators.
+[Regular.Heat](../LiYau/Regular/Heat.lean) obtains local bounds from the Nash iteration before a kernel is available. [Regular.Small](../LiYau/Regular/Small.lean) and [Regular.Raise](../LiYau/Regular/Raise.lean) use a De Giorgi sublevel iteration and a logarithmic test to raise the essential infimum. [Regular.Decay](../LiYau/Regular/Decay.lean) controls oscillations uniformly for initial data in the unit ball of L². [Regular.Evaluation](../LiYau/Regular/Evaluation.lean) constructs continuous evaluation rows and [Regular.Barrier](../LiYau/Regular/Barrier.lean) excludes zero rows by applying the sublevel estimate to resolvents of ball indicators.
 
 ## Euclidean books
 
-[BookTheorem](../LiYau/BookTheorem.lean) proves `prop:euclidean-books` for every page dimension `d + 1` and `N ≥ 2` pages. For both the kernel and all positive weak solutions the least coefficient at zero defect is `(N − 1)²`.
+[Book.Theorem](../LiYau/Book/Theorem.lean) proves `prop:euclidean-books` for every page dimension `d + 1` and `N ≥ 2` pages. For both the kernel and all positive weak solutions the least coefficient at zero defect is `(N − 1)²`.
 
-[BookDirichlet](../LiYau/BookDirichlet.lean) closes compact Lipschitz functions in the sum of the pagewise Sobolev norms. [BookPageExtension](../LiYau/BookPageExtension.lean) proves `Book.pagewise_iff`. The domain consists exactly of functions in W¹,² on each open page with matching L² traces. [BookTraceUnique](../LiYau/BookTraceUnique.lean) constructs the bounded linear trace on the closed form domain. [BookBoundarySlices](../LiYau/BookBoundarySlices.lean) identifies the trace as the value at height zero of the continuous L² version of the sections. [BookGamma](../LiYau/BookGamma.lean) identifies the energy density and [BookIntrinsic](../LiYau/BookIntrinsic.lean) recovers the glued metric.
+[Book.Dirichlet](../LiYau/Book/Dirichlet.lean) closes compact Lipschitz functions in the sum of the pagewise Sobolev norms. [BookPageExtension](../LiYau/BookPageExtension.lean) proves `Book.pagewise_iff`. The domain consists exactly of functions in W¹,² on each open page with matching L² traces. [BookTraceUnique](../LiYau/BookTraceUnique.lean) constructs the bounded linear trace on the closed form domain. [BookBoundarySlices](../LiYau/BookBoundarySlices.lean) identifies the trace as the value at height zero of the continuous L² version of the sections. [Book.Gamma](../LiYau/Book/Gamma.lean) identifies the energy density and [Book.Intrinsic](../LiYau/Book/Intrinsic.lean) recovers the glued metric.
 
 [BookKirchhoff](../LiYau/BookKirchhoff.lean) proves `Book.Boundary.kirchhoff_iff` and `domain_iff`. The nonnegative form operator acts as minus the pagewise Laplacian. Its domain consists of W²,² pages with common values in the trace sense and zero sum of the outgoing normal traces. [BookBoundaryUnfold](../LiYau/BookBoundaryUnfold.lean) and [BookWeakPairing](../LiYau/BookWeakPairing.lean) derive second derivatives by reflection and Euclidean difference quotients. The domain results include one page and one-dimensional pages.
 
-[BookResidual](../LiYau/BookResidual.lean) tests the two-image formula by unfolding pairs of pages. [BookRepresentation](../LiYau/BookRepresentation.lean) proves that the formula gives the kernel of this form. [BookOptimal](../LiYau/BookOptimal.lean) obtains sharpness by taking one-sided limits to the spine.
+[Book.Residual](../LiYau/Book/Residual.lean) tests the two-image formula by unfolding pairs of pages. [Book.Representation](../LiYau/Book/Representation.lean) proves that the formula gives the kernel of this form. [Book.Optimal](../LiYau/Book/Optimal.lean) obtains sharpness by taking one-sided limits to the spine.
 
 ## Local and real trees
 
-[TreeLinear](../LiYau/TreeLinear.lean) proves both parts of `thm:tree-linear` for the constructed arclength form. Start with a nontrivial proper geodesic space with locally finite one-dimensional Hausdorff measure. The local four-point property gives a countable atlas by [TreeSkeleton](../LiYau/TreeSkeleton.lean). The nontriviality assumption ensures full support, since a singleton has zero length. No form, kernel or resistance bound is an input.
+[Tree.Linear](../LiYau/Tree/Linear.lean) proves both parts of `thm:tree-linear` for the constructed arclength form. Start with a nontrivial proper geodesic space with locally finite one-dimensional Hausdorff measure. The local four-point property gives a countable atlas by [Tree.Skeleton](../LiYau/Tree/Skeleton.lean). The nontriviality assumption ensures full support, since a singleton has zero length. No form, kernel or resistance bound is an input.
 
-[TreeDirichlet](../LiYau/TreeDirichlet.lean), [TreeAbsolute](../LiYau/TreeAbsolute.lean), [TreeGamma](../LiYau/TreeGamma.lean) and [TreeIntrinsic](../LiYau/TreeIntrinsic.lean) prove `lem:tree-form`. [TreeSufficiency](../LiYau/TreeSufficiency.lean) gives explicit constants from linear volume growth. With the global four-point condition, [TreeAhlfors](../LiYau/TreeAhlfors.lean) proves the scale-invariant equivalence using radii up to the extended diameter. [TreeWeak](../LiYau/TreeWeak.lean) treats all positive weak solutions.
+[Tree.Dirichlet](../LiYau/Tree/Dirichlet.lean), [Tree.Absolute](../LiYau/Tree/Absolute.lean), [Tree.Gamma](../LiYau/Tree/Gamma.lean) and [Tree.Intrinsic](../LiYau/Tree/Intrinsic.lean) prove `lem:tree-form`. [Tree.Sufficiency](../LiYau/Tree/Sufficiency.lean) gives explicit constants from linear volume growth. With the global four-point condition, [Tree.Ahlfors](../LiYau/Tree/Ahlfors.lean) proves the scale-invariant equivalence using radii up to the extended diameter. [Tree.Weak](../LiYau/Tree/Weak.lean) treats all positive weak solutions.
 
-[GraphEstimate](../LiYau/GraphEstimate.lean) gives scale-invariant Li–Yau for the arclength form of a finite metric graph. [MetricEdge](../LiYau/MetricEdge.lean) describes intervals or rays glued only at endpoints with distances given by infima over walks. Properness, geodesics, the local four-point property and a uniform linear bound follow in Lean.
+[Graph.Estimate](../LiYau/Graph/Estimate.lean) gives scale-invariant Li–Yau for the arclength form of a finite metric graph. [MetricEdge](../LiYau/MetricEdge.lean) describes intervals or rays glued only at endpoints with distances given by infima over walks. Properness, geodesics, the local four-point property and a uniform linear bound follow in Lean.
 
 ## Bounded time changes
 
-[WeightCorollary](../LiYau/WeightCorollary.lean) proves `cor:bounded-time-change` directly from the original form and its Li–Yau estimate. `Weight.bounded_time_change` constructs the weighted kernel, proves the estimate at the rescaled radius and gives the scale-invariant equivalence. `Weight.bounded_time_change_global` gives the zero-defect result. The output constants `speedA` and `speedDelta` depend only on the distortion and the original constants.
+[Weight.Corollary](../LiYau/Weight/Corollary.lean) proves `cor:bounded-time-change` directly from the original form and its Li–Yau estimate. `Weight.bounded_time_change` constructs the weighted kernel, proves the estimate at the rescaled radius and gives the scale-invariant equivalence. `Weight.bounded_time_change_global` gives the zero-defect result. The output constants `speedA` and `speedDelta` depend only on the distortion and the original constants.
 
-[WeightMeasure](../LiYau/WeightMeasure.lean) starts with almost everywhere bounds on a Borel function. [WeightGraph](../LiYau/WeightGraph.lean) renorms the domain and [WeightForm](../LiYau/WeightForm.lean) proves regularity, strong locality and equality of local domains. [WeightEnergy](../LiYau/WeightEnergy.lean) proves invariance of the core energy measures. [WeightLocalGamma](../LiYau/WeightLocalGamma.lean) proves the density identity for every function on its maximal region of local membership, with both densities zero outside.
+[Weight.Measure](../LiYau/Weight/Measure.lean) starts with almost everywhere bounds on a Borel function. [Weight.Graph](../LiYau/Weight/Graph.lean) renorms the domain and [Weight.Form](../LiYau/Weight/Form.lean) proves regularity, strong locality and equality of local domains. [Weight.Energy](../LiYau/Weight/Energy.lean) proves invariance of the core energy measures. [Weight.LocalGamma](../LiYau/Weight/LocalGamma.lean) proves the density identity for every function on its maximal region of local membership, with both densities zero outside.
 
-[WeightDistance](../LiYau/WeightDistance.lean) proves both distance comparisons. [WeightMetric](../LiYau/WeightMetric.lean) gives a complete proper metric with the original topology. [WeightIntrinsic](../LiYau/WeightIntrinsic.lean) verifies the intrinsic identity for the form in this new metric.
+[Weight.Distance](../LiYau/Weight/Distance.lean) proves both distance comparisons. [Weight.Metric](../LiYau/Weight/Metric.lean) gives a complete proper metric with the original topology. [Weight.Intrinsic](../LiYau/Weight/Intrinsic.lean) verifies the intrinsic identity for the form in this new metric.
 
-[WeightOperatorGraph](../LiYau/WeightOperatorGraph.lean) and [WeightAdjoint](../LiYau/WeightAdjoint.lean) identify both generator domains and prove the inverse-square generator formula. [WeightPoisson](../LiYau/WeightPoisson.lean) transfers the weak Poisson equation and proves invariance of harmonicity.
+[Weight.OperatorGraph](../LiYau/Weight/OperatorGraph.lean) and [Weight.Adjoint](../LiYau/Weight/Adjoint.lean) identify both generator domains and prove the inverse-square generator formula. [Weight.Poisson](../LiYau/Weight/Poisson.lean) transfers the weak Poisson equation and proves invariance of harmonicity.
 
-[WeightKernel](../LiYau/WeightKernel.lean) constructs the strictly positive continuous weighted heat kernel from the original Li–Yau estimate. [PowerRowLimit](../LiYau/PowerRowLimit.lean) and [WeightApproxRow](../LiYau/WeightApproxRow.lean) prove local uniform convergence of the smoothed rows in L². [EvaluationPositive](../LiYau/EvaluationPositive.lean) gives nonvanishing via generator-domain cutoffs.
+[Weight.Kernel](../LiYau/Weight/Kernel.lean) constructs the strictly positive continuous weighted heat kernel from the original Li–Yau estimate. [PowerRowLimit](../LiYau/PowerRowLimit.lean) and [Weight.ApproxRow](../LiYau/Weight/ApproxRow.lean) prove local uniform convergence of the smoothed rows in L². [EvaluationPositive](../LiYau/EvaluationPositive.lean) gives nonvanishing via generator-domain cutoffs.
 
 ## From Lie group geometry to heat estimates
 
 [CDFlowCalculus](../LiYau/CDFlowCalculus.lean) constructs the calculus for sums of squares from finite families of smooth one-parameter actions. [CDFlowBochner](../LiYau/CDFlowBochner.lean) proves the Bochner identity for commuting directions. For m mutually commuting flows on a compact manifold, [CDFlowFlat](../LiYau/CDFlowFlat.lean) gives the classical m/(2t) estimate for positive smooth solutions. [CDFlowKernel](../LiYau/CDFlowKernel.lean) and [CDFlowWeak](../LiYau/CDFlowWeak.lean) retain that coefficient for the associated kernel and positive weak solutions given smooth evolution of smooth data, agreement of the energy density and the indicated form assumptions.
 
-[CDCompact](../LiYau/CDCompact.lean) and [CDPositive](../LiYau/CDPositive.lean) prove the two-gradient estimate directly by a maximum principle on compact manifolds. [CDKernel](../LiYau/CDKernel.lean) gives the Li–Yau and Poincaré corollaries for a smooth heat kernel satisfying the classical equation. [SymbolCompact](../LiYau/SymbolCompact.lean) derives the calculus, kernel equation and density identity directly from two smooth nonnegative symbols, smooth density, finite polar metric and smooth kernel rows. It assumes commutation and generalized CD. In Lean the curvature lower bound is −R.
+[CD.Compact](../LiYau/CD/Compact.lean) and [CD.Positive](../LiYau/CD/Positive.lean) prove the two-gradient estimate directly by a maximum principle on compact manifolds. [CD.Kernel](../LiYau/CD/Kernel.lean) gives the Li–Yau and Poincaré corollaries for a smooth heat kernel satisfying the classical equation. [SymbolCompact](../LiYau/SymbolCompact.lean) derives the calculus, kernel equation and density identity directly from two smooth nonnegative symbols, smooth density, finite polar metric and smooth kernel rows. It assumes commutation and generalized CD. In Lean the curvature lower bound is −R.
 
-[BGSmooth](../LiYau/BGSmooth.lean) passes differential estimates on smooth nonnegative densities to the heat kernel by strong convergence after half the heat time. [BGPoincare](../LiYau/BGPoincare.lean) derives Li–Yau and the real integral same-ball (1,1)-Poincaré inequality from the horizontal part of the Baudoin–Garofalo semigroup estimate. [SymbolClassical](../LiYau/SymbolClassical.lean) proves the two-gradient estimate under the standing hypotheses, including stochastic completeness and bounded heat gradients. The abstract input is explicit in `Kernel.BG.Semigroup` with b = 1 + 3κ/(2ρ₂) and R = max(0, −ρ₁).
+[BG.Smooth](../LiYau/BG/Smooth.lean) passes differential estimates on smooth nonnegative densities to the heat kernel by strong convergence after half the heat time. [BG.Poincare](../LiYau/BG/Poincare.lean) derives Li–Yau and the real integral same-ball (1,1)-Poincaré inequality from the horizontal part of the Baudoin–Garofalo semigroup estimate. [Symbol.Classical](../LiYau/Symbol/Classical.lean) proves the two-gradient estimate under the standing hypotheses, including stochastic completeness and bounded heat gradients. The abstract input is explicit in `Kernel.BG.Semigroup` with b = 1 + 3κ/(2ρ₂) and R = max(0, −ρ₁).
 
 [SymbolKernelTwo](../LiYau/SymbolKernelTwo.lean) passes both gradients to the kernel by shrinking smooth densities to a point. [SymbolCDWeak](../LiYau/SymbolCDWeak.lean) transfers the signed-curvature estimate to the unique heat-potential representative of each positive weak solution. It uses derivatives along smooth gradient flows. [SymbolDualTwo](../LiYau/SymbolDualTwo.lean) proves equivalence with the pointwise formula on smooth logarithmic slices. [SymbolCDSmooth](../LiYau/SymbolCDSmooth.lean) applies it to arbitrary positive classical solutions. At nonnegative curvature the coefficient is b and the cost is Nb²/(2t).
 
@@ -154,7 +154,7 @@ Run `lake env lean tools/CDAnalytic.lean` for checked examples including dimensi
 
 ### Ordinary curvature-dimension bounds
 
-[SymbolConservative](../LiYau/SymbolConservative.lean) derives conservation when the integrated vertical energy is bounded over compact positive-time intervals. In the ordinary Bakry–Émery case the auxiliary symbol is zero. [SymbolSquareComparison](../LiYau/SymbolSquareComparison.lean) proves comparison for smooth subsolutions with uniformly square-integrable positive parts. [SymbolInteriorGradient](../LiYau/SymbolInteriorGradient.lean) applies it to a square root of the Bernstein quantity and obtains the required gradient bounds from the horizontal energy.
+[Symbol.Conservative](../LiYau/Symbol/Conservative.lean) derives conservation when the integrated vertical energy is bounded over compact positive-time intervals. In the ordinary Bakry–Émery case the auxiliary symbol is zero. [SymbolSquareComparison](../LiYau/SymbolSquareComparison.lean) proves comparison for smooth subsolutions with uniformly square-integrable positive parts. [SymbolInteriorGradient](../LiYau/SymbolInteriorGradient.lean) applies it to a square root of the Bernstein quantity and obtains the required gradient bounds from the horizontal energy.
 
 [SymbolBakry](../LiYau/SymbolBakry.lean) collects the ordinary finite-dimensional CD results. For every real lower curvature bound, `bakry_conservative` proves conservation and `bakry_signed` gives a finite-defect kernel inequality. For nonnegative curvature, `bakry_kernel`, `bakry_smooth` and `bakry_weak` give the coefficient 1 and cost N/(2t). The weak result gives a unique initial measure, a continuous representative and the form estimate almost everywhere in space at each positive time in the strip.
 
@@ -162,56 +162,56 @@ Run `lake env lean tools/CDAnalytic.lean` for checked examples including dimensi
 
 [LieCompact](../LiYau/LieCompact.lean) and [LieCompactSpectrum](../LiYau/LieCompactSpectrum.lean) prove the compact Lie group case. The optimal first-power gradient exponent on smooth functions equals the optimal exponent on the full form domain and the first positive eigenvalue of the smooth sum of squares with a minus sign. [LieEigenTranslate](../LiYau/LieEigenTranslate.lean) smooths by averaging left translations.
 
-[CarnotTheorem](../LiYau/CarnotTheorem.lean) proves the dimension-only cylinder, kernel, weak-solution and first-power gradient estimates from stratification of the Lie algebra on a simply connected group. [CarnotLayers](../LiYau/CarnotLayers.lean) indexes the first layer by zero with weight one. [LieIntegrateEquiv](../LiYau/LieIntegrateEquiv.lean) integrates bracket-preserving linear equivalences to smooth group automorphisms. [CarnotVolume](../LiYau/CarnotVolume.lean) gives exact Haar ball volume at every radius.
+[CarnotTheorem](../LiYau/CarnotTheorem.lean) proves the dimension-only cylinder, kernel, weak-solution and first-power gradient estimates from stratification of the Lie algebra on a simply connected group. [CarnotLayers](../LiYau/CarnotLayers.lean) indexes the first layer by zero with weight one. [Lie.IntegrateEquiv](../LiYau/Lie/IntegrateEquiv.lean) integrates bracket-preserving linear equivalences to smooth group automorphisms. [CarnotVolume](../LiYau/CarnotVolume.lean) gives exact Haar ball volume at every radius.
 
-[LieNilpotent](../LiYau/LieNilpotent.lean) proves global volume doubling, scale-invariant Li–Yau and the first-power H.-Q. Li gradient estimate for connected groups with nilpotent Lie algebra and any bracket-generating family. No grading, simple connectivity or volume hypothesis is required. [LieLargeLimit](../LiYau/LieLargeLimit.lean) uses weights from the descending central series. [PathContinue](../LiYau/PathContinue.lean) continues local inverses along paths by compactness, allowing the charts to be many-to-one. [LieLargeCover](../LiYau/LieLargeCover.lean) gives a fixed covering number at all sufficiently large radii.
+[LieNilpotent](../LiYau/LieNilpotent.lean) proves global volume doubling, scale-invariant Li–Yau and the first-power H.-Q. Li gradient estimate for connected groups with nilpotent Lie algebra and any bracket-generating family. No grading, simple connectivity or volume hypothesis is required. [Lie.LargeLimit](../LiYau/Lie/LargeLimit.lean) uses weights from the descending central series. [PathContinue](../LiYau/PathContinue.lean) continues local inverses along paths by compactness, allowing the charts to be many-to-one. [Lie.LargeCover](../LiYau/Lie/LargeCover.lean) gives a fixed covering number at all sufficiently large radii.
 
-[LieAdBracket](../LiYau/LieAdBracket.lean) identifies the infinitesimal adjoint action with Mathlib’s Lie bracket. [LieHormander](../LiYau/LieHormander.lean) proves that the standard Lie span condition is equivalent to `Horizontal.Generates`. Apply `Hormander.generates` to use the metric and heat results below.
+[Lie.AdBracket](../LiYau/Lie/AdBracket.lean) identifies the infinitesimal adjoint action with Mathlib’s Lie bracket. [Lie.Hormander](../LiYau/Lie/Hormander.lean) proves that the standard Lie span condition is equivalent to `Horizontal.Generates`. Apply `Hormander.generates` to use the metric and heat results below.
 
-[LieAdRank](../LiYau/LieAdRank.lean) gives a finite rank test for `Horizontal.Generates`. Start with the horizontal subspace and add its images under the infinitesimal adjoint operators. It suffices to perform as many steps as the manifold dimension. [LieAdDerivative](../LiYau/LieAdDerivative.lean) and [LieAdSmooth](../LiYau/LieAdSmooth.lean) prove stability of the span of arbitrarily short conjugates under these operators. This yields the control metric with its original topology and the exact open-ball criterion `Generates.travel_iff`.
+[Lie.AdRank](../LiYau/Lie/AdRank.lean) gives a finite rank test for `Horizontal.Generates`. Start with the horizontal subspace and add its images under the infinitesimal adjoint operators. It suffices to perform as many steps as the manifold dimension. [Lie.AdDerivative](../LiYau/Lie/AdDerivative.lean) and [Lie.AdSmooth](../LiYau/Lie/AdSmooth.lean) prove stability of the span of arbitrarily short conjugates under these operators. This yields the control metric with its original topology and the exact open-ball criterion `Generates.travel_iff`.
 
-[LieWeakGrowth](../LiYau/LieWeakGrowth.lean) and [LieWeakEntropy](../LiYau/LieWeakEntropy.lean) give weak-solution converses. With local doubling, scale-invariant weak Li–Yau is equivalent to global doubling. A kernel and a weak estimate force the squared volume entropy to be at most the defect. [LieGeneratedLY](../LiYau/LieGeneratedLY.lean) works directly with travel times for its pointwise cylinder conclusion.
+[Lie.WeakGrowth](../LiYau/Lie/WeakGrowth.lean) and [Lie.WeakEntropy](../LiYau/Lie/WeakEntropy.lean) give weak-solution converses. With local doubling, scale-invariant weak Li–Yau is equivalent to global doubling. A kernel and a weak estimate force the squared volume entropy to be at most the defect. [Lie.GeneratedLY](../LiYau/Lie/GeneratedLY.lean) works directly with travel times for its pointwise cylinder conclusion.
 
-[LieBallBox](../LiYau/LieBallBox.lean) and [LieLocalPower](../LiYau/LieLocalPower.lean) prove the local ball-box theorem and two-sided small-ball power growth directly from bracket generation. [LieGroupTheorem](../LiYau/LieGroupTheorem.lean) gives kernel, weak and smooth estimates on connected Lie groups. [LiePolynomial](../LiYau/LiePolynomial.lean) deduces global doubling, zero-defect Li–Yau and the first-power gradient estimate from a polynomial upper volume bound alone.
+[Lie.BallBox](../LiYau/Lie/BallBox.lean) and [Lie.LocalPower](../LiYau/Lie/LocalPower.lean) prove the local ball-box theorem and two-sided small-ball power growth directly from bracket generation. [Lie.GroupTheorem](../LiYau/Lie/GroupTheorem.lean) gives kernel, weak and smooth estimates on connected Lie groups. [Lie.Polynomial](../LiYau/Lie/Polynomial.lean) deduces global doubling, zero-defect Li–Yau and the first-power gradient estimate from a polynomial upper volume bound alone.
 
-The large-scale proof goes through the adjoint representation. [LieAdBound](../LiYau/LieAdBound.lean) and [LieAdFlag](../LiYau/LieAdFlag.lean) give an invariant flag with bounded action on each quotient. [LieLevi](../LiYau/LieLevi.lean) splits off the compact-type quotient. [BlowGeneral](../LiYau/BlowGeneral.lean) combines separate finite covers for the solvable radical and the lifted rotations. The covering argument allows noninjective charts and does not assume simple connectivity.
+The large-scale proof goes through the adjoint representation. [Lie.AdBound](../LiYau/Lie/AdBound.lean) and [Lie.AdFlag](../LiYau/Lie/AdFlag.lean) give an invariant flag with bounded action on each quotient. [Lie.Levi](../LiYau/Lie/Levi.lean) splits off the compact-type quotient. [Blow.General](../LiYau/Blow/General.lean) combines separate finite covers for the solvable radical and the lifted rotations. The covering argument allows noninjective charts and does not assume simple connectivity.
 
-[HaarSmooth](../LiYau/HaarSmooth.lean) constructs the smooth positive Haar density. [LieInvariantKernel](../LiYau/LieInvariantKernel.lean) applies parabolic regularity to the invariant fields and proves that every kernel section solves the classical equation. [LieSmoothIff](../LiYau/LieSmoothIff.lean) proves equivalence of the smooth and kernel inequalities with identical constants. [LieCharacterization](../LiYau/LieCharacterization.lean) gives polynomial growth equivalently for the kernel, positive weak solutions and positive smooth solutions.
+[Haar.Smooth](../LiYau/Haar/Smooth.lean) constructs the smooth positive Haar density. [Lie.InvariantKernel](../LiYau/Lie/InvariantKernel.lean) applies parabolic regularity to the invariant fields and proves that every kernel section solves the classical equation. [Lie.SmoothIff](../LiYau/Lie/SmoothIff.lean) proves equivalence of the smooth and kernel inequalities with identical constants. [Lie.Characterization](../LiYau/Lie/Characterization.lean) gives polynomial growth equivalently for the kernel, positive weak solutions and positive smooth solutions.
 
 [FormInfiniteTest](../LiYau/FormInfiniteTest.lean) proves that testing only positive weak solutions defined for all positive times recovers the kernel inequality with the same constants on complete intrinsic spaces. On connected Lie groups with bracket-generating fields, [LiePotentialEstimate](../LiYau/LiePotentialEstimate.lean) and [LiePositiveStrips](../LiYau/LiePositiveStrips.lean) identify one smooth heat potential on the entire finite or infinite strip. [LieForever](../LiYau/LieForever.lean) proves that zero defect for either weak or smooth solutions on the infinite strip characterizes polynomial growth.
 
-[LieFrame](../LiYau/LieFrame.lean) derives local accessibility when the fields span the tangent space at the identity. [LieAdSpan](../LiYau/LieAdSpan.lean) handles the span of conjugates by arbitrarily short paths, or a single bounded budget for a graded group.
+[Lie.Frame](../LiYau/Lie/Frame.lean) derives local accessibility when the fields span the tangent space at the identity. [Lie.AdSpan](../LiYau/Lie/AdSpan.lean) handles the span of conjugates by arbitrarily short paths, or a single bounded budget for a graded group.
 
-[LieDuration](../LiYau/LieDuration.lean) constructs a compatible control metric on a connected group from arbitrarily small local travel times. The travel infimum equals the smooth dual distance. [LieGradedAccess](../LiYau/LieGradedAccess.lean) obtains local accessibility from a single full-rank endpoint map or a countable closed cover with bounded travel on each piece.
+[Lie.Duration](../LiYau/Lie/Duration.lean) constructs a compatible control metric on a connected group from arbitrarily small local travel times. The travel infimum equals the smooth dual distance. [Lie.GradedAccess](../LiYau/Lie/GradedAccess.lean) obtains local accessibility from a single full-rank endpoint map or a countable closed cover with bounded travel on each piece.
 
-[LieReachable](../LiYau/LieReachable.lean) constructs the compatible smooth dual metric from finite horizontal reachability and one graded automorphism. It gives dimension-only kernel, weak-solution, pointwise cylinder and first-power gradient estimates. [LieDualBaire](../LiYau/LieDualBaire.lean) supplies continuity by Baire category and dilation.
+[Lie.Reachable](../LiYau/Lie/Reachable.lean) constructs the compatible smooth dual metric from finite horizontal reachability and one graded automorphism. It gives dimension-only kernel, weak-solution, pointwise cylinder and first-power gradient estimates. [Lie.DualBaire](../LiYau/Lie/DualBaire.lean) supplies continuity by Baire category and dilation.
 
-[LieGradedLY](../LiYau/LieGradedLY.lean) proves the pointwise sum-of-squares cylinder estimate and first-power gradient bound for a compatible control metric and one smooth graded automorphism. [HaarAutomorphism](../LiYau/HaarAutomorphism.lean) derives the Haar scaling factor from the Jacobian at the identity. [LieGrading](../LiYau/LieGrading.lean) gives the dimension exponent, metric scaling and unimodularity.
+[Lie.GradedLY](../LiYau/Lie/GradedLY.lean) proves the pointwise sum-of-squares cylinder estimate and first-power gradient bound for a compatible control metric and one smooth graded automorphism. [Haar.Automorphism](../LiYau/Haar/Automorphism.lean) derives the Haar scaling factor from the Jacobian at the identity. [Lie.Grading](../LiYau/Lie/Grading.lean) gives the dimension exponent, metric scaling and unimodularity.
 
-[LieControlMetric](../LiYau/LieControlMetric.lean) identifies the smooth dual distance with subunit travel time for a compatible control metric. [LieGrowth](../LiYau/LieGrowth.lean) gives kernel, positive weak and smooth strip estimates from small-scale power volume, with zero defect under two-sided power growth also at infinity. [LieControlLY](../LiYau/LieControlLY.lean) proves the doubling equivalence, polynomial upper bound and squared entropy obstruction.
+[Lie.ControlMetric](../LiYau/Lie/ControlMetric.lean) identifies the smooth dual distance with subunit travel time for a compatible control metric. [Lie.Growth](../LiYau/Lie/Growth.lean) gives kernel, positive weak and smooth strip estimates from small-scale power volume, with zero defect under two-sided power growth also at infinity. [Lie.ControlLY](../LiYau/Lie/ControlLY.lean) proves the doubling equivalence, polynomial upper bound and squared entropy obstruction.
 
-[LieGenerator](../LiYau/LieGenerator.lean) identifies the differential operator including the Haar divergence correction. [LieApplication](../LiYau/LieApplication.lean), [LieStrip](../LiYau/LieStrip.lean) and [LieGradient](../LiYau/LieGradient.lean) derive pointwise estimates from the smooth horizontal heat equation, the dual distance and doubling or dilation. Smoothness of the solution is assumed. No form or kernel is supplied as input.
+[Lie.Generator](../LiYau/Lie/Generator.lean) identifies the differential operator including the Haar divergence correction. [Lie.Application](../LiYau/Lie/Application.lean), [Lie.Strip](../LiYau/Lie/Strip.lean) and [Lie.Gradient](../LiYau/Lie/Gradient.lean) derive pointwise estimates from the smooth horizontal heat equation, the dual distance and doubling or dilation. Smoothness of the solution is assumed. No form or kernel is supplied as input.
 
-[LieClosedForm](../LiYau/LieClosedForm.lean) proves that the closure of a finite family of horizontal derivatives on smooth compact functions is a regular strongly local Dirichlet form for left Haar measure, without a bracket-generation or doubling assumption.
+[Lie.ClosedForm](../LiYau/Lie/ClosedForm.lean) proves that the closure of a finite family of horizontal derivatives on smooth compact functions is a regular strongly local Dirichlet form for left Haar measure, without a bracket-generation or doubling assumption.
 
-[LieGraph](../LiYau/LieGraph.lean) constructs the closed horizontal Sobolev graph. [LieClosable](../LiYau/LieClosable.lean) proves closability and strong locality by integration by parts, including the modular term for left Haar measure.
+[Lie.Graph](../LiYau/Lie/Graph.lean) constructs the closed horizontal Sobolev graph. [Lie.Closable](../LiYau/Lie/Closable.lean) proves closability and strong locality by integration by parts, including the modular term for left Haar measure.
 
-[GroupDominance](../LiYau/GroupDominance.lean) proves energy dominance from form invariance alone for left Haar measure. [LieIntrinsic](../LiYau/LieIntrinsic.lean) identifies the intrinsic distance with the smooth dual horizontal metric via smoothing by left translates.
+[Group.Dominance](../LiYau/Group/Dominance.lean) proves energy dominance from form invariance alone for left Haar measure. [Lie.Intrinsic](../LiYau/Lie/Intrinsic.lean) identifies the intrinsic distance with the smooth dual horizontal metric via smoothing by left translates.
 
-[GroupLY](../LiYau/GroupLY.lean) proves scale-invariant Li–Yau and the first-power gradient inequality on globally doubling groups under the standing intrinsic form assumptions, a left-invariant metric, left Haar measure and left-invariant heat kernel. [GroupEndpoint](../LiYau/GroupEndpoint.lean) gives the pointwise estimate for continuous gradient representatives. A dilation scaling distance by two and measure by 2^Q gives a constant depending only on Q. [LieForm](../LiYau/LieForm.lean) proves kernel invariance for the closure of the horizontal energy of a Lie algebra family. [LieGammaSmooth](../LiYau/LieGammaSmooth.lean) identifies the energy density with the squared horizontal gradient on smooth functions. [GroupConstruction](../LiYau/GroupConstruction.lean) constructs the strictly positive kernel under local doubling at one radius. [LieEndpoint](../LiYau/LieEndpoint.lean) works directly with the closed form and intrinsic metric.
-[LieHeat](../LiYau/LieHeat.lean) proves the pointwise first-power inequality with actual Lie derivatives on smooth compact data, including the dimension-only constant under dilation. Heat regularity here follows from smooth convolution.
-[GroupLocalLY](../LiYau/GroupLocalLY.lean) proves the finite-scale estimates under local doubling without unimodularity, with an exponential time factor for the gradient.
+[Group.LY](../LiYau/Group/LY.lean) proves scale-invariant Li–Yau and the first-power gradient inequality on globally doubling groups under the standing intrinsic form assumptions, a left-invariant metric, left Haar measure and left-invariant heat kernel. [Group.Endpoint](../LiYau/Group/Endpoint.lean) gives the pointwise estimate for continuous gradient representatives. A dilation scaling distance by two and measure by 2^Q gives a constant depending only on Q. [Lie.Form](../LiYau/Lie/Form.lean) proves kernel invariance for the closure of the horizontal energy of a Lie algebra family. [Lie.GammaSmooth](../LiYau/Lie/GammaSmooth.lean) identifies the energy density with the squared horizontal gradient on smooth functions. [Group.Construction](../LiYau/Group/Construction.lean) constructs the strictly positive kernel under local doubling at one radius. [Lie.Endpoint](../LiYau/Lie/Endpoint.lean) works directly with the closed form and intrinsic metric.
+[Lie.Heat](../LiYau/Lie/Heat.lean) proves the pointwise first-power inequality with actual Lie derivatives on smooth compact data, including the dimension-only constant under dilation. Heat regularity here follows from smooth convolution.
+[Group.LocalLY](../LiYau/Group/LocalLY.lean) proves the finite-scale estimates under local doubling without unimodularity, with an exponential time factor for the gradient.
 
 ## Dirichlet forms and intrinsic estimates
 
-The [DirichletForms adapter](../LiYau/FormResolvent.lean) uses Yukaeru’s pinned library.
-[FormRecovery](../LiYau/FormRecovery.lean) proves resolvent convergence in the graph norm
+The [DirichletForms adapter](../LiYau/Form/Resolvent.lean) uses Yukaeru’s pinned library.
+[Form.Recovery](../LiYau/Form/Recovery.lean) proves resolvent convergence in the graph norm
 and recovers the form domain and bilinear energy in the original LiYau spaces.
 
-[FormHeatWeak](../LiYau/FormHeatWeak.lean) constructs a local weak solution for every real L²
+[Form.HeatWeak](../LiYau/Form/HeatWeak.lean) constructs a local weak solution for every real L²
 initial datum from the complete Dirichlet form alone. This includes a jointly measurable
-version and the strong initial trace. See [FormSmoothing](../LiYau/FormSmoothing.lean) for
-the positive-time derivative estimate and [FormHeatSmooth](../LiYau/FormHeatSmooth.lean)
+version and the strong initial trace. See [Form.Smoothing](../LiYau/Form/Smoothing.lean) for
+the positive-time derivative estimate and [Form.HeatSmooth](../LiYau/Form/HeatSmooth.lean)
 for infinite time differentiability in the form norm.
 
 For compact spaces, [FormMeasureHeat](../LiYau/FormMeasureHeat.lean) proves both
@@ -220,90 +220,90 @@ and its kernel. The assumptions include full support and a nonempty compact Bore
 metric space with an s-finite reference measure. No kernel Li–Yau estimate is needed
 for this representation.
 
-[FormOrbitLY](../LiYau/FormOrbitLY.lean) transfers kernel Li–Yau to positive weak
+[Form.OrbitLY](../LiYau/Form/OrbitLY.lean) transfers kernel Li–Yau to positive weak
 solutions on compact spaces and to globally finite-energy solutions on locally compact
 spaces. It uses the actual form heat kernel and preserves the kernel constants.
 
-[FormIntrinsicC](../LiYau/FormIntrinsicC.lean) and [FormGGBRows](../LiYau/FormGGBRows.lean) prove Theorem C (i) ⇒ (iii), (iv), (v), (vi), and (iv), (v), (vi) ⇒ (iii) on the complete intrinsic form. The gradient and quadratic inequalities apply to all form elements. [VarianceData](../LiYau/Variance.lean) now isolates the quadratic interpolation proof from the bounded heat row hypothesis.
+[Form.IntrinsicC](../LiYau/Form/IntrinsicC.lean) and [Form.GGBRows](../LiYau/Form/GGBRows.lean) prove Theorem C (i) ⇒ (iii), (iv), (v), (vi), and (iv), (v), (vi) ⇒ (iii) on the complete intrinsic form. The gradient and quadratic inequalities apply to all form elements. [VarianceData](../LiYau/Variance.lean) now isolates the quadratic interpolation proof from the bounded heat row hypothesis.
 
-[FormWBEGaussian](../LiYau/FormWBEGaussian.lean) gives conservation, total variation smoothing and two-sided Gaussian bounds under (iii), with constants independent of the scale. The upper bound applies for 0 < t ≤ R². The lower bound extends to all t > 0 with a time penalty proportional to t/R² in the exponent.
+[Form.WBEGaussian](../LiYau/Form/WBEGaussian.lean) gives conservation, total variation smoothing and two-sided Gaussian bounds under (iii), with constants independent of the scale. The upper bound applies for 0 < t ≤ R². The lower bound extends to all t > 0 with a time penalty proportional to t/R² in the exponent.
 
-[FormGradientGauss](../LiYau/FormGradientGauss.lean) proves (iii) ⇒ (iv) directly. It combines Gaussian control of the time derivative with a local generator estimate. [FormSolClass](../LiYau/FormSolClass.lean) constructs the regular solution class from the form. [FormWBEPE](../LiYau/FormWBEPE.lean) proves the Poisson estimate under (iii) for local weak solutions, allowing almost-everywhere bounds on the solution and source.
+[Form.GradientGauss](../LiYau/Form/GradientGauss.lean) proves (iii) ⇒ (iv) directly. It combines Gaussian control of the time derivative with a local generator estimate. [Form.SolClass](../LiYau/Form/SolClass.lean) constructs the regular solution class from the form. [Form.WBEPE](../LiYau/Form/WBEPE.lean) proves the Poisson estimate under (iii) for local weak solutions, allowing almost-everywhere bounds on the solution and source.
 
-[FormWBEPHI](../LiYau/FormWBEPHI.lean) proves parabolic Harnack for nonnegative regular solutions directly from (iii). [FormWBEReverse](../LiYau/FormWBEReverse.lean) proves **(iii) ⇒ (i)** and the local Li–Yau estimate of Theorem D(c) at the original radius. All constants are independent of that radius. The proof uses local comparison with a truncated heat orbit and a geodesic chain through the center.
+[Form.WBEPHI](../LiYau/Form/WBEPHI.lean) proves parabolic Harnack for nonnegative regular solutions directly from (iii). [Form.WBEReverse](../LiYau/Form/WBEReverse.lean) proves **(iii) ⇒ (i)** and the local Li–Yau estimate of Theorem D(c) at the original radius. All constants are independent of that radius. The proof uses local comparison with a truncated heat orbit and a geodesic chain through the center.
 
-[FormWBEElliptic](../LiYau/FormWBEElliptic.lean) gives continuous versions of local elliptic chains and parabolic Harnack for integrated weak solutions. [FormWeakLocalLY](../LiYau/FormWeakLocalLY.lean) proves the weak-solution conclusion of Theorem D from (iii), with the same constants as for regular solutions.
+[Form.WBEElliptic](../LiYau/Form/WBEElliptic.lean) gives continuous versions of local elliptic chains and parabolic Harnack for integrated weak solutions. [Form.WeakLocalLY](../LiYau/Form/WeakLocalLY.lean) proves the weak-solution conclusion of Theorem D from (iii), with the same constants as for regular solutions.
 
-[FormTheoremCD](../LiYau/FormTheoremCD.lean) proves **all six equivalences of Theorem C and all three local characterizations of Theorem D** directly for the complete intrinsic form with its kernel. The entry points are `FormData.IsDirichlet.Kernel.theoremC` and `theoremD`. Use a singleton of radii for a fixed scale and the universal set with `LY_infinite_iff` for the scale-invariant result. The constants are chosen before the radius.
+[Form.TheoremCD](../LiYau/Form/TheoremCD.lean) proves **all six equivalences of Theorem C and all three local characterizations of Theorem D** directly for the complete intrinsic form with its kernel. The entry points are `FormData.IsDirichlet.Kernel.theoremC` and `theoremD`. Use a singleton of radii for a fixed scale and the universal set with `LY_infinite_iff` for the scale-invariant result. The constants are chosen before the radius.
 
-[FormEllipticWBE](../LiYau/FormEllipticWBE.lean) proves (ii) ⇒ (iii) at the original radius. It uses signed harmonic differences of dyadic Poisson corrections, followed by differentiation of the squared excess of the gradient. This route applies to arbitrary form representatives. It requires neither an independent heat kernel lower bound nor a harmonic continuity hypothesis.
+[Form.EllipticWBE](../LiYau/Form/EllipticWBE.lean) proves (ii) ⇒ (iii) at the original radius. It uses signed harmonic differences of dyadic Poisson corrections, followed by differentiation of the squared excess of the gradient. This route applies to arbitrary form representatives. It requires neither an independent heat kernel lower bound nor a harmonic continuity hypothesis.
 
-[FormNashPair](../LiYau/FormNashPair.lean) bounds the time derivative of bounded heat evolution under doubling and PI. [FormGreenLocal](../LiYau/FormGreenLocal.lean) constructs local Poisson corrections with uniform size and energy bounds, including on balls that cover the space.
+[Form.NashPair](../LiYau/Form/NashPair.lean) bounds the time derivative of bounded heat evolution under doubling and PI. [Form.GreenLocal](../LiYau/Form/GreenLocal.lean) constructs local Poisson corrections with uniform size and energy bounds, including on balls that cover the space.
 
-[FormNashRow](../LiYau/FormNashRow.lean) derives weighted square-integrability of heat rows and an on-diagonal upper bound from local doubling and same-ball Poincaré alone. The constants are independent of the scale.
+[Form.NashRow](../LiYau/Form/NashRow.lean) derives weighted square-integrability of heat rows and an on-diagonal upper bound from local doubling and same-ball Poincaré alone. The constants are independent of the scale.
 
-[FormPatchOrder](../LiYau/FormPatchOrder.lean) proves heat-semigroup domination for positive weak solutions under kernel LY without any global energy condition. [FormSliceMoment](../LiYau/FormSliceMoment.lean) gives finite later heat moments everywhere and reduces equality to the reverse inequality for one later moment.
+[Form.PatchOrder](../LiYau/Form/PatchOrder.lean) proves heat-semigroup domination for positive weak solutions under kernel LY without any global energy condition. [Form.SliceMoment](../LiYau/Form/SliceMoment.lean) gives finite later heat moments everywhere and reduces equality to the reverse inequality for one later moment.
 
-[FormGoodTimes](../LiYau/FormGoodTimes.lean) proves exact heat evolution between every pair of times in a common full-measure set under kernel LY alone on a complete intrinsic space with the standing form and kernel hypotheses. It uses no global L² condition on the solution.
+[Form.GoodTimes](../LiYau/Form/GoodTimes.lean) proves exact heat evolution between every pair of times in a common full-measure set under kernel LY alone on a complete intrinsic space with the standing form and kernel hypotheses. It uses no global L² condition on the solution.
 
-[FormPositiveTrace](../LiYau/FormPositiveTrace.lean) proves **unique representation of every positive weak solution** on a finite or infinite strip by a nonzero regular initial measure, assuming kernel LY with A, δ positive and Λ nonnegative on the complete intrinsic form. The potential is finite and strictly positive everywhere and jointly continuous. The original measurable representative agrees a.e. No global energy, PHI or finite total mass assumption enters this direction.
+[Form.PositiveTrace](../LiYau/Form/PositiveTrace.lean) proves **unique representation of every positive weak solution** on a finite or infinite strip by a nonzero regular initial measure, assuming kernel LY with A, δ positive and Λ nonnegative on the complete intrinsic form. The potential is finite and strictly positive everywhere and jointly continuous. The original measurable representative agrees a.e. No global energy, PHI or finite total mass assumption enters this direction.
 
-[FormPositiveLY](../LiYau/FormPositiveLY.lean) transfers the original kernel constants to every positive weak solution and gives jointly continuous time derivatives of every order. [FormJetDom](../LiYau/FormJetDom.lean) dominates each time derivative by a multiple of any slightly later heat kernel, uniformly away from time zero.
+[Form.PositiveLY](../LiYau/Form/PositiveLY.lean) transfers the original kernel constants to every positive weak solution and gives jointly continuous time derivatives of every order. [Form.JetDom](../LiYau/Form/JetDom.lean) dominates each time derivative by a multiple of any slightly later heat kernel, uniformly away from time zero.
 
-[FormPositiveIff](../LiYau/FormPositiveIff.lean) proves the converse for regular nonzero initial measures whose heat potentials are finite everywhere on the strip. [FormTraceRegular](../LiYau/FormTraceRegular.lean) gives one representative on the whole time interval, agreeing almost everywhere for the product measure. Every time derivative solves the weak equation and is smooth in the form norm after localization.
+[Form.PositiveIff](../LiYau/Form/PositiveIff.lean) proves the converse for regular nonzero initial measures whose heat potentials are finite everywhere on the strip. [Form.TraceRegular](../LiYau/Form/TraceRegular.lean) gives one representative on the whole time interval, agreeing almost everywhere for the product measure. Every time derivative solves the weak equation and is smooth in the form norm after localization.
 
-[FormEnergyMeasure](../LiYau/FormEnergyMeasure.lean) constructs regular energy measures
-for bounded form elements. [FormEnergyMass](../LiYau/FormEnergyMass.lean) proves the
-total mass identity on the continuous core. [FormEnergyUnique](../LiYau/FormEnergyUnique.lean)
+[Form.EnergyMeasure](../LiYau/Form/EnergyMeasure.lean) constructs regular energy measures
+for bounded form elements. [Form.EnergyMass](../LiYau/Form/EnergyMass.lean) proves the
+total mass identity on the continuous core. [Form.EnergyUnique](../LiYau/Form/EnergyUnique.lean)
 proves uniqueness using compact cutoffs.
 
-[FormGammaGlobal](../LiYau/FormGammaGlobal.lean) extends the Radon–Nikodym density
+[Form.GammaGlobal](../LiYau/Form/GammaGlobal.lean) extends the Radon–Nikodym density
 from the continuous core to the complete form domain under energy dominance on
 the core. Its integral is the energy, and its square root is subadditive.
 
-[FormGammaTest](../LiYau/FormGammaTest.lean) proves the defining test identity for
-bounded elements. [FormGammaLocality](../LiYau/FormGammaLocality.lean) proves strong
+[Form.GammaTest](../LiYau/Form/GammaTest.lean) proves the defining test identity for
+bounded elements. [Form.GammaLocality](../LiYau/Form/GammaLocality.lean) proves strong
 locality for all form elements.
 
-[FormLocalGamma](../LiYau/FormLocalGamma.lean) and [FormLocalIdentity](../LiYau/FormLocalIdentity.lean)
+[Form.LocalGamma](../LiYau/Form/LocalGamma.lean) and [Form.LocalIdentity](../LiYau/Form/LocalIdentity.lean)
 construct a local Borel version, recover the global energy and prove invariance under
 adding constants. The local domain uses open neighborhood representatives.
 
-[FormGammaAbsolute](../LiYau/FormGammaAbsolute.lean) proves the local absolute-value
+[Form.GammaAbsolute](../LiYau/Form/GammaAbsolute.lean) proves the local absolute-value
 rule using a pointwise heat increment comparison and graph convergence.
 
-[FormEnergyStructure](../LiYau/FormEnergyStructure.lean) constructs the compatible
+[Form.EnergyStructure](../LiYau/Form/EnergyStructure.lean) constructs the compatible
 energy interface. Its geometric inputs are the intrinsic Rademacher and local
 slope properties. The C¹ chain rule and the sharp product rule are proved.
 
-[FormIntrinsicEnergy](../LiYau/FormIntrinsicEnergy.lean) derives both geometric inputs
+[Form.IntrinsicEnergy](../LiYau/Form/IntrinsicEnergy.lean) derives both geometric inputs
 from the intrinsic-distance formula for this density. The resulting
 `intrinsicEnergy` is compatible with the original form.
 
-[FormIntrinsicHeat](../LiYau/FormIntrinsicHeat.lean) derives properness, geodesics
-and the heat-kernel interface. [FormIntrinsicLY](../LiYau/FormIntrinsicLY.lean)
+[Form.IntrinsicHeat](../LiYau/Form/IntrinsicHeat.lean) derives properness, geodesics
+and the heat-kernel interface. [Form.IntrinsicLY](../LiYau/Form/IntrinsicLY.lean)
 transfers the differential inequality directly from the form kernel on compact
 spaces and for globally finite-energy solutions on complete intrinsic spaces.
 
-[FormGradientKernel](../LiYau/FormGradientKernel.lean) constructs the gradient
+[Form.GradientKernel](../LiYau/Form/GradientKernel.lean) constructs the gradient
 interface from the same data, using the canonical bilinear density.
 
-[FormBridgeKernel](../LiYau/FormBridgeKernel.lean) adds the bridge derivative and
+[Form.BridgeKernel](../LiYau/Form/BridgeKernel.lean) adds the bridge derivative and
 exact Leibniz rule, yielding the compatible bridge interface.
-[FormGaussianKernel](../LiYau/FormGaussianKernel.lean) supplies the averaged
-Davies–Gaffney bounds. [FormEntropyKernel](../LiYau/FormEntropyKernel.lean)
+[Form.GaussianKernel](../LiYau/Form/GaussianKernel.lean) supplies the averaged
+Davies–Gaffney bounds. [Form.EntropyKernel](../LiYau/Form/EntropyKernel.lean)
 proves the entropy derivative for bounded positive-time rows, a condition
 proved on compact spaces and under the kernel Li–Yau estimate with δ > 0.
 
-[FormOrbitConverse](../LiYau/FormOrbitConverse.lean) characterizes finite-energy weak solutions by L² evolution. [FormInitialData](../LiYau/FormInitialData.lean) characterizes L² initial values by an essential norm bound near zero. [FormGlobalIff](../LiYau/FormGlobalIff.lean) proves both directions of the measure representation on finite and infinite strips under LY with A, δ > 0 and Λ ≥ 0, with global energy on compact time windows on the solution side and L² potentials on the measure side. [FormUniqueTrace](../LiYau/FormUniqueTrace.lean) proves uniqueness under LY, allowing infinite total mass.
+[Form.OrbitConverse](../LiYau/Form/OrbitConverse.lean) characterizes finite-energy weak solutions by L² evolution. [Form.InitialData](../LiYau/Form/InitialData.lean) characterizes L² initial values by an essential norm bound near zero. [Form.GlobalIff](../LiYau/Form/GlobalIff.lean) proves both directions of the measure representation on finite and infinite strips under LY with A, δ > 0 and Λ ≥ 0, with global energy on compact time windows on the solution side and L² potentials on the measure side. [Form.UniqueTrace](../LiYau/Form/UniqueTrace.lean) proves uniqueness under LY, allowing infinite total mass.
 
-[FormIntrinsicA](../LiYau/FormIntrinsicA.lean) and [FormIntrinsicAP](../LiYau/FormIntrinsicAP.lean) prove Theorem A(a)–(d) from the intrinsic form and kernel LY. The normalized same-ball estimate uses an explicit constant independent of the exponent and accepts arbitrary representatives on the closure of the ball.
+[Form.IntrinsicA](../LiYau/Form/IntrinsicA.lean) and [Form.IntrinsicAP](../LiYau/Form/IntrinsicAP.lean) prove Theorem A(a)–(d) from the intrinsic form and kernel LY. The normalized same-ball estimate uses an explicit constant independent of the exponent and accepts arbitrary representatives on the closure of the ball.
 
-[FormIntrinsicB](../LiYau/FormIntrinsicB.lean) and [FormIntrinsicBF](../LiYau/FormIntrinsicBF.lean) prove Theorem B(a) and (b) from the intrinsic form and its kernel LY estimate with the same explicit constant for both conclusions. The domain version accepts arbitrary a.e. representatives.
+[Form.IntrinsicB](../LiYau/Form/IntrinsicB.lean) and [Form.IntrinsicBF](../LiYau/Form/IntrinsicBF.lean) prove Theorem B(a) and (b) from the intrinsic form and its kernel LY estimate with the same explicit constant for both conclusions. The domain version accepts arbitrary a.e. representatives.
 
-[FormSharpDecay](../LiYau/FormSharpDecay.lean) proves the compact proposition from short-time kernel LY for the original form. [FormSharpSpectrum](../LiYau/FormSharpSpectrum.lean) identifies the first positive eigenvalue using the form generator and proves the exact centered operator norm.
+[Form.SharpDecay](../LiYau/Form/SharpDecay.lean) proves the compact proposition from short-time kernel LY for the original form. [Form.SharpSpectrum](../LiYau/Form/SharpSpectrum.lean) identifies the first positive eigenvalue using the form generator and proves the exact centered operator norm.
 
-[FormPartDirichlet](../LiYau/FormPartDirichlet.lean) constructs the regular zero-trace form on every open subspace and its strongly continuous L² heat semigroup. [FormPartCK](../LiYau/FormPartCK.lean) gives its jointly measurable kernel with pointwise composition and domination by the original kernel.
+[Form.PartDirichlet](../LiYau/Form/PartDirichlet.lean) constructs the regular zero-trace form on every open subspace and its strongly continuous L² heat semigroup. [Form.PartCK](../LiYau/Form/PartCK.lean) gives its jointly measurable kernel with pointwise composition and domination by the original kernel.
 
 ## Weak solutions from a Dirichlet form
 
@@ -351,16 +351,16 @@ every time and then almost every point. Only interior agreement matters.
 
 The fixed-space proofs use a complete intrinsic Dirichlet form, its heat
 kernel and kernel Li–Yau. On a nonempty space,
-[positive_trace](../LiYau/FormPositiveTrace.lean) gives a unique nonzero
+[positive_trace](../LiYau/Form/PositiveTrace.lean) gives a unique nonzero
 regular initial measure for a positive weak solution. Its heat potential
 is finite at every positive time in the strip and at every spatial point.
 The measure can have infinite total mass.
-[positive_iff](../LiYau/FormPositiveIff.lean) also proves the converse.
+[positive_iff](../LiYau/Form/PositiveIff.lean) also proves the converse.
 
-[regular_positive](../LiYau/FormTraceRegular.lean) constructs the time
+[regular_positive](../LiYau/Form/TraceRegular.lean) constructs the time
 derivatives of the representative on the whole strip. This yields
 `Main.C_strip` and `Main.C_forever`, including a single version for the
-infinite strip. [FormWeakLocalLY](../LiYau/FormWeakLocalLY.lean) gives the
+infinite strip. [Form.WeakLocalLY](../LiYau/Form/WeakLocalLY.lean) gives the
 local cylinder conclusion used by `Main.D_weak`. See the
 [comparison of exceptional sets](MANUSCRIPT.md#c-and-d).
 
@@ -370,9 +370,9 @@ smooth.
 
 ## Further examples
 
-[FormWBEReps](../LiYau/FormWBEReps.lean) proves the same-ball (2,2)-Poincaré inequality directly from the intrinsic form, kernel, doubling and weak Bakry–Émery at a positive scale. [FormRowBound](../LiYau/FormRowBound.lean) supplies the required row bounds without LY or PHI.
+[Form.WBEReps](../LiYau/Form/WBEReps.lean) proves the same-ball (2,2)-Poincaré inequality directly from the intrinsic form, kernel, doubling and weak Bakry–Émery at a positive scale. [Form.RowBound](../LiYau/Form/RowBound.lean) supplies the required row bounds without LY or PHI.
 
-[OUCounterexample](../LiYau/OUCounterexample.lean) proves the remark after Theorem C.
+[OU.Counterexample](../LiYau/OU/Counterexample.lean) proves the remark after Theorem C.
 For the standard Gaussian line with generator `f'' − x f'`, the Mehler kernel
 represents the form heat flow on all of L². The weak, quasi and quadratic
 Bakry–Émery estimates hold with constant 1 at every scale. At each fixed
@@ -382,12 +382,12 @@ Li–Yau estimate for any nonnegative time derivative coefficient.
 
 ## Proof notes (routes that differ from the text)
 
-* For the control metric, [VectorBracketAccessible](../LiYau/VectorBracketAccessible.lean)
+* For the control metric, [Vector.BracketAccessible](../LiYau/Vector/BracketAccessible.lean)
   uses a reachable slice of maximal dimension. A transverse field would increase the
   dimension. Tangency passes to brackets, so full bracket rank makes the slice open.
-  [VectorTravelDistance](../LiYau/VectorTravelDistance.lean) identifies the resulting
+  [Vector.TravelDistance](../LiYau/Vector/TravelDistance.lean) identifies the resulting
   travel time with the infimum of integrated polar speed bounds on absolutely continuous paths.
-* For weighted dilations, [VectorTriangularScaling](../LiYau/VectorTriangularScaling.lean)
+* For weighted dilations, [Vector.TriangularScaling](../LiYau/Vector/TriangularScaling.lean)
   uses local Lipschitz continuity at the origin to prove that component $i$ depends
   only on coordinates of weight strictly below $\sigma_i$. The Picard iterates then
   stabilize, which gives smooth dependence on time and initial data without a general

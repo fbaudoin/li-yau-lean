@@ -6,8 +6,7 @@ on:
     tags: ['v*']
     paths-ignore:
       - 'README.md'
-      - 'PROGRESS.md'
-      - 'docs/history/**'
+      - 'CHANGELOG.md'
   workflow_dispatch:
     inputs:
       replay:
@@ -52,13 +51,16 @@ jobs:
           set -eo pipefail
           # A completed module's trace is written after Lean consumes its setup file.
           while true; do
-            for setup in .lake/build/ir/LiYau/*.setup.json; do
-              name=${setup##*/}
-              trace=".lake/build/lib/lean/LiYau/${name%.setup.json}.trace"
-              if [[ -f "$setup" && "$trace" -nt "$setup" ]]; then
-                rm -f -- "$setup"
-              fi
-            done
+            if [[ -d .lake/build/ir/LiYau ]]; then
+              find .lake/build/ir/LiYau -name '*.setup.json' -print0 |
+                while IFS= read -r -d '' setup; do
+                  module=${setup#.lake/build/ir/}
+                  trace=".lake/build/lib/lean/${module%.setup.json}.trace"
+                  if [[ "$trace" -nt "$setup" ]]; then
+                    rm -f -- "$setup"
+                  fi
+                done || true
+            fi
             sleep 60
           done &
           cleanup_pid=$!

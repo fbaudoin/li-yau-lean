@@ -1,4 +1,4 @@
-import LiYau.FormKernelSlope
+import LiYau.Form.KernelSlope
 
 /-! # A joint representative for the gradient of every kernel column
 

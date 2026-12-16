@@ -1,5 +1,5 @@
-import LiYau.BookTheorem
-import LiYau.FormTheoremCD
+import LiYau.Book.Theorem
+import LiYau.Form.TheoremCD
 
 /-! # All the uniform conditions of C and D on the three-page book -/
 open Set LiYau LiYau.FormData.IsDirichlet

@@ -1,4 +1,4 @@
-import LiYau.BookFamily
+import LiYau.Book.Family
 import LiYau.MainTheorems
 
 /-! Run with `lake env lean docs/ThreePages.lean` after building the library.

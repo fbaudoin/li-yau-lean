@@ -1,4 +1,4 @@
-import LiYau.FormPartCore
+import LiYau.Form.PartCore
 
 /-! # Extension by zero from the open subspace -/
 open Set Filter Topology MeasureTheory

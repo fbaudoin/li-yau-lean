@@ -36,8 +36,8 @@ The declarations below belong to `LiYau.Main`. Start with
 
 The two B statements with domain conclusions certify local membership of
 the kernel column, the original datum and its heat average. In C(ii),
-[HasCY](LiYau/FormChengYau.lean#L26) gives $\log u \in \mathcal F_{\mathrm{loc}}(2B)$
-and the Cheng–Yau estimate on $B$. In C(iv), [HasGGB](LiYau/FormIntrinsicC.lean#L20)
+[HasCY](LiYau/Form/ChengYau.lean#L26) gives $\log u \in \mathcal F_{\mathrm{loc}}(2B)$
+and the Cheng–Yau estimate on $B$. In C(iv), [HasGGB](LiYau/Form/IntrinsicC.lean#L20)
 includes membership of each kernel column on the entire space.
 
 A and B assume the kernel inequality. C and D characterize it under the
@@ -62,7 +62,7 @@ and Zstandard. Use the versions in [lean-toolchain](lean-toolchain) and
 git clone https://github.com/fbaudoin/li-yau-lean.git
 cd li-yau-lean
 lake exe cache get
-lake build LiYau.Main LiYau.BookFamily
+lake build LiYau.Main LiYau.Book.Family
 lake env lean docs/ThreePages.lean
 ```
 
@@ -70,7 +70,7 @@ lake env lean docs/ThreePages.lean
 along their boundary. It uses $A=10$, $\Lambda=0$ and $\delta=4$ to deduce
 conservation, an entropy bound and a gradient estimate. Its last example
 uses `CD_family` to obtain a common Gaussian gradient bound on
-[four books](LiYau/BookFamily.lean) at all positive scales. No smaller common
+[four books](LiYau/Book/Family.lean) at all positive scales. No smaller common
 $\delta$ works for that family.
 
 ## Choose what to verify

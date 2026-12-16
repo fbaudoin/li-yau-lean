@@ -1,5 +1,5 @@
 import LiYau.SobolevLocal
-import LiYau.VectorBump
+import LiYau.Vector.Bump
 
 /-! # Gluing local smooth functions across exceptional sets -/
 open Set MeasureTheory TemperedDistribution Filter Topology

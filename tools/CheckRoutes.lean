@@ -126,7 +126,7 @@ run_cmd do
     unless project.contains n do throwError "Missing project declaration {n}"
   let blocked := [`LiYau.IIKernel, `LiYau.IICKernel, `LiYau.LinkKernel,
       `LiYau.PosSolRep, `LiYau.SolClass.WeakSolData]
-  -- FormSolClass proves AcceptsRegular for its own solutionClass. Forbid
+  -- Form/SolClass.lean proves AcceptsRegular for its own solutionClass. Forbid
   -- assuming it in a statement. Forbid LinkKernel throughout the proof.
   for statementsOnly in [true, false] do
     let mut seen : NameSet := {}

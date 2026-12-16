@@ -1,4 +1,4 @@
-import LiYau.FormKernelPair
+import LiYau.Form.KernelPair
 
 /-! # Restriction to an open subspace in L² -/
 open Set Filter Topology MeasureTheory

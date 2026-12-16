@@ -1,4 +1,4 @@
-import LiYau.TreeLength
+import LiYau.Tree.Length
 
 /-! # Edges, finite walks and the path metric of a metric graph -/
 open Set Filter Topology MeasureTheory Metric

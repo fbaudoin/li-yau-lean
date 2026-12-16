@@ -1,9 +1,9 @@
 # DirichletForms integration
 
 The [upstream library](https://github.com/Yukaeru/dirichlet_form_lean_trial/tree/1af15f2b531d92aedd656300658bf097bbc2c473)
-is a pinned Lake dependency. Build the [adapter](../LiYau/FormResolvent.lean)
-and the [recovery theorems](../LiYau/FormRecovery.lean) with
-`lake build LiYau.FormRecovery`. The main axiom audit includes both modules.
+is a pinned Lake dependency. Build the [adapter](../LiYau/Form/Resolvent.lean)
+and the [recovery theorems](../LiYau/Form/Recovery.lean) with
+`lake build LiYau.Form.Recovery`. The main axiom audit includes both modules.
 
 Both repositories use Lean 4.37.0-rc2. The upstream Mathlib commit is
 `0c200c9b54fe785fbaeea52be8f47c60245788bc`. The build uses LiYau's
@@ -33,12 +33,12 @@ the upstream normal-contraction theorem. The variational result avoids them.
 
 ## What LiYau proves separately
 
-[FormRecovery](../LiYau/FormRecovery.lean) proves convergence of the
-scaled resolvents in the graph norm. [FormHeatEquation](../LiYau/FormHeatEquation.lean)
-establishes the evolution equation and [FormHeatWeak](../LiYau/FormHeatWeak.lean)
+[Form.Recovery](../LiYau/Form/Recovery.lean) proves convergence of the
+scaled resolvents in the graph norm. [Form.HeatEquation](../LiYau/Form/HeatEquation.lean)
+establishes the evolution equation and [Form.HeatWeak](../LiYau/Form/HeatWeak.lean)
 gives the weak solution. For the construction of the heat kernel, see the
 [library guide](LIBRARY.md#constructing-the-heat-kernel).
 
 Energy dominance is a standing hypothesis. The local domain, identification
 of energy by integration of Γ and compactly supported lifts enter the
-[intrinsic compatibility proof](../LiYau/FormIntrinsicEnergy.lean).
+[intrinsic compatibility proof](../LiYau/Form/IntrinsicEnergy.lean).

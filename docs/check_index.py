@@ -52,7 +52,7 @@ def main_theorems(source):
 def check(tex, index, audit, main, family, routes):
     labels = list(paper_labels(tex))
     rows = re.findall(
-        r"^\| (\S+) \| `([^`]+)` \| \[`([\w.]+)`\]\(\.\./(LiYau/\w+\.lean)#L(\d+)\) \|",
+        r"^\| (\S+) \| `([^`]+)` \| \[`([\w.]+)`\]\(\.\./(LiYau/[\w/]+\.lean)#L(\d+)\) \|",
         index, re.M,
     )
     if not labels or len({label for _, label in labels}) != len(labels):

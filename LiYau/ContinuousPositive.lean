@@ -1,5 +1,5 @@
 import LiYau.ContinuousDiagonal
-import LiYau.FormHeatTaylor
+import LiYau.Form.HeatTaylor
 
 /-! # Strict positivity by time continuation and connectedness -/
 open Set Filter Topology MeasureTheory Metric Real

@@ -1,12 +1,12 @@
 import LiYau.Main
-import LiYau.CompactCylinder
-import LiYau.FormScore
+import LiYau.Compact.Cylinder
+import LiYau.Form.Score
 import LiYau.KernelGradientVersion
-import LiYau.WeightCorollary
-import LiYau.VectorOpenHormander
-import LiYau.LieCharacterization
-import LiYau.TreeAhlfors
-import LiYau.BookFamily
+import LiYau.Weight.Corollary
+import LiYau.Vector.OpenHormander
+import LiYau.Lie.Characterization
+import LiYau.Tree.Ahlfors
+import LiYau.Book.Family
 import LiYau.ThreePageTest
 
 /-! # All indexed manuscript results and supporting declarations

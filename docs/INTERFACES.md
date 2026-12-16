@@ -49,7 +49,7 @@ The table below also records the older abstract interfaces. The direct proofs of
 | `LinkKernel.local_PHI` | (VD)+(P) up to `R₀` ⇒ (PHI) up to `c'R₀`, constants from `c`, `C_P` | [HSC01, Thm 2.7], [Sturm96, Thm 3.5]; Lemma `local-PHI`(a) |
 | `IIKernel.local_ndl` | near-diagonal lower bound, uniform in `R₀` | [HSC01, Thm 2.7]; Lemma `local-PHI`(b) |
 | `IIKernel.harm_cont` | continuous versions of weakly harmonic functions | [HSC01], [Sturm96]; Lemma `local-PHI`(a) |
-| `PIKernel.energy` | `∫_U∫_U (f(x)−f(z))² p^U_t(x,z) ≤ 2t∫_UΓ(f)` | Proved in [FormJumpLocal](../LiYau/FormJumpLocal.lean) for the part form |
+| `PIKernel.energy` | `∫_U∫_U (f(x)−f(z))² p^U_t(x,z) ≤ 2t∫_UΓ(f)` | Proved in [Form.JumpLocal](../LiYau/Form/JumpLocal.lean) for the part form |
 | `SolClass.WeakSolData.version` | continuous positive versions of positive weak solutions under (PHI) | [Sturm96, Prop. 3.1] |
 | `SolClass.WeakSolData.mollify` | locally uniform approximation of continuous representatives on interior cylinders by regular solutions | time mollification in the weak-solution interface |
 
@@ -247,11 +247,11 @@ Labels of `paper/li-yau.tex`, in order. The entries for Sections 7–8 and Appen
 | Ornstein–Uhlenbeck remark after `thm:elliptic-LY` | `LiYau.OU.counterexample`, `OU.no_bound`, `OU.volume_ratio` |
 | Definition `def:hub` | `FormData.WeakPHI` (integrated equation), `SolClass.PHI` (regular solutions), `SolClass.WeakSolData.PHIwn` (nonnegative weak solutions), `PHIw` (positive weak solutions), `SolClass.PE` |
 | Theorem `thm:local-characterizations` | `LinkKernel.localChar_a_scale_invariant`, `LinkKernel.localChar_b_scale_invariant`, `LinkKernel.localChar_i_iff_a`, `localChar_i_iff_a_weak`, `localChar_a_scale_invariant_weak`, `LinkKernel.localChar_i_iff_b`, `LinkKernel.localChar_i_iff_c`, `LinkKernel.localChar_i_iff_c_form`, `LinkKernel.locLY_of_form`, `SolClass.HG_locLY`, `locLY_kernel`, `LinkKernel.locLY_to_i` |
-| Theorem `thm:intro-Li` | `Stratification.gradient` with dimension-only constant for Carnot groups, `Hormander.nilpotent_gradient` for connected nilpotent groups, `Hormander.gradient_global` under global doubling. [Hormander.polynomial_gradient](../LiYau/LiePolynomial.lean) for every connected Lie group of polynomial growth. |
+| Theorem `thm:intro-Li` | `Stratification.gradient` with dimension-only constant for Carnot groups, `Hormander.nilpotent_gradient` for connected nilpotent groups, `Hormander.gradient_global` under global doubling. [Hormander.polynomial_gradient](../LiYau/Lie/Polynomial.lean) for every connected Lie group of polynomial growth. |
 | Lemma `lem:Lipschitz-calculus` | (b) `FormData.Compatible.multiplier`; (a), (c) fields `EnergyStructure.lipschitz`, `slope` (group A); (gradient-test) field `PoincareKernel.test_fn` (B) |
 | Lemma `lem:kernel-L2` | Proved for the constructed flow from Assumption (c) in `FormKernelRows`, `FormKernelJet`, `FormKernelTime`. Abstract interfaces still expose fields. |
 | Lemma `lem:Davies-Gaffney` | `davies_L2`, `intrinsic_dg`, `Kernel.dg_avg`, `Kernel.dg_short` |
-| Lemma `lem:kernel-from-VD-PI` | [`kernel_from_VD_PI`](../LiYau/FormKernelExistence.lean) for general complete intrinsic spaces, including joint continuity and everywhere positivity. |
+| Lemma `lem:kernel-from-VD-PI` | [`kernel_from_VD_PI`](../LiYau/Form/KernelExistence.lean) for general complete intrinsic spaces, including joint continuity and everywhere positivity. |
 | Lemma `lem:kernel-gradient` | (a) [Kernel.kernel_gradient_version](../LiYau/KernelGradientVersion.lean) works for every pole and proves uniqueness modulo product-null sets. The fields `TKernel.{Gk, Gk_meas, Gk_version}` need only almost every pole. (b) `TKernel.grad_rep_cpt` (from field `kernel_ucont`, Lemma `kernel-L2`(a)), `TKernel.floc_P`, `floc_P_all`; (c) `TKernel.grad_rep` |
 | Definition `def:weak-solution` | `FormData.Weak`, `FormData.weak_iff_tests`, `FormData.lift_iff_local`, `FormData.Weak.cutoff_derivative` |
 | Lemma `lem:Harnack-form` | `LiYau.harnack_of_LY`, `LiYau.LY_of_harnack`, `LiYau.LY_iff_harnack`, `HeatKernelSpace.positive_LY` |
@@ -270,7 +270,7 @@ Labels of `paper/li-yau.tex`, in order. The entries for Sections 7–8 and Appen
 | Lemma `lem:bridge` | `BridgeKernel.bridge_tendsto_zero`, `bridge_tendsto_t`, `tendsto_approx` |
 | Lemma `lem:bridge-estimates` | (a) `BridgeKernel.bridge_fisher`, `bridge_deriv_bound`; (b) `EntropyKernel.sup_kernel`, `EntropyKernel.time_deriv_entropy` |
 | Lemma `lem:log-time-kernel` | `BridgeKernel.log_time_lower`, `bridge_lipschitz`, `dist_le_bridge`, `EntropyKernel.log_time_upper`, `EntropyKernel.time_gauss`, `deriv_dom`, `dom`, `positive_regular` |
-| Corollary `cor:score` | [Kernel.score_bound](../LiYau/FormScore.lean) gives the square-root bound on the intrinsic form using `EntropyKernel.score`. |
+| Corollary `cor:score` | [Kernel.score_bound](../LiYau/Form/Score.lean) gives the square-root bound on the intrinsic form using `EntropyKernel.score`. |
 | Lemma `lem:bounded-data` | `TKernel.Gk_dom`, `Gk_nonneg`, `rep_const`, `TKernel.bounded_data_c`, `bounded_data_c_all`, `floc_P_all`, `tendsto_P` |
 | Lemma `lem:weighted-heat-Poincare` | `BKernel.weighted_local`, `BKernel.weighted_poincare_of_step1`, `WKernel.step1_cut`, `WKernel.step1`, `WKernel.weighted_poincare` |
 | Equation `eq:representation` | `LinkKernel.weak_foundations`, `LinkKernel.weak_foundations_forever`, `LinkKernel.form_representation_forever_of_elliptic`, `LinkKernel.form_LY_of_elliptic`, `LinkKernel.form_LY_of_weakPHI`, `LinkKernel.form_representation_forever_of_weakPHI`, `LinkKernel.positive_form_representation`, `LinkKernel.representation_from_form_forever`, `LinkKernel.weak_representation`, `LinkKernel.weak_representation_forever` |
@@ -278,7 +278,7 @@ Labels of `paper/li-yau.tex`, in order. The entries for Sections 7–8 and Appen
 | Proposition `prop:compact-abstract` | `CDKernel.compact_abstract`, `TKernel.compact_abstract_a_of_short_time`, `GradientKernel.compact_spectral_theorem`, `CDKernel.compact_abstract_b_spectral`, `CDKernel.gradient_rate_le_eigenvalue` |
 | Definition `def:regular-solution` | `SolClass.Sol` and its fields, `FormData.RegularOn`, `FormData.Weak.regular_approx`, `FormData.SmoothLift.lipschitz_cutoff` |
 | Lemma `lem:temporal` | `LiYau.temporal`, `temporal_center`, `SolClass.temporal_sol_at` |
-| Proposition `prop:local-mechanism` | [compact_mechanism](../LiYau/CompactCylinder.lean) works on one compact cylinder. The earlier theorem is `LiYau.local_mechanism`. |
+| Proposition `prop:local-mechanism` | [compact_mechanism](../LiYau/Compact/Cylinder.lean) works on one compact cylinder. The earlier theorem is `LiYau.local_mechanism`. |
 | Lemma `lem:backward-harmonic` | `SolClass.bh_H`, `bh_H'`, `bh_G`, `temporal_sol` |
 | Proposition `prop:hub-LY` | (a) regular solutions `SolClass.hub_regular`; weak solutions `LinkKernel.local_weak_foundations`, `SolClass.hub_weak`, `hub_weak_gen`, `weak_of_LY` (with `dt_bound`, `deriv_of_approx`, `locLY_weak`, `WeakSolData`); (b) `SolClass.hub_kernel` |
 | Lemma `lem:rev-vol` | `LiYau.rev_vol1`, `rev_vol2`, `rev_vol3`, `vol_step`, `vol_iter`, `PIKernel.semigroup_PI`, `unifLocDoubling_of_doubling`, `lebesgue_chain'` |
@@ -290,19 +290,19 @@ Labels of `paper/li-yau.tex`, in order. The entries for Sections 7–8 and Appen
 | Proposition `prop:smoothing-poisson` | `PEKernel.local_grad`, `LinkKernel.poisson_est`, `CYKernel.cheng_yau`, `LiYau.absorption_step`, `absorption` |
 | Proposition `prop:local-poisson` | Steps 1–5 `IIKernel.kill_mass`, `bounded_CY`, `replacement`, `lipschitz_lebesgue`, `PE_ii`; Step 6 `IIKernel.PE_extend`, `IICKernel.osc_bound`, `poisson_sg`, `ii_to_i_unif_gen` |
 | Corollary `cor:bounded-time-change` | `Weight.bounded_time_change`, `Weight.bounded_time_change_global`, `Weight.scale_invariant_iff` |
-| Proposition `prop:intrinsic-id` | [VectorForm.SmoothDensity.intrinsic](../LiYau/VectorSmoothDensity.lean) for global smooth vector fields with smooth positive density and the polar speed on absolutely continuous paths. [ControlDistance.intrinsic](../LiYau/VectorIntrinsic.lean) treats differentiable control arcs separately. [DiffusionSymbol.intrinsic](../LiYau/SymbolMetric.lean) constructs the regular strongly local closure and identifies the intrinsic distance for a smooth nonnegative symbol with smooth positive density, without a factorization hypothesis. |
-| Corollary `cor:BG-LY` | [DiffusionSymbol.cd_li_yau](../LiYau/SymbolCorollaries.lean) gives the pointwise estimate from generalized CD, commutation and the [standing analytic hypotheses](MANUSCRIPT.md#intermediate-results) |
-| Corollary `cor:BG-Poincare` | [DiffusionSymbol.cd_poincare](../LiYau/SymbolCorollaries.lean) and [cd_uniform](../LiYau/SymbolCorollaries.lean) for functions smooth near the closed ball, with the same inputs |
-| Lemma `lem:DG-local` | [VectorForm.LocalInterior.dg_local](../LiYau/VectorLocalLY.lean) from the patchwise DG interior estimates of orders zero and one. [DGOrders.uniform](../LiYau/VectorDGOrders.lean) and [SmoothDensity.dg](../LiYau/VectorChartInterior.lean) reduce these to the two estimates for an individual Euclidean solution in dimension at least three. [Signature.dg08](../LiYau/SignatureInterior.lean) supplies them. |
-| Proposition `prop:Hormander-local-LY` | [SmoothDensity.local_hormander](../LiYau/VectorHormanderAll.lean) proves the estimate for positive classical solutions under bracket generation. [SmoothDensity.local_weak_hormander](../LiYau/VectorOpenHormander.lean) covers positive integrated weak solutions on open rectangles. |
-| Theorem `thm:compact-LY` | [SmoothDensity.compact_hormander](../LiYau/VectorHormanderAll.lean) proves both parts at arbitrary bracket length, including optimality of the gradient decay rate. |
-| Proposition `prop:homogeneous-LY` | [VectorForm.weighted_smooth_kernel](../LiYau/VectorBracketJoint.lean) constructs the jointly smooth kernel. [weighted_all](../LiYau/VectorWeightedAll.lean) proves both parts at arbitrary bracket length, including the global estimate for smooth representatives of positive weak solutions. |
-| Example `ex:Grushin` | [grushin_all](../LiYau/VectorGrushin.lean) and [martinet_all](../LiYau/VectorMartinet.lean) |
-| Theorem `thm:Lie-groups` | `Hormander.estimates` (a), `Hormander.entropy` (c). [Hormander.characterization](../LiYau/LieCharacterization.lean) proves (b) for polynomial upper growth, including the smooth and weak converses. |
+| Proposition `prop:intrinsic-id` | [VectorForm.SmoothDensity.intrinsic](../LiYau/Vector/SmoothDensity.lean) for global smooth vector fields with smooth positive density and the polar speed on absolutely continuous paths. [ControlDistance.intrinsic](../LiYau/Vector/Intrinsic.lean) treats differentiable control arcs separately. [DiffusionSymbol.intrinsic](../LiYau/Symbol/Metric.lean) constructs the regular strongly local closure and identifies the intrinsic distance for a smooth nonnegative symbol with smooth positive density, without a factorization hypothesis. |
+| Corollary `cor:BG-LY` | [DiffusionSymbol.cd_li_yau](../LiYau/Symbol/Corollaries.lean) gives the pointwise estimate from generalized CD, commutation and the [standing analytic hypotheses](MANUSCRIPT.md#intermediate-results) |
+| Corollary `cor:BG-Poincare` | [DiffusionSymbol.cd_poincare](../LiYau/Symbol/Corollaries.lean) and [cd_uniform](../LiYau/Symbol/Corollaries.lean) for functions smooth near the closed ball, with the same inputs |
+| Lemma `lem:DG-local` | [VectorForm.LocalInterior.dg_local](../LiYau/Vector/LocalLY.lean) from the patchwise DG interior estimates of orders zero and one. [DGOrders.uniform](../LiYau/Vector/DGOrders.lean) and [SmoothDensity.dg](../LiYau/Vector/ChartInterior.lean) reduce these to the two estimates for an individual Euclidean solution in dimension at least three. [Signature.dg08](../LiYau/Signature/Interior.lean) supplies them. |
+| Proposition `prop:Hormander-local-LY` | [SmoothDensity.local_hormander](../LiYau/Vector/HormanderAll.lean) proves the estimate for positive classical solutions under bracket generation. [SmoothDensity.local_weak_hormander](../LiYau/Vector/OpenHormander.lean) covers positive integrated weak solutions on open rectangles. |
+| Theorem `thm:compact-LY` | [SmoothDensity.compact_hormander](../LiYau/Vector/HormanderAll.lean) proves both parts at arbitrary bracket length, including optimality of the gradient decay rate. |
+| Proposition `prop:homogeneous-LY` | [VectorForm.weighted_smooth_kernel](../LiYau/Vector/BracketJoint.lean) constructs the jointly smooth kernel. [weighted_all](../LiYau/Vector/WeightedAll.lean) proves both parts at arbitrary bracket length, including the global estimate for smooth representatives of positive weak solutions. |
+| Example `ex:Grushin` | [grushin_all](../LiYau/Vector/Grushin.lean) and [martinet_all](../LiYau/Vector/Martinet.lean) |
+| Theorem `thm:Lie-groups` | `Hormander.estimates` (a), `Hormander.entropy` (c). [Hormander.characterization](../LiYau/Lie/Characterization.lean) proves (b) for polynomial upper growth, including the smooth and weak converses. |
 | Proposition `prop:Carnot-LY` | `Stratification.local_cylinder` and `Stratification.estimates` directly from algebraic stratification |
 | Corollary `cor:poly-gradient` | `Hormander.gradient` (a), `Hormander.polynomial_gradient` (b), `Stratification.gradient` (c) for the full form domain and pointwise on smooth compact data |
-| Lemma `lem:tree-form` | [TreeDirichlet](../LiYau/TreeDirichlet.lean), [TreeAbsolute](../LiYau/TreeAbsolute.lean), [TreeGamma](../LiYau/TreeGamma.lean), [TreeIntrinsic](../LiYau/TreeIntrinsic.lean) |
-| Theorem `thm:tree-linear` | [TreeLinear](../LiYau/TreeLinear.lean), [TreeAhlfors](../LiYau/TreeAhlfors.lean), [TreeWeak](../LiYau/TreeWeak.lean) |
+| Lemma `lem:tree-form` | [Tree.Dirichlet](../LiYau/Tree/Dirichlet.lean), [Tree.Absolute](../LiYau/Tree/Absolute.lean), [Tree.Gamma](../LiYau/Tree/Gamma.lean), [Tree.Intrinsic](../LiYau/Tree/Intrinsic.lean) |
+| Theorem `thm:tree-linear` | [Tree.Linear](../LiYau/Tree/Linear.lean), [Tree.Ahlfors](../LiYau/Tree/Ahlfors.lean), [Tree.Weak](../LiYau/Tree/Weak.lean) |
 | Lemma `lem:tree-CY` | `Radial.cheng_yau`, `Radial.bounded_harmonic` |
-| Example `ex:finite-graphs` | `Network.estimates` in [GraphEstimate](../LiYau/GraphEstimate.lean) |
-| Proposition `prop:euclidean-books` | `Book.euclidean_books` in [BookTheorem](../LiYau/BookTheorem.lean) |
+| Example `ex:finite-graphs` | `Network.estimates` in [Graph.Estimate](../LiYau/Graph/Estimate.lean) |
+| Proposition `prop:euclidean-books` | `Book.euclidean_books` in [Book.Theorem](../LiYau/Book/Theorem.lean) |

@@ -1,7 +1,7 @@
 import LiYau.DeltaNeg
-import LiYau.FormTheoremCD
-import LiYau.FormTraceRegular
-import LiYau.LiePolynomial
+import LiYau.Form.TheoremCD
+import LiYau.Form.TraceRegular
+import LiYau.Lie.Polynomial
 import LiYau.CarnotTheorem
 
 /-! # Theorems A–E of the paper (paper/li-yau.tex)

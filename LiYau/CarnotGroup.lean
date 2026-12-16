@@ -1,7 +1,7 @@
 import LiYau.CarnotDilation
-import LiYau.LieIntegrateEquiv
-import LiYau.LieGeneratedLY
-import LiYau.LieGroupGradient
+import LiYau.Lie.IntegrateEquiv
+import LiYau.Lie.GeneratedLY
+import LiYau.Lie.GroupGradient
 
 /-! # From a stratified Lie algebra to smooth dilations of the group -/
 open Set Filter Topology MeasureTheory Metric Real

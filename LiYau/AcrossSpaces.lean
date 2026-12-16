@@ -1,4 +1,4 @@
-import LiYau.FormTheoremCD
+import LiYau.Form.TheoremCD
 
 /-! # Theorems C and D with constants uniform across spaces
 

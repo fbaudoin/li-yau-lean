@@ -1,4 +1,4 @@
-import LiYau.FormCore
+import LiYau.Form.Core
 
 /-! # Point evaluation on a form with a resistance bound -/
 open Set Filter Topology MeasureTheory

@@ -1,4 +1,4 @@
-import LiYau.RowCenter
+import LiYau.Row.Center
 
 /-! # Localizing a Gaussian bound and removing the exceptional sets -/
 open Set Filter Topology MeasureTheory Metric Real

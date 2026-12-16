@@ -1,5 +1,5 @@
 import LiYau.Resistance
-import LiYau.FormSlopeHeat
+import LiYau.Form.SlopeHeat
 import LiYau.EvaluationPositive
 
 /-! # Continuous Hilbert-space rows from resistance and smoothing -/

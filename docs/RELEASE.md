@@ -138,7 +138,7 @@ different TeX distributions can change its bytes.
 In v1.0.1, an application of `HasCY` or `HasGGB` returns a pair. Use `.1`
 for local membership and `.2` for the previous estimate. `HasCY.bound` gives
 the entire former condition, now called `HasCYBound`. With doubling and
-Poincaré, [hasCY_iff_bound](../LiYau/FormEllipticWBE.lean#L89) recovers the
+Poincaré, [hasCY_iff_bound](../LiYau/Form/EllipticWBE.lean#L89) recovers the
 strengthened condition with the same constant. The original `Main.B_kernel`
 and `Main.B_domain` retain their types. The statements `Main.B_kernel_with_domain`
 and `Main.B_semigroup_with_domain` include the domain conclusions.
@@ -147,5 +147,5 @@ The historical `IIKernel` and `IICKernel` default to `.borel`. Supply
 measurability of a replacement and openness for local form membership.
 [PoissonCompatibility](../LiYau/PoissonCompatibility.lean) proves two
 obstructions for the original interfaces. For named calls to
-[exterior_heat](../LiYau/FormExteriorHeat.lean), use `_K` for the kernel
+[exterior_heat](../LiYau/Form/ExteriorHeat.lean), use `_K` for the kernel
 argument. The older spelling `K` has a deprecation annotation.

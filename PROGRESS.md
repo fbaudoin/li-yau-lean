@@ -8,8 +8,8 @@ See the [main theorem table](README.md#main-theorems), [paper comparison](docs/M
 The [main statements](LiYau/MainTheorems.lean) include Lemma 2.11 on the
 intrinsic form, its consequences for `HasLY`, and both parts of Theorem B
 with explicit domain membership. The earlier B declarations remain available.
-The [Cheng–Yau conclusion](LiYau/FormChengYau.lean#L26) now contains membership
-of log u on 2B. [The converse](LiYau/FormEllipticWBE.lean#L74) uses just the
+The [Cheng–Yau conclusion](LiYau/Form/ChengYau.lean#L26) now contains membership
+of log u on 2B. [The converse](LiYau/Form/EllipticWBE.lean#L74) uses just the
 bound and proves equivalence at fixed cost. The Gaussian estimate in C(iv)
 includes local membership of each kernel column. The paper and the dependency
 pins are unchanged from v1.0.0.
@@ -50,8 +50,8 @@ for the formalization's AI disclosure.
 The numbered statements follow the [bundled TeX](paper/li-yau.tex).
 [MainTheorems](LiYau/MainTheorems.lean) contains the 23 fixed-space declarations.
 [AcrossSpaces](LiYau/AcrossSpaces.lean) adds `Main.CD_family` and `Main.hub_costs`.
-[CompactCylinder](LiYau/CompactCylinder.lean) derives Proposition 5.3 using
-only subcylinders of the given compact cylinder. The [four books](LiYau/BookFamily.lean)
+[Compact.Cylinder](LiYau/Compact/Cylinder.lean) derives Proposition 5.3 using
+only subcylinders of the given compact cylinder. The [four books](LiYau/Book/Family.lean)
 supply an example in which the least common time coefficient is 4.
 
 [Kernel.kernel_gradient_version](LiYau/KernelGradientVersion.lean) makes
@@ -61,7 +61,7 @@ product measure. This supplements `slope_version` and preserves the
 existing API. The index distinguishes this conclusion from the weaker
 property required by the historical kernel interface.
 
-[Kernel.score_bound](LiYau/FormScore.lean) gives Corollary 4.6 on
+[Kernel.score_bound](LiYau/Form/Score.lean) gives Corollary 4.6 on
 the intrinsic form. The proof takes the logarithmic estimate in
 [EntropyKernel.score](LiYau/LogTimeUpper.lean#L695), bounds
 2 log(1 + √(Λt)) by 1 + Λt and takes square roots. The same constant
@@ -84,7 +84,7 @@ After `lake exe cache get`, the [default audit](tools/audit.py)
 [RecordStatements](tools/RecordStatements.lean) gave identical types and
 universe parameters for all 4,990 entries previously checked at `7634bff`.
 The three new checks cover the two results above and the existing
-[Tree.Atlas.all_radii](LiYau/TreeAhlfors.lean).
+[Tree.Atlas.all_radii](LiYau/Tree/Ahlfors.lean).
 
 An additional `--trust=0` check with asynchronous elaboration disabled
 rebuilt 44 files, including all 21 modules defining the indexed results,

@@ -1,4 +1,4 @@
-import LiYau.FormIntrinsicA
+import LiYau.Form.IntrinsicA
 
 /-! # Uniform exponential dependence of the same-ball Poincaré constant -/
 open Real

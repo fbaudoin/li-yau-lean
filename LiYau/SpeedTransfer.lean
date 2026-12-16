@@ -1,5 +1,5 @@
 import LiYau.SpeedChengYau
-import LiYau.FormUniformLY
+import LiYau.Form.UniformLY
 
 /-! # Elliptic transfer with an explicit constant depending only on the distortion and input bound -/
 open MeasureTheory Filter Topology Set Metric Function

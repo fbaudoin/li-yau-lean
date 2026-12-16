@@ -13,46 +13,46 @@ It also illustrates the limits of the [historical interfaces](INTERFACES.md).
 ## Neumann form on the unit interval
 
 The namespace `LiYau.Interval` uses Lebesgue measure on [0,1].
-[IntervalForm](../LiYau/IntervalForm.lean) defines F as the closed graph of
+[Interval.Form](../LiYau/Interval/Form.lean) defines F as the closed graph of
 the weak derivative in L² × L². The C¹ test functions vanish at both ends.
 The endpoint values of elements of F are free. The energy is
 ℰ(u,v) = ∫ u′v′ and `coordinate_energy` proves ℰ(x,x) = 1.
 
-[IntervalAC](../LiYau/IntervalAC.lean) proves that the elements of F are
+[Interval.AC](../LiYau/Interval/AC.lean) proves that the elements of F are
 exactly the absolutely continuous functions with square-integrable
-derivative, up to a.e. equality. [IntervalDirichlet](../LiYau/IntervalDirichlet.lean)
+derivative, up to a.e. equality. [Interval.Dirichlet](../LiYau/Interval/Dirichlet.lean)
 proves `Interval.dirichlet`, including strong locality, regularity and
-Markov truncation. [IntervalNeumann](../LiYau/IntervalNeumann.lean) proves
+Markov truncation. [Interval.Neumann](../LiYau/Interval/Neumann.lean) proves
 `poisson_iff`. For b ∈ L², ℰ(u,v) = −∫ bv for all v ∈ F exactly when
 u′ has an absolutely continuous representative p with p′ = b a.e. and
 p(0) = p(1) = 0. This verifies the global generator domain.
 
-[IntervalCosine](../LiYau/IntervalCosine.lean) and
-[IntervalBasis](../LiYau/IntervalBasis.lean) prove that cos(nπx), n ≥ 0,
+[Interval.Cosine](../LiYau/Interval/Cosine.lean) and
+[Interval.Basis](../LiYau/Interval/Basis.lean) prove that cos(nπx), n ≥ 0,
 form a complete orthogonal system in L², with eigenvalues (nπ)² for −L.
-[IntervalEvolution](../LiYau/IntervalEvolution.lean) verifies the integrated
+[Interval.Evolution](../LiYau/Interval/Evolution.lean) verifies the integrated
 weak equation for finite sums with coefficients aₙ exp(−(nπ)²t).
-[IntervalKernel](../LiYau/IntervalKernel.lean) defines the Neumann series
+[Interval.Kernel](../LiYau/Interval/Kernel.lean) defines the Neumann series
 
 $$p_t(x,y)=1+2\sum_{n=1}^{\infty} e^{-n^2\pi^2t}\cos(n\pi x)\cos(n\pi y).$$
 
 For t > 0 the series converges absolutely and defines a jointly continuous,
-symmetric function. [IntervalSemigroup](../LiYau/IntervalSemigroup.lean)
+symmetric function. [Interval.Semigroup](../LiYau/Interval/Semigroup.lean)
 proves that it has mass one, evolves every finite cosine sum and satisfies
 the semigroup law.
 
-[IntervalTime](../LiYau/IntervalTime.lean) proves that each time derivative
+[Interval.Time](../LiYau/Interval/Time.lean) proves that each time derivative
 of order k is jointly continuous for t > 0. Its series multiplies mode n
 by (−n²π²)ᵏ, with a summable bound uniform on t ≥ a > 0.
-[IntervalTimeIntegral](../LiYau/IntervalTimeIntegral.lean) justifies
+[Interval.TimeIntegral](../LiYau/Interval/TimeIntegral.lean) justifies
 differentiation against L¹ data and proves the differentiated mass and
-semigroup identities. [IntervalHeatEquation](../LiYau/IntervalHeatEquation.lean)
+semigroup identities. [Interval.HeatEquation](../LiYau/Interval/HeatEquation.lean)
 proves ∂ₜp = ∂²ᵧp and zero endpoint flux using the cosine extension in y.
 The theorem `kernel_poisson` identifies the same derivative with the weak
 Laplacian in the Neumann generator domain.
-[IntervalGaussian](../LiYau/IntervalGaussian.lean) applies Mathlib's
+[Interval.Gaussian](../LiYau/Interval/Gaussian.lean) applies Mathlib's
 `Complex.tsum_exp_neg_quadratic` to the period-two Gaussian.
-[IntervalPositive](../LiYau/IntervalPositive.lean) pairs the positive and
+[Interval.Positive](../LiYau/Interval/Positive.lean) pairs the positive and
 negative frequencies to prove `kernel_images`. With
 $G_t(z)=e^{-z^2/(4t)}/(2\sqrt{\pi t})$, for every $t>0$ and $x,y\in[0,1]$,
 
@@ -61,36 +61,36 @@ $$p_t(x,y)=\sum_{n\in\mathbb Z}G_t(x-y+2n)+\sum_{n\in\mathbb Z}G_t(x+y+2n).$$
 The direct term gives $p_t(x,y)\ge G_t(x-y)\ge G_t(1)>0$, including at
 the endpoints.
 
-[IntervalContraction](../LiYau/IntervalContraction.lean) proves conservation
+[Interval.Contraction](../LiYau/Interval/Contraction.lean) proves conservation
 of the integral for L¹ data and the L² contraction inequality.
-[IntervalOperator](../LiYau/IntervalOperator.lean) defines `P t` on L² classes,
+[Interval.Operator](../LiYau/Interval/Operator.lean) defines `P t` on L² classes,
 using the kernel for t > 0 and the identity at zero. It satisfies
-`P_add` for all nonnegative times. [IntervalStrong](../LiYau/IntervalStrong.lean)
+`P_add` for all nonnegative times. [Interval.Strong](../LiYau/Interval/Strong.lean)
 proves that the operator norm is exactly one and that t ↦ Pₜf is continuous
 on [0,∞) for every f in L². The theorem `heat_strong` gives the squared
 integral limit for any L² representative, and `l2_strong` specializes it
 to the Lipschitz tests required by `GradientKernel`.
 
-[IntervalDensity](../LiYau/IntervalDensity.lean) defines the Borel densities
+[Interval.Density](../LiYau/Interval/Density.lean) defines the Borel densities
 Γ(f) = (f′)² and Γ(f,g) = f′g′ using continuous representatives on open
 sets where a form lift exists. The derivative is set to zero outside
-that region. [IntervalEnergy](../LiYau/IntervalEnergy.lean) identifies it
+that region. [Interval.Energy](../LiYau/Interval/Energy.lean) identifies it
 a.e. with the weak derivative and proves the bilinear energy identity
 and Lemma `lem:Lipschitz-calculus` (a) on the interval.
-[IntervalGlue](../LiYau/IntervalGlue.lean) proves the product rule and
+[Interval.Glue](../LiYau/Interval/Glue.lean) proves the product rule and
 `localForm_iff` by patching a finite cover with Lipschitz cutoffs.
 
-[IntervalGradient](../LiYau/IntervalGradient.lean) proves that each positive-time
+[Interval.Gradient](../LiYau/Interval/Gradient.lean) proves that each positive-time
 kernel row and its logarithm belong to the form domain. For each fixed
 t > 0 and x, `chain_log` gives Γ(pₜ) = pₜ² Γ(log pₜ) a.e. in the second
 variable. By `ibp_form`, the derivative of Pₜh(x) equals −∫ Γ(pₜ(x,·),h)
 for every form-domain representative h.
 
-[IntervalSlope](../LiYau/IntervalSlope.lean) proves the neighborhood estimate
+[Interval.Slope](../LiYau/Interval/Slope.lean) proves the neighborhood estimate
 in Lemma `lem:Lipschitz-calculus` (c), including at 0 and 1.
-[IntervalCalculus](../LiYau/IntervalCalculus.lean) proves local additivity of
+[Interval.Calculus](../LiYau/Interval/Calculus.lean) proves local additivity of
 the derivative, the contraction inequality and the C¹ chain rule.
-[IntervalStructure](../LiYau/IntervalStructure.lean) assembles
+[Interval.Structure](../LiYau/Interval/Structure.lean) assembles
 `Interval.energyStructure`, `Interval.heatKernelSpace` and
 `Interval.gradientKernel` with Lebesgue measure and the Neumann cosine
 kernel. The proof of `Interval.compatible` identifies this energy structure
@@ -432,14 +432,14 @@ with the same $C$ as in `Interval.theoremB`.
 
 ### Local equations on the reflecting interval
 
-[IntervalLocalPoisson](../LiYau/IntervalLocalPoisson.lean) proves
+[Interval.LocalPoisson](../LiYau/Interval/LocalPoisson.lean) proves
 `local_poisson_iff` for relative open sets and `ball_poisson_iff` for balls.
 On every smaller concentric ball the weak gradient has an absolutely
 continuous representative with derivative equal to the Poisson right-hand
 side almost everywhere. The flux vanishes at each included endpoint of
 [0,1]. No boundary condition is imposed at an interior edge of the ball.
 
-[IntervalClass](../LiYau/IntervalClass.lean) constructs `Interval.localClass`.
+[Interval.Class](../LiYau/Interval/Class.lean) constructs `Interval.localClass`.
 Theorems `accepts_regular` and `accepts_poisson` connect the integrated form
 definitions to this class. For form elements `spatial_iff` gives both
 directions of the Poisson identification. The proof of the slice equation
@@ -462,7 +462,7 @@ reflecting endpoint and balls covering the entire space.
 
 | Estimate | Lean declaration in `LiYau.Interval` | Constants and scope |
 |---|---|---|
-| Poisson, `eq:local-poisson` | [`weak_poisson_estimate`](../LiYau/IntervalPE.lean) | 8, with essential bounds on both the unknown and the measurable datum |
+| Poisson, `eq:local-poisson` | [`weak_poisson_estimate`](../LiYau/Interval/PE.lean) | 8, with essential bounds on both the unknown and the measurable datum |
 | Harnack, `eq:local-PHI` | [`regular_phi`](../LiYau/IntervalHarnack.lean), [`integrated_phi`](../LiYau/IntervalLocalEstimate.lean) | $e^{2162}$, pointwise for regular solutions and with essential comparisons for integrated solutions |
 | Same-point and gradient bounds, part (b) | [`regular_HG`](../LiYau/IntervalLocalEstimate.lean) | $b=3$, $\eta=1/8$, $C_H=e^{2162}$, $C_\Gamma=64 C_H(1+\theta_0(3,C_H))$ |
 | Local Li–Yau, part (c) | [`regular_local_li_yau`](../LiYau/IntervalLocalEstimate.lean) | $C=5760$, $\delta=2$, spatially a.e. at each time in the final $R^2/16$ window |
@@ -470,7 +470,7 @@ reflecting endpoint and balls covering the entire space.
 | Pointwise weak estimate | [`local_weak_every_time`](../LiYau/IntervalEveryTime.lean) | Same constants at every point of the smaller open cylinder for the classical derivative, spatially a.e. at each time for the form density |
 
 The proof of `regular_phi` uses the continuous spatial flux and its time
-derivative from [IntervalMixed](../LiYau/IntervalMixed.lean).
+derivative from [Interval.Mixed](../LiYau/Interval/Mixed.lean).
 [IntervalBernstein](../LiYau/IntervalBernstein.lean) applies a maximum principle
 to the weighted quantity $(u_x/u)^2-2u_t/u$. Moving the cutoff centre slightly
 into the interval excludes a positive maximum at a physical endpoint.
@@ -482,7 +482,7 @@ explicit and have not been optimized.
 For `form.Cylinder s o R u`, the weak estimate supplies a strictly positive
 continuous version on the open cylinder, its jointly continuous time
 derivative and a jointly measurable, locally integrable version of the log
-energy. [`EnergyStructure.transfer_local`](../LiYau/FormLocalFoundations.lean)
+energy. [`EnergyStructure.transfer_local`](../LiYau/Form/LocalFoundations.lean)
 makes this transfer available independently of a `LinkKernel` construction.
 
 ### Regular representatives and domain conventions

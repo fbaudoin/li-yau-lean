@@ -1,4 +1,4 @@
-import LiYau.RowDecay
+import LiYau.Row.Decay
 
 /-! # Derivative control from positivity and a local second derivative bound -/
 open Set Real

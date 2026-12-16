@@ -1,4 +1,4 @@
-import LiYau.GroupRows
+import LiYau.Group.Rows
 import LiYau.HilbertRowOrder
 
 /-! # A symmetric nonnegative kernel from continuous L² evaluation rows -/

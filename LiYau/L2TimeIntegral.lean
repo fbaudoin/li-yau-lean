@@ -1,4 +1,4 @@
-import LiYau.FormProduct
+import LiYau.Form.Product
 
 /-! # Time integration of jointly measurable representatives of continuous L² paths -/
 open MeasureTheory Set Filter Topology

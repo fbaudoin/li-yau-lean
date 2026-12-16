@@ -1,4 +1,4 @@
-import LiYau.WeakRegularity
+import LiYau.Weak.Regularity
 import LiYau.ThmCScale
 
 /-!

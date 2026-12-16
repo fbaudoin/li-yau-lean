@@ -1,5 +1,5 @@
 import LiYau.ContinuousPositive
-import LiYau.FormHeatCeiling
+import LiYau.Form.HeatCeiling
 
 /-! # Nonzero heat evaluation from a continuous generator-domain barrier -/
 open Set Filter Topology MeasureTheory

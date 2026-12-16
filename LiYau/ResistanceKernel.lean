@@ -1,5 +1,5 @@
 import LiYau.ResistanceRows
-import LiYau.FormHeatApprox
+import LiYau.Form.HeatApprox
 import LiYau.PowerRowLimit
 
 /-! # Strictly positive heat kernel from the resistance inequality -/
