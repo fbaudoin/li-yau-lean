@@ -1,7 +1,7 @@
 # Comparing the paper with Lean
 
-The [source](../tex%20version/Li_Yau_formalized.tex) and
-[PDF](../tex%20version/Li_Yau_formalized.pdf) of *Li–Yau inequalities on
+The [source](../paper/li-yau.tex) and
+[PDF](../paper/li-yau.pdf) of *Li–Yau inequalities on
 Dirichlet spaces* determine the labels and numbering below. The
 [index](#statement-index) links the 28 main theorem, theorem, proposition
 and corollary environments to Lean. The comparisons for [A and B](#a-and-b),

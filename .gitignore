@@ -3,9 +3,6 @@
 *.olean.*
 *.ilean
 .DS_Store
-_archive/
-build.request
-build.status
 __pycache__/
 *.pyc
 *.aux

@@ -32,8 +32,8 @@ for checks on the tagged commit.
 
 ## Version 1.0.0
 
-The revised [TeX](tex%20version/Li_Yau_formalized.tex) and
-[PDF](tex%20version/Li_Yau_formalized.pdf) preserve all 28 indexed statements,
+The revised [TeX](paper/li-yau.tex) and
+[PDF](paper/li-yau.pdf) preserve all 28 indexed statements,
 29 lemmas, four definitions and the standing assumption. Two builds agreed
 on the text and word positions of all 73 pages. `python3 docs/check_index.py`
 passed with the updated SHA-256 hashes, 28 indexed results and 20 main declarations.
@@ -47,7 +47,7 @@ for the formalization's AI disclosure.
 
 ## Current manuscript
 
-The numbered statements follow the [bundled TeX](tex%20version/Li_Yau_formalized.tex).
+The numbered statements follow the [bundled TeX](paper/li-yau.tex).
 [MainTheorems](LiYau/MainTheorems.lean) contains the 23 fixed-space declarations.
 [AcrossSpaces](LiYau/AcrossSpaces.lean) adds `Main.CD_family` and `Main.hub_costs`.
 [CompactCylinder](LiYau/CompactCylinder.lean) derives Proposition 5.3 using

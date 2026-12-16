@@ -89,7 +89,6 @@ and all supporting declarations, using only the paper import for this step.
 
 ```bash
 lake env lean -DwarningAsError=true tools/CheckDomains.lean
-lake env lean -DwarningAsError=true LiYau/Basic.lean
 lake env lean -DwarningAsError=true docs/ThreePages.lean
 lake env lean -DwarningAsError=true tools/BakryPoincare.lean
 lake env lean -DwarningAsError=true tools/CDAnalytic.lean
@@ -124,7 +123,7 @@ intact during review.
 
 ```bash
 mkdir -p .lake/paper
-latexmk -pdf -no-shell-escape -halt-on-error -outdir=.lake/paper 'tex version/Li_Yau_formalized.tex'
+latexmk -pdf -no-shell-escape -halt-on-error -outdir=.lake/paper 'paper/li-yau.tex'
 ```
 
 Compare the statements, proofs and numbering with the

@@ -12,8 +12,8 @@ For each positive time $t$ and each $x$, the inequality holds for almost
 every $y$. What does it imply about the space, and when do local estimates
 imply it in return?
 
-[Paper (PDF)](tex%20version/Li_Yau_formalized.pdf) ·
-[TeX source](tex%20version/Li_Yau_formalized.tex) ·
+[Paper (PDF)](paper/li-yau.pdf) ·
+[TeX source](paper/li-yau.tex) ·
 [Statement index](docs/MANUSCRIPT.md#statement-index) ·
 [Proof guide](docs/BLUEPRINT.md) ·
 [Verification](docs/RELEASE.md)
@@ -100,7 +100,7 @@ checks ran on each revision.
 * [Historical interfaces](docs/INTERFACES.md) records older conditional proofs.
   Some old assumptions are [incompatible on nontrivial spaces](LiYau/PoissonCompatibility.lean).
   The release proofs use the intrinsic form construction.
-* [DirichletForms integration](experiments/yukaeru/README.md) explains how the
+* [DirichletForms integration](docs/DEPENDENCIES.md) explains how the
   project uses the upstream resolvent and normal-contraction results.
 
 ## Citation
@@ -114,7 +114,7 @@ the tag or commit you used.
 ## AI disclosure
 
 The AI models Fable 5.2 and Astra 6.3 carried out the Lean formalization
-under the supervision of Fabrice Baudoin. The [paper](tex%20version/Li_Yau_formalized.pdf)
+under the supervision of Fabrice Baudoin. The [paper](paper/li-yau.pdf)
 has a separate disclosure about the preparation of the manuscript.
 
 ## Funding
@@ -134,6 +134,6 @@ Union nor the granting authority can be held responsible for them.
 ## License
 
 The Lean formalization and supporting scripts are licensed under the
-[Apache License, Version 2.0](LICENSE). The [paper](tex%20version/Li_Yau_formalized.pdf)
-and its [TeX source](tex%20version/Li_Yau_formalized.tex) are excluded from
+[Apache License, Version 2.0](LICENSE). The [paper](paper/li-yau.pdf)
+and its [TeX source](paper/li-yau.tex) are excluded from
 this software license.

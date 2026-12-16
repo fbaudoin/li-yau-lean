@@ -236,7 +236,7 @@ with [the interface restrictions](../LiYau/PoissonCompatibility.lean). Use the
 The restriction on `LinkKernel` with `AcceptsRegular` affects the older
 `localChar_i_iff_a_form` and `localChar_i_iff_c_form` results.
 
-Labels of `tex version/Li_Yau_formalized.tex`, in order. The entries for Sections 7–8 and Appendix A specify the geometric and PDE inputs still used.
+Labels of `paper/li-yau.tex`, in order. The entries for Sections 7–8 and Appendix A specify the geometric and PDE inputs still used.
 
 | Label | Lean |
 |---|---|

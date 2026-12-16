@@ -4,7 +4,7 @@ import LiYau.FormTraceRegular
 import LiYau.LiePolynomial
 import LiYau.CarnotTheorem
 
-/-! # Theorems A–E of Li_Yau_formalized.tex
+/-! # Theorems A–E of the paper (paper/li-yau.tex)
 
 The metric, form domain, density and heat kernel below implement Assumption 1.1.
 The explicit factors in A and B have no dependence on the space.

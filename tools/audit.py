@@ -14,8 +14,7 @@ from tempfile import TemporaryDirectory
 ROOT = Path(__file__).resolve().parents[1]
 TARGETS = {"main": "LiYau.Main", "paper": "LiYau.Paper", "full": "LiYau"}
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
-EXAMPLES = ("LiYau/Basic.lean", "docs/ThreePages.lean",
-            "tools/BakryPoincare.lean", "tools/CDAnalytic.lean")
+EXAMPLES = ("docs/ThreePages.lean", "tools/BakryPoincare.lean", "tools/CDAnalytic.lean")
 
 
 def capture(args, env):
@@ -38,8 +37,8 @@ def sources(scope="full"):
         unknown = deps[name] - files.keys()
         if unknown:
             raise SystemExit(f"{path} imports missing modules: {sorted(unknown)}")
-    # Basic is the standalone smoke test. Axioms is the other Lake target.
-    missing = set(files) - deps["LiYau"] - {"LiYau", "LiYau.Basic", "LiYau.Axioms"}
+    # Axioms imports the library root and is the other Lake target.
+    missing = set(files) - deps["LiYau"] - {"LiYau", "LiYau.Axioms"}
     if missing:
         raise SystemExit(f"Missing library imports: {sorted(missing)}")
     order = list(TopologicalSorter(deps).static_order())
@@ -137,7 +136,7 @@ def replay(files, env, scope="full"):
     log = capture([checker, "-v", "LiYau"], env)
     print(log, end="", flush=True)
     checked = set(re.findall(r"^replaying (\S+)", log, re.M))
-    missing = set(files) - checked - {"LiYau.Basic"}
+    missing = set(files) - checked
     if missing:
         raise SystemExit(f"Missing from kernel replay: {sorted(missing)}")
     print(f"Kernel replay succeeded for {len(checked)} modules.")
