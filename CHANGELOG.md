@@ -48,10 +48,9 @@ describes the folders.
 * `docs/INTERVAL.md`, `docs/INTERFACES.md`, `docs/history/` and `AGENTS.md`
   are removed. They describe removed material or the development process.
 * The manuscript moves from `tex version/Li_Yau_formalized.tex` to
-  [paper/li-yau.tex](paper/li-yau.tex). It gains a section on the
-  formalization, which cites the archived version
-  [doi:10.5281/zenodo.25274134](https://doi.org/10.5281/zenodo.25274134),
-  and three references. No statement, proof or numbering changes.
+  [paper/li-yau.tex](paper/li-yau.tex). The TeX and the PDF are unchanged.
+  This version of the paper is archived at
+  [doi:10.5281/zenodo.25274134](https://doi.org/10.5281/zenodo.25274134).
 
 **Checks.** `python3 docs/check_index.py` passes, and
 `python3 tools/audit.py --list-modules` resolves every import for the three

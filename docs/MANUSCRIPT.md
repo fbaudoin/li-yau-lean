@@ -2,7 +2,8 @@
 
 The [source](../paper/li-yau.tex) and
 [PDF](../paper/li-yau.pdf) of *Li–Yau inequalities on
-Dirichlet spaces* determine the labels and numbering below. The
+Dirichlet spaces* determine the labels and numbering below. This version of
+the paper is archived at [doi:10.5281/zenodo.25274134](https://doi.org/10.5281/zenodo.25274134). The
 [index](#statement-index) links the 28 main theorem, theorem, proposition
 and corollary environments to Lean. The comparisons for [A and B](#a-and-b),
 [C and D](#c-and-d) and [E](#e) give more detail about quantifiers and hypotheses.

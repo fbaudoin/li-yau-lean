@@ -1,7 +1,5 @@
 # Li–Yau inequalities on Dirichlet spaces
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25274134.svg)](https://doi.org/10.5281/zenodo.25274134)
-
 This Lean 4 library formalizes results of Fabrice Baudoin and Guang Yang
 on the heat kernel of a strongly local symmetric Dirichlet form. The starting
 point is the differential inequality
@@ -16,6 +14,7 @@ imply it in return?
 
 [Paper (PDF)](paper/li-yau.pdf) ·
 [TeX source](paper/li-yau.tex) ·
+[Archived paper](https://doi.org/10.5281/zenodo.25274134) ·
 [Statement index](docs/MANUSCRIPT.md#statement-index) ·
 [Proof guide](docs/BLUEPRINT.md) ·
 [Verification](docs/RELEASE.md)
@@ -113,8 +112,8 @@ checks run on each release.
 The library consists of the 1,565 modules in the import closure of the 28
 indexed results and 53 modules for the
 [further statements of the paper](docs/MANUSCRIPT.md#further-statements-of-the-paper),
-together with the library root and the named axiom checks. The version
-cited in the paper is archived at
+together with the library root and the named axiom checks. The version of
+the paper that it formalizes is archived at
 [doi:10.5281/zenodo.25274134](https://doi.org/10.5281/zenodo.25274134).
 Release [v1.0.1](https://github.com/fbaudoin/li-yau-lean/releases/tag/v1.0.1)
 also contains material beyond the paper: the reflecting interval, criteria for
@@ -124,12 +123,13 @@ differences.
 
 ## Citation
 
-The bundled manuscript is *Li–Yau inequalities on Dirichlet spaces*.
+The bundled manuscript is *Li–Yau inequalities on Dirichlet spaces*, the
+version that was formalized. It is archived at
+[doi:10.5281/zenodo.25274134](https://doi.org/10.5281/zenodo.25274134).
 The preprint by Fabrice Baudoin and Guang Yang is listed as
 [*Li–Yau inequalities for heat kernels on Dirichlet spaces*](https://arxiv.org/abs/2612.09973).
-For the formalization, cite the archived version
-[doi:10.5281/zenodo.25274134](https://doi.org/10.5281/zenodo.25274134), or use
-the [software citation](CITATION.cff) with the tag or commit you used.
+For the formalization, use the [software citation](CITATION.cff) and include
+the tag or commit you used.
 
 ## AI disclosure
 

@@ -2,10 +2,6 @@ cff-version: 1.2.0
 type: software
 title: "Li–Yau inequalities on Dirichlet spaces in Lean 4"
 version: "1.1.0"
-identifiers:
-  - type: doi
-    value: "10.5281/zenodo.25274134"
-    description: "Archived version cited in the paper"
 message: >-
   Please cite this software and include the tag or commit you used.
   For the mathematical results, please also cite the paper listed below.
@@ -21,6 +17,17 @@ keywords:
   - Dirichlet forms
   - heat kernels
 references:
+  - type: unpublished
+    title: "Li–Yau inequalities on Dirichlet spaces"
+    authors:
+      - family-names: Baudoin
+        given-names: Fabrice
+      - family-names: Yang
+        given-names: Guang
+    year: 2026
+    doi: "10.5281/zenodo.25274134"
+    url: "https://doi.org/10.5281/zenodo.25274134"
+    notes: "Version of the paper formalized by this library, archived on Zenodo"
   - type: unpublished
     title: "Li–Yau inequalities for heat kernels on Dirichlet spaces"
     authors:
