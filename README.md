@@ -1,5 +1,7 @@
 # Li–Yau inequalities on Dirichlet spaces
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25290576.svg)](https://doi.org/10.5281/zenodo.25290576)
+
 This Lean 4 library formalizes results of Fabrice Baudoin and Guang Yang
 on the heat kernel of a strongly local symmetric Dirichlet form. The starting
 point is the differential inequality
@@ -15,6 +17,7 @@ imply it in return?
 [Paper (PDF)](paper/li-yau.pdf) ·
 [TeX source](paper/li-yau.tex) ·
 [Archived paper](https://doi.org/10.5281/zenodo.25274134) ·
+[Archived code](https://doi.org/10.5281/zenodo.25290577) ·
 [Statement index](docs/MANUSCRIPT.md#statement-index) ·
 [Proof guide](docs/BLUEPRINT.md) ·
 [Verification](docs/RELEASE.md)
@@ -115,6 +118,8 @@ indexed results and 53 modules for the
 together with the library root and the named axiom checks. The version of
 the paper that it formalizes is archived at
 [doi:10.5281/zenodo.25274134](https://doi.org/10.5281/zenodo.25274134).
+Release [v1.1.0](https://github.com/fbaudoin/li-yau-lean/releases/tag/v1.1.0)
+of the library is archived at [doi:10.5281/zenodo.25290577](https://doi.org/10.5281/zenodo.25290577).
 Release [v1.0.1](https://github.com/fbaudoin/li-yau-lean/releases/tag/v1.0.1)
 also contains material beyond the paper: the reflecting interval, criteria for
 the standing assumptions of the generalized curvature-dimension application
@@ -129,7 +134,10 @@ version that was formalized. It is archived at
 The preprint by Fabrice Baudoin and Guang Yang is listed as
 [*Li–Yau inequalities for heat kernels on Dirichlet spaces*](https://arxiv.org/abs/2612.09973).
 For the formalization, use the [software citation](CITATION.cff) and include
-the tag or commit you used.
+the tag or commit you used. Version 1.1.0 is archived at
+[doi:10.5281/zenodo.25290577](https://doi.org/10.5281/zenodo.25290577), and
+[doi:10.5281/zenodo.25290576](https://doi.org/10.5281/zenodo.25290576)
+always resolves to the latest archived version.
 
 ## AI disclosure
 

@@ -9,6 +9,8 @@ A reorganization of the repository. No declaration is added and no
 statement or proof is changed. Apart from `import` lines, the Lean sources
 that remain are identical to v1.0.1, except for one comment line in each of
 `LiYau/MainTheorems.lean`, `LiYau/Paper.lean` and `tools/CheckRoutes.lean`.
+The release is archived at
+[doi:10.5281/zenodo.25290577](https://doi.org/10.5281/zenodo.25290577).
 
 **Scope.** The library keeps 1,618 modules: the import closure of
 [LiYau.Paper](LiYau/Paper.lean), which holds the 28 indexed results, and 53
@@ -52,9 +54,10 @@ describes the folders.
   This version of the paper is archived at
   [doi:10.5281/zenodo.25274134](https://doi.org/10.5281/zenodo.25274134).
 
-**Checks.** The [hosted audit](https://github.com/fbaudoin/li-yau-lean/actions/runs/49757005428)
-of commit [1d31a15](https://github.com/fbaudoin/li-yau-lean/commit/1d31a15b06e0b1b5ae0e5b209b6eaf36c2dfbcd1)
-passed. Later commits change only this file and the README.
+**Checks.** The [hosted audit](https://github.com/fbaudoin/li-yau-lean/actions/runs/49785978155)
+of the tagged commit [e780995](https://github.com/fbaudoin/li-yau-lean/commit/e780995c60101e9290ed83f9fd6253e7fdc8e753)
+passed. Later commits change only this file, the README and the citation
+file, to record the archive.
 
 | Check | Result |
 |---|---|
