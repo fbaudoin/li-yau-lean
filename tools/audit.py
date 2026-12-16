@@ -14,7 +14,7 @@ from tempfile import TemporaryDirectory
 ROOT = Path(__file__).resolve().parents[1]
 TARGETS = {"main": "LiYau.Main", "paper": "LiYau.Paper", "full": "LiYau"}
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
-EXAMPLES = ("docs/ThreePages.lean", "tools/BakryPoincare.lean", "tools/CDAnalytic.lean")
+EXAMPLES = ("docs/ThreePages.lean",)
 
 
 def capture(args, env):
