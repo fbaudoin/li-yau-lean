@@ -16,6 +16,7 @@ imply it in return?
 
 [Paper (PDF)](paper/li-yau.pdf) ·
 [TeX source](paper/li-yau.tex) ·
+[Blog post](https://fabricebaudoin.blog/2026/12/08/li-yau-inequalities-on-dirichlet-spaces/) ·
 [Archived paper](https://doi.org/10.5281/zenodo.25274134) ·
 [Archived code](https://doi.org/10.5281/zenodo.25290577) ·
 [Statement index](docs/MANUSCRIPT.md#statement-index) ·
@@ -132,7 +133,7 @@ The bundled manuscript is *Li–Yau inequalities on Dirichlet spaces*, the
 version that was formalized. It is archived at
 [doi:10.5281/zenodo.25274134](https://doi.org/10.5281/zenodo.25274134).
 The preprint by Fabrice Baudoin and Guang Yang is listed as
-[*Li–Yau inequalities for heat kernels on Dirichlet spaces*](https://arxiv.org/abs/2612.09973).
+[*Li–Yau inequalities on Dirichlet spaces*](https://arxiv.org/abs/2612.09973).
 For the formalization, use the [software citation](CITATION.cff) and include
 the tag or commit you used. Version 1.1.0 is archived at
 [doi:10.5281/zenodo.25290577](https://doi.org/10.5281/zenodo.25290577), and
