@@ -37,7 +37,7 @@ references:
     url: "https://doi.org/10.5281/zenodo.25274134"
     notes: "Version of the paper formalized by this library, archived on Zenodo"
   - type: unpublished
-    title: "Li–Yau inequalities for heat kernels on Dirichlet spaces"
+    title: "Li–Yau inequalities on Dirichlet spaces"
     authors:
       - family-names: Baudoin
         given-names: Fabrice
